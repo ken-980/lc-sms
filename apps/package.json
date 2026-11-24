@@ -1,0 +1,13 @@
+{
+  "name": "my-app",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @apps/api dev & pnpm --filter @apps/web dev",
+    "dev:api": "pnpm --filter @apps/api dev",
+    "dev:web": "pnpm --filter @apps/web dev",
+    "install:all": "pnpm install"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

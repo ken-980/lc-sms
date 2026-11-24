@@ -1,0 +1,5 @@
+# apps/pnpm-workspace.yaml
+packages:
+  - "api"
+  - "web"
+  - "packages"
