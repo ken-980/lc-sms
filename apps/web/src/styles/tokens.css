@@ -1,0 +1,108 @@
+/* Raw brand palette */
+@theme {
+  --color-brand-50: #ecfdf3;
+  --color-brand-100: #d1fadf;
+  --color-brand-200: #a6f4c5;
+  --color-brand-300: #6ce9a6;
+  --color-brand-400: #32d583;
+  --color-brand-500: #12b76a;
+  --color-brand-600: #039855;
+  --color-brand-700: #027a48;
+  --color-brand-800: #05603a;
+  --color-brand-900: #054f31;
+}
+
+/* Light theme */
+:root {
+  --radius: 0.5rem;
+
+  --background: #f1f2f4;
+  --foreground: #0f1624;
+
+  --card: #ffffff;
+  --card-foreground: #0f1624;
+
+  --popover: #ffffff;
+  --popover-foreground: #0f1624;
+
+  /* A darker shade for white button text */
+  --primary: var(--color-brand-700);
+  --primary-foreground: #ffffff;
+
+  --secondary: #e4e7ec;
+  --secondary-foreground: #0f1624;
+
+  --muted: #e4e7ec;
+  --muted-foreground: #475467;
+
+  --accent: var(--color-brand-100);
+  --accent-foreground: var(--color-brand-900);
+
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+
+  --border: #d0d5dd;
+  --input: #98a2b3;
+  --ring: var(--color-brand-700);
+
+  --success: #067647;
+  --success-foreground: #ffffff;
+
+  --warning: #f79009;
+  --warning-foreground: #101828;
+
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* Dark theme */
+.dark {
+  --background: #0b1220;
+  --foreground: #f9fafb;
+
+  --card: #101828;
+  --card-foreground: #f9fafb;
+
+  --popover: #101828;
+  --popover-foreground: #f9fafb;
+
+  --primary: var(--color-brand-500);
+  --primary-foreground: #0f1624;
+
+  --secondary: #1f2937;
+  --secondary-foreground: #f9fafb;
+
+  --muted: #1f2937;
+  --muted-foreground: #b0b8c5;
+
+  --accent: var(--color-brand-900);
+  --accent-foreground: var(--color-brand-100);
+
+  --destructive: #f87171;
+  --destructive-foreground: #0f1624;
+
+  --border: #344054;
+  --input: #667085;
+  --ring: var(--color-brand-400);
+
+  --success: #32d583;
+  --success-foreground: #0f1624;
+
+  --warning: #fbbf24;
+  --warning-foreground: #101828;
+}
+
+/* Extra utilities beyond shadcn's generated mappings */
+@theme inline {
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive-foreground: var(--destructive-foreground);
+}

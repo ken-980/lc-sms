@@ -1,12 +1,43 @@
+import { ThemeSwitcher } from "@/components/theme-switcher";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
-
-function App() {
-
+export default function App() {
   return (
-    <div>
-      <h1 className='text-xl font-bold underline'>Hello World</h1>
-    </div>
-  )
-}
+    <main className="min-h-screen bg-background p-6 text-foreground">
+      <div className="mx-auto max-w-xl space-y-6">
+        <ThemeSwitcher />
 
-export default App
+        <Card className="rounded-sm">
+          <CardHeader>
+            <CardTitle>Welcome</CardTitle>
+
+            <CardDescription>
+              Your custom green theme supports light and dark modes.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent className="space-y-6">
+            <div className="flex flex-wrap gap-3">
+              <Button>Get started</Button>
+
+              <Button variant="outline">
+                Secondary
+              </Button>
+            </div>
+
+            <div className="rounded-md bg-success p-3 text-success-foreground">
+              Your theme is configured.
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </main>
+  );
+}
