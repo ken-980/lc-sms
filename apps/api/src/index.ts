@@ -4,11 +4,16 @@ import cors from "cors";
 import helmet from "helmet";
 import { hello } from "@apps/packages";
 import {prisma} from "./lib/prisma"
+import v1Router from "./v1/routes";
+
 
 const app = express();
 
 app.use(helmet());
-app.use(cors());
+app.use(cors({
+  origin: "http:localhost:5173",
+  credentials: true
+}));
 app.use(express.json());
 
 app.get("/health", (_req, res) => {
@@ -16,6 +21,9 @@ app.get("/health", (_req, res) => {
 });
 
 const port = Number(process.env.PORT ?? 4000);
+
+//all v1 routes
+app.use("/api/v1", v1Router);
 
 
 
