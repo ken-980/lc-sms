@@ -247,6 +247,7 @@ export const AuditLogScalarFieldEnum = {
   module: 'module',
   recordType: 'recordType',
   recordId: 'recordId',
+  requestId: 'requestId',
   oldValues: 'oldValues',
   newValues: 'newValues',
   ipAddress: 'ipAddress',
