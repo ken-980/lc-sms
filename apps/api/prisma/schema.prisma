@@ -381,6 +381,8 @@ model AuditLog {
   module     String  @db.VarChar(50)
   recordType String? @map("record_type") @db.VarChar(50)
   recordId   String? @map("record_id") @db.VarChar(64)
+  requestId String? @map("request_id") @db.VarChar(64)
+
 
   oldValues Json? @map("old_values")
   newValues Json? @map("new_values")
@@ -399,6 +401,9 @@ model AuditLog {
   @@index([recordType, recordId])
   @@index([action])
   @@index([createdAt])
+  @@index([requestId])
   @@map("audit_logs")
 }
+
+
 

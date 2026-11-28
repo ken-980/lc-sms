@@ -32,6 +32,7 @@ export type AuditLogMinAggregateOutputType = {
   module: string | null
   recordType: string | null
   recordId: string | null
+  requestId: string | null
   ipAddress: string | null
   userAgent: string | null
   sessionId: string | null
@@ -48,6 +49,7 @@ export type AuditLogMaxAggregateOutputType = {
   module: string | null
   recordType: string | null
   recordId: string | null
+  requestId: string | null
   ipAddress: string | null
   userAgent: string | null
   sessionId: string | null
@@ -64,6 +66,7 @@ export type AuditLogCountAggregateOutputType = {
   module: number
   recordType: number
   recordId: number
+  requestId: number
   oldValues: number
   newValues: number
   ipAddress: number
@@ -84,6 +87,7 @@ export type AuditLogMinAggregateInputType = {
   module?: true
   recordType?: true
   recordId?: true
+  requestId?: true
   ipAddress?: true
   userAgent?: true
   sessionId?: true
@@ -100,6 +104,7 @@ export type AuditLogMaxAggregateInputType = {
   module?: true
   recordType?: true
   recordId?: true
+  requestId?: true
   ipAddress?: true
   userAgent?: true
   sessionId?: true
@@ -116,6 +121,7 @@ export type AuditLogCountAggregateInputType = {
   module?: true
   recordType?: true
   recordId?: true
+  requestId?: true
   oldValues?: true
   newValues?: true
   ipAddress?: true
@@ -207,6 +213,7 @@ export type AuditLogGroupByOutputType = {
   module: string
   recordType: string | null
   recordId: string | null
+  requestId: string | null
   oldValues: runtime.JsonValue | null
   newValues: runtime.JsonValue | null
   ipAddress: string | null
@@ -246,6 +253,7 @@ export type AuditLogWhereInput = {
   module?: Prisma.StringFilter<"AuditLog"> | string
   recordType?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   recordId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   oldValues?: Prisma.JsonNullableFilter<"AuditLog">
   newValues?: Prisma.JsonNullableFilter<"AuditLog">
   ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
@@ -265,6 +273,7 @@ export type AuditLogOrderByWithRelationInput = {
   module?: Prisma.SortOrder
   recordType?: Prisma.SortOrderInput | Prisma.SortOrder
   recordId?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
   oldValues?: Prisma.SortOrderInput | Prisma.SortOrder
   newValues?: Prisma.SortOrderInput | Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -287,6 +296,7 @@ export type AuditLogWhereUniqueInput = Prisma.AtLeast<{
   module?: Prisma.StringFilter<"AuditLog"> | string
   recordType?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   recordId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   oldValues?: Prisma.JsonNullableFilter<"AuditLog">
   newValues?: Prisma.JsonNullableFilter<"AuditLog">
   ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
@@ -306,6 +316,7 @@ export type AuditLogOrderByWithAggregationInput = {
   module?: Prisma.SortOrder
   recordType?: Prisma.SortOrderInput | Prisma.SortOrder
   recordId?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestId?: Prisma.SortOrderInput | Prisma.SortOrder
   oldValues?: Prisma.SortOrderInput | Prisma.SortOrder
   newValues?: Prisma.SortOrderInput | Prisma.SortOrder
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -330,6 +341,7 @@ export type AuditLogScalarWhereWithAggregatesInput = {
   module?: Prisma.StringWithAggregatesFilter<"AuditLog"> | string
   recordType?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
   recordId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
   oldValues?: Prisma.JsonNullableWithAggregatesFilter<"AuditLog">
   newValues?: Prisma.JsonNullableWithAggregatesFilter<"AuditLog">
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"AuditLog"> | string | null
@@ -347,6 +359,7 @@ export type AuditLogCreateInput = {
   module: string
   recordType?: string | null
   recordId?: string | null
+  requestId?: string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
@@ -366,6 +379,7 @@ export type AuditLogUncheckedCreateInput = {
   module: string
   recordType?: string | null
   recordId?: string | null
+  requestId?: string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
@@ -383,6 +397,7 @@ export type AuditLogUpdateInput = {
   module?: Prisma.StringFieldUpdateOperationsInput | string
   recordType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -402,6 +417,7 @@ export type AuditLogUncheckedUpdateInput = {
   module?: Prisma.StringFieldUpdateOperationsInput | string
   recordType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -420,6 +436,7 @@ export type AuditLogCreateManyInput = {
   module: string
   recordType?: string | null
   recordId?: string | null
+  requestId?: string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
@@ -437,6 +454,7 @@ export type AuditLogUpdateManyMutationInput = {
   module?: Prisma.StringFieldUpdateOperationsInput | string
   recordType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -455,6 +473,7 @@ export type AuditLogUncheckedUpdateManyInput = {
   module?: Prisma.StringFieldUpdateOperationsInput | string
   recordType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -483,6 +502,7 @@ export type AuditLogCountOrderByAggregateInput = {
   module?: Prisma.SortOrder
   recordType?: Prisma.SortOrder
   recordId?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
   oldValues?: Prisma.SortOrder
   newValues?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
@@ -501,6 +521,7 @@ export type AuditLogMaxOrderByAggregateInput = {
   module?: Prisma.SortOrder
   recordType?: Prisma.SortOrder
   recordId?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   sessionId?: Prisma.SortOrder
@@ -517,6 +538,7 @@ export type AuditLogMinOrderByAggregateInput = {
   module?: Prisma.SortOrder
   recordType?: Prisma.SortOrder
   recordId?: Prisma.SortOrder
+  requestId?: Prisma.SortOrder
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   sessionId?: Prisma.SortOrder
@@ -578,6 +600,7 @@ export type AuditLogCreateWithoutActorInput = {
   module: string
   recordType?: string | null
   recordId?: string | null
+  requestId?: string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
@@ -595,6 +618,7 @@ export type AuditLogUncheckedCreateWithoutActorInput = {
   module: string
   recordType?: string | null
   recordId?: string | null
+  requestId?: string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
@@ -642,6 +666,7 @@ export type AuditLogScalarWhereInput = {
   module?: Prisma.StringFilter<"AuditLog"> | string
   recordType?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   recordId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
+  requestId?: Prisma.StringNullableFilter<"AuditLog"> | string | null
   oldValues?: Prisma.JsonNullableFilter<"AuditLog">
   newValues?: Prisma.JsonNullableFilter<"AuditLog">
   ipAddress?: Prisma.StringNullableFilter<"AuditLog"> | string | null
@@ -659,6 +684,7 @@ export type AuditLogCreateManyActorInput = {
   module: string
   recordType?: string | null
   recordId?: string | null
+  requestId?: string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: string | null
@@ -676,6 +702,7 @@ export type AuditLogUpdateWithoutActorInput = {
   module?: Prisma.StringFieldUpdateOperationsInput | string
   recordType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -693,6 +720,7 @@ export type AuditLogUncheckedUpdateWithoutActorInput = {
   module?: Prisma.StringFieldUpdateOperationsInput | string
   recordType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -710,6 +738,7 @@ export type AuditLogUncheckedUpdateManyWithoutActorInput = {
   module?: Prisma.StringFieldUpdateOperationsInput | string
   recordType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recordId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   oldValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   newValues?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -730,6 +759,7 @@ export type AuditLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   module?: boolean
   recordType?: boolean
   recordId?: boolean
+  requestId?: boolean
   oldValues?: boolean
   newValues?: boolean
   ipAddress?: boolean
@@ -749,6 +779,7 @@ export type AuditLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   module?: boolean
   recordType?: boolean
   recordId?: boolean
+  requestId?: boolean
   oldValues?: boolean
   newValues?: boolean
   ipAddress?: boolean
@@ -768,6 +799,7 @@ export type AuditLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   module?: boolean
   recordType?: boolean
   recordId?: boolean
+  requestId?: boolean
   oldValues?: boolean
   newValues?: boolean
   ipAddress?: boolean
@@ -787,6 +819,7 @@ export type AuditLogSelectScalar = {
   module?: boolean
   recordType?: boolean
   recordId?: boolean
+  requestId?: boolean
   oldValues?: boolean
   newValues?: boolean
   ipAddress?: boolean
@@ -797,7 +830,7 @@ export type AuditLogSelectScalar = {
   createdAt?: boolean
 }
 
-export type AuditLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "actorId" | "actorUsername" | "action" | "module" | "recordType" | "recordId" | "oldValues" | "newValues" | "ipAddress" | "userAgent" | "sessionId" | "result" | "failureReason" | "createdAt", ExtArgs["result"]["auditLog"]>
+export type AuditLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "actorId" | "actorUsername" | "action" | "module" | "recordType" | "recordId" | "requestId" | "oldValues" | "newValues" | "ipAddress" | "userAgent" | "sessionId" | "result" | "failureReason" | "createdAt", ExtArgs["result"]["auditLog"]>
 export type AuditLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   actor?: boolean | Prisma.AuditLog$actorArgs<ExtArgs>
 }
@@ -824,6 +857,7 @@ export type $AuditLogPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     module: string
     recordType: string | null
     recordId: string | null
+    requestId: string | null
     oldValues: runtime.JsonValue | null
     newValues: runtime.JsonValue | null
     ipAddress: string | null
@@ -1263,6 +1297,7 @@ export interface AuditLogFieldRefs {
   readonly module: Prisma.FieldRef<"AuditLog", 'String'>
   readonly recordType: Prisma.FieldRef<"AuditLog", 'String'>
   readonly recordId: Prisma.FieldRef<"AuditLog", 'String'>
+  readonly requestId: Prisma.FieldRef<"AuditLog", 'String'>
   readonly oldValues: Prisma.FieldRef<"AuditLog", 'Json'>
   readonly newValues: Prisma.FieldRef<"AuditLog", 'Json'>
   readonly ipAddress: Prisma.FieldRef<"AuditLog", 'String'>
