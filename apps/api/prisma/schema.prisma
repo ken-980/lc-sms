@@ -71,7 +71,7 @@ model User {
   /// DB CHECK (admin_rules.sql) forces username and email to be lowercase.
   username String @unique @db.VarChar(64)
   email    String @unique @db.VarChar(254)
-  staffId  String @unique @map("staff_id") @db.VarChar(32)
+  staffId  String @unique @map("staff_id") @db.VarChar(20)
   fullName String @map("full_name") @db.VarChar(150)
   phone    String? @db.VarChar(32)
 

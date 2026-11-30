@@ -32,7 +32,7 @@ export class ApiError extends Error {
  * Shared Axios client used for application API requests.
  */
 const client = axios.create({
-  baseURL: import.meta.env.BASE_URL ?? "",
+  baseURL: import.meta.env.VITE_API_URL ?? "",
   withCredentials: true,
   timeout: 15_000,
   headers: { "Content-Type": "application/json" },

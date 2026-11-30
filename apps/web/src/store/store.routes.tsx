@@ -1,9 +1,8 @@
 import { type RouteObject } from "react-router";
-import { RequireAuth } from "@/router/guards/RequireAuth";
 
 export const storeRoutes: RouteObject[] = [
   {
-    element: <RequireAuth />,
+    element: <h1> require auth </h1>,
     children: [
       {
         path: "/store/dashboard",
