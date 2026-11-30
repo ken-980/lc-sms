@@ -32,6 +32,21 @@ if (!databaseUrl) {
   throw new Error("Missing required environment variable: DATABASE_URL");
 }
 
+if (process.env.NODE_ENV === "production") {
+  throw new Error("seed-dev must never run in production.");
+}
+
+function loadDevSeedPassword(): string {
+  const value = process.env.DEV_SEED_PASSWORD?.trim();
+  if (!value || value.length < 8) {
+    throw new Error(
+      "Set DEV_SEED_PASSWORD (min 8 chars) in your local .env to run the dev seed.",
+    );
+  }
+  return value;
+}
+const password = loadDevSeedPassword();
+
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: databaseUrl }),
 });
@@ -590,6 +605,160 @@ async function bootstrapSuperAdmin(superAdminRoleId: string): Promise<void> {
   );
 }
 
+// ----------------------------------------------------------------------------
+// Mock data (all clearly marked DEV / example.test so they are easy to spot)
+// ----------------------------------------------------------------------------
+
+const DEPARTMENTS = [
+  { code: "DEV-ADM", name: "DEV Administration Division" }, // requesting department
+  { code: "DEV-STORES", name: "DEV Stores Unit" }, // stores operations
+] as const;
+
+const USERS = [
+  {
+    username: "dev.head",
+    staffId: "DEV-0001",
+    fullName: "Dev Department Head",
+    dept: "DEV-ADM",
+    role: "DEPARTMENT_HEAD",
+  },
+  {
+    username: "dev.staff1",
+    staffId: "DEV-0002",
+    fullName: "Dev Department Staff 1",
+    dept: "DEV-ADM",
+    role: "DEPARTMENT_STAFF",
+  },
+  {
+    username: "dev.staff2",
+    staffId: "DEV-0003",
+    fullName: "Dev Department Staff 2",
+    dept: "DEV-ADM",
+    role: "DEPARTMENT_STAFF",
+  },
+  {
+    username: "dev.storekeeper",
+    staffId: "DEV-0004",
+    fullName: "Dev Storekeeper",
+    dept: "DEV-STORES",
+    role: "STOREKEEPER",
+  },
+  {
+    username: "dev.stockcontrol",
+    staffId: "DEV-0005",
+    fullName: "Dev Stock Control Officer",
+    dept: "DEV-STORES",
+    role: "STOCK_CONTROL_OFFICER",
+  },
+  {
+    username: "dev.accounts",
+    staffId: "DEV-0006",
+    fullName: "Dev Accounts Officer",
+    dept: "DEV-STORES",
+    role: "ACCOUNTS_OFFICER",
+  },
+] as const;
+
+async function bootstrapDepartmentAndStoresAccounts(
+  devSeedPassword: string,
+): Promise<void> {
+  // The SUPER_ADMIN is the creator/assigner of all mock records.
+  const superAdmin = await prisma.user.findFirst({
+    where: {
+      deletedAt: null,
+      userRoles: { some: { status: "ACTIVE", role: { code: "SUPER_ADMIN" } } },
+    },
+    select: { id: true },
+  });
+  if (!superAdmin)
+    throw new Error("No SUPER_ADMIN found. Run `pnpm prisma db seed` first.");
+
+  const roles = await prisma.role.findMany({
+    select: { id: true, code: true },
+  });
+  const roleId = (code: string) => {
+    const r = roles.find((x) => x.code === code);
+    if (!r) throw new Error(`Role ${code} not found. Run the main seed first.`);
+    return r.id;
+  };
+
+  // 1. Departments (head is set AFTER the head user exists; a DB trigger requires membership)
+  const deptIds: Record<string, string> = {};
+  for (const d of DEPARTMENTS) {
+    const dept = await prisma.department.upsert({
+      where: { code: d.code },
+      update: {},
+      create: { code: d.code, name: d.name, createdById: superAdmin.id },
+    });
+    deptIds[d.code] = dept.id;
+  }
+
+  // 2. Users + role assignments
+  for (const u of USERS) {
+    let user = await prisma.user.findUnique({
+      where: { username: u.username },
+    });
+
+    if (!user) {
+      user = await prisma.user.create({
+        data: {
+          username: u.username,
+          email: `${u.username}@example.test`,
+          staffId: u.staffId,
+          fullName: u.fullName,
+          passwordHash: await hashPassword(devSeedPassword),
+          mustChangePassword: false, // convenience for UI work; real accounts keep true
+          mfaEnabled: false, // MFA is only mandatory for SUPER_ADMIN / SYSTEM_ADMIN
+          status: "ACTIVE",
+          departmentId: deptIds[u.dept],
+          createdById: superAdmin.id,
+        },
+      });
+      console.log(`created user ${u.username}`);
+    }
+
+    const hasRole = await prisma.userRole.findFirst({
+      where: { userId: user.id, roleId: roleId(u.role), status: "ACTIVE" },
+    });
+    if (!hasRole) {
+      await prisma.userRole.create({
+        data: {
+          userId: user.id,
+          roleId: roleId(u.role),
+          assignedById: superAdmin.id,
+        },
+      });
+    }
+
+    // 3. Department head link
+    if (u.role === "DEPARTMENT_HEAD") {
+      await prisma.department.update({
+        where: { id: deptIds[u.dept] },
+        data: { headId: user.id },
+      });
+    }
+  }
+
+  await prisma.auditLog.create({
+    data: {
+      actorId: superAdmin.id,
+      action: "dev.seed",
+      module: "system",
+      recordType: "DevSeed",
+      newValues: {
+        departments: DEPARTMENTS.map((d) => d.code),
+        users: USERS.map((u) => u.username),
+      },
+      result: "SUCCESS",
+    },
+  });
+
+  console.log(
+    "\nDev accounts ready. All share the password from DEV_SEED_PASSWORD:",
+  );
+  for (const u of USERS) console.log(`  ${u.username.padEnd(18)} ${u.role}`);
+}
+
 /**
  * Seed entry point.
  * @returns {Promise<void>}
@@ -597,6 +766,7 @@ async function bootstrapSuperAdmin(superAdminRoleId: string): Promise<void> {
 async function main(): Promise<void> {
   const superAdminRoleId = await syncReferenceData();
   await bootstrapSuperAdmin(superAdminRoleId);
+  await bootstrapDepartmentAndStoresAccounts(password);
 }
 
 main()

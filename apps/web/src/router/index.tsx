@@ -1,21 +1,33 @@
 import { createBrowserRouter } from "react-router";
-import { storeRoutes } from "@/store/store.routes";
-import { departmentRoutes } from "@/departments/department.routes";
-import { adminRoutes } from "@/admin/admin.routes";
 
-// Temporary Login page placeholder until auth feature is wired up
-const LoginPage = () => (
-  <div className="flex h-screen items-center justify-center">
-    <h1 className="text-2xl font-bold">Lands Commission Stores - Login</h1>
-  </div>
-);
+import { DepartmentSignIn } from "@/departments/pages/auth/DepartmentSignIn";
+import { ProcurementSignIn } from "@/procurement/pages/auth/ProcurementSignIn";
+import { StoreKeeperSignIn } from "@/stores/pages/auth/StoreKeeperSignIn";
+
+// Actions Functions
+import { departmentLoginAction } from "@/departments/actions/login";
+import { procurementLoginAction } from "@/procurement/actions/auth/login";
+import { storekeeperLoginAction } from "@/stores/action/auth/login";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <LoginPage />,
+    children: [
+      {
+        index: true,
+        element: <DepartmentSignIn />,
+        action: departmentLoginAction,
+      },
+      {
+        path: "procurement",
+        element: <ProcurementSignIn />,
+        action: procurementLoginAction,
+      },
+      {
+        path: "storekeeper",
+        element: <StoreKeeperSignIn />,
+        action: storekeeperLoginAction,
+      },
+    ],
   },
-  ...departmentRoutes,
-  ...storeRoutes,
-  ...adminRoutes,
 ]);
