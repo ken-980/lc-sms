@@ -20,7 +20,7 @@ export const RouteTabSwitcher = ({
     <nav
       aria-label="Role switcher"
       className={cn(
-        "grid w-full grid-cols-2 rounded-md bg-muted p-1 text-muted-foreground",
+        "grid w-full grid-flow-col auto-cols-fr rounded-md bg-muted p-1 text-muted-foreground",
         className,
       )}
     >
