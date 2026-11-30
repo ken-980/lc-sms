@@ -1,9 +1,9 @@
 import { type RouteObject } from "react-router";
-import { RequireAuth } from "@/router/guards/RequireAuth";
+import { RequireDepartmentAuth } from "./dempartment-guards/RequireDepartmentAuth";
 
 export const departmentRoutes: RouteObject[] = [
   {
-    element: <RequireAuth />,
+    element: <RequireDepartmentAuth />,
     children: [
       {
         path: "/department/dashboard",

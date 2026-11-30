@@ -32,6 +32,7 @@ export const ErrorCode = {
   INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
   SERVICE_UNAVAILABLE: "SERVICE_UNAVAILABLE",
   HTTP_ERROR: "HTTP_ERROR",
+  CSRF_INVALID: "CSRF_INVALID",
 } as const;
 
 /** Union of all known error code strings. */

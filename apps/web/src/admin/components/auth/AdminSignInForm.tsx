@@ -10,27 +10,22 @@ export interface AdminSignInFormProps {
     password?: string;
     general?: string;
   };
-  onSubmit: (credentials: { identifier: string; password: string }) => void;
+  /** Optional: if omitted, the form submits natively to the parent React Router <Form> */
+  onSubmit?: (credentials: { identifier: string; password: string }) => void;
 }
 
 export const AdminSignInForm = ({
   role,
   isLoading = false,
   errors,
-  onSubmit,
 }: AdminSignInFormProps) => {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
 
   const isSuperAdmin = role === "super-admin";
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    onSubmit({ identifier, password });
-  };
-
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <>
       {errors?.general && (
         <div className="rounded-sm bg-destructive/15 p-3 text-xs font-medium text-destructive">
           {errors.general}
@@ -38,6 +33,7 @@ export const AdminSignInForm = ({
       )}
 
       <FormInput
+        name="identifier" // Required for React Router formData parsing
         label={isSuperAdmin ? "Super Admin Email" : "System Admin ID or Email"}
         type={isSuperAdmin ? "email" : "text"}
         placeholder={
@@ -54,6 +50,7 @@ export const AdminSignInForm = ({
       />
 
       <FormInput
+        name="password" // Required for React Router formData parsing
         label="Password"
         type="password"
         placeholder="••••••••"
@@ -72,6 +69,6 @@ export const AdminSignInForm = ({
             ? "Sign In as Super Admin"
             : "Sign In as Sys Admin"}
       </Button>
-    </form>
+    </>
   );
 };

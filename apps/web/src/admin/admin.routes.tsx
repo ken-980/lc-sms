@@ -1,25 +1,57 @@
 import { type RouteObject } from "react-router";
-import { RequireAuth } from "@/router/guards/RequireAuth";
+
+import { RequireAdminAuth } from "@/admin/admin-guards/RequireAdminAuth";
 import { SuperAdminSignIn } from "./pages/auth/SuperAdminSignIn";
 import { SysAdminSignIn } from "./pages/auth/SysAdminSignIn";
+import { adminLoginAction } from "./actions/adminLogin.action";
+import { requireAdminLoader } from "./admin-guards/requireAdmin.loader";
 
+/**
+ * Routes for the administrative mini-app.
+ *
+ * Public routes:
+ * - `/admin`: Super Admin sign-in.
+ * - `/admin/sys-admin`: System Administrator sign-in.
+ *
+ * Protected routes:
+ * - `/admin/dashboard`
+ * - `/admin/users`
+ * - `/admin/departments`
+ * - `/admin/audit-logs`
+ *
+ * The guard is placed on the protected route group, not on the sign-in routes.
+ */
 export const adminRoutes: RouteObject[] = [
   {
     path: "/admin",
     children: [
-      // Public Auth Routes (No RequireAuth wrapper)
+      /**
+       * Super Admin sign-in.
+       * Public route; no authentication or admin role is required.
+       */
       {
         index: true,
         element: <SuperAdminSignIn />,
+        action: adminLoginAction,
       },
+
+      /**
+       * System Administrator sign-in.
+       * Public route; no authentication or admin role is required.
+       */
       {
         path: "sys-admin",
         element: <SysAdminSignIn />,
+        action: adminLoginAction,
       },
 
-      // Protected Admin Routes
+      /**
+       * Protected administrative routes.
+       * Only authenticated users with SUPER_ADMIN or SYSTEM_ADMIN may enter.
+       */
       {
-        element: <RequireAuth />,
+        loader: requireAdminLoader,
+        element: <RequireAdminAuth />,
         children: [
           {
             path: "dashboard",
