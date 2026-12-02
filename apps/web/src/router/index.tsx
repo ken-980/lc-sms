@@ -12,6 +12,8 @@ import { adminRoutes } from "@/admin/admin.routes";
 import { ProcurementDashboardHome } from "@/procurement/pages/dashboard/ProcurementDashboardMain";
 import { StoresDashboardMain } from "@/stores/dashboard/StoresDashboardMain";
 import { DepartmentMainDashboard } from "@/departments/dashboard/DepartmentMainDashboard";
+import { StoresLayout } from "@/stores/pages/auth/StoresLayout";
+import { RequireAuth } from "@/router/guards/RequireAuth";
 
 export const router = createBrowserRouter([
   {
@@ -34,7 +36,6 @@ export const router = createBrowserRouter([
           },
           {
             path: "dashboard",
-            index: true,
             Component: ProcurementDashboardHome,
           },
         ],
@@ -50,9 +51,49 @@ export const router = createBrowserRouter([
             action: storekeeperLoginAction,
           },
           {
-            path: "dashboard",
-            index: true,
-            Component: StoresDashboardMain,
+            Component: RequireAuth,
+            children: [
+              {
+                Component: StoresLayout,
+                children: [
+                  {
+                    path: "dashboard",
+                    Component: StoresDashboardMain,
+                  },
+                  {
+                    path: "inventory",
+                    element: <div>Inventory Placeholder</div>,
+                  },
+                  {
+                    path: "requisitions",
+                    children: [
+                      {
+                        path: "verification",
+                        element: (
+                          <div>Requisitions Verification Placeholder</div>
+                        ),
+                      },
+                      {
+                        path: "issues",
+                        element: <div>Requisitions Issues Placeholder</div>,
+                      },
+                    ],
+                  },
+                  {
+                    path: "disposal",
+                    element: <div>Disposal Placeholder</div>,
+                  },
+                  {
+                    path: "stock",
+                    element: <div>Stock Placeholder</div>,
+                  },
+                  {
+                    path: "activity-log",
+                    element: <div>Activity Log Placeholder</div>,
+                  },
+                ],
+              },
+            ],
           },
         ],
       },
