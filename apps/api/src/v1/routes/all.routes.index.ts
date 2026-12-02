@@ -1,3 +1,4 @@
+// all.routes.index.ts
 import { Router } from "express";
 import adminRoutes from "./admin/admin.routes.index";
 import departmentRoutes from "./departments/department.routes.index";
@@ -7,6 +8,7 @@ import {
 } from "../middleware/general/csrf.middleware";
 import storesRoutesIndex from "./stores/stores.routes.index";
 import { loadSession } from "../../shared/middleware/load.session";
+import procurementRoutsIndex from "./procurement/procurement.routes.index.";
 
 const v1Router = Router();
 
@@ -16,8 +18,23 @@ v1Router.get("/csrf", getCsrfToken);
 v1Router.use(verifyCsrfToken);
 v1Router.use(loadSession);
 
+/**
+ * All admin routes
+ */
 v1Router.use("/admin", adminRoutes);
+
+/**
+ * All department routes
+ */
+
 v1Router.use("/department", departmentRoutes);
+
+/**
+ * Procurements routes
+ *
+ */
+
+v1Router.use("/procurement", procurementRoutsIndex);
 
 /**
  * stores routes

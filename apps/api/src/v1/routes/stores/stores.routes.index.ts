@@ -5,22 +5,20 @@
 import { Router } from "express";
 import storesSeniorStaffRouter from "./store-senior-staff/stores.senior.staff.route.index";
 import storesJuniorStaffRouter from "./staff/stores.junior.staff.routes.index";
+import storesAuthRoute from "./shared/auth.route";
 
 const storesRoutesIndex = Router();
 
 /**
  * Stores Senior staff request path
- *
  */
+
+storesRoutesIndex.use("/auth", storesAuthRoute);
 
 /**
  * request path: /senior-staff
  */
 storesRoutesIndex.use("/senior-staff", storesSeniorStaffRouter);
-
-/**
- * Stores Junior staff request path
- */
 
 /**
  * request path: /junior-staff

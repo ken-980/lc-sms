@@ -58,9 +58,7 @@ export const adminAuthController = {
    */
   async login(req: Request, res: Response): Promise<void> {
     const input = adminLoginSchema.parse(req.body);
-    console.log("[login] controller reached", {
-      body: Object.keys(req.body ?? {}),
-    });
+
     // The service returns { user, requiredSteps }, not the user alone.
     const { user, requiredSteps } = await adminAuthService.login(req, input);
 

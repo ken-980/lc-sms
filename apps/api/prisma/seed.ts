@@ -92,7 +92,7 @@ const ROLES = [
     description: "Creates and submits requisitions for own department.",
   },
   {
-    code: "STOREKEEPER",
+    code: "STORE_KEEPER",
     name: "Storekeeper",
     isPrivileged: false,
     description:
@@ -260,7 +260,7 @@ const bootstrapSchema = z.object({
       "may contain only letters, digits, '.', '_' and '-'",
     ),
   SEED_SUPER_ADMIN_EMAIL: z.string().trim().toLowerCase().pipe(z.email()),
-  SEED_SUPER_ADMIN_STAFF_ID: z.string().trim().min(1).max(50), // adjust to your column length
+  SEED_SUPER_ADMIN_STAFF_ID: z.string().trim().min(1).max(20),
   SEED_SUPER_ADMIN_FULL_NAME: z.string().trim().min(2).max(150),
   SEED_SUPER_ADMIN_PASSWORD: passwordSchema, // trimmed by passwordSchema
 });
@@ -308,7 +308,6 @@ function loadBootstrapConfig(): BootstrapConfig {
     password: parsed.data.SEED_SUPER_ADMIN_PASSWORD,
   };
 
-  const lowered = config.password.toLowerCase();
   if (
     passwordContainsIdentity(config.password, {
       username: config.username,
@@ -347,7 +346,10 @@ async function syncReferenceData(): Promise<string> {
         await tx.role.upsert({
           where: { code: r.code },
           update: { name: r.name, description: r.description },
-          create: { ...r, isSystem: true },
+          create: {
+            ...r,
+            isSystem: true,
+          },
         });
       }
       const rolesCreated = ROLES.filter(
@@ -393,7 +395,7 @@ async function syncReferenceData(): Promise<string> {
       );
 
       const managedRoleIds = Object.keys(MANAGED_GRANTS).map((code) => {
-        const id = roleIdByCode.get(code);
+        const id = roleIdByCode.get(code as (typeof ROLES)[number]["code"]);
         if (!id) throw new Error(`Role ${code} was not found after upsert.`);
         return id;
       });
@@ -410,7 +412,7 @@ async function syncReferenceData(): Promise<string> {
       for (const [code, keys] of Object.entries(MANAGED_GRANTS)) {
         for (const k of keys) {
           desired.push({
-            roleId: roleIdByCode.get(code)!,
+            roleId: roleIdByCode.get(code as (typeof ROLES)[number]["code"])!,
             permissionId: permissionIdByKey.get(k)!,
           });
         }
@@ -616,42 +618,48 @@ const DEPARTMENTS = [
 
 const USERS = [
   {
-    username: "dev.head",
+    username: "dev.adm.head",
+    email: "dev.adm.head@lc.hea.com",
     staffId: "DEV-0001",
-    fullName: "Dev Department Head",
+    fullName: "Dev Administration Head",
     dept: "DEV-ADM",
     role: "DEPARTMENT_HEAD",
   },
   {
-    username: "dev.staff1",
+    username: "dev.adm.staff1",
+    email: "dev.adm.staff1@lc.hea.com",
     staffId: "DEV-0002",
-    fullName: "Dev Department Staff 1",
+    fullName: "Dev Administration Staff 1",
     dept: "DEV-ADM",
     role: "DEPARTMENT_STAFF",
   },
   {
-    username: "dev.staff2",
+    username: "dev.adm.staff2",
+    email: "dev.adm.staff2@lc.hea.com",
     staffId: "DEV-0003",
-    fullName: "Dev Department Staff 2",
+    fullName: "Dev Administration Staff 2",
     dept: "DEV-ADM",
     role: "DEPARTMENT_STAFF",
   },
   {
-    username: "dev.storekeeper",
+    username: "dev.stores.keeper",
+    email: "dev.stores.keeper@lc.hea.com",
     staffId: "DEV-0004",
     fullName: "Dev Storekeeper",
     dept: "DEV-STORES",
-    role: "STOREKEEPER",
+    role: "STORE_KEEPER",
   },
   {
-    username: "dev.stockcontrol",
+    username: "dev.stores.stockcontrol",
+    email: "dev.stores.stockcontrol@lc.hea.com",
     staffId: "DEV-0005",
     fullName: "Dev Stock Control Officer",
     dept: "DEV-STORES",
     role: "STOCK_CONTROL_OFFICER",
   },
   {
-    username: "dev.accounts",
+    username: "dev.stores.accounts",
+    email: "dev.stores.accounts@lc.hea.com",
     staffId: "DEV-0006",
     fullName: "Dev Accounts Officer",
     dept: "DEV-STORES",
@@ -696,25 +704,25 @@ async function bootstrapDepartmentAndStoresAccounts(
   // 2. Users + role assignments
   for (const u of USERS) {
     let user = await prisma.user.findUnique({
-      where: { username: u.username },
+      where: { staffId: u.staffId },
     });
 
     if (!user) {
-      user = await prisma.user.create({
-        data: {
-          username: u.username,
-          email: `${u.username}@example.test`,
-          staffId: u.staffId,
-          fullName: u.fullName,
-          passwordHash: await hashPassword(devSeedPassword),
-          mustChangePassword: false, // convenience for UI work; real accounts keep true
-          mfaEnabled: false, // MFA is only mandatory for SUPER_ADMIN / SYSTEM_ADMIN
-          status: "ACTIVE",
-          departmentId: deptIds[u.dept],
-          createdById: superAdmin.id,
-        },
-      });
-      console.log(`created user ${u.username}`);
+    user = await prisma.user.create({
+      data: {
+        username: u.username,
+        email: u.email,
+        staffId: u.staffId,
+        fullName: u.fullName,
+        passwordHash: await hashPassword(devSeedPassword),
+        mustChangePassword: false,
+        mfaEnabled: false,
+        status: "ACTIVE",
+        departmentId: deptIds[u.dept],
+        createdById: superAdmin.id,
+      },
+    });
+    console.log(`created user ${u.username}`);
     }
 
     const hasRole = await prisma.userRole.findFirst({

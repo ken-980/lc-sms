@@ -12,7 +12,7 @@ export const loginBodySchema = z.object({
       "SYSTEM_ADMIN",
       "DEPARTMENT_HEAD",
       "DEPARTMENT_STAFF",
-      "STOREKEEPER",
+      "STORE_KEEPER",
       "STOCK_CONTROL_OFFICER",
       "STORES_APPROVER",
       "ACCOUNTS_OFFICER",

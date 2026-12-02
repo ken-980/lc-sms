@@ -17,7 +17,7 @@ export const healthRouter = Router();
  * orchestration, load balancers, and operational monitoring. It does not
  * expose database details, Redis details, or internal error messages.
  *
- * @route GET /health
+ * @route GET /server/health
  * @returns 200 when both PostgreSQL and Redis are reachable.
  * @returns 503 when either PostgreSQL or Redis is unavailable.
  */

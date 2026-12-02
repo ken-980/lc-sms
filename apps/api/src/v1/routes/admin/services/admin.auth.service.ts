@@ -25,10 +25,10 @@ import {
 import { AuditModule, AuditResult } from "../../../../shared/audit/audit.types";
 import { ErrorCode, HttpError } from "../../../../shared/errors/http.errors";
 import { verifyPassword } from "../../../../shared/security/password.hash";
+import { UserRoleCode } from "../../../../shared/auth/role.constants";
 
 /** Role codes allowed to use the admin portal. */
-const ADMIN_ROLE_CODES = ["SUPER_ADMIN", "SYSTEM_ADMIN"] as const;
-
+const ADMIN_ROLE_CODES: UserRoleCode[] = ["SUPER_ADMIN", "SYSTEM_ADMIN"];
 /** An administrative role code. */
 export type AdminRoleCode = (typeof ADMIN_ROLE_CODES)[number];
 

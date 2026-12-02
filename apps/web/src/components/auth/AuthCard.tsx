@@ -29,10 +29,10 @@ export const AuthCard = ({ description, tabs, children }: AuthCardProps) => {
                   className="h-11 w-auto object-contain"
                 />
                 <div className="leading-tight">
-                  <span className="block text-base font-bold tracking-tight text-foreground">
+                  <span className="block text-base font-bold tracking-tight text-foreground/90">
                     Lands
                   </span>
-                  <span className="block text-base font-bold tracking-tight text-foreground">
+                  <span className="block text-base font-bold tracking-tight text-foreground/90">
                     Commission
                   </span>
                 </div>

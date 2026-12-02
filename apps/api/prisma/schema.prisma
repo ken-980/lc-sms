@@ -49,6 +49,20 @@ enum DepartmentStatus {
   INACTIVE
 }
 
+// enum UserRoleCode {
+//   SUPER_ADMIN
+//   SYSTEM_ADMIN
+//   DEPARTMENT_HEAD
+//   DEPARTMENT_STAFF
+//   STORE_KEEPER
+//   STOCK_CONTROL_OFFICER
+//   STORES_APPROVER
+//   ACCOUNTS_OFFICER
+//   INTERNAL_AUDITOR
+//   TECHNICAL_INSPECTOR
+//   BOARD_OF_SURVEY_MEMBER
+// }
+
 /// History is kept: a revoked row is never reused; re-granting creates a new row.
 enum UserRoleStatus {
   ACTIVE
@@ -177,7 +191,7 @@ model Department {
 
 model Role {
   id          String  @id @default(uuid()) @db.Uuid
-  code        String  @unique @db.VarChar(64)
+  code        String @unique @db.VarChar(64)
   name        String  @db.VarChar(100)
   description String?
 
