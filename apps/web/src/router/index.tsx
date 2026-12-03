@@ -13,8 +13,7 @@ import { ProcurementDashboardHome } from "@/procurement/pages/dashboard/Procurem
 import { StoresDashboardMain } from "@/stores/dashboard/StoresDashboardMain";
 import { DepartmentMainDashboard } from "@/departments/dashboard/DepartmentMainDashboard";
 import { StoresLayout } from "@/stores/pages/auth/StoresLayout";
-import { requireStorekeeperLoader } from "@/stores/loaders/requireStorekeeperLoader";
-import { RequireAuth } from "./guards/RequireAuth";
+import { RequireAuth } from "@/router/guards/RequireAuth";
 
 export const router = createBrowserRouter([
   {
@@ -52,10 +51,10 @@ export const router = createBrowserRouter([
             action: storekeeperLoginAction,
           },
           {
+            Component: RequireAuth,
             children: [
               {
                 Component: StoresLayout,
-                loader: requireStorekeeperLoader,
                 children: [
                   {
                     path: "dashboard",
