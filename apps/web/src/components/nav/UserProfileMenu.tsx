@@ -33,9 +33,9 @@ export const UserProfileMenu = ({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-muted focus:outline-none">
-        <Avatar className="h-9 w-9 rounded-md">
+        <Avatar className="h-9 w-9 ">
           <AvatarImage src={avatarUrl} alt={name} className="object-cover" />
-          <AvatarFallback className="rounded-md bg-primary/15 font-semibold text-primary">
+          <AvatarFallback className="rounded-full font-semibold text-primary">
             {initials}
           </AvatarFallback>
         </Avatar>
@@ -68,9 +68,9 @@ export const UserProfileMenu = ({
 
         <DropdownMenuItem
           onClick={onLogout}
-          className="text-destructive focus:text-destructive"
+          className="text-destructive focus:bg-destructive"
         >
-          <LogOut className="mr-2 h-4 w-4" />
+          <LogOut className="mr-2 h-4 w-4 " />
           Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
