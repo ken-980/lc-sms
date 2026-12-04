@@ -44,7 +44,7 @@
 
   --ring: var(--color-brand-700);
 
-  --destructive: #cc0000;
+  --destructive: #ff471a;
   --destructive-foreground: #ffffff;
 
   --success: #067647;
@@ -100,7 +100,7 @@
 
   --ring: var(--color-brand-400);
 
-  --destructive: #f87171;
+  --destructive: #ff471a;
   --destructive-foreground: #0f1624;
 
   --success: #32d583;

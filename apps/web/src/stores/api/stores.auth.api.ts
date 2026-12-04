@@ -1,9 +1,9 @@
 import { apiRequest } from "@/lib/api";
-import type { SessionUser } from "@/admin/types/auth";
+import type { StoresSessionUser } from "../types/auth.types.stores";
 
 interface SessionEnvelope {
   data: {
-    user: SessionUser | null;
+    user: StoresSessionUser | null;
     pendingSteps: string[];
   };
 }
@@ -11,14 +11,13 @@ interface SessionEnvelope {
 /**
  * Reads the current storekeeper session from the API.
  */
-export async function getStorekeeperSession(): Promise<SessionUser | null> {
+export async function getStorekeeperSession(): Promise<StoresSessionUser | null> {
   try {
     const response = await apiRequest<SessionEnvelope>({
       url: "/stores/auth/session",
       method: "GET",
       withCredentials: true,
     });
-    console.log(response.data.user);
     return response.data.user;
   } catch {
     return null;
@@ -30,7 +29,7 @@ export async function getStorekeeperSession(): Promise<SessionUser | null> {
  */
 export async function logoutStorekeeper(): Promise<void> {
   await apiRequest({
-    url: "/store/auth/logout",
+    url: "/stores/auth/logout",
     method: "POST",
     withCredentials: true,
   });

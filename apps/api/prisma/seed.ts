@@ -621,6 +621,7 @@ const USERS = [
     username: "dev.adm.head",
     email: "dev.adm.head@lc.hea.com",
     staffId: "DEV-0001",
+    profileImageUrl: "https://i.pravatar.cc/300",
     fullName: "Dev Administration Head",
     dept: "DEV-ADM",
     role: "DEPARTMENT_HEAD",
@@ -630,6 +631,8 @@ const USERS = [
     email: "dev.adm.staff1@lc.hea.com",
     staffId: "DEV-0002",
     fullName: "Dev Administration Staff 1",
+    profileImageUrl: "https://i.pravatar.cc/300",
+
     dept: "DEV-ADM",
     role: "DEPARTMENT_STAFF",
   },
@@ -638,6 +641,7 @@ const USERS = [
     email: "dev.adm.staff2@lc.hea.com",
     staffId: "DEV-0003",
     fullName: "Dev Administration Staff 2",
+    profileImageUrl: "https://i.pravatar.cc/300",
     dept: "DEV-ADM",
     role: "DEPARTMENT_STAFF",
   },
@@ -646,6 +650,7 @@ const USERS = [
     email: "dev.stores.keeper@lc.hea.com",
     staffId: "DEV-0004",
     fullName: "Dev Storekeeper",
+    profileImageUrl: "https://i.pravatar.cc/300",
     dept: "DEV-STORES",
     role: "STORE_KEEPER",
   },
@@ -654,6 +659,7 @@ const USERS = [
     email: "dev.stores.stockcontrol@lc.hea.com",
     staffId: "DEV-0005",
     fullName: "Dev Stock Control Officer",
+    profileImageUrl: "https://i.pravatar.cc/300",
     dept: "DEV-STORES",
     role: "STOCK_CONTROL_OFFICER",
   },
@@ -662,6 +668,7 @@ const USERS = [
     email: "dev.stores.accounts@lc.hea.com",
     staffId: "DEV-0006",
     fullName: "Dev Accounts Officer",
+    profileImageUrl: "https://i.pravatar.cc/300",
     dept: "DEV-STORES",
     role: "ACCOUNTS_OFFICER",
   },
@@ -703,17 +710,21 @@ async function bootstrapDepartmentAndStoresAccounts(
 
   // 2. Users + role assignments
   for (const u of USERS) {
-    let user = await prisma.user.findUnique({
+    const user = await prisma.user.upsert({
       where: { staffId: u.staffId },
-    });
-
-    if (!user) {
-    user = await prisma.user.create({
-      data: {
+      update: {
+        username: u.username,
+        email: u.email,
+        fullName: u.fullName,
+        profileImageUrl: u.profileImageUrl,
+        departmentId: deptIds[u.dept],
+      },
+      create: {
         username: u.username,
         email: u.email,
         staffId: u.staffId,
         fullName: u.fullName,
+        profileImageUrl: u.profileImageUrl,
         passwordHash: await hashPassword(devSeedPassword),
         mustChangePassword: false,
         mfaEnabled: false,
@@ -722,8 +733,8 @@ async function bootstrapDepartmentAndStoresAccounts(
         createdById: superAdmin.id,
       },
     });
-    console.log(`created user ${u.username}`);
-    }
+
+    console.log(`synced user ${u.username}`);
 
     const hasRole = await prisma.userRole.findFirst({
       where: { userId: user.id, roleId: roleId(u.role), status: "ACTIVE" },

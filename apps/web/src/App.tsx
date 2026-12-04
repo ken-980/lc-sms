@@ -45,11 +45,13 @@
 import { RouterProvider } from "react-router";
 import { router } from "@/router";
 import { ThemeProvider } from "@/components/theme-provider"; // Your existing provider
+import { Toaster } from "./components/ui/toast";
 
 export function App() {
   return (
     <ThemeProvider>
       <RouterProvider router={router} />
+      <Toaster />
     </ThemeProvider>
   );
 }

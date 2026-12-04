@@ -100,6 +100,9 @@ export function createStaffAuthController(portal: StaffPortal) {
           userId: user.id,
           username: user.username,
           roles: user.roles,
+          fullName: user.fullName,
+          profileImageUrl: user.profileImageUrl ?? "",
+          email: user.email,
           sessionRef,
           loginIpAddress: req.ip ?? null,
           userAgentHash: createHash("sha256")
@@ -194,10 +197,14 @@ export function createStaffAuthController(portal: StaffPortal) {
         return;
       }
 
+      console.log(req.user);
       sendOk(res, {
         user: {
           id: req.user.id,
           username: req.user.username,
+          email: req.user.email,
+          fullname: req.user.fullName,
+          profileImageUrl: req.user.profileImageUrl,
           roles: req.user.roles,
         },
         pendingSteps:

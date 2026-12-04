@@ -88,6 +88,7 @@ model User {
   staffId  String @unique @map("staff_id") @db.VarChar(20)
   fullName String @map("full_name") @db.VarChar(150)
   phone    String? @db.VarChar(32)
+  profileImageUrl String?  @map("profile_image_url")
 
   // --- Credentials (never store plaintext; Argon2id hash only) ---
   passwordHash       String   @map("password_hash")

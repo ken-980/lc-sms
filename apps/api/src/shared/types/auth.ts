@@ -14,6 +14,12 @@ export type AuthenticatedUser = {
   /** Active session identifier, used for revocation and audit correlation. */
   sessionId: string;
 
+  fullName: string;
+
+  email: string;
+
+  profileImageUrl: string;
+
   /** Role codes assigned to the user. */
   roles: string[];
 };
