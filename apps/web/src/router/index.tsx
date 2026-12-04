@@ -13,10 +13,14 @@ import { ProcurementDashboardHome } from "@/procurement/pages/dashboard/Procurem
 import { StoresDashboardMain } from "@/stores/dashboard/StoresDashboardMain";
 import { DepartmentMainDashboard } from "@/departments/dashboard/DepartmentMainDashboard";
 import { StoresLayout } from "@/stores/pages/auth/StoresLayout";
+import { requireStorekeeperLoader } from "@/stores/loaders/requireStorekeeperLoader";
+import ServicesPage from "@/components/maintainance/ServicePage";
+import { RouteLoaderFallback } from "@/components/RouteLoaderFallback";
 
 export const router = createBrowserRouter([
   {
     path: "/",
+    HydrateFallback: RouteLoaderFallback,
     children: [
       {
         // app index page => Login Page
@@ -43,9 +47,11 @@ export const router = createBrowserRouter([
       // stores
       {
         path: "storekeeper",
+        HydrateFallback: RouteLoaderFallback,
         children: [
           {
             index: true,
+            HydrateFallback: RouteLoaderFallback,
             Component: StoreKeeperSignIn,
             action: storekeeperLoginAction,
           },
@@ -53,6 +59,7 @@ export const router = createBrowserRouter([
             children: [
               {
                 Component: StoresLayout,
+                loader: requireStorekeeperLoader,
                 children: [
                   {
                     path: "dashboard",
@@ -67,27 +74,25 @@ export const router = createBrowserRouter([
                     children: [
                       {
                         path: "verification",
-                        element: (
-                          <div>Requisitions Verification Placeholder</div>
-                        ),
+                        element: <ServicesPage />,
                       },
                       {
                         path: "issues",
-                        element: <div>Requisitions Issues Placeholder</div>,
+                        element: <ServicesPage />,
                       },
                     ],
                   },
                   {
                     path: "disposal",
-                    element: <div>Disposal Placeholder</div>,
+                    element: <ServicesPage />,
                   },
                   {
                     path: "stock",
-                    element: <div>Stock Placeholder</div>,
+                    element: <ServicesPage />,
                   },
                   {
                     path: "activity-log",
-                    element: <div>Activity Log Placeholder</div>,
+                    element: <ServicesPage />,
                   },
                 ],
               },

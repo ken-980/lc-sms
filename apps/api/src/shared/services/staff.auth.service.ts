@@ -29,6 +29,7 @@ export interface StaffLoginResult {
     username: string;
     email: string;
     fullName: string;
+    profileImageUrl: string | null;
     roles: string[];
     departmentId: string | null;
   };
@@ -81,6 +82,7 @@ export const staffAuthService = {
         departmentId: true,
         passwordHash: true,
         status: true,
+        profileImageUrl: true,
         mustChangePassword: true,
         mfaEnabled: true,
         userRoles: {
@@ -151,6 +153,7 @@ export const staffAuthService = {
         username: user.username,
         email: user.email,
         fullName: user.fullName,
+        profileImageUrl: user.profileImageUrl,
         roles: roleCodes,
         departmentId: user.departmentId,
       },

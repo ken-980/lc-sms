@@ -41,6 +41,7 @@ export type UserMinAggregateOutputType = {
   staffId: string | null
   fullName: string | null
   phone: string | null
+  profileImageUrl: string | null
   passwordHash: string | null
   passwordChangedAt: Date | null
   mustChangePassword: boolean | null
@@ -65,6 +66,7 @@ export type UserMaxAggregateOutputType = {
   staffId: string | null
   fullName: string | null
   phone: string | null
+  profileImageUrl: string | null
   passwordHash: string | null
   passwordChangedAt: Date | null
   mustChangePassword: boolean | null
@@ -89,6 +91,7 @@ export type UserCountAggregateOutputType = {
   staffId: number
   fullName: number
   phone: number
+  profileImageUrl: number
   passwordHash: number
   passwordChangedAt: number
   mustChangePassword: number
@@ -123,6 +126,7 @@ export type UserMinAggregateInputType = {
   staffId?: true
   fullName?: true
   phone?: true
+  profileImageUrl?: true
   passwordHash?: true
   passwordChangedAt?: true
   mustChangePassword?: true
@@ -147,6 +151,7 @@ export type UserMaxAggregateInputType = {
   staffId?: true
   fullName?: true
   phone?: true
+  profileImageUrl?: true
   passwordHash?: true
   passwordChangedAt?: true
   mustChangePassword?: true
@@ -171,6 +176,7 @@ export type UserCountAggregateInputType = {
   staffId?: true
   fullName?: true
   phone?: true
+  profileImageUrl?: true
   passwordHash?: true
   passwordChangedAt?: true
   mustChangePassword?: true
@@ -282,6 +288,7 @@ export type UserGroupByOutputType = {
   staffId: string
   fullName: string
   phone: string | null
+  profileImageUrl: string | null
   passwordHash: string
   passwordChangedAt: Date
   mustChangePassword: boolean
@@ -329,6 +336,7 @@ export type UserWhereInput = {
   staffId?: Prisma.StringFilter<"User"> | string
   fullName?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageUrl?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   passwordChangedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
@@ -368,6 +376,7 @@ export type UserOrderByWithRelationInput = {
   staffId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
@@ -410,6 +419,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   fullName?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageUrl?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   passwordChangedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
@@ -449,6 +459,7 @@ export type UserOrderByWithAggregationInput = {
   staffId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  profileImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
@@ -481,6 +492,7 @@ export type UserScalarWhereWithAggregatesInput = {
   staffId?: Prisma.StringWithAggregatesFilter<"User"> | string
   fullName?: Prisma.StringWithAggregatesFilter<"User"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  profileImageUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordChangedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   mustChangePassword?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -505,6 +517,7 @@ export type UserCreateInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -542,6 +555,7 @@ export type UserUncheckedCreateInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -579,6 +593,7 @@ export type UserUpdateInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -616,6 +631,7 @@ export type UserUncheckedUpdateInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -653,6 +669,7 @@ export type UserCreateManyInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -677,6 +694,7 @@ export type UserUpdateManyMutationInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -699,6 +717,7 @@ export type UserUncheckedUpdateManyInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -738,6 +757,7 @@ export type UserCountOrderByAggregateInput = {
   staffId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  profileImageUrl?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
@@ -766,6 +786,7 @@ export type UserMaxOrderByAggregateInput = {
   staffId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  profileImageUrl?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
@@ -790,6 +811,7 @@ export type UserMinOrderByAggregateInput = {
   staffId?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  profileImageUrl?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
   mustChangePassword?: Prisma.SortOrder
@@ -1135,6 +1157,7 @@ export type UserCreateWithoutCreatedUsersInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1171,6 +1194,7 @@ export type UserUncheckedCreateWithoutCreatedUsersInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1212,6 +1236,7 @@ export type UserCreateWithoutCreatedByInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1248,6 +1273,7 @@ export type UserUncheckedCreateWithoutCreatedByInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1305,6 +1331,7 @@ export type UserUpdateWithoutCreatedUsersInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1341,6 +1368,7 @@ export type UserUncheckedUpdateWithoutCreatedUsersInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1396,6 +1424,7 @@ export type UserScalarWhereInput = {
   staffId?: Prisma.StringFilter<"User"> | string
   fullName?: Prisma.StringFilter<"User"> | string
   phone?: Prisma.StringNullableFilter<"User"> | string | null
+  profileImageUrl?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringFilter<"User"> | string
   passwordChangedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   mustChangePassword?: Prisma.BoolFilter<"User"> | boolean
@@ -1420,6 +1449,7 @@ export type UserCreateWithoutHeadOfDepartmentInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1456,6 +1486,7 @@ export type UserUncheckedCreateWithoutHeadOfDepartmentInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1497,6 +1528,7 @@ export type UserCreateWithoutDepartmentInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1533,6 +1565,7 @@ export type UserUncheckedCreateWithoutDepartmentInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1579,6 +1612,7 @@ export type UserCreateWithoutDepartmentsCreatedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1615,6 +1649,7 @@ export type UserUncheckedCreateWithoutDepartmentsCreatedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1667,6 +1702,7 @@ export type UserUpdateWithoutHeadOfDepartmentInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1703,6 +1739,7 @@ export type UserUncheckedUpdateWithoutHeadOfDepartmentInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1766,6 +1803,7 @@ export type UserUpdateWithoutDepartmentsCreatedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1802,6 +1840,7 @@ export type UserUncheckedUpdateWithoutDepartmentsCreatedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1838,6 +1877,7 @@ export type UserCreateWithoutUserRolesInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1874,6 +1914,7 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1915,6 +1956,7 @@ export type UserCreateWithoutRolesAssignedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1951,6 +1993,7 @@ export type UserUncheckedCreateWithoutRolesAssignedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -1992,6 +2035,7 @@ export type UserCreateWithoutRolesRevokedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2028,6 +2072,7 @@ export type UserUncheckedCreateWithoutRolesRevokedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2080,6 +2125,7 @@ export type UserUpdateWithoutUserRolesInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2116,6 +2162,7 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2163,6 +2210,7 @@ export type UserUpdateWithoutRolesAssignedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2199,6 +2247,7 @@ export type UserUncheckedUpdateWithoutRolesAssignedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2246,6 +2295,7 @@ export type UserUpdateWithoutRolesRevokedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2282,6 +2332,7 @@ export type UserUncheckedUpdateWithoutRolesRevokedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2318,6 +2369,7 @@ export type UserCreateWithoutSessionsInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2354,6 +2406,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2406,6 +2459,7 @@ export type UserUpdateWithoutSessionsInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2442,6 +2496,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2478,6 +2533,7 @@ export type UserCreateWithoutMfaRecoveryCodesInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2514,6 +2570,7 @@ export type UserUncheckedCreateWithoutMfaRecoveryCodesInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2566,6 +2623,7 @@ export type UserUpdateWithoutMfaRecoveryCodesInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2602,6 +2660,7 @@ export type UserUncheckedUpdateWithoutMfaRecoveryCodesInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2638,6 +2697,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2674,6 +2734,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2715,6 +2776,7 @@ export type UserCreateWithoutPasswordResetsIssuedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2751,6 +2813,7 @@ export type UserUncheckedCreateWithoutPasswordResetsIssuedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2803,6 +2866,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2839,6 +2903,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2886,6 +2951,7 @@ export type UserUpdateWithoutPasswordResetsIssuedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2922,6 +2988,7 @@ export type UserUncheckedUpdateWithoutPasswordResetsIssuedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2958,6 +3025,7 @@ export type UserCreateWithoutPasswordHistoryInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -2994,6 +3062,7 @@ export type UserUncheckedCreateWithoutPasswordHistoryInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -3046,6 +3115,7 @@ export type UserUpdateWithoutPasswordHistoryInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3082,6 +3152,7 @@ export type UserUncheckedUpdateWithoutPasswordHistoryInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3118,6 +3189,7 @@ export type UserCreateWithoutSettingsUpdatedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -3154,6 +3226,7 @@ export type UserUncheckedCreateWithoutSettingsUpdatedInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -3206,6 +3279,7 @@ export type UserUpdateWithoutSettingsUpdatedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3242,6 +3316,7 @@ export type UserUncheckedUpdateWithoutSettingsUpdatedInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3278,6 +3353,7 @@ export type UserCreateWithoutAuditLogsInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -3314,6 +3390,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -3366,6 +3443,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3402,6 +3480,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3438,6 +3517,7 @@ export type UserCreateManyCreatedByInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -3461,6 +3541,7 @@ export type UserUpdateWithoutCreatedByInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3497,6 +3578,7 @@ export type UserUncheckedUpdateWithoutCreatedByInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3533,6 +3615,7 @@ export type UserUncheckedUpdateManyWithoutCreatedByInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3556,6 +3639,7 @@ export type UserCreateManyDepartmentInput = {
   staffId: string
   fullName: string
   phone?: string | null
+  profileImageUrl?: string | null
   passwordHash: string
   passwordChangedAt?: Date | string
   mustChangePassword?: boolean
@@ -3579,6 +3663,7 @@ export type UserUpdateWithoutDepartmentInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3615,6 +3700,7 @@ export type UserUncheckedUpdateWithoutDepartmentInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3651,6 +3737,7 @@ export type UserUncheckedUpdateManyWithoutDepartmentInput = {
   staffId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -3804,6 +3891,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   staffId?: boolean
   fullName?: boolean
   phone?: boolean
+  profileImageUrl?: boolean
   passwordHash?: boolean
   passwordChangedAt?: boolean
   mustChangePassword?: boolean
@@ -3844,6 +3932,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   staffId?: boolean
   fullName?: boolean
   phone?: boolean
+  profileImageUrl?: boolean
   passwordHash?: boolean
   passwordChangedAt?: boolean
   mustChangePassword?: boolean
@@ -3870,6 +3959,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   staffId?: boolean
   fullName?: boolean
   phone?: boolean
+  profileImageUrl?: boolean
   passwordHash?: boolean
   passwordChangedAt?: boolean
   mustChangePassword?: boolean
@@ -3896,6 +3986,7 @@ export type UserSelectScalar = {
   staffId?: boolean
   fullName?: boolean
   phone?: boolean
+  profileImageUrl?: boolean
   passwordHash?: boolean
   passwordChangedAt?: boolean
   mustChangePassword?: boolean
@@ -3913,7 +4004,7 @@ export type UserSelectScalar = {
   deletedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "staffId" | "fullName" | "phone" | "passwordHash" | "passwordChangedAt" | "mustChangePassword" | "mfaEnabled" | "mfaSecretEncrypted" | "mfaEnrolledAt" | "status" | "failedLoginAttempts" | "lockedUntil" | "lastLoginAt" | "departmentId" | "createdById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "staffId" | "fullName" | "phone" | "profileImageUrl" | "passwordHash" | "passwordChangedAt" | "mustChangePassword" | "mfaEnabled" | "mfaSecretEncrypted" | "mfaEnrolledAt" | "status" | "failedLoginAttempts" | "lockedUntil" | "lastLoginAt" | "departmentId" | "createdById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.User$departmentArgs<ExtArgs>
   headOfDepartment?: boolean | Prisma.User$headOfDepartmentArgs<ExtArgs>
@@ -3974,6 +4065,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     staffId: string
     fullName: string
     phone: string | null
+    profileImageUrl: string | null
     passwordHash: string
     passwordChangedAt: Date
     /**
@@ -4455,6 +4547,7 @@ export interface UserFieldRefs {
   readonly staffId: Prisma.FieldRef<"User", 'String'>
   readonly fullName: Prisma.FieldRef<"User", 'String'>
   readonly phone: Prisma.FieldRef<"User", 'String'>
+  readonly profileImageUrl: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly passwordChangedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly mustChangePassword: Prisma.FieldRef<"User", 'Boolean'>

@@ -51,7 +51,10 @@ export type RedisSession = {
   userId: string;
   username: string;
   roles: string[];
+  email: string;
+  profileImageUrl: string;
   sessionRef: string;
+  fullName: string;
   loginIpAddress: string | null;
   userAgentHash: string | null;
   createdAt: string;
