@@ -11,14 +11,11 @@ import {
   Menu,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { BrandLogo } from "@/components/nav/BrandLogo";
 import { UserProfileMenu } from "@/components/nav/UserProfileMenu";
 import { ThemeSwitcher } from "@/components/theme-switcher";
-// 1. Import your existing theme switcher & auth hook/store here:
-// import { ThemeSwitcher } from "@/components/ThemeSwitcher";
-// import { useAuth } from "@/hooks/useAuth";
 
 interface NavItem {
   label: string;
@@ -191,15 +188,11 @@ export const StoresLayout = () => {
         <div className="flex items-center gap-3">
           {/* Mobile Sidebar Drawer Trigger */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="md:hidden"
-                aria-label="Open menu"
-              >
-                <Menu className="h-5 w-5" />
-              </Button>
+            <SheetTrigger
+              aria-label="Open menu"
+              className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
+            >
+              <Menu className="h-5 w-5" />
             </SheetTrigger>
             <SheetContent side="left" className="w-64 bg-sidebar p-0">
               <div className="flex h-16 items-center border-b border-sidebar-border px-4">

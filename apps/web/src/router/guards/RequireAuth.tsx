@@ -1,13 +1,24 @@
-import { Navigate, Outlet } from "react-router";
+import { Outlet, useLoaderData } from "react-router";
+import type { SessionUser } from "@/admin/types/auth";
+import { redirect } from "react-router";
 
-export function RequireAuth() {
-  // Replace with your actual auth state store (e.g., Zustand, React Context)
-  const isAuthenticated = true; // Temporary mock check
-  const userRole = "DEPARTMENT_STAFF"; // Temporary mock role
+type RequireAuthProps = {
+  allowedRoles?: string[];
+};
 
-  if (!isAuthenticated) {
-    return <Navigate to="/" replace />;
+type RequireAuthLoaderData = {
+  user: SessionUser;
+};
+
+export function RequireAuth({ allowedRoles }: RequireAuthProps) {
+  const { user } = useLoaderData<RequireAuthLoaderData>();
+
+  const isAuthorized =
+    !allowedRoles || user.roles.some((role) => allowedRoles.includes(role));
+
+  if (!isAuthorized) {
+    throw redirect("/");
   }
 
-  return <Outlet context={{ userRole }} />;
+  return <Outlet />;
 }
