@@ -10,7 +10,6 @@ interface SessionEnvelope {
 
 /**
  * Reads the current storekeeper session from the API.
- * Update the URL if your backend uses a shared `/auth/session` endpoint.
  */
 export async function getStorekeeperSession(): Promise<SessionUser | null> {
   try {
@@ -31,7 +30,7 @@ export async function getStorekeeperSession(): Promise<SessionUser | null> {
  */
 export async function logoutStorekeeper(): Promise<void> {
   await apiRequest({
-    url: "/stores/auth/logout",
+    url: "/store/auth/logout",
     method: "POST",
     withCredentials: true,
   });
