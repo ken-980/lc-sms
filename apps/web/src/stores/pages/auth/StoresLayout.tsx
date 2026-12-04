@@ -46,9 +46,9 @@ export const StoresLayout = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex h-dvh overflow-hidden flex-col bg-background text-foreground">
       {/* Full-Width Top Bar */}
-      <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border bg-card px-4 lg:px-6">
+      <header className="z-30 flex h-16 shrink-0 items-center justify-between border-b border-border bg-card px-4 lg:px-6">
         <div className="flex items-center gap-3">
           {/* Mobile Sidebar Drawer Trigger (hidden on md and up) */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -92,10 +92,10 @@ export const StoresLayout = () => {
       </header>
 
       {/* Body: Collapsible Desktop Sidebar + Main Content Area */}
-      <div className="flex flex-1">
+      <div className="flex flex-1 min-h-0 overflow-hidden ">
         <aside
           className={cn(
-            "hidden shrink-0 flex-col border-r border-sidebar-border bg-sidebar transition-[width] duration-200 md:flex",
+            "hidden shrink-0 flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar transition-[width] duration-200 md:flex",
             isCollapsed ? "w-16" : "w-64",
           )}
         >
@@ -134,7 +134,7 @@ export const StoresLayout = () => {
           </div>
         </aside>
 
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+        <main className="min-h-0 flex-1 overflow-y-auto p-4 lg:p-6">
           <Outlet />
         </main>
       </div>

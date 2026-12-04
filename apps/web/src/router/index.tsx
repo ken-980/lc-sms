@@ -16,6 +16,7 @@ import { StoresLayout } from "@/stores/pages/auth/StoresLayout";
 import { requireStorekeeperLoader } from "@/stores/loaders/requireStorekeeperLoader";
 import ServicesPage from "@/components/maintainance/ServicePage";
 import { RouteLoaderFallback } from "@/components/RouteLoaderFallback";
+import { storekeeperDashboardLoader } from "@/stores/loaders/storekeeperDashboardLoader";
 
 export const router = createBrowserRouter([
   {
@@ -64,6 +65,7 @@ export const router = createBrowserRouter([
                   {
                     path: "dashboard",
                     Component: StoresDashboardMain,
+                    loader: storekeeperDashboardLoader,
                   },
                   {
                     path: "inventory",
