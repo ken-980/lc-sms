@@ -52,7 +52,7 @@ export type RedisSession = {
   username: string;
   roles: string[];
   email: string;
-  profileImageUrl: string;
+  profileImageUrl: string | null;
   sessionRef: string;
   fullName: string;
   loginIpAddress: string | null;

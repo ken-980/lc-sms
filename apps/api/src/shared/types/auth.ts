@@ -18,7 +18,7 @@ export type AuthenticatedUser = {
 
   email: string;
 
-  profileImageUrl: string;
+  profileImageUrl: string | null;
 
   /** Role codes assigned to the user. */
   roles: string[];

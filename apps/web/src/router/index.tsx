@@ -1,22 +1,12 @@
-import { createBrowserRouter } from "react-router";
-
-import { DepartmentSignIn } from "@/departments/pages/auth/DepartmentSignIn";
-import { ProcurementSignIn } from "@/procurement/pages/auth/ProcurementSignIn";
-import { StoreKeeperSignIn } from "@/stores/pages/auth/StoreKeeperSignIn";
-
-// Actions Functions
-import { departmentLoginAction } from "@/departments/actions/login";
-import { procurementLoginAction } from "@/procurement/actions/auth/login";
-import { storekeeperLoginAction } from "@/stores/action/auth/login";
+/**
+ * @file Root React Router configuration combining all actor mini-apps.
+ */
+import { createBrowserRouter, redirect } from "react-router";
 import { adminRoutes } from "@/admin/admin.routes";
-import { ProcurementDashboardHome } from "@/procurement/pages/dashboard/ProcurementDashboardMain";
-import { StoresDashboardMain } from "@/stores/dashboard/StoresDashboardMain";
-import { DepartmentMainDashboard } from "@/departments/dashboard/DepartmentMainDashboard";
-import { StoresLayout } from "@/stores/pages/auth/StoresLayout";
-import { requireStorekeeperLoader } from "@/stores/loaders/requireStorekeeperLoader";
-import ServicesPage from "@/components/maintainance/ServicePage";
+import { departmentRoutes } from "@/departments/department.routes";
 import { RouteLoaderFallback } from "@/components/RouteLoaderFallback";
-import { storekeeperDashboardLoader } from "@/stores/loaders/storekeeperDashboardLoader";
+import { procurementRoutes } from "@/procurement/procurement.route";
+import { storeRoutes } from "@/stores/store.route";
 
 export const router = createBrowserRouter([
   {
@@ -24,103 +14,16 @@ export const router = createBrowserRouter([
     HydrateFallback: RouteLoaderFallback,
     children: [
       {
-        // app index page => Login Page
+        // Root index redirects or renders default landing entry point (Department Portal)
         index: true,
-        element: <DepartmentSignIn />,
-        action: departmentLoginAction,
+        loader: () => redirect("/department"),
       },
-      // procurement
-      {
-        path: "procurement",
-        children: [
-          {
-            index: true,
-            Component: ProcurementSignIn,
-            action: procurementLoginAction,
-          },
-          {
-            path: "dashboard",
-            Component: ProcurementDashboardHome,
-          },
-        ],
-      },
-
-      // stores
-      {
-        path: "storekeeper",
-        HydrateFallback: RouteLoaderFallback,
-        children: [
-          {
-            index: true,
-            HydrateFallback: RouteLoaderFallback,
-            Component: StoreKeeperSignIn,
-            action: storekeeperLoginAction,
-          },
-          {
-            children: [
-              {
-                Component: StoresLayout,
-                loader: requireStorekeeperLoader,
-                children: [
-                  {
-                    path: "dashboard",
-                    Component: StoresDashboardMain,
-                    loader: storekeeperDashboardLoader,
-                  },
-                  {
-                    path: "inventory",
-                    element: <div>Inventory Placeholder</div>,
-                  },
-                  {
-                    path: "requisitions",
-                    children: [
-                      {
-                        path: "verification",
-                        element: <ServicesPage />,
-                      },
-                      {
-                        path: "issues",
-                        element: <ServicesPage />,
-                      },
-                    ],
-                  },
-                  {
-                    path: "disposal",
-                    element: <ServicesPage />,
-                  },
-                  {
-                    path: "stock",
-                    element: <ServicesPage />,
-                  },
-                  {
-                    path: "activity-log",
-                    element: <ServicesPage />,
-                  },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-
-      // departments
-      {
-        path: "department",
-        children: [
-          {
-            index: true,
-            Component: DepartmentSignIn,
-            action: departmentLoginAction,
-          },
-          {
-            path: "dashboard",
-            element: <DepartmentMainDashboard />,
-          },
-        ],
-      },
+      // Modular Actor Portals
+      ...departmentRoutes,
+      ...procurementRoutes,
+      ...storeRoutes,
     ],
   },
-
-  // admin routes only
+  // Admin mini-app (mounted at /admin)
   ...adminRoutes,
 ]);

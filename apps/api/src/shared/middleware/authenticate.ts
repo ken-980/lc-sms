@@ -39,6 +39,9 @@ export async function authenticate(
     const authenticatedUser: AuthenticatedUser = {
       id: "seed-user-id",
       username: "super.admin",
+      fullName: "Super Admin",
+      email: "super.admin@example.com",
+      profileImageUrl: null,
       sessionId,
       roles: ["SUPER_ADMIN"],
     };

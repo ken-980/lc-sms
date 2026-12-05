@@ -1,14 +1,14 @@
 // all.routes.index.ts
 import { Router } from "express";
-import adminRoutes from "./admin/admin.routes.index";
-import departmentRoutes from "./departments/department.routes.index";
+import adminRoutes from "../admin/admin.routes.index";
+import departmentRoutes from "../departments/department.routes.index";
 import {
   getCsrfToken,
   verifyCsrfToken,
 } from "../middleware/general/csrf.middleware";
-import storesRoutesIndex from "./stores/stores.routes.index";
+import storesRoutesIndex from "../stores/stores.routes.index";
 import { loadSession } from "../../shared/middleware/load.session";
-import procurementRoutsIndex from "./procurement/procurement.routes.index.";
+import procurementRoutsIndex from "../procurement/procurement.routes.index.";
 
 const v1Router = Router();
 
