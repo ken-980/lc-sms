@@ -65,6 +65,9 @@ export async function requireValidSession(
     request.user = {
       id: session.userId,
       username: session.username,
+      email: session.email,
+      fullName: session.fullName,
+      profileImageUrl: session.profileImageUrl,
       sessionId,
       roles: session.roles,
     };
