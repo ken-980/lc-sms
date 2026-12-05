@@ -64,9 +64,9 @@ export const FulfilmentBarChart = ({
                 <div
                   style={{ height: `${heightPercent}%` }}
                   className={cn(
-                    "w-full max-w-[34px] rounded-md transition-colors",
+                    "w-full max-w-8.5 rounded-md transition-colors",
                     item.isHighlighted
-                      ? "bg-amber-300 dark:bg-amber-400"
+                      ? "bg-highlight "
                       : "bg-muted hover:bg-muted-foreground/25",
                   )}
                 />
