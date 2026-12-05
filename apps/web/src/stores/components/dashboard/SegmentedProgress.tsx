@@ -34,7 +34,7 @@ export const SegmentedProgress = ({
             key={index}
             className={cn(
               "h-3.5 w-1 flex-1 rounded-md transition-colors",
-              isFilled ? "bg-emerald-500 dark:bg-emerald-400" : "bg-muted",
+              isFilled ? "bg-success" : "bg-muted",
             )}
           />
         );

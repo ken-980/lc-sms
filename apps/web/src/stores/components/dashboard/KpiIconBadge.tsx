@@ -16,7 +16,7 @@ export const KpiIconBadge = ({
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-amber-300 text-zinc-950 dark:bg-amber-400 dark:text-zinc-950",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-highlight text-highlight-foreground ",
         size === "sm" ? "h-8 w-8" : "h-10 w-10",
         className,
       )}

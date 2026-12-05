@@ -10,7 +10,7 @@ export interface TrendIndicatorProps {
 }
 
 const TONE_CLASSES: Record<TrendTone, string> = {
-  positive: "text-emerald-600 dark:text-emerald-400",
+  positive: "text-success",
   negative: "text-destructive",
   neutral: "text-muted-foreground",
 };

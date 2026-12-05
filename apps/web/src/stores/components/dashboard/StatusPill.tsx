@@ -7,11 +7,9 @@ export interface StatusPillProps {
 }
 
 const STATUS_STYLES: Record<MovementStatus, string> = {
-  Completed:
-    "bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
+  Completed: " bg-success/15 text-success",
   Verified: "bg-sky-500/15 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
-  Pending:
-    "bg-amber-400/20 text-amber-800 dark:bg-amber-400/20 dark:text-amber-300",
+  Pending: "bg-warning/20 text-warning-foreground dark:text-warning",
   Flagged: "bg-destructive/15 text-destructive",
 };
 
