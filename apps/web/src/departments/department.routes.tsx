@@ -12,7 +12,7 @@ import { departmentLoginAction } from "./actions/login";
 import { departmentSessionLoader } from "./loaders/department.session.loader";
 import { RequireDepartmentRole } from "./guards/RequireDepartmentAuth";
 import { DepartmentMainDashboard } from "./dashboard/DepartmentMainDashboard";
-import { DepartmentLayout } from "./layouts/DepartmentLayout";
+import { DepartmentLayout } from "./layouts/DapartementDashboardLayout";
 
 export const departmentRoutes: RouteObject[] = [
   {
@@ -37,20 +37,6 @@ export const departmentRoutes: RouteObject[] = [
             children: [
               { index: true, element: <div>My Requisitions</div> },
               { path: "new", element: <div>New Requisition</div> },
-              {
-                element: (
-                  <RequireDepartmentRole
-                    allowedRoles={["DEPARTMENT_HEAD"]}
-                    redirectTo="/department/dashboard"
-                  />
-                ),
-                children: [
-                  {
-                    path: "approvals",
-                    element: <div>Department Head Approvals</div>,
-                  },
-                ],
-              },
             ],
           },
           {
@@ -74,20 +60,17 @@ export const departmentRoutes: RouteObject[] = [
             element: <div>Profile</div>,
           },
           // Head-only route branch
-          //   {
-          //     element: (
-          //       <RequireDepartmentRole
-          //         allowedRoles={["DEPARTMENT_HEAD"]}
-          //         redirectTo="/department/dashboard"
-          //       />
-          //     ),
-          //     children: [
-          //       {
-          //         path: "approvals",
-          //         element: <div>Department Head Approvals</div>,
-          //       },
-          //     ],
-          //   },
+          {
+            element: (
+              <RequireDepartmentRole allowedRoles={["DEPARTMENT_HEAD"]} />
+            ),
+            children: [
+              {
+                path: "approvals",
+                element: <div>Department Head Approvals</div>,
+              },
+            ],
+          },
         ],
       },
     ],

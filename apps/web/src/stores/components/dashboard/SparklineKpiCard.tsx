@@ -71,7 +71,7 @@ export const SparklineKpiCard = ({
                   className={cn(
                     "w-1.5 rounded-md transition-colors",
                     isLast
-                      ? "bg-amber-300 dark:bg-amber-400"
+                      ? " bg-highlight "
                       : "bg-muted group-hover:bg-muted-foreground/30",
                   )}
                 />
