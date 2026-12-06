@@ -10,6 +10,15 @@
   --color-brand-700: #027a48;
   --color-brand-800: #05603a;
   --color-brand-900: #054f31;
+
+  /* Raw yellow highlight palette (matches Lands Commission gold & dashboard accents) */
+  --color-highlight-50: #fefce8;
+  --color-highlight-100: #fef9c3;
+  --color-highlight-200: #fef08a;
+  --color-highlight-300: #fde047;
+  --color-highlight-400: #facc15;
+  --color-highlight-500: #eab308;
+  --color-highlight-600: #ca8a04;
 }
 
 /* Light theme (Shadcn Default Surfaces + Custom Brand) */
@@ -41,6 +50,9 @@
 
   --accent: var(--color-brand-100);
   --accent-foreground: var(--color-brand-900);
+
+  --highlight: var(--color-highlight-300);
+  --highlight-foreground: #09090b;
 
   --ring: var(--color-brand-700);
 
@@ -98,6 +110,9 @@
   --accent: var(--color-brand-900);
   --accent-foreground: var(--color-brand-100);
 
+  --highlight: var(--color-highlight-400);
+  --highlight-foreground: #09090b;
+
   --ring: var(--color-brand-400);
 
   --destructive: #ff471a;
@@ -128,6 +143,8 @@
 
 /* Extra utilities beyond shadcn's generated mappings */
 @theme inline {
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);

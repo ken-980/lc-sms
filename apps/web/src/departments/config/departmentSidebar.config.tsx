@@ -1,37 +1,88 @@
-/**
- * @file Route-level role guard for Department sub-pages (e.g. Head-only Approvals).
- */
-import { Navigate, Outlet, useRouteLoaderData } from "react-router";
-import type {
-  DepartmentRoleCode,
-  DepartmentSessionLoaderData,
-} from "../types/auth.types.department";
+import type { LucideIcon } from "lucide-react";
+import {
+  LayoutDashboard,
+  FilePlus2,
+  FileSpreadsheet,
+  CheckSquare,
+} from "lucide-react";
+import {
+  DEPARTMENT_ROLES,
+  type DepartmentRoleCode,
+  type DepartmentSessionUser,
+} from "@/departments/types/auth.types.department";
 import { hasAnyRole } from "../utils/role.util";
 
-interface RequireDepartmentRoleProps {
-  allowedRoles: readonly DepartmentRoleCode[];
-  redirectTo?: string;
+export interface DepartmentNavItem {
+  label: string;
+  to: string;
+  icon: LucideIcon;
+  /** Enforces exact path matching so sibling sub-routes do not stay highlighted */
+  end?: boolean;
+  /** Role codes permitted to see this navigation item */
+  requiredRoles: readonly DepartmentRoleCode[];
+}
+
+export interface DepartmentNavGroup {
+  group: "Main" | "Requisitions";
+  items: DepartmentNavItem[];
 }
 
 /**
- * Protects nested routes inside `department-root` by checking the user's roles
- * from the ancestor route loader. Redirects unauthorized Staff away from Head-only URLs.
+ * Full navigation definition for the Department Portal sidebar.
+ * UX visibility is filtered per user role via `getFilteredDepartmentNavGroups`.
  */
-export function RequireDepartmentRole({
-  allowedRoles,
-  redirectTo = "/department/dashboard",
-}: RequireDepartmentRoleProps) {
-  const sessionData = useRouteLoaderData("department-root") as
-    | DepartmentSessionLoaderData
-    | undefined;
+export const DEPARTMENT_SIDEBAR_GROUPS: readonly DepartmentNavGroup[] = [
+  {
+    group: "Main",
+    items: [
+      {
+        label: "Dashboard",
+        to: "/department/dashboard",
+        icon: LayoutDashboard,
+        requiredRoles: DEPARTMENT_ROLES,
+      },
+    ],
+  },
+  {
+    group: "Requisitions",
+    items: [
+      {
+        label: "New Requisition",
+        to: "/department/requisitions/new",
+        icon: FilePlus2,
+        requiredRoles: DEPARTMENT_ROLES,
+      },
+      {
+        label: "My Requisitions",
+        to: "/department/requisitions",
+        icon: FileSpreadsheet,
+        end: true,
+        requiredRoles: DEPARTMENT_ROLES,
+      },
+      {
+        label: "Approvals",
+        to: "/department/requisitions/approvals",
+        icon: CheckSquare,
+        requiredRoles: ["DEPARTMENT_HEAD"],
+      },
+    ],
+  },
+] as const;
 
-  if (!sessionData?.user) {
-    return <Navigate to="/department" replace />;
-  }
-
-  if (!hasAnyRole(sessionData.user, allowedRoles)) {
-    return <Navigate to={redirectTo} replace />;
-  }
-
-  return <Outlet />;
+/**
+ * Filters sidebar navigation groups and items based on the authenticated user's roles.
+ * Strips unauthorized items and omits any group that ends up empty.
+ *
+ * @param user - Authenticated department session user.
+ * @returns Filtered navigation groups safe to render for the user.
+ */
+export function getFilteredDepartmentNavGroups(
+  user: DepartmentSessionUser,
+): DepartmentNavGroup[] {
+  return DEPARTMENT_SIDEBAR_GROUPS.map((section) => ({
+    ...section,
+    items: section.items.filter((item) =>
+      hasAnyRole(user, [...item.requiredRoles]),
+    ),
+  })).filter((section) => section.items.length > 0);
 }
