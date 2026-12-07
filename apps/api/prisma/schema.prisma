@@ -1,25 +1,27 @@
-
 // =============================================================================
 // Lands Commission Stores Management System
 // PHASE 1: Identity, RBAC, Authentication, Audit
+// PHASE 2: Stations, Item master, Requisitions, SIV, Signatures,
+//          provisional Stores Ledger, Notifications
 //
-// Scope: User, Department, Role, Permission, RolePermission, UserRole,
-//        Session, MfaRecoveryCode, PasswordResetToken, PasswordHistory,
-//        SystemSetting, AuditLog.
+// Rules Prisma cannot express live in SQL migrations:
+//   admin_rules.sql         (appended to the first migration, already applied)
+//   requisition_rules.sql   (append to the Phase 2 migration)
 //
-// Later phases (requisitions, stores, stock control, disposal) will ADD models
-// and back-relation fields on User/Department only. No Phase 1 table needs to
-// change, because AuditLog references records by (recordType, recordId) text
-// and not by foreign keys to future tables.
+// FK POLICY: every relation sets onDelete explicitly. Transactional records are
+// never physically deleted (Restrict everywhere except pure child tokens).
 //
-// IMPORTANT: Several rules cannot be expressed in Prisma. They live in
-// admin_rules.sql, which you append to the first migration.
-// (prisma migrate dev --create-only, edit migration.sql, then migrate dev)
-//
-// FK POLICY: every relation sets onDelete explicitly. Prisma's default for
-// optional relations is SetNull, which would silently modify rows. Users are
-// soft-deleted and never physically removed.
-// ===
+// WORKFLOW SUMMARY (statuses = where the requisition is WAITING)
+//   Staff:  DRAFT -> PENDING_DEPARTMENTAL_APPROVAL -> APPROVED_BY_DEPARTMENT_HEAD
+//           -> (Head clicks "Post to Store") PENDING_STORES_VERIFICATION
+//           -> ISSUED_AWAITING_COLLECTION -> COLLECTED
+//   Head:   DRAFT -> (Head signs + posts) PENDING_STORES_VERIFICATION -> ...same
+//   Side exits: RETURNED_FOR_CORRECTION, REJECTED_BY_DEPARTMENT_HEAD,
+//               REJECTED_INSUFFICIENT_STOCK (every line Nil), CANCELLED
+//   issueOutcome (FULLY_ISSUED / PARTIALLY_ISSUED) records HOW complete the issue was.
+//   ONE SIV per requisition. The ledger is reduced when the SIV is ISSUED
+//   (after countersignature where required), NOT when the requester collects.
+// =============================================================================
 
 generator client {
   provider            = "prisma-client"
@@ -31,7 +33,6 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
-
 
 // -----------------------------------------------------------------------------
 // ENUMS
@@ -49,20 +50,6 @@ enum DepartmentStatus {
   INACTIVE
 }
 
-// enum UserRoleCode {
-//   SUPER_ADMIN
-//   SYSTEM_ADMIN
-//   DEPARTMENT_HEAD
-//   DEPARTMENT_STAFF
-//   STORE_KEEPER
-//   STOCK_CONTROL_OFFICER
-//   STORES_APPROVER
-//   ACCOUNTS_OFFICER
-//   INTERNAL_AUDITOR
-//   TECHNICAL_INSPECTOR
-//   BOARD_OF_SURVEY_MEMBER
-// }
-
 /// History is kept: a revoked row is never reused; re-granting creates a new row.
 enum UserRoleStatus {
   ACTIVE
@@ -74,6 +61,120 @@ enum AuditResult {
   FAILURE
 }
 
+enum ItemStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum RequisitionType {
+  DEPARTMENT_STAFF
+  DEPARTMENT_HEAD
+}
+
+enum RequisitionStatus {
+  DRAFT
+  PENDING_DEPARTMENTAL_APPROVAL
+  RETURNED_FOR_CORRECTION
+  REJECTED_BY_DEPARTMENT_HEAD
+  APPROVED_BY_DEPARTMENT_HEAD
+  PENDING_STORES_VERIFICATION
+  ISSUED_AWAITING_COLLECTION
+  COLLECTED
+  REJECTED_INSUFFICIENT_STOCK
+  CANCELLED
+}
+
+/// Set when the SIV is issued: exactly what was requested, or less.
+enum IssueOutcome {
+  FULLY_ISSUED
+  PARTIALLY_ISSUED
+}
+
+/// Per-line decision by the Storekeeper (NIL is printed as "Nil" on the SIV).
+enum LineOutcome {
+  ISSUED_IN_FULL
+  ISSUED_IN_PART
+  NIL
+}
+
+enum ShortfallReason {
+  NOT_IN_STOCK
+  INSUFFICIENT_STOCK
+  CANNOT_FULFIL
+  OTHER
+}
+
+enum RequisitionAction {
+  CREATED
+  SUBMITTED
+  RESUBMITTED
+  APPROVED
+  RETURNED
+  REJECTED
+  POSTED_TO_STORES
+  RECALLED
+  CANCELLED
+  PROCESSING_STARTED
+  ISSUED
+  REJECTED_NO_STOCK
+  COLLECTED
+  COLLECTED_ON_BEHALF
+  RECEIPT_PROBLEM_REPORTED
+}
+
+enum SivStatus {
+  DRAFT
+  PENDING_COUNTERSIGNATURE
+  ISSUED_AWAITING_COLLECTION
+  COLLECTED
+  CANCELLED
+}
+
+enum SignatureCapacity {
+  REQUESTER
+  DEPARTMENT_HEAD_APPROVER
+  STORE_KEEPER
+  SUPERVISING_OFFICER
+  RECIPIENT
+}
+
+enum LedgerEntryType {
+  OPENING_BALANCE
+  RECEIPT
+  ISSUE
+  RETURN
+  ADJUSTMENT
+}
+
+enum DocumentType {
+  REQUISITION
+  SIV
+}
+
+// -----------------------------------------------------------------------------
+// STATIONS (regional offices). Version 1 runs on GARO only; the structure
+// lets other regional offices be added later without redesign.
+// -----------------------------------------------------------------------------
+
+model Station {
+  id       String  @id @default(uuid()) @db.Uuid
+  code     String  @unique @db.VarChar(16) // e.g. GARO
+  name     String  @db.VarChar(150)        // Greater Accra Regional Office
+  isActive Boolean @default(true) @map("is_active")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  users        User[]             @relation("StationStaff")
+  departments  Department[]       @relation("StationDepartments")
+  requisitions Requisition[]
+  sivs         Siv[]
+  folios       StockFolio[]
+  sequences    DocumentSequence[]
+
+  @@map("stations")
+}
+
 // -----------------------------------------------------------------------------
 // USERS & DEPARTMENTS
 // -----------------------------------------------------------------------------
@@ -83,26 +184,30 @@ model User {
 
   /// Identity values are NEVER reused, even after soft delete (audit integrity).
   /// DB CHECK (admin_rules.sql) forces username and email to be lowercase.
-  username String @unique @db.VarChar(64)
-  email    String @unique @db.VarChar(254)
-  staffId  String @unique @map("staff_id") @db.VarChar(20)
-  fullName String @map("full_name") @db.VarChar(150)
-  phone    String? @db.VarChar(32)
-  profileImageUrl String?  @map("profile_image_url")
+  username        String  @unique @db.VarChar(64)
+  email           String  @unique @db.VarChar(254)
+  staffId         String  @unique @map("staff_id") @db.VarChar(20)
+  fullName        String  @map("full_name") @db.VarChar(150)
+  phone           String? @db.VarChar(32)
+  profileImageUrl String? @map("profile_image_url")
+
+  /// Rank / designation printed beside the signature. Maintained by administrators
+  /// only (never self-edited). A copy is stored on each signature, so old documents
+  /// keep the rank held at the time of signing.
+  rank String? @db.VarChar(100)
 
   // --- Credentials (never store plaintext; Argon2id hash only) ---
-  passwordHash       String   @map("password_hash")
-  passwordChangedAt  DateTime @default(now()) @map("password_changed_at")
+  passwordHash      String   @map("password_hash")
+  passwordChangedAt DateTime @default(now()) @map("password_changed_at")
   /// True for seeded/admin-reset passwords. App must block everything except
   /// the change-password flow while true.
-  mustChangePassword Boolean  @default(true) @map("must_change_password")
+  mustChangePassword Boolean @default(true) @map("must_change_password")
 
   // --- MFA ---
   /// MFA is REQUIRED for SUPER_ADMIN and SYSTEM_ADMIN (enforced in the app at
   /// login: if the user holds either role and mfaEnabled=false, force enrolment).
   mfaEnabled         Boolean   @default(false) @map("mfa_enabled")
   /// Encrypted by the application (AES-256-GCM, key from a secrets manager).
-  /// Never store the raw TOTP secret.
   mfaSecretEncrypted String?   @map("mfa_secret_encrypted")
   mfaEnrolledAt      DateTime? @map("mfa_enrolled_at")
 
@@ -117,6 +222,10 @@ model User {
   departmentId String?     @map("department_id") @db.Uuid
   department   Department? @relation("DepartmentMembers", fields: [departmentId], references: [id], onDelete: Restrict)
 
+  /// Station the user works at. Storekeepers are scoped to their station.
+  stationId String? @map("station_id") @db.Uuid
+  station   Station? @relation("StationStaff", fields: [stationId], references: [id], onDelete: Restrict)
+
   /// Set only when this user is the head of a department (inverse of Department.head).
   headOfDepartment Department? @relation("DepartmentHead")
 
@@ -130,7 +239,7 @@ model User {
   /// Soft delete. Never hard-delete users.
   deletedAt DateTime? @map("deleted_at")
 
-  // --- Relations ---
+  // --- Phase 1 relations ---
   userRoles            UserRole[]           @relation("UserRoles")
   rolesAssigned        UserRole[]           @relation("UserRoleAssignedBy")
   rolesRevoked         UserRole[]           @relation("UserRoleRevokedBy")
@@ -143,7 +252,23 @@ model User {
   settingsUpdated      SystemSetting[]      @relation("SettingUpdatedBy")
   auditLogs            AuditLog[]           @relation("AuditActor")
 
+  // --- Phase 2 relations ---
+  signatureImages          UserSignature[]
+  documentSignatures       DocumentSignature[] @relation("SignatureSigner")
+  requisitionsRequested    Requisition[]       @relation("RequisitionRequester")
+  requisitionsApproved     Requisition[]       @relation("RequisitionApprover")
+  requisitionsProcessed    Requisition[]       @relation("RequisitionProcessor")
+  requisitionEvents        RequisitionEvent[]  @relation("RequisitionEventActor")
+  sivsIssued               Siv[]               @relation("SivIssuer")
+  sivsCountersigned        Siv[]               @relation("SivCountersigner")
+  sivsCollected            Siv[]               @relation("SivCollector")
+  sivsCancelled            Siv[]               @relation("SivCanceller")
+  itemsCreated             Item[]              @relation("ItemCreator")
+  ledgerEntriesCreated     StockLedgerEntry[]  @relation("LedgerEntryCreator")
+  notifications            Notification[]
+
   @@index([departmentId, status])
+  @@index([stationId])
   @@index([status])
   @@index([deletedAt])
   @@index([createdById])
@@ -157,6 +282,10 @@ model Department {
 
   status DepartmentStatus @default(ACTIVE)
 
+  /// Station that serves this department's requisitions (Stores routing).
+  stationId String?  @map("station_id") @db.Uuid
+  station   Station? @relation("StationDepartments", fields: [stationId], references: [id], onDelete: Restrict)
+
   /// Optional hierarchy. Application must reject cycles; DB CHECK blocks self-parenting.
   parentId String?      @map("parent_id") @db.Uuid
   parent   Department?  @relation("DepartmentHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
@@ -164,6 +293,8 @@ model Department {
 
   /// One department head per department, and a user can head only one department.
   /// A DB trigger requires the head to be a member of THIS department.
+  /// Requisition type and approval authority are derived from this field,
+  /// not from the role name.
   headId String? @unique @map("head_id") @db.Uuid
   head   User?   @relation("DepartmentHead", fields: [headId], references: [id], onDelete: Restrict)
 
@@ -176,8 +307,11 @@ model Department {
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
 
+  requisitions Requisition[]
+
   @@index([status])
   @@index([parentId])
+  @@index([stationId])
   @@index([deletedAt])
   @@map("departments")
 }
@@ -186,13 +320,14 @@ model Department {
 // RBAC
 // Roles are DATA, not an enum, so permissions can attach to them.
 // Role codes (seeded): SUPER_ADMIN, SYSTEM_ADMIN, DEPARTMENT_HEAD,
-// DEPARTMENT_STAFF, STOREKEEPER, STOCK_CONTROL_OFFICER, STORES_APPROVER,
-// ACCOUNTS_OFFICER, INTERNAL_AUDITOR, TECHNICAL_INSPECTOR, BOARD_OF_SURVEY_MEMBER
+// DEPARTMENT_STAFF, STORE_KEEPER, SENIOR_STORE_KEEPER, STOCK_CONTROL_OFFICER,
+// STORES_APPROVER, ACCOUNTS_OFFICER, INTERNAL_AUDITOR, TECHNICAL_INSPECTOR,
+// BOARD_OF_SURVEY_MEMBER
 // -----------------------------------------------------------------------------
 
 model Role {
   id          String  @id @default(uuid()) @db.Uuid
-  code        String @unique @db.VarChar(64)
+  code        String  @unique @db.VarChar(64)
   name        String  @db.VarChar(100)
   description String?
 
@@ -266,9 +401,9 @@ model UserRole {
   revokeReason String?   @map("revoke_reason")
 
   // NOT @@unique([userId, roleId]): that would block re-granting after revocation.
-  // admin_rules.sql adds a PARTIAL unique index: one ACTIVE row per (user, role).
-  // admin_rules.sql also enforces: single SUPER_ADMIN, max SYSTEM_ADMINs, and
-  // role-conflict rules for admins.
+  // SQL adds a PARTIAL unique index (one ACTIVE row per user+role), the admin-role
+  // rules, and role-exclusion rules (STORE_KEEPER vs SENIOR_STORE_KEEPER,
+  // DEPARTMENT_HEAD vs DEPARTMENT_STAFF).
   @@index([userId, status])
   @@index([roleId, status])
   @@index([expiresAt])
@@ -293,15 +428,15 @@ model Session {
   ipAddress String? @map("ip_address") @db.VarChar(45)
   userAgent String? @map("user_agent") @db.VarChar(512)
 
-  createdAt    DateTime  @default(now()) @map("created_at")
-  lastActiveAt DateTime  @default(now()) @map("last_active_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  lastActiveAt  DateTime  @default(now()) @map("last_active_at")
   /// Absolute session expiry.
-  expiresAt    DateTime  @map("expires_at")
-  /// Last time the user re-entered password/MFA. Privileged actions require
-  /// this to be recent (e.g. within 5 minutes).
-  lastReauthAt DateTime? @map("last_reauth_at")
-  revokedAt    DateTime? @map("revoked_at")
-  revokedReason String?  @map("revoked_reason") @db.VarChar(100)
+  expiresAt     DateTime  @map("expires_at")
+  /// Last time the user re-entered password/MFA. Signing and privileged actions
+  /// require this to be recent (e.g. within 5 minutes).
+  lastReauthAt  DateTime? @map("last_reauth_at")
+  revokedAt     DateTime? @map("revoked_at")
+  revokedReason String?   @map("revoked_reason") @db.VarChar(100)
 
   @@index([userId, revokedAt])
   @@index([familyId])
@@ -310,13 +445,13 @@ model Session {
 }
 
 model MfaRecoveryCode {
-  id       String    @id @default(uuid()) @db.Uuid
-  userId   String    @map("user_id") @db.Uuid
-  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  /// Hash only (Argon2id/SHA-256 of a high-entropy code). Single use.
-  codeHash String    @map("code_hash")
-  usedAt   DateTime? @map("used_at")
-  createdAt DateTime @default(now()) @map("created_at")
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Hash only. Single use.
+  codeHash  String    @map("code_hash")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
 
   @@index([userId])
   @@map("mfa_recovery_codes")
@@ -328,8 +463,8 @@ model PasswordResetToken {
   user   User   @relation("PasswordResetUser", fields: [userId], references: [id], onDelete: Cascade)
 
   /// SHA-256 of the token. Short expiry (e.g. 15-60 min), single use.
-  tokenHash String   @unique @map("token_hash") @db.VarChar(128)
-  expiresAt DateTime @map("expires_at")
+  tokenHash String    @unique @map("token_hash") @db.VarChar(128)
+  expiresAt DateTime  @map("expires_at")
   usedAt    DateTime? @map("used_at")
 
   /// Set when an admin initiated the reset; null for self-service.
@@ -357,7 +492,8 @@ model PasswordHistory {
 
 // -----------------------------------------------------------------------------
 // GLOBAL CONFIGURATION (SUPER_ADMIN only)
-// Seeded keys include: max_system_admins = 2
+// Seeded keys: max_system_admins, collection_reminder_days,
+// collection_escalation_days
 // -----------------------------------------------------------------------------
 
 model SystemSetting {
@@ -372,16 +508,10 @@ model SystemSetting {
 }
 
 // -----------------------------------------------------------------------------
-// AUDIT LOG: APPEND-ONLY
-//
-// Enforced by DB triggers + REVOKE (see admin_rules.sql). Rules for this model:
-//  - onDelete on actor is Restrict. SetNull would UPDATE audit rows and be
-//    blocked by the append-only trigger. Users are soft-deleted anyway.
-//  - Never put passwordHash, mfaSecretEncrypted, tokens or recovery codes in
+// AUDIT LOG: APPEND-ONLY (triggers in admin_rules.sql)
+//  - actor FK is Restrict: SetNull would UPDATE audit rows and be blocked.
+//  - Never put password hashes, MFA secrets, tokens or recovery codes in
 //    oldValues/newValues. Redact before writing.
-//  - recordType/recordId are plain text so future modules need no schema change.
-//  - Failed logins for unknown usernames have actorId = null; store the
-//    attempted username in actorUsername.
 // -----------------------------------------------------------------------------
 
 model AuditLog {
@@ -391,13 +521,12 @@ model AuditLog {
   actor         User?   @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
   actorUsername String? @map("actor_username") @db.VarChar(64)
 
-  /// Dotted verb, e.g. "user.create", "user.role.assign", "auth.login".
+  /// Dotted verb, e.g. "user.create", "requisition.approve", "auth.login".
   action     String  @db.VarChar(100)
   module     String  @db.VarChar(50)
   recordType String? @map("record_type") @db.VarChar(50)
   recordId   String? @map("record_id") @db.VarChar(64)
-  requestId String? @map("request_id") @db.VarChar(64)
-
+  requestId  String? @map("request_id") @db.VarChar(64)
 
   oldValues Json? @map("old_values")
   newValues Json? @map("new_values")
@@ -420,5 +549,520 @@ model AuditLog {
   @@map("audit_logs")
 }
 
+// -----------------------------------------------------------------------------
+// ITEM MASTER (owned by Stock Control; read by requesters without quantities)
+// -----------------------------------------------------------------------------
 
+model ItemCategory {
+  id          String  @id @default(uuid()) @db.Uuid
+  code        String  @unique @db.VarChar(32)
+  name        String  @unique @db.VarChar(100)
+  description String?
+  isActive    Boolean @default(true) @map("is_active")
 
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  items Item[]
+
+  @@map("item_categories")
+}
+
+model UnitOfMeasure {
+  id    String @id @default(uuid()) @db.Uuid
+  code  String @unique @db.VarChar(16) // e.g. RM, PKT
+  name  String @db.VarChar(50)         // Ream, Packet
+  /// false = whole numbers only (reams, packets). Quantity-in-words on printouts
+  /// is generated for whole numbers; fractional units print as figures.
+  allowsDecimals Boolean @default(false) @map("allows_decimals")
+  isActive       Boolean @default(true) @map("is_active")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  items            Item[]
+  requisitionItems RequisitionItem[]
+  sivItems         SivItem[]
+
+  @@map("units_of_measure")
+}
+
+model Item {
+  id          String  @id @default(uuid()) @db.Uuid
+  code        String  @unique @db.VarChar(40)
+  name        String  @db.VarChar(200)
+  description String?
+
+  categoryId String       @map("category_id") @db.Uuid
+  category   ItemCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  unitOfMeasureId String        @map("unit_of_measure_id") @db.Uuid
+  unitOfMeasure   UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Restrict)
+
+  minimumStock Decimal? @map("minimum_stock") @db.Decimal(18, 4)
+  maximumStock Decimal? @map("maximum_stock") @db.Decimal(18, 4)
+  reorderLevel Decimal? @map("reorder_level") @db.Decimal(18, 4)
+
+  /// Sensitive items (receipt books, security forms, survey materials) will need
+  /// a second signature on issue (rule added in a later phase).
+  isSensitive Boolean    @default(false) @map("is_sensitive")
+  status      ItemStatus @default(ACTIVE)
+
+  createdById String @map("created_by_id") @db.Uuid
+  createdBy   User   @relation("ItemCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  folios           StockFolio[]
+  requisitionItems RequisitionItem[]
+  sivItems         SivItem[]
+
+  @@index([categoryId])
+  @@index([status])
+  @@index([name])
+  @@index([deletedAt])
+  @@map("items")
+}
+
+// -----------------------------------------------------------------------------
+// DOCUMENT NUMBERING
+// One row per (document type, station, year). The next number is allocated by an
+// atomic increment inside the same transaction that submits/issues the document,
+// so numbers are gap-free and never reused. Drafts have NO number.
+// Formats (built by the application):
+//   Requisition: REQ-<STATION>-<YEAR>-<6 digits>   e.g. REQ-GARO-2026-000001
+//   SIV:         SIV-<YEAR>-<7 digits>             e.g. SIV-2026-0001952
+// lastNumber is initialised at go-live to the last paper voucher number.
+// -----------------------------------------------------------------------------
+
+model DocumentSequence {
+  id           String       @id @default(uuid()) @db.Uuid
+  documentType DocumentType @map("document_type")
+  stationId    String       @map("station_id") @db.Uuid
+  station      Station      @relation(fields: [stationId], references: [id], onDelete: Restrict)
+  year         Int
+  lastNumber   Int          @default(0) @map("last_number")
+
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([documentType, stationId, year])
+  @@map("document_sequences")
+}
+
+// -----------------------------------------------------------------------------
+// SIGNATURES
+// UserSignature: the scanned signature image a user uploads (kept in PRIVATE
+// storage; served only through an authenticated endpoint). Versions are kept
+// because old printed documents must still show the image valid when signed.
+// DocumentSignature: the legal act of signing a requisition or SIV. Created only
+// after the user re-authenticates. Stores a snapshot of name and rank and a
+// SHA-256 hash of the document content, so later tampering is detectable.
+// -----------------------------------------------------------------------------
+
+model UserSignature {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  /// Private object-storage key (never a public URL).
+  storageKey String  @map("storage_key") @db.VarChar(512)
+  mimeType   String  @map("mime_type") @db.VarChar(100)
+  sizeBytes  Int     @map("size_bytes")
+  sha256     String  @db.VarChar(64)
+  /// SQL partial unique index: only ONE active image per user.
+  isActive   Boolean @default(true) @map("is_active")
+
+  uploadedAt   DateTime  @default(now()) @map("uploaded_at")
+  supersededAt DateTime? @map("superseded_at")
+
+  documentSignatures DocumentSignature[]
+
+  @@index([userId, isActive])
+  @@map("user_signatures")
+}
+
+model DocumentSignature {
+  id       String            @id @default(uuid()) @db.Uuid
+  capacity SignatureCapacity
+
+  /// Exactly one of requisitionId / sivId is set (SQL CHECK).
+  requisitionId String?      @map("requisition_id") @db.Uuid
+  requisition   Requisition? @relation(fields: [requisitionId], references: [id], onDelete: Restrict)
+  sivId         String?      @map("siv_id") @db.Uuid
+  siv           Siv?         @relation(fields: [sivId], references: [id], onDelete: Restrict)
+
+  signerId String @map("signer_id") @db.Uuid
+  signer   User   @relation("SignatureSigner", fields: [signerId], references: [id], onDelete: Restrict)
+
+  /// Snapshots at the moment of signing.
+  signerNameSnapshot String  @map("signer_name_snapshot") @db.VarChar(150)
+  signerRankSnapshot String? @map("signer_rank_snapshot") @db.VarChar(100)
+
+  /// Optional scanned image used on printouts.
+  signatureImageId String?        @map("signature_image_id") @db.Uuid
+  signatureImage   UserSignature? @relation(fields: [signatureImageId], references: [id], onDelete: Restrict)
+
+  /// SHA-256 of the canonical document content at signing time.
+  contentHash String   @map("content_hash") @db.VarChar(64)
+  signedAt    DateTime @default(now()) @map("signed_at")
+  ipAddress   String?  @map("ip_address") @db.VarChar(45)
+  userAgent   String?  @map("user_agent") @db.VarChar(512)
+  sessionId   String?  @map("session_id") @db.Uuid
+
+  /// A signature is voided (never deleted) when the document is returned for
+  /// correction or recalled. A SQL trigger allows ONLY these two fields to change.
+  voidedAt     DateTime? @map("voided_at")
+  voidedReason String?   @map("voided_reason") @db.VarChar(255)
+
+  @@index([requisitionId])
+  @@index([sivId])
+  @@index([signerId])
+  @@map("document_signatures")
+}
+
+// -----------------------------------------------------------------------------
+// REQUISITIONS
+// All status changes go through ONE service function (transaction + row lock)
+// and are mirrored by an append-only RequisitionEvent. A DB trigger rejects any
+// transition not in the allowed list. Details of approval, rejection, return
+// and cancellation (who, when, note) live in RequisitionEvent, not here.
+// -----------------------------------------------------------------------------
+
+model Requisition {
+  id String @id @default(uuid()) @db.Uuid
+
+  /// NULL while DRAFT. Allocated from DocumentSequence at first submission.
+  requisitionNumber String? @unique @map("requisition_number") @db.VarChar(40)
+
+  stationId String  @map("station_id") @db.Uuid
+  station   Station @relation(fields: [stationId], references: [id], onDelete: Restrict)
+
+  departmentId String     @map("department_id") @db.Uuid
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+
+  /// The requester must belong to the department (trigger). requisitionType is
+  /// derived from Department.headId at creation (trigger): head -> DEPARTMENT_HEAD,
+  /// otherwise DEPARTMENT_STAFF.
+  requestedById String @map("requested_by_id") @db.Uuid
+  requestedBy   User   @relation("RequisitionRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+
+  requisitionType RequisitionType @map("requisition_type")
+  status          RequisitionStatus @default(DRAFT)
+
+  purpose      String?   @db.Text
+  requiredDate DateTime? @map("required_date") @db.Date
+
+  /// Incremented on every edit while DRAFT/RETURNED. Signatures are bound to the
+  /// content hash of the version they signed.
+  contentVersion Int @default(1) @map("content_version")
+
+  // --- Workflow milestones ---
+  submittedAt      DateTime? @map("submitted_at")
+  /// Staff requisitions only. Must be the department head (trigger) and never the
+  /// requester (CHECK). NULL for Department Head requisitions (no approval step).
+  approvedById     String?   @map("approved_by_id") @db.Uuid
+  approvedBy       User?     @relation("RequisitionApprover", fields: [approvedById], references: [id], onDelete: Restrict)
+  approvedAt       DateTime? @map("approved_at")
+  postedToStoresAt DateTime? @map("posted_to_stores_at")
+
+  /// Set when a Storekeeper opens the requisition. After this the Head can no
+  /// longer recall it.
+  processingStartedById String?   @map("processing_started_by_id") @db.Uuid
+  processingStartedBy   User?     @relation("RequisitionProcessor", fields: [processingStartedById], references: [id], onDelete: Restrict)
+  processingStartedAt   DateTime? @map("processing_started_at")
+
+  issuedAt     DateTime?     @map("issued_at")
+  collectedAt  DateTime?     @map("collected_at")
+  /// Set with ISSUED_AWAITING_COLLECTION (SQL CHECK keeps them in step).
+  issueOutcome IssueOutcome? @map("issue_outcome")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  /// Soft delete (discarding a draft). Numbered requisitions are never deleted.
+  deletedAt DateTime? @map("deleted_at")
+
+  items      RequisitionItem[]
+  events     RequisitionEvent[]
+  signatures DocumentSignature[]
+  /// ONE SIV per requisition (unique FK on Siv.requisitionId).
+  siv        Siv?
+
+  @@index([departmentId, status])
+  @@index([stationId, status])
+  @@index([requestedById, status])
+  @@index([status, postedToStoresAt])
+  @@index([approvedById])
+  @@index([deletedAt])
+  @@map("requisitions")
+}
+
+model RequisitionItem {
+  id String @id @default(uuid()) @db.Uuid
+
+  requisitionId String      @map("requisition_id") @db.Uuid
+  requisition   Requisition @relation(fields: [requisitionId], references: [id], onDelete: Restrict)
+
+  lineNumber Int @map("line_number")
+
+  itemId String @map("item_id") @db.Uuid
+  item   Item   @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  /// Copied from the item at creation so history survives later item edits.
+  unitOfMeasureId String        @map("unit_of_measure_id") @db.Uuid
+  unitOfMeasure   UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Restrict)
+
+  quantityRequested Decimal @map("quantity_requested") @db.Decimal(18, 4)
+  worksOrderNumber  String? @map("works_order_number") @db.VarChar(50)
+  remarks           String? @db.VarChar(500)
+
+  // --- Storekeeper decision (set when the SIV is issued, or when every line is Nil) ---
+  /// 0 for Nil. Never more than quantityRequested (CHECK). Heads do NOT edit quantities.
+  quantityIssued  Decimal?         @map("quantity_issued") @db.Decimal(18, 4)
+  lineOutcome     LineOutcome?     @map("line_outcome")
+  shortfallReason ShortfallReason? @map("shortfall_reason")
+  storesRemarks   String?          @map("stores_remarks") @db.VarChar(500)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  sivItem SivItem?
+
+  @@unique([requisitionId, itemId])
+  @@unique([requisitionId, lineNumber])
+  @@index([itemId])
+  @@map("requisition_items")
+}
+
+/// Append-only history (SQL trigger). One row per workflow action.
+model RequisitionEvent {
+  id String @id @default(uuid()) @db.Uuid
+
+  requisitionId String      @map("requisition_id") @db.Uuid
+  requisition   Requisition @relation(fields: [requisitionId], references: [id], onDelete: Restrict)
+
+  action     RequisitionAction
+  fromStatus RequisitionStatus? @map("from_status")
+  toStatus   RequisitionStatus  @map("to_status")
+
+  actorId String @map("actor_id") @db.Uuid
+  actor   User   @relation("RequisitionEventActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  /// Return reason, rejection reason, cancellation reason, receipt-problem note...
+  /// Required by the application for RETURNED, REJECTED, CANCELLED, RECALLED.
+  note String? @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([requisitionId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([action])
+  @@map("requisition_events")
+}
+
+// -----------------------------------------------------------------------------
+// STORE ISSUE VOUCHER (SIV): one per requisition
+// Issuer role STORE_KEEPER (junior): needs a SENIOR_STORE_KEEPER countersignature
+// BEFORE goods are released. Issuer SENIOR_STORE_KEEPER: signs as storekeeper only.
+// The issuer can never be the requester (trigger). Stock leaves the ledger when
+// status becomes ISSUED_AWAITING_COLLECTION. The requester later confirms
+// collection in their own account (COLLECTED); the Head may confirm on their
+// behalf with a reason.
+// -----------------------------------------------------------------------------
+
+model Siv {
+  id String @id @default(uuid()) @db.Uuid
+
+  /// NULL while DRAFT. Allocated when the SIV leaves DRAFT.
+  sivNumber String? @map("siv_number") @db.VarChar(40)
+
+  stationId String  @map("station_id") @db.Uuid
+  station   Station @relation(fields: [stationId], references: [id], onDelete: Restrict)
+
+  requisitionId String      @unique @map("requisition_id") @db.Uuid
+  requisition   Requisition @relation(fields: [requisitionId], references: [id], onDelete: Restrict)
+
+  status SivStatus @default(DRAFT)
+
+  issuedById String @map("issued_by_id") @db.Uuid
+  issuedBy   User   @relation("SivIssuer", fields: [issuedById], references: [id], onDelete: Restrict)
+
+  /// Trigger: true when the issuer holds STORE_KEEPER, false for SENIOR_STORE_KEEPER.
+  requiresCountersignature Boolean @map("requires_countersignature")
+
+  countersignedById String?   @map("countersigned_by_id") @db.Uuid
+  countersignedBy   User?     @relation("SivCountersigner", fields: [countersignedById], references: [id], onDelete: Restrict)
+  countersignedAt   DateTime? @map("countersigned_at")
+
+  issueDate DateTime  @map("issue_date") @db.Date
+  /// Goods released and ledger reduced.
+  issuedAt  DateTime? @map("issued_at")
+
+  // --- Collection (requester confirms in own account) ---
+  collectedById     String?   @map("collected_by_id") @db.Uuid
+  collectedBy       User?     @relation("SivCollector", fields: [collectedById], references: [id], onDelete: Restrict)
+  collectedAt       DateTime? @map("collected_at")
+  /// True when the Department Head confirmed for an unresponsive requester.
+  collectedOnBehalf Boolean   @default(false) @map("collected_on_behalf")
+  collectionNote    String?   @map("collection_note") @db.Text
+  /// Requester can report a problem instead of confirming.
+  problemReportedAt DateTime? @map("problem_reported_at")
+  problemNote       String?   @map("problem_note") @db.Text
+
+  remarks String? @db.VarChar(500)
+
+  cancelledById String?   @map("cancelled_by_id") @db.Uuid
+  cancelledBy   User?     @relation("SivCanceller", fields: [cancelledById], references: [id], onDelete: Restrict)
+  cancelledAt   DateTime? @map("cancelled_at")
+  cancelReason  String?   @map("cancel_reason") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  items         SivItem[]
+  signatures    DocumentSignature[]
+  ledgerEntries StockLedgerEntry[]
+
+  @@unique([stationId, sivNumber])
+  @@index([status])
+  @@index([stationId, status])
+  @@index([issuedById])
+  @@index([issuedAt])
+  @@map("sivs")
+}
+
+/// Posted SIV lines are immutable (trigger). Nil lines are included with quantity 0.
+model SivItem {
+  id String @id @default(uuid()) @db.Uuid
+
+  sivId String @map("siv_id") @db.Uuid
+  siv   Siv    @relation(fields: [sivId], references: [id], onDelete: Restrict)
+
+  requisitionItemId String          @unique @map("requisition_item_id") @db.Uuid
+  requisitionItem   RequisitionItem @relation(fields: [requisitionItemId], references: [id], onDelete: Restrict)
+
+  lineNumber Int @map("line_number")
+
+  itemId String @map("item_id") @db.Uuid
+  item   Item   @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  unitOfMeasureId String        @map("unit_of_measure_id") @db.Uuid
+  unitOfMeasure   UnitOfMeasure @relation(fields: [unitOfMeasureId], references: [id], onDelete: Restrict)
+
+  /// Ledger folio the stock was drawn from (printed as "Ledger Folio").
+  /// NULL only for a Nil line of an item that has no folio at this station yet
+  /// (SQL CHECK: any line with quantityIssued > 0 must have a folio).
+  folioId           String?     @map("folio_id") @db.Uuid
+  folio             StockFolio? @relation(fields: [folioId], references: [id], onDelete: Restrict)
+  folioNumberPrint  String?     @map("folio_number_print") @db.VarChar(32)
+
+  quantityRequested Decimal @map("quantity_requested") @db.Decimal(18, 4)
+  quantityIssued    Decimal @map("quantity_issued") @db.Decimal(18, 4)
+  lineOutcome       LineOutcome @map("line_outcome")
+  shortfallReason   ShortfallReason? @map("shortfall_reason")
+
+  /// Cost at issue (provisional: folio average cost; FIFO batches come with SRVs).
+  unitCost   Decimal @default(0) @map("unit_cost") @db.Decimal(18, 4)
+  totalValue Decimal @default(0) @map("total_value") @db.Decimal(18, 2)
+
+  /// The paper form's free-text "Notes" column, written by the Storekeeper.
+  notes String? @db.VarChar(255)
+
+  @@unique([sivId, lineNumber])
+  @@index([itemId])
+  @@index([folioId])
+  @@map("siv_items")
+}
+
+// -----------------------------------------------------------------------------
+// STORES LEDGER (PROVISIONAL: reworked when the real ledger page is available)
+// StockFolio  = one ledger page per item per station (the "ledger folio").
+// StockLedgerEntry = append-only. A trigger checks the running balance, blocks
+// negative stock, and is the ONLY thing that updates StockFolio.balance.
+// The application never writes StockFolio.balance directly.
+// -----------------------------------------------------------------------------
+
+model StockFolio {
+  id String @id @default(uuid()) @db.Uuid
+
+  itemId String @map("item_id") @db.Uuid
+  item   Item   @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  stationId String  @map("station_id") @db.Uuid
+  station   Station @relation(fields: [stationId], references: [id], onDelete: Restrict)
+
+  /// As written in the paper ledger, e.g. "F/4". Entered by Stock Control.
+  folioNumber String @map("folio_number") @db.VarChar(32)
+
+  /// Maintained by the ledger trigger. CHECK balance >= 0.
+  balance         Decimal @default(0) @db.Decimal(18, 4)
+  averageUnitCost Decimal @default(0) @map("average_unit_cost") @db.Decimal(18, 4)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  entries  StockLedgerEntry[]
+  sivItems SivItem[]
+
+  @@unique([itemId, stationId])
+  @@unique([stationId, folioNumber])
+  @@map("stock_folios")
+}
+
+model StockLedgerEntry {
+  id String @id @default(uuid()) @db.Uuid
+
+  folioId String     @map("folio_id") @db.Uuid
+  folio   StockFolio @relation(fields: [folioId], references: [id], onDelete: Restrict)
+
+  entryType LedgerEntryType @map("entry_type")
+
+  quantityIn   Decimal @default(0) @map("quantity_in") @db.Decimal(18, 4)
+  quantityOut  Decimal @default(0) @map("quantity_out") @db.Decimal(18, 4)
+  /// Verified by the trigger against the folio's current balance.
+  balanceAfter Decimal @map("balance_after") @db.Decimal(18, 4)
+  unitCost     Decimal @default(0) @map("unit_cost") @db.Decimal(18, 4)
+  totalValue   Decimal @default(0) @map("total_value") @db.Decimal(18, 2)
+
+  /// Explicit FK per source document (no polymorphic ids). An ISSUE entry must
+  /// carry sivId. srvId / adjustmentId / disposalId are added in later phases.
+  sivId String? @map("siv_id") @db.Uuid
+  siv   Siv?    @relation(fields: [sivId], references: [id], onDelete: Restrict)
+
+  remarks String? @db.VarChar(500)
+
+  createdById String @map("created_by_id") @db.Uuid
+  createdBy   User   @relation("LedgerEntryCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([folioId, createdAt])
+  @@index([sivId])
+  @@index([entryType])
+  @@map("stock_ledger_entries")
+}
+
+// -----------------------------------------------------------------------------
+// NOTIFICATIONS (in-app). Not an audit record; readAt may be updated.
+// -----------------------------------------------------------------------------
+
+model Notification {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @map("user_id") @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  /// e.g. REQUISITION_AWAITING_APPROVAL, REQUISITION_RETURNED, SIV_AWAITING_COLLECTION
+  type       String  @db.VarChar(60)
+  title      String  @db.VarChar(150)
+  body       String? @db.VarChar(500)
+  /// Front-end route to open, e.g. /requisitions/<id>
+  linkPath   String? @map("link_path") @db.VarChar(255)
+  recordType String? @map("record_type") @db.VarChar(50)
+  recordId   String? @map("record_id") @db.VarChar(64)
+
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@index([userId, readAt, createdAt])
+  @@map("notifications")
+}

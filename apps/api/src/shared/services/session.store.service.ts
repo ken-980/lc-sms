@@ -255,3 +255,32 @@ export async function destroyUserSessions(
   }
   return hashes.length;
 }
+
+/**
+ * Updates the `lastReauthAt` timestamp for an active session stored in Redis.
+ *
+ * @param {string} sessionRef The session reference token/ID.
+ * @param {Date} [timestamp=new Date()] The new re-authentication timestamp.
+ * @returns {Promise<void>}
+ */
+export async function updateSessionLastReauth(
+  sessionRef: string,
+  timestamp: Date = new Date(),
+): Promise<void> {
+  // 1. Get the Redis client instance (awaiting if getRedisClient is async)
+  const redis = await getRedisClient(); // Adjust based on how your redis service is exported
+
+  const sessionKey = `session:${sessionRef}`;
+  const sessionData = await redis.get(sessionKey);
+
+  if (sessionData) {
+    // Parse existing session data (handling both string and object cases depending on storage)
+    const parsed =
+      typeof sessionData === "string" ? JSON.parse(sessionData) : sessionData;
+
+    parsed.lastReauthAt = timestamp.toISOString();
+
+    // Save back to Redis (preserve TTL if your Redis setup requires it, or use standard set)
+    await redis.set(sessionKey, JSON.stringify(parsed));
+  }
+}

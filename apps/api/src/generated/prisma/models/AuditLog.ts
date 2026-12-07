@@ -851,7 +851,7 @@ export type $AuditLogPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     actorId: string | null
     actorUsername: string | null
     /**
-     * Dotted verb, e.g. "user.create", "user.role.assign", "auth.login".
+     * Dotted verb, e.g. "user.create", "requisition.approve", "auth.login".
      */
     action: string
     module: string

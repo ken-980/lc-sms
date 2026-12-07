@@ -742,8 +742,8 @@ export type $SessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
      */
     expiresAt: Date
     /**
-     * Last time the user re-entered password/MFA. Privileged actions require
-     * this to be recent (e.g. within 5 minutes).
+     * Last time the user re-entered password/MFA. Signing and privileged actions
+     * require this to be recent (e.g. within 5 minutes).
      */
     lastReauthAt: Date | null
     revokedAt: Date | null
