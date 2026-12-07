@@ -13,6 +13,9 @@ import { departmentSessionLoader } from "./loaders/department.session.loader";
 import { RequireDepartmentRole } from "./guards/RequireDepartmentAuth";
 import { DepartmentMainDashboard } from "./dashboard/DepartmentMainDashboard";
 import { DepartmentLayout } from "./layouts/DepartmentLayout";
+import { NewRequisitionWizard } from "@/requisitions/pages/NewRequisitionWizard";
+import ServicesPage from "@/components/maintainance/ServicePage";
+import { HeadApprovalInboxPage } from "@/requisitions/pages/HeadApprovalInboxPage";
 
 export const departmentRoutes: RouteObject[] = [
   {
@@ -35,8 +38,8 @@ export const departmentRoutes: RouteObject[] = [
           {
             path: "requisitions",
             children: [
-              { index: true, element: <div>My Requisitions</div> },
-              { path: "new", element: <div>New Requisition</div> },
+              { index: true, element: <ServicesPage /> },
+              { path: "new", element: <NewRequisitionWizard /> },
               {
                 element: (
                   <RequireDepartmentRole allowedRoles={["DEPARTMENT_HEAD"]} />
@@ -44,7 +47,7 @@ export const departmentRoutes: RouteObject[] = [
                 children: [
                   {
                     path: "approvals",
-                    element: <div>Department Head Approvals</div>,
+                    element: <HeadApprovalInboxPage />,
                   },
                 ],
               },

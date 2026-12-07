@@ -48,8 +48,8 @@ app.use(
   }),
 );
 
-/** Parses JSON request bodies with a maximum size of 1 MB. */
-app.use(express.json({ limit: "1mb" }));
+/** Parses JSON request bodies with a maximum size of 2 MB. */
+app.use(express.json({ limit: "2mb" }));
 
 /** Parses signed or unsigned cookies attached to incoming requests. */
 app.use(cookieParser());

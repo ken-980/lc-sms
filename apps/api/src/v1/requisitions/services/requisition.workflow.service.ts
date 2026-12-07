@@ -2,15 +2,15 @@
  * @file Requisition workflow service managing secure submission, atomic numbering,
  * cryptographic document signing, Head approvals, returns, rejections, and stores posting.
  */
-import { Prisma } from "../../generated/prisma/client";
-import { prisma } from "../../lib/prisma";
-import { HttpError, ErrorCode } from "../../shared/errors/http.errors";
-import { AuditModule, AuditResult } from "../../shared/audit/audit.types";
+import { Prisma } from "../../../generated/prisma/client";
+import { prisma } from "../../../lib/prisma";
+import { HttpError, ErrorCode } from "../../../shared/errors/http.errors";
+import { AuditModule, AuditResult } from "../../../shared/audit/audit.types";
 import {
   RequisitionStatus,
   assertValidTransition,
-} from "./requisition.statemachine";
-import { generateDocumentContentHash } from "./signature.hash";
+} from "../requisition.statemachine";
+import { generateDocumentContentHash } from "../signature.hash";
 
 const REAUTH_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes
 

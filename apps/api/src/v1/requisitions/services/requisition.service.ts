@@ -1,17 +1,24 @@
 /**
  * @file Requisition core service for draft creation, line item management,
  * editing, and copying existing requisitions.
- */
-import { Prisma } from "../../generated/prisma/client";
-import { prisma } from "../../lib/prisma";
-import { HttpError, ErrorCode } from "../../shared/errors/http.errors";
-import { AuditModule, AuditResult } from "../../shared/audit/audit.types";
-import { RequisitionStatus } from "./requisition.statemachine";
+//  */
+// import { Prisma } from "../../generated/prisma/client";
+// import { prisma } from "../../lib/prisma";
+// import { HttpError, ErrorCode } from "../../shared/errors/http.errors";
+// import { AuditModule, AuditResult } from "../../shared/audit/audit.types";
+// import { RequisitionStatus } from "./requisition.statemachine";
+
+import { Prisma } from "../../../generated/prisma/client";
+import { prisma } from "../../../lib/prisma";
+import { HttpError, ErrorCode } from "../../../shared/errors/http.errors";
+import { AuditModule, AuditResult } from "../../../shared/audit/audit.types";
+import { RequisitionStatus } from "../requisition.statemachine";
+
 import type {
   CreateRequisitionInput,
   UpdateRequisitionInput,
   UpdateRequisitionItemsInput,
-} from "./requisition.schema";
+} from "../requisition.schema";
 
 /**
  * Creates a new requisition draft for the authenticated user's department.
@@ -144,7 +151,12 @@ export async function updateRequisitionHeader(
 ) {
   const requisition = await prisma.requisition.findUnique({
     where: { id: requisitionId },
-    select: { id: true, requestedById: true, status: true, contentVersion: true },
+    select: {
+      id: true,
+      requestedById: true,
+      status: true,
+      contentVersion: true,
+    },
   });
 
   if (!requisition) {

@@ -1,0 +1,120 @@
+/**
+ * @file Express router for Storekeeper queue processing, SIV line decisions,
+ * SIV issuance, Senior Storekeeper countersigning, and collection endpoints.
+ */
+import { Router } from "express";
+import { authenticate } from "../../../shared/middleware/authenticate";
+import { auditContext } from "../../../shared/audit/audit.context";
+import { AuditAction, AuditModule } from "../../../shared/audit/audit.types";
+import {
+  confirmCollectionHandler,
+  confirmCollectionOnBehalfHandler,
+  countersignSivHandler,
+  getSivHandler,
+  listQueueHandler,
+  listSivsHandler,
+  reportProblemHandler,
+  startProcessingHandler,
+  submitSivHandler,
+  updateSivLineHandler,
+} from "../controllers/siv.controller";
+
+// import {
+//   STORES_COUNTERSIGN_ROLES,
+//   STORES_OPERATOR_ROLES,
+// } from "../../../shared/auth/role.codes";
+
+import {
+  requireFullSession,
+  requireRole,
+} from "../../../shared/middleware/guard";
+
+const sivRouter = Router();
+
+// sivRouter.use(
+//   authenticate,
+//   requireFullSession,
+//   requireRole(...STORES_OPERATOR_ROLES, ...STORES_COUNTERSIGN_ROLES),
+// );
+
+sivRouter.use(authenticate);
+
+// Stores Verification Queue
+sivRouter.get("/requisitions/queue", listQueueHandler);
+
+sivRouter.post(
+  "/requisitions/:id/start-processing",
+  auditContext({
+    module: AuditModule.SIV,
+    action: AuditAction.CREATE,
+    recordType: "Siv",
+  }),
+  startProcessingHandler,
+);
+
+// SIV Management & Issuance
+sivRouter.get("/sivs", listSivsHandler);
+sivRouter.get("/sivs/:id", getSivHandler);
+
+sivRouter.put(
+  "/siv-items/:id",
+  auditContext({
+    module: AuditModule.SIV,
+    action: AuditAction.UPDATE,
+    recordType: "SivItem",
+  }),
+  updateSivLineHandler,
+);
+
+sivRouter.post(
+  "/sivs/:id/submit",
+  auditContext({
+    module: AuditModule.SIV,
+    action: AuditAction.ISSUE,
+    recordType: "Siv",
+  }),
+  submitSivHandler,
+);
+
+sivRouter.post(
+  "/sivs/:id/countersign",
+  auditContext({
+    module: AuditModule.SIV,
+    action: AuditAction.ISSUE,
+    recordType: "Siv",
+  }),
+  countersignSivHandler,
+);
+
+// Collection Confirmation & Problem Reporting (keyed by Requisition ID)
+sivRouter.post(
+  "/requisitions/:id/confirm-collection",
+  auditContext({
+    module: AuditModule.REQUISITION,
+    action: AuditAction.UPDATE,
+    recordType: "Requisition",
+  }),
+  confirmCollectionHandler,
+);
+
+sivRouter.post(
+  "/requisitions/:id/confirm-collection-on-behalf",
+  auditContext({
+    module: AuditModule.REQUISITION,
+    action: AuditAction.UPDATE,
+    recordType: "Requisition",
+  }),
+  confirmCollectionOnBehalfHandler,
+);
+
+sivRouter.post(
+  "/requisitions/:id/report-problem",
+  auditContext({
+    module: AuditModule.REQUISITION,
+    action: AuditAction.UPDATE,
+    recordType: "Requisition",
+  }),
+  reportProblemHandler,
+);
+
+export default sivRouter;
