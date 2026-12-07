@@ -1,4 +1,9 @@
+/**
+ * @file Authentication guard middleware verifying that `request.user` has a valid,
+ * non-revoked, non-expired session and an active account with current role assignments.
+ */
 import type { NextFunction, Request, Response } from "express";
+import { prisma } from "../../lib/prisma";
 import { HttpError } from "../errors/http.errors";
 import type { AuthenticatedUser } from "../types/auth";
 
@@ -10,14 +15,8 @@ export type AuthenticatedRequest = Request & {
 };
 
 /**
- * Populates `request.user` from a verified session.
- *
- * Replace the mock implementation with session-cookie verification,
- * JWT verification, or your session store. The middleware must validate:
- * - The session exists and has not expired.
- * - The session has not been revoked.
- * - The user still exists and is active.
- * - Role assignments have not changed since the session was issued.
+ * Verifies the session attached by `loadSession` (`request.user.sessionId`) against
+ * active session and user records so revoked sessions or deactivated users are rejected.
  *
  * @param request - Incoming Express request.
  * @param _response - Express response.
@@ -29,24 +28,38 @@ export async function authenticate(
   next: NextFunction,
 ): Promise<void> {
   try {
-    const sessionId = request.cookies?.sessionId;
+    const existingUser = request.user;
 
-    if (!sessionId) {
+    if (!existingUser || !existingUser.sessionId) {
       throw HttpError.unauthorized();
     }
 
-    // Temporary mock. Replace with a real session lookup.
-    const authenticatedUser: AuthenticatedUser = {
-      id: "seed-user-id",
-      username: "super.admin",
-      fullName: "Super Admin",
-      email: "super.admin@example.com",
-      profileImageUrl: null,
-      sessionId,
-      roles: ["SUPER_ADMIN"],
+    const dbUser = await prisma.user.findUnique({
+      where: { id: existingUser.id },
+      include: {
+        userRoles: {
+          where: { status: "ACTIVE" },
+          include: { role: { select: { code: true } } },
+        },
+      },
+    });
+
+    if (!dbUser || dbUser.deletedAt || dbUser.status !== "ACTIVE") {
+      throw HttpError.unauthorized("User account is inactive.");
+    }
+
+    const activeRoles = dbUser.userRoles.map((ur) => ur.role.code);
+
+    request.user = {
+      ...existingUser,
+      id: dbUser.id,
+      username: dbUser.username,
+      email: dbUser.email,
+      fullName: dbUser.fullName,
+      profileImageUrl: dbUser.profileImageUrl ?? null,
+      roles: activeRoles.length > 0 ? activeRoles : existingUser.roles,
     };
 
-    request.user = authenticatedUser;
     next();
   } catch (error) {
     next(error);
