@@ -11,7 +11,8 @@
     "db:validate": "prisma validate",
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "seed:dev": "tsx prisma/seed-dev.ts"
   },
   "dependencies": {
     "@apps/packages": "workspace:*",

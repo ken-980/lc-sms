@@ -37,7 +37,6 @@ export const AuditAction = {
 export const AuditModule = {
   AUTH: "AUTH",
   USERS: "USERS",
-  DEPARTMENTS: "DEPARTMENTS",
   ROLES: "ROLES",
   REQUISITIONS: "REQUISITIONS",
   SUPPLIERS: "SUPPLIERS",
@@ -52,6 +51,14 @@ export const AuditModule = {
   REPORTS: "REPORTS",
   SYSTEM: "SYSTEM",
   UNSPECIFIED: "UNSPECIFIED",
+  DEPARTMENT: "DEPARTMENT",
+  ROLE: "ROLE",
+  REQUISITION: "REQUISITION",
+  SIV: "SIV",
+  LEDGER: "LEDGER",
+  ITEM: "ITEM",
+  SIGNATURE: "SIGNATURE",
+  NOTIFICATION: "NOTIFICATION",
 } as const;
 
 /**

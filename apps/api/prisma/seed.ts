@@ -1,27 +1,21 @@
 /**
- * @file Phase 1 seed: roles, admin-module permissions, system settings and the
- * bootstrap SUPER_ADMIN. Safe to run more than once (idempotent).
+ * @file Production-safe Phase 2 seed: roles, permissions, explicit allowlisted
+ * grants, reference data (GARO station, units of measure, settings), and the
+ * bootstrap SUPER_ADMIN under a Postgres advisory lock.
  *
- * - Reference data (roles, permissions, grants, settings) is synced in ONE
- *   transaction and any change to role grants is written to the audit log.
- * - SUPER_ADMIN and SYSTEM_ADMIN grants are fully managed here: stale grants
- *   are revoked, and the seed refuses to grant them any non-administrative
- *   (Stores) permission.
- * - The bootstrap SUPER_ADMIN is created under a database advisory lock so two
- *   concurrent seed runs can never create two.
- * - The SUPER_ADMIN password comes from the environment, is validated, and is
- *   never logged. Remove it from `.env` after the first successful seed.
+ * Safe to run repeatedly (idempotent) in any environment including production.
+ * Never logs passwords. Remove `SEED_SUPER_ADMIN_*` from `.env` after initial run.
  */
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { hashPassword } from "../src/shared/security/password.hash";
 import { z } from "zod";
 import { Prisma, PrismaClient } from "../src/generated/prisma/client";
 import { AuditModule } from "../src/shared/audit/audit.types";
+import { hashPassword } from "../src/shared/security/password.hash";
 import {
-  passwordSchema,
   passwordContainsIdentity,
-} from "./../src/shared/validation/password";
+  passwordSchema,
+} from "../src/shared/validation/password";
 
 // ----------------------------------------------------------------------------
 // Configuration
@@ -32,35 +26,15 @@ if (!databaseUrl) {
   throw new Error("Missing required environment variable: DATABASE_URL");
 }
 
-if (process.env.NODE_ENV === "production") {
-  throw new Error("seed-dev must never run in production.");
-}
-
-function loadDevSeedPassword(): string {
-  const value = process.env.DEV_SEED_PASSWORD?.trim();
-  if (!value || value.length < 8) {
-    throw new Error(
-      "Set DEV_SEED_PASSWORD (min 8 chars) in your local .env to run the dev seed.",
-    );
-  }
-  return value;
-}
-const password = loadDevSeedPassword();
-
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: databaseUrl }),
 });
-
-/**
- * Argon2id parameters. Keep identical to the auth service so that hashes made
- * here and at login/password change have the same strength.
- */
 
 /** Arbitrary constant used as the Postgres advisory lock key for bootstrap. */
 const BOOTSTRAP_LOCK_KEY = 727001;
 
 // ----------------------------------------------------------------------------
-// Reference data
+// Reference Data
 // ----------------------------------------------------------------------------
 
 const ROLES = [
@@ -83,7 +57,7 @@ const ROLES = [
     name: "Department Head",
     isPrivileged: false,
     description:
-      "Creates own requisitions; approves Staff requisitions of own department.",
+      "Raises own requisitions; approves Staff requisitions of own department and posts them to Stores.",
   },
   {
     code: "DEPARTMENT_STAFF",
@@ -96,14 +70,20 @@ const ROLES = [
     name: "Storekeeper",
     isPrivileged: false,
     description:
-      "Manages physical Stores operations: receiving, SRV, SIV, issuance.",
+      "Issues stock through SIVs. SIVs need a supervising officer countersignature.",
+  },
+  {
+    code: "SENIOR_STORE_KEEPER",
+    name: "Senior Storekeeper (Supervising Officer)",
+    isPrivileged: false,
+    description:
+      "All Storekeeper duties plus countersigning junior Storekeepers' SIVs.",
   },
   {
     code: "STOCK_CONTROL_OFFICER",
     name: "Stock Control Officer",
     isPrivileged: false,
-    description:
-      "Maintains stock records, items, suppliers, LPOs; verifies adjustments.",
+    description: "Maintains item master, ledger folios and opening balances.",
   },
   {
     code: "STORES_APPROVER",
@@ -139,34 +119,46 @@ const ROLES = [
   },
 ] as const;
 
-/** Resources that belong to the administration module. */
+type RoleCode = (typeof ROLES)[number]["code"];
+
+/** Resources belonging to the administration module. */
 const ADMIN_RESOURCES: ReadonlySet<string> = new Set([
   "user",
   "department",
   "role",
   "audit",
   "settings",
+  "station",
 ]);
 
-/** `[resource, action, description]`. Stores-module permissions come in later phases. */
+/** Explicit non-admin read-only permissions permitted for admin roles. */
+const SUPER_ADMIN_OPERATIONAL_ALLOWLIST: ReadonlySet<string> = new Set([
+  "requisition:read-all",
+  "siv:read",
+  "ledger:read",
+  "item:read",
+]);
+
+const SYSTEM_ADMIN_OPERATIONAL_ALLOWLIST: ReadonlySet<string> = new Set([
+  "requisition:read-all",
+]);
+
+/** `[resource, action, description]` */
 const PERMISSIONS: ReadonlyArray<
   readonly [resource: string, action: string, description: string]
 > = [
+  // Administration
   ["user", "read", "View users"],
   ["user", "create", "Create departmental users (Department Head / Staff)"],
   ["user", "update", "Edit departmental users"],
   ["user", "deactivate", "Deactivate departmental users"],
   ["user", "reset-password", "Reset passwords of departmental users"],
   ["user", "unlock", "Unlock locked accounts"],
-  [
-    "user",
-    "assign-role",
-    "Assign departmental roles (DEPARTMENT_HEAD, DEPARTMENT_STAFF). The service must reject any other role.",
-  ],
+  ["user", "assign-role", "Assign non-privileged roles"],
   [
     "user",
     "manage-privileged",
-    "Create/edit/deactivate/reset/assign roles for SYSTEM_ADMIN accounts",
+    "Manage SYSTEM_ADMIN accounts and privileged roles",
   ],
   ["department", "read", "View departments"],
   ["department", "create", "Create departments"],
@@ -176,6 +168,74 @@ const PERMISSIONS: ReadonlyArray<
   ["audit", "read", "View the audit trail"],
   ["settings", "read", "View global system settings"],
   ["settings", "update", "Change global system settings"],
+  ["station", "read", "View stations"],
+  ["station", "manage", "Create and edit stations"],
+
+  // Requisitions
+  ["requisition", "create", "Create requisition drafts for own department"],
+  [
+    "requisition",
+    "submit",
+    "Sign and submit own Staff requisition for approval",
+  ],
+  ["requisition", "read-own", "View own requisitions"],
+  ["requisition", "read-department", "View requisitions of own department"],
+  [
+    "requisition",
+    "read-station",
+    "View the Stores queue (posted requisitions) of own station",
+  ],
+  ["requisition", "read-all", "View all requisitions (read-only)"],
+  [
+    "requisition",
+    "approve-department",
+    "Approve, return or reject Staff requisitions of own department",
+  ],
+  [
+    "requisition",
+    "post-to-store",
+    "Post an approved (or own) requisition to Stores",
+  ],
+  [
+    "requisition",
+    "recall",
+    "Recall a posted requisition before Stores starts processing",
+  ],
+  ["requisition", "cancel-own", "Cancel own requisition before approval"],
+  [
+    "requisition",
+    "process",
+    "Open a posted requisition and decide issue quantities",
+  ],
+  [
+    "requisition",
+    "confirm-collection",
+    "Confirm receipt of issued items in own account",
+  ],
+  [
+    "requisition",
+    "confirm-collection-on-behalf",
+    "Confirm collection on behalf of a department member",
+  ],
+
+  // Store Issue Vouchers
+  ["siv", "issue", "Prepare and issue SIVs"],
+  ["siv", "countersign", "Countersign SIVs as supervising officer"],
+  ["siv", "read", "View SIVs"],
+  ["siv", "print", "Print SIVs"],
+
+  // Items and Ledger
+  ["item", "read", "View items (no quantities)"],
+  ["item", "create", "Create items"],
+  ["item", "update", "Edit items"],
+  ["item-category", "manage", "Manage item categories"],
+  ["unit-of-measure", "manage", "Manage units of measure"],
+  ["ledger", "read", "View the stores ledger"],
+  ["ledger", "manage-folios", "Create and edit ledger folios"],
+  ["ledger", "record-opening-balance", "Record opening balances"],
+
+  // Signatures
+  ["signature", "manage-own", "Upload or replace own signature image"],
 ];
 
 /**
@@ -187,65 +247,243 @@ const PERMISSIONS: ReadonlyArray<
 const key = (resource: string, action: string): string =>
   `${resource}:${action}`;
 
-/** SUPER_ADMIN receives every ADMINISTRATIVE permission, never Stores ones. */
-const SUPER_ADMIN_PERMISSIONS: ReadonlySet<string> = new Set(
-  PERMISSIONS.filter(([resource]) => ADMIN_RESOURCES.has(resource)).map(
-    ([r, a]) => key(r, a),
-  ),
-);
+const ADMIN_USER = [
+  "user:read",
+  "user:create",
+  "user:update",
+  "user:deactivate",
+  "user:reset-password",
+  "user:unlock",
+  "user:assign-role",
+];
+const DEPT_ADMIN = [
+  "department:read",
+  "department:create",
+  "department:update",
+  "department:deactivate",
+];
+const STORE_KEEPER_BASE = [
+  "requisition:read-station",
+  "requisition:process",
+  "siv:issue",
+  "siv:read",
+  "siv:print",
+  "ledger:read",
+  "item:read",
+  "signature:manage-own",
+];
 
-const SYSTEM_ADMIN_PERMISSIONS: ReadonlySet<string> = new Set([
-  key("user", "read"),
-  key("user", "create"),
-  key("user", "update"),
-  key("user", "deactivate"),
-  key("user", "reset-password"),
-  key("user", "unlock"),
-  key("user", "assign-role"),
-  key("department", "read"),
-  key("department", "create"),
-  key("department", "update"),
-  key("department", "deactivate"),
-  key("role", "read"),
+/** Explicit role -> permission map. */
+const ROLE_PERMISSIONS: Readonly<Partial<Record<RoleCode, readonly string[]>>> =
+  {
+    SUPER_ADMIN: [
+      ...ADMIN_USER,
+      "user:manage-privileged",
+      ...DEPT_ADMIN,
+      "role:read",
+      "audit:read",
+      "settings:read",
+      "settings:update",
+      "station:read",
+      "station:manage",
+      "requisition:read-all",
+      "siv:read",
+      "ledger:read",
+      "item:read",
+    ],
+    SYSTEM_ADMIN: [
+      ...ADMIN_USER,
+      ...DEPT_ADMIN,
+      "role:read",
+      "station:read",
+      "requisition:read-all",
+    ],
+    DEPARTMENT_STAFF: [
+      "requisition:create",
+      "requisition:submit",
+      "requisition:read-own",
+      "requisition:cancel-own",
+      "requisition:confirm-collection",
+      "item:read",
+      "signature:manage-own",
+    ],
+    DEPARTMENT_HEAD: [
+      "requisition:create",
+      "requisition:read-own",
+      "requisition:read-department",
+      "requisition:approve-department",
+      "requisition:post-to-store",
+      "requisition:recall",
+      "requisition:cancel-own",
+      "requisition:confirm-collection",
+      "requisition:confirm-collection-on-behalf",
+      "item:read",
+      "signature:manage-own",
+    ],
+    STORE_KEEPER: STORE_KEEPER_BASE,
+    SENIOR_STORE_KEEPER: [...STORE_KEEPER_BASE, "siv:countersign"],
+    STOCK_CONTROL_OFFICER: [
+      "item:read",
+      "item:create",
+      "item:update",
+      "item-category:manage",
+      "unit-of-measure:manage",
+      "ledger:read",
+      "ledger:manage-folios",
+      "ledger:record-opening-balance",
+      "siv:read",
+      "signature:manage-own",
+    ],
+    ACCOUNTS_OFFICER: ["siv:read", "ledger:read", "item:read"],
+    INTERNAL_AUDITOR: [
+      "requisition:read-all",
+      "siv:read",
+      "ledger:read",
+      "item:read",
+      "audit:read",
+    ],
+  };
+
+/** Roles whose grants are strictly synced (added AND revoked) by this seed. */
+const FULLY_MANAGED_ROLES: ReadonlySet<RoleCode> = new Set([
+  "SUPER_ADMIN",
+  "SYSTEM_ADMIN",
 ]);
 
-/** Roles whose grants this seed fully manages (grants added AND revoked). */
-const MANAGED_GRANTS: Readonly<Record<string, ReadonlySet<string>>> = {
-  SUPER_ADMIN: SUPER_ADMIN_PERMISSIONS,
-  SYSTEM_ADMIN: SYSTEM_ADMIN_PERMISSIONS,
-};
+const UNITS: ReadonlyArray<
+  readonly [code: string, name: string, allowsDecimals: boolean]
+> = [
+  ["RM", "Ream", false],
+  ["PKT", "Packet", false],
+  ["BOX", "Box", false],
+  ["PC", "Piece", false],
+  ["ROLL", "Roll", false],
+  ["BTL", "Bottle", false],
+  ["CTN", "Carton", false],
+  ["SET", "Set", false],
+  ["DOZ", "Dozen", false],
+  ["LTR", "Litre", true],
+  ["KG", "Kilogram", true],
+];
+
+// ----------------------------------------------------------------------------
+// Security & Separation-of-Duties Invariant Guards
+// ----------------------------------------------------------------------------
 
 /**
- * Guards the spec rules before anything is written: admin roles never receive
- * Stores permissions, SYSTEM_ADMIN never manages privileged accounts, and every
- * granted key refers to a defined permission.
+ * Validates all permission grants against separation-of-duties invariants
+ * before writing anything to the database.
  *
  * @returns {void}
- * @throws {Error} When a grant breaks a rule.
+ * @throws {Error} When any permission key is undefined or breaks RBAC rules.
  */
 function assertGrantsAreValid(): void {
   const defined = new Set(PERMISSIONS.map(([r, a]) => key(r, a)));
 
-  for (const [roleCode, keys] of Object.entries(MANAGED_GRANTS)) {
+  const grantsByRole = new Map<RoleCode, Set<string>>();
+  for (const r of ROLES) {
+    const keys = new Set(ROLE_PERMISSIONS[r.code] ?? []);
     for (const k of keys) {
       if (!defined.has(k)) {
-        throw new Error(`${roleCode} is granted undefined permission "${k}".`);
+        throw new Error(`${r.code} is granted undefined permission "${k}".`);
       }
-      if (!ADMIN_RESOURCES.has(k.split(":")[0]!)) {
+    }
+    grantsByRole.set(r.code, keys);
+  }
+
+  // 1. Admin allowlist check
+  for (const k of grantsByRole.get("SUPER_ADMIN")!) {
+    const resource = k.split(":")[0]!;
+    if (
+      !ADMIN_RESOURCES.has(resource) &&
+      !SUPER_ADMIN_OPERATIONAL_ALLOWLIST.has(k)
+    ) {
+      throw new Error(
+        `SUPER_ADMIN must not hold operational permission "${k}".`,
+      );
+    }
+  }
+
+  for (const k of grantsByRole.get("SYSTEM_ADMIN")!) {
+    const resource = k.split(":")[0]!;
+    if (
+      !ADMIN_RESOURCES.has(resource) &&
+      !SYSTEM_ADMIN_OPERATIONAL_ALLOWLIST.has(k)
+    ) {
+      throw new Error(
+        `SYSTEM_ADMIN must not hold operational permission "${k}".`,
+      );
+    }
+  }
+
+  // 2. Exclusive Department Head permissions
+  const headOnlyPerms = [
+    "requisition:approve-department",
+    "requisition:post-to-store",
+    "requisition:recall",
+    "requisition:confirm-collection-on-behalf",
+  ];
+  for (const perm of headOnlyPerms) {
+    for (const [roleCode, keys] of grantsByRole.entries()) {
+      if (roleCode !== "DEPARTMENT_HEAD" && keys.has(perm)) {
         throw new Error(
-          `${roleCode} must not hold non-administrative permission "${k}" (admin roles have no Stores operations).`,
+          `Only DEPARTMENT_HEAD may hold "${perm}" (found on ${roleCode}).`,
         );
       }
     }
   }
 
-  if (SYSTEM_ADMIN_PERMISSIONS.has(key("user", "manage-privileged"))) {
-    throw new Error("SYSTEM_ADMIN must not hold user:manage-privileged.");
+  // 3. Exclusive Senior Storekeeper countersign permission
+  for (const [roleCode, keys] of grantsByRole.entries()) {
+    if (roleCode !== "SENIOR_STORE_KEEPER" && keys.has("siv:countersign")) {
+      throw new Error(
+        `Only SENIOR_STORE_KEEPER may hold "siv:countersign" (found on ${roleCode}).`,
+      );
+    }
+  }
+
+  // 4. Department Staff must hold none of the Head-only permissions
+  const staffKeys = grantsByRole.get("DEPARTMENT_STAFF")!;
+  for (const perm of headOnlyPerms) {
+    if (staffKeys.has(perm)) {
+      throw new Error(`DEPARTMENT_STAFF must not hold "${perm}".`);
+    }
+  }
+
+  // 5. Admins must hold zero mutating operational permissions
+  const forbiddenAdminOps = [
+    "requisition:create",
+    "requisition:submit",
+    "requisition:approve-department",
+    "requisition:post-to-store",
+    "requisition:process",
+    "requisition:confirm-collection",
+    "siv:issue",
+    "siv:countersign",
+    "ledger:manage-folios",
+    "ledger:record-opening-balance",
+  ];
+  for (const adminRole of ["SUPER_ADMIN", "SYSTEM_ADMIN"] as const) {
+    const adminKeys = grantsByRole.get(adminRole)!;
+    for (const op of forbiddenAdminOps) {
+      if (adminKeys.has(op)) {
+        throw new Error(`${adminRole} must not hold "${op}".`);
+      }
+    }
+  }
+
+  // 6. Only SUPER_ADMIN holds user:manage-privileged
+  for (const [roleCode, keys] of grantsByRole.entries()) {
+    if (roleCode !== "SUPER_ADMIN" && keys.has("user:manage-privileged")) {
+      throw new Error(
+        `Only SUPER_ADMIN may hold "user:manage-privileged" (found on ${roleCode}).`,
+      );
+    }
   }
 }
 
 // ----------------------------------------------------------------------------
-// Bootstrap configuration (validated only when a SUPER_ADMIN must be created)
+// Bootstrap Configuration (Validated only if SUPER_ADMIN does not exist yet)
 // ----------------------------------------------------------------------------
 
 const bootstrapSchema = z.object({
@@ -254,7 +492,7 @@ const bootstrapSchema = z.object({
     .trim()
     .toLowerCase()
     .min(3)
-    .max(64) // matches AuditLog.actorUsername VarChar(64)
+    .max(64)
     .regex(
       /^[a-z0-9._-]+$/,
       "may contain only letters, digits, '.', '_' and '-'",
@@ -262,18 +500,9 @@ const bootstrapSchema = z.object({
   SEED_SUPER_ADMIN_EMAIL: z.string().trim().toLowerCase().pipe(z.email()),
   SEED_SUPER_ADMIN_STAFF_ID: z.string().trim().min(1).max(20),
   SEED_SUPER_ADMIN_FULL_NAME: z.string().trim().min(2).max(150),
-  SEED_SUPER_ADMIN_PASSWORD: passwordSchema, // trimmed by passwordSchema
+  SEED_SUPER_ADMIN_PASSWORD: passwordSchema,
 });
 
-/**
- * Bootstrap account details, validated.
- * @typedef {object} BootstrapConfig
- * @property {string} username Lower-cased username.
- * @property {string} email Lower-cased email.
- * @property {string} staffId Staff ID.
- * @property {string} fullName Display name.
- * @property {string} password Plaintext password (kept in memory only until hashed).
- */
 type BootstrapConfig = {
   username: string;
   email: string;
@@ -283,11 +512,10 @@ type BootstrapConfig = {
 };
 
 /**
- * Reads and validates the SUPER_ADMIN bootstrap variables. Error messages list
- * field names and rules only, never the submitted values.
+ * Reads and validates SUPER_ADMIN bootstrap variables from environment.
  *
  * @returns {BootstrapConfig}
- * @throws {Error} When a variable is missing or invalid.
+ * @throws {Error} When variables are missing, weak, or contain identity tokens.
  */
 function loadBootstrapConfig(): BootstrapConfig {
   const parsed = bootstrapSchema.safeParse(process.env);
@@ -323,22 +551,23 @@ function loadBootstrapConfig(): BootstrapConfig {
 }
 
 // ----------------------------------------------------------------------------
-// Seed steps
+// Seed Steps
 // ----------------------------------------------------------------------------
 
 /**
- * Syncs roles, permissions, grants and settings in a single transaction, and
- * writes one audit row when anything security-relevant changed.
+ * Syncs roles, permissions, role grants, station GARO, units of measure, and
+ * system settings inside a single transaction, writing an audit log entry if
+ * any security-relevant change occurred.
  *
  * @returns {Promise<string>} The SUPER_ADMIN role ID.
- * @throws {Error} When a rule in {@link assertGrantsAreValid} is broken.
+ * @throws {Error} When invariant checks fail.
  */
-async function syncReferenceData(): Promise<string> {
+export async function syncReferenceData(): Promise<string> {
   assertGrantsAreValid();
 
   return prisma.$transaction(
     async (tx) => {
-      // 1. Roles (flags are fixed at creation; a DB trigger protects them afterwards)
+      // 1. Roles
       const existingRoleCodes = new Set(
         (await tx.role.findMany({ select: { code: true } })).map((r) => r.code),
       );
@@ -346,10 +575,7 @@ async function syncReferenceData(): Promise<string> {
         await tx.role.upsert({
           where: { code: r.code },
           update: { name: r.name, description: r.description },
-          create: {
-            ...r,
-            isSystem: true,
-          },
+          create: { ...r, isSystem: true },
         });
       }
       const rolesCreated = ROLES.filter(
@@ -375,57 +601,55 @@ async function syncReferenceData(): Promise<string> {
         (k) => !existingPermissionKeys.has(k),
       );
 
-      // 3. Role -> permission grants for the managed roles (add AND revoke)
-      const roleIdByCode = new Map(
-        (await tx.role.findMany({ select: { id: true, code: true } })).map(
-          (r) => [r.code, r.id],
-        ),
-      );
-      const permissions = await tx.permission.findMany({
+      // 3. Role -> Permission grants
+      const roleRows = await tx.role.findMany({
+        select: { id: true, code: true },
+      });
+      const roleIdByCode = new Map(roleRows.map((r) => [r.code, r.id]));
+      const roleCodeById = new Map(roleRows.map((r) => [r.id, r.code]));
+
+      const permRows = await tx.permission.findMany({
         select: { id: true, resource: true, action: true },
       });
-      const permissionIdByKey = new Map(
-        permissions.map((p) => [key(p.resource, p.action), p.id]),
+      const permIdByKey = new Map(
+        permRows.map((p) => [key(p.resource, p.action), p.id]),
       );
-      const keyByPermissionId = new Map(
-        permissions.map((p) => [p.id, key(p.resource, p.action)]),
-      );
-      const roleCodeById = new Map(
-        [...roleIdByCode].map(([code, id]) => [id, code]),
+      const keyByPermId = new Map(
+        permRows.map((p) => [p.id, key(p.resource, p.action)]),
       );
 
-      const managedRoleIds = Object.keys(MANAGED_GRANTS).map((code) => {
-        const id = roleIdByCode.get(code as (typeof ROLES)[number]["code"]);
-        if (!id) throw new Error(`Role ${code} was not found after upsert.`);
-        return id;
-      });
-
-      const current = await tx.rolePermission.findMany({
-        where: { roleId: { in: managedRoleIds } },
+      const currentGrants = await tx.rolePermission.findMany({
         select: { roleId: true, permissionId: true },
       });
       const currentPairs = new Set(
-        current.map((c) => `${c.roleId}|${c.permissionId}`),
+        currentGrants.map((c) => `${c.roleId}|${c.permissionId}`),
       );
 
-      const desired: Array<{ roleId: string; permissionId: string }> = [];
-      for (const [code, keys] of Object.entries(MANAGED_GRANTS)) {
-        for (const k of keys) {
-          desired.push({
-            roleId: roleIdByCode.get(code as (typeof ROLES)[number]["code"])!,
-            permissionId: permissionIdByKey.get(k)!,
-          });
+      const desiredManagedPairs = new Set<string>();
+      const toGrant: Array<{ roleId: string; permissionId: string }> = [];
+
+      for (const [code, keys] of Object.entries(ROLE_PERMISSIONS)) {
+        const rId = roleIdByCode.get(code)!;
+        for (const k of new Set(keys)) {
+          const pId = permIdByKey.get(k)!;
+          const pair = `${rId}|${pId}`;
+          if (FULLY_MANAGED_ROLES.has(code as RoleCode)) {
+            desiredManagedPairs.add(pair);
+          }
+          if (!currentPairs.has(pair)) {
+            toGrant.push({ roleId: rId, permissionId: pId });
+          }
         }
       }
-      const desiredPairs = new Set(
-        desired.map((d) => `${d.roleId}|${d.permissionId}`),
-      );
 
-      const toGrant = desired.filter(
-        (d) => !currentPairs.has(`${d.roleId}|${d.permissionId}`),
+      // Only revoke stale grants on SUPER_ADMIN & SYSTEM_ADMIN; preserve custom UI edits on other roles
+      const managedRoleIds = new Set(
+        [...FULLY_MANAGED_ROLES].map((c) => roleIdByCode.get(c)!),
       );
-      const toRevoke = current.filter(
-        (c) => !desiredPairs.has(`${c.roleId}|${c.permissionId}`),
+      const toRevoke = currentGrants.filter(
+        (c) =>
+          managedRoleIds.has(c.roleId) &&
+          !desiredManagedPairs.has(`${c.roleId}|${c.permissionId}`),
       );
 
       if (toGrant.length > 0) {
@@ -434,6 +658,7 @@ async function syncReferenceData(): Promise<string> {
           skipDuplicates: true,
         });
       }
+
       if (toRevoke.length > 0) {
         await tx.rolePermission.deleteMany({
           where: {
@@ -445,20 +670,51 @@ async function syncReferenceData(): Promise<string> {
         });
       }
 
-      // 4. System settings (update: {} so re-seeding never overwrites a changed value)
-      await tx.systemSetting.upsert({
-        where: { key: "max_system_admins" },
+      // 4. Station GARO
+      await tx.station.upsert({
+        where: { code: "GARO" },
         update: {},
-        create: {
-          key: "max_system_admins",
-          value: 2,
-          description: "Maximum number of active SYSTEM_ADMIN accounts",
-        },
+        create: { code: "GARO", name: "Greater Accra Regional Office" },
       });
 
-      // 5. Audit any change to roles, permissions or grants
+      // 5. Units of measure
+      for (const [code, name, allowsDecimals] of UNITS) {
+        await tx.unitOfMeasure.upsert({
+          where: { code },
+          update: {},
+          create: { code, name, allowsDecimals },
+        });
+      }
+
+      // 6. System settings (update: {} preserves runtime admin changes)
+      const settings: ReadonlyArray<readonly [string, number, string]> = [
+        [
+          "max_system_admins",
+          2,
+          "Maximum number of active SYSTEM_ADMIN accounts",
+        ],
+        [
+          "collection_reminder_days",
+          1,
+          "Days after an SIV is issued before the requester is reminded to confirm collection",
+        ],
+        [
+          "collection_escalation_days",
+          3,
+          "Days after issue before the Department Head and Stores supervisor are alerted",
+        ],
+      ];
+      for (const [k, value, description] of settings) {
+        await tx.systemSetting.upsert({
+          where: { key: k },
+          update: {},
+          create: { key: k, value, description },
+        });
+      }
+
+      // 7. Audit security-relevant changes
       const label = (g: { roleId: string; permissionId: string }) =>
-        `${roleCodeById.get(g.roleId)} -> ${keyByPermissionId.get(g.permissionId)}`;
+        `${roleCodeById.get(g.roleId)} -> ${keyByPermId.get(g.permissionId)}`;
 
       if (
         rolesCreated.length ||
@@ -491,9 +747,9 @@ async function syncReferenceData(): Promise<string> {
 }
 
 /**
- * Whether an active, non-deleted SUPER_ADMIN already exists.
+ * Checks whether an active, non-deleted SUPER_ADMIN already exists.
  *
- * @param {Pick<Prisma.TransactionClient, "userRole">} db Root or transaction client.
+ * @param {Pick<Prisma.TransactionClient, "userRole">} db
  * @returns {Promise<boolean>}
  */
 async function superAdminExists(
@@ -511,15 +767,15 @@ async function superAdminExists(
 }
 
 /**
- * Creates the bootstrap SUPER_ADMIN if none exists. The existence check is
- * repeated inside the transaction under an advisory lock, so concurrent runs
- * cannot create two.
+ * Creates the bootstrap SUPER_ADMIN under a PostgreSQL advisory lock if none exists.
  *
- * @param {string} superAdminRoleId The SUPER_ADMIN role ID.
+ * @param {string} superAdminRoleId
  * @returns {Promise<void>}
- * @throws {Error} When the configuration is invalid or an identity clash exists.
+ * @throws {Error} When environment variables are invalid or identity conflicts exist.
  */
-async function bootstrapSuperAdmin(superAdminRoleId: string): Promise<void> {
+export async function bootstrapSuperAdmin(
+  superAdminRoleId: string,
+): Promise<void> {
   if (await superAdminExists(prisma)) {
     console.log(
       "SUPER_ADMIN already exists. Reference data synced; user creation skipped.",
@@ -528,8 +784,6 @@ async function bootstrapSuperAdmin(superAdminRoleId: string): Promise<void> {
   }
 
   const config = loadBootstrapConfig();
-
-  // CPU-heavy, so it runs before the transaction opens.
   const passwordHash = await hashPassword(config.password);
 
   const created = await prisma.$transaction(async (tx) => {
@@ -537,7 +791,7 @@ async function bootstrapSuperAdmin(superAdminRoleId: string): Promise<void> {
       `SELECT pg_advisory_xact_lock(${BOOTSTRAP_LOCK_KEY})`,
     );
 
-    if (await superAdminExists(tx)) return false; // another run won the race
+    if (await superAdminExists(tx)) return false;
 
     const clash = await tx.user.findFirst({
       where: {
@@ -562,8 +816,8 @@ async function bootstrapSuperAdmin(superAdminRoleId: string): Promise<void> {
         staffId: config.staffId,
         fullName: config.fullName,
         passwordHash,
-        mustChangePassword: true, // forced change on first login
-        mfaEnabled: false, // login must force TOTP enrolment before a full session
+        mustChangePassword: true,
+        mfaEnabled: false,
         status: "ACTIVE",
         departmentId: null,
         createdById: null,
@@ -592,7 +846,7 @@ async function bootstrapSuperAdmin(superAdminRoleId: string): Promise<void> {
           staffId: config.staffId,
           fullName: config.fullName,
           roles: ["SUPER_ADMIN"],
-        }, // never include hashes or passwords
+        },
         result: "SUCCESS",
       },
     });
@@ -607,190 +861,20 @@ async function bootstrapSuperAdmin(superAdminRoleId: string): Promise<void> {
   );
 }
 
-// ----------------------------------------------------------------------------
-// Mock data (all clearly marked DEV / example.test so they are easy to spot)
-// ----------------------------------------------------------------------------
-
-const DEPARTMENTS = [
-  { code: "DEV-ADM", name: "DEV Administration Division" }, // requesting department
-  { code: "DEV-STORES", name: "DEV Stores Unit" }, // stores operations
-] as const;
-
-const USERS = [
-  {
-    username: "dev.adm.head",
-    email: "dev.adm.head@lc.hea.com",
-    staffId: "DEV-0001",
-    profileImageUrl: "https://i.pravatar.cc/300",
-    fullName: "Dev Administration Head",
-    dept: "DEV-ADM",
-    role: "DEPARTMENT_HEAD",
-  },
-  {
-    username: "dev.adm.staff1",
-    email: "dev.adm.staff1@lc.hea.com",
-    staffId: "DEV-0002",
-    fullName: "Dev Administration Staff 1",
-    profileImageUrl: "https://i.pravatar.cc/300",
-
-    dept: "DEV-ADM",
-    role: "DEPARTMENT_STAFF",
-  },
-  {
-    username: "dev.adm.staff2",
-    email: "dev.adm.staff2@lc.hea.com",
-    staffId: "DEV-0003",
-    fullName: "Dev Administration Staff 2",
-    profileImageUrl: "https://i.pravatar.cc/300",
-    dept: "DEV-ADM",
-    role: "DEPARTMENT_STAFF",
-  },
-  {
-    username: "dev.stores.keeper",
-    email: "dev.stores.keeper@lc.hea.com",
-    staffId: "DEV-0004",
-    fullName: "Dev Storekeeper",
-    profileImageUrl: "https://i.pravatar.cc/300",
-    dept: "DEV-STORES",
-    role: "STORE_KEEPER",
-  },
-  {
-    username: "dev.stores.stockcontrol",
-    email: "dev.stores.stockcontrol@lc.hea.com",
-    staffId: "DEV-0005",
-    fullName: "Dev Stock Control Officer",
-    profileImageUrl: "https://i.pravatar.cc/300",
-    dept: "DEV-STORES",
-    role: "STOCK_CONTROL_OFFICER",
-  },
-  {
-    username: "dev.stores.accounts",
-    email: "dev.stores.accounts@lc.hea.com",
-    staffId: "DEV-0006",
-    fullName: "Dev Accounts Officer",
-    profileImageUrl: "https://i.pravatar.cc/300",
-    dept: "DEV-STORES",
-    role: "ACCOUNTS_OFFICER",
-  },
-] as const;
-
-async function bootstrapDepartmentAndStoresAccounts(
-  devSeedPassword: string,
-): Promise<void> {
-  // The SUPER_ADMIN is the creator/assigner of all mock records.
-  const superAdmin = await prisma.user.findFirst({
-    where: {
-      deletedAt: null,
-      userRoles: { some: { status: "ACTIVE", role: { code: "SUPER_ADMIN" } } },
-    },
-    select: { id: true },
-  });
-  if (!superAdmin)
-    throw new Error("No SUPER_ADMIN found. Run `pnpm prisma db seed` first.");
-
-  const roles = await prisma.role.findMany({
-    select: { id: true, code: true },
-  });
-  const roleId = (code: string) => {
-    const r = roles.find((x) => x.code === code);
-    if (!r) throw new Error(`Role ${code} not found. Run the main seed first.`);
-    return r.id;
-  };
-
-  // 1. Departments (head is set AFTER the head user exists; a DB trigger requires membership)
-  const deptIds: Record<string, string> = {};
-  for (const d of DEPARTMENTS) {
-    const dept = await prisma.department.upsert({
-      where: { code: d.code },
-      update: {},
-      create: { code: d.code, name: d.name, createdById: superAdmin.id },
-    });
-    deptIds[d.code] = dept.id;
-  }
-
-  // 2. Users + role assignments
-  for (const u of USERS) {
-    const user = await prisma.user.upsert({
-      where: { staffId: u.staffId },
-      update: {
-        username: u.username,
-        email: u.email,
-        fullName: u.fullName,
-        profileImageUrl: u.profileImageUrl,
-        departmentId: deptIds[u.dept],
-      },
-      create: {
-        username: u.username,
-        email: u.email,
-        staffId: u.staffId,
-        fullName: u.fullName,
-        profileImageUrl: u.profileImageUrl,
-        passwordHash: await hashPassword(devSeedPassword),
-        mustChangePassword: false,
-        mfaEnabled: false,
-        status: "ACTIVE",
-        departmentId: deptIds[u.dept],
-        createdById: superAdmin.id,
-      },
-    });
-
-    console.log(`synced user ${u.username}`);
-
-    const hasRole = await prisma.userRole.findFirst({
-      where: { userId: user.id, roleId: roleId(u.role), status: "ACTIVE" },
-    });
-    if (!hasRole) {
-      await prisma.userRole.create({
-        data: {
-          userId: user.id,
-          roleId: roleId(u.role),
-          assignedById: superAdmin.id,
-        },
-      });
-    }
-
-    // 3. Department head link
-    if (u.role === "DEPARTMENT_HEAD") {
-      await prisma.department.update({
-        where: { id: deptIds[u.dept] },
-        data: { headId: user.id },
-      });
-    }
-  }
-
-  await prisma.auditLog.create({
-    data: {
-      actorId: superAdmin.id,
-      action: "dev.seed",
-      module: "system",
-      recordType: "DevSeed",
-      newValues: {
-        departments: DEPARTMENTS.map((d) => d.code),
-        users: USERS.map((u) => u.username),
-      },
-      result: "SUCCESS",
-    },
-  });
-
-  console.log(
-    "\nDev accounts ready. All share the password from DEV_SEED_PASSWORD:",
-  );
-  for (const u of USERS) console.log(`  ${u.username.padEnd(18)} ${u.role}`);
-}
-
 /**
- * Seed entry point.
+ * Production-safe seed entry point.
  * @returns {Promise<void>}
  */
 async function main(): Promise<void> {
   const superAdminRoleId = await syncReferenceData();
   await bootstrapSuperAdmin(superAdminRoleId);
-  await bootstrapDepartmentAndStoresAccounts(password);
 }
 
-main()
-  .catch((error) => {
-    console.error(error);
-    process.exitCode = 1; // process.exit() here would skip the disconnect below
-  })
-  .finally(() => prisma.$disconnect());
+if (require.main === module) {
+  main()
+    .catch((error) => {
+      console.error(error);
+      process.exitCode = 1;
+    })
+    .finally(() => prisma.$disconnect());
+}

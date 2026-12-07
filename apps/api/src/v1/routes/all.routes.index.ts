@@ -9,6 +9,8 @@ import {
 import storesRoutesIndex from "../stores/stores.routes.index";
 import { loadSession } from "../../shared/middleware/load.session";
 import procurementRoutsIndex from "../procurement/procurement.routes.index.";
+import reauthRouter from "../auth/auth.routes";
+import notificationRouter from "../notification/notification.routes";
 
 const v1Router = Router();
 
@@ -28,6 +30,16 @@ v1Router.use("/admin", adminRoutes);
  */
 
 v1Router.use("/department", departmentRoutes);
+
+/**
+ * Reauth routes
+ */
+v1Router.use("/auth", reauthRouter);
+
+/**
+ * Notifications route
+ */
+v1Router.use("/notifications", notificationRouter);
 
 /**
  * Procurements routes

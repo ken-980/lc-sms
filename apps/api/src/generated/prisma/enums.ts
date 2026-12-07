@@ -41,3 +41,124 @@ export const AuditResult = {
 } as const
 
 export type AuditResult = (typeof AuditResult)[keyof typeof AuditResult]
+
+
+export const ItemStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type ItemStatus = (typeof ItemStatus)[keyof typeof ItemStatus]
+
+
+export const RequisitionType = {
+  DEPARTMENT_STAFF: 'DEPARTMENT_STAFF',
+  DEPARTMENT_HEAD: 'DEPARTMENT_HEAD'
+} as const
+
+export type RequisitionType = (typeof RequisitionType)[keyof typeof RequisitionType]
+
+
+export const RequisitionStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_DEPARTMENTAL_APPROVAL: 'PENDING_DEPARTMENTAL_APPROVAL',
+  RETURNED_FOR_CORRECTION: 'RETURNED_FOR_CORRECTION',
+  REJECTED_BY_DEPARTMENT_HEAD: 'REJECTED_BY_DEPARTMENT_HEAD',
+  APPROVED_BY_DEPARTMENT_HEAD: 'APPROVED_BY_DEPARTMENT_HEAD',
+  PENDING_STORES_VERIFICATION: 'PENDING_STORES_VERIFICATION',
+  ISSUED_AWAITING_COLLECTION: 'ISSUED_AWAITING_COLLECTION',
+  COLLECTED: 'COLLECTED',
+  REJECTED_INSUFFICIENT_STOCK: 'REJECTED_INSUFFICIENT_STOCK',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type RequisitionStatus = (typeof RequisitionStatus)[keyof typeof RequisitionStatus]
+
+
+export const IssueOutcome = {
+  FULLY_ISSUED: 'FULLY_ISSUED',
+  PARTIALLY_ISSUED: 'PARTIALLY_ISSUED'
+} as const
+
+export type IssueOutcome = (typeof IssueOutcome)[keyof typeof IssueOutcome]
+
+
+export const LineOutcome = {
+  ISSUED_IN_FULL: 'ISSUED_IN_FULL',
+  ISSUED_IN_PART: 'ISSUED_IN_PART',
+  NIL: 'NIL'
+} as const
+
+export type LineOutcome = (typeof LineOutcome)[keyof typeof LineOutcome]
+
+
+export const ShortfallReason = {
+  NOT_IN_STOCK: 'NOT_IN_STOCK',
+  INSUFFICIENT_STOCK: 'INSUFFICIENT_STOCK',
+  CANNOT_FULFIL: 'CANNOT_FULFIL',
+  OTHER: 'OTHER'
+} as const
+
+export type ShortfallReason = (typeof ShortfallReason)[keyof typeof ShortfallReason]
+
+
+export const RequisitionAction = {
+  CREATED: 'CREATED',
+  SUBMITTED: 'SUBMITTED',
+  RESUBMITTED: 'RESUBMITTED',
+  APPROVED: 'APPROVED',
+  RETURNED: 'RETURNED',
+  REJECTED: 'REJECTED',
+  POSTED_TO_STORES: 'POSTED_TO_STORES',
+  RECALLED: 'RECALLED',
+  CANCELLED: 'CANCELLED',
+  PROCESSING_STARTED: 'PROCESSING_STARTED',
+  ISSUED: 'ISSUED',
+  REJECTED_NO_STOCK: 'REJECTED_NO_STOCK',
+  COLLECTED: 'COLLECTED',
+  COLLECTED_ON_BEHALF: 'COLLECTED_ON_BEHALF',
+  RECEIPT_PROBLEM_REPORTED: 'RECEIPT_PROBLEM_REPORTED'
+} as const
+
+export type RequisitionAction = (typeof RequisitionAction)[keyof typeof RequisitionAction]
+
+
+export const SivStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_COUNTERSIGNATURE: 'PENDING_COUNTERSIGNATURE',
+  ISSUED_AWAITING_COLLECTION: 'ISSUED_AWAITING_COLLECTION',
+  COLLECTED: 'COLLECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type SivStatus = (typeof SivStatus)[keyof typeof SivStatus]
+
+
+export const SignatureCapacity = {
+  REQUESTER: 'REQUESTER',
+  DEPARTMENT_HEAD_APPROVER: 'DEPARTMENT_HEAD_APPROVER',
+  STORE_KEEPER: 'STORE_KEEPER',
+  SUPERVISING_OFFICER: 'SUPERVISING_OFFICER',
+  RECIPIENT: 'RECIPIENT'
+} as const
+
+export type SignatureCapacity = (typeof SignatureCapacity)[keyof typeof SignatureCapacity]
+
+
+export const LedgerEntryType = {
+  OPENING_BALANCE: 'OPENING_BALANCE',
+  RECEIPT: 'RECEIPT',
+  ISSUE: 'ISSUE',
+  RETURN: 'RETURN',
+  ADJUSTMENT: 'ADJUSTMENT'
+} as const
+
+export type LedgerEntryType = (typeof LedgerEntryType)[keyof typeof LedgerEntryType]
+
+
+export const DocumentType = {
+  REQUISITION: 'REQUISITION',
+  SIV: 'SIV'
+} as const
+
+export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType]

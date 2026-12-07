@@ -495,7 +495,7 @@ export type $MfaRecoveryCodePayload<ExtArgs extends runtime.Types.Extensions.Int
     id: string
     userId: string
     /**
-     * Hash only (Argon2id/SHA-256 of a high-entropy code). Single use.
+     * Hash only. Single use.
      */
     codeHash: string
     usedAt: Date | null

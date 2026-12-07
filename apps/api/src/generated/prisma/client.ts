@@ -29,8 +29,8 @@ export * from "./enums"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Stations
+ * const stations = await prisma.station.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -39,6 +39,11 @@ export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
+/**
+ * Model Station
+ * 
+ */
+export type Station = Prisma.StationModel
 /**
  * Model User
  * 
@@ -99,3 +104,73 @@ export type SystemSetting = Prisma.SystemSettingModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model ItemCategory
+ * 
+ */
+export type ItemCategory = Prisma.ItemCategoryModel
+/**
+ * Model UnitOfMeasure
+ * 
+ */
+export type UnitOfMeasure = Prisma.UnitOfMeasureModel
+/**
+ * Model Item
+ * 
+ */
+export type Item = Prisma.ItemModel
+/**
+ * Model DocumentSequence
+ * 
+ */
+export type DocumentSequence = Prisma.DocumentSequenceModel
+/**
+ * Model UserSignature
+ * 
+ */
+export type UserSignature = Prisma.UserSignatureModel
+/**
+ * Model DocumentSignature
+ * 
+ */
+export type DocumentSignature = Prisma.DocumentSignatureModel
+/**
+ * Model Requisition
+ * 
+ */
+export type Requisition = Prisma.RequisitionModel
+/**
+ * Model RequisitionItem
+ * 
+ */
+export type RequisitionItem = Prisma.RequisitionItemModel
+/**
+ * Model RequisitionEvent
+ * Append-only history (SQL trigger). One row per workflow action.
+ */
+export type RequisitionEvent = Prisma.RequisitionEventModel
+/**
+ * Model Siv
+ * 
+ */
+export type Siv = Prisma.SivModel
+/**
+ * Model SivItem
+ * Posted SIV lines are immutable (trigger). Nil lines are included with quantity 0.
+ */
+export type SivItem = Prisma.SivItemModel
+/**
+ * Model StockFolio
+ * 
+ */
+export type StockFolio = Prisma.StockFolioModel
+/**
+ * Model StockLedgerEntry
+ * 
+ */
+export type StockLedgerEntry = Prisma.StockLedgerEntryModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel

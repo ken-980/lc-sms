@@ -51,6 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  Station: 'Station',
   User: 'User',
   Department: 'Department',
   Role: 'Role',
@@ -62,7 +63,21 @@ export const ModelName = {
   PasswordResetToken: 'PasswordResetToken',
   PasswordHistory: 'PasswordHistory',
   SystemSetting: 'SystemSetting',
-  AuditLog: 'AuditLog'
+  AuditLog: 'AuditLog',
+  ItemCategory: 'ItemCategory',
+  UnitOfMeasure: 'UnitOfMeasure',
+  Item: 'Item',
+  DocumentSequence: 'DocumentSequence',
+  UserSignature: 'UserSignature',
+  DocumentSignature: 'DocumentSignature',
+  Requisition: 'Requisition',
+  RequisitionItem: 'RequisitionItem',
+  RequisitionEvent: 'RequisitionEvent',
+  Siv: 'Siv',
+  SivItem: 'SivItem',
+  StockFolio: 'StockFolio',
+  StockLedgerEntry: 'StockLedgerEntry',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -81,6 +96,18 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+export const StationScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StationScalarFieldEnum = (typeof StationScalarFieldEnum)[keyof typeof StationScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
   username: 'username',
@@ -89,6 +116,7 @@ export const UserScalarFieldEnum = {
   fullName: 'fullName',
   phone: 'phone',
   profileImageUrl: 'profileImageUrl',
+  rank: 'rank',
   passwordHash: 'passwordHash',
   passwordChangedAt: 'passwordChangedAt',
   mustChangePassword: 'mustChangePassword',
@@ -100,6 +128,7 @@ export const UserScalarFieldEnum = {
   lockedUntil: 'lockedUntil',
   lastLoginAt: 'lastLoginAt',
   departmentId: 'departmentId',
+  stationId: 'stationId',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -114,6 +143,7 @@ export const DepartmentScalarFieldEnum = {
   code: 'code',
   name: 'name',
   status: 'status',
+  stationId: 'stationId',
   parentId: 'parentId',
   headId: 'headId',
   createdById: 'createdById',
@@ -260,6 +290,261 @@ export const AuditLogScalarFieldEnum = {
 } as const
 
 export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const ItemCategoryScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ItemCategoryScalarFieldEnum = (typeof ItemCategoryScalarFieldEnum)[keyof typeof ItemCategoryScalarFieldEnum]
+
+
+export const UnitOfMeasureScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  allowsDecimals: 'allowsDecimals',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UnitOfMeasureScalarFieldEnum = (typeof UnitOfMeasureScalarFieldEnum)[keyof typeof UnitOfMeasureScalarFieldEnum]
+
+
+export const ItemScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  categoryId: 'categoryId',
+  unitOfMeasureId: 'unitOfMeasureId',
+  minimumStock: 'minimumStock',
+  maximumStock: 'maximumStock',
+  reorderLevel: 'reorderLevel',
+  isSensitive: 'isSensitive',
+  status: 'status',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]
+
+
+export const DocumentSequenceScalarFieldEnum = {
+  id: 'id',
+  documentType: 'documentType',
+  stationId: 'stationId',
+  year: 'year',
+  lastNumber: 'lastNumber',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DocumentSequenceScalarFieldEnum = (typeof DocumentSequenceScalarFieldEnum)[keyof typeof DocumentSequenceScalarFieldEnum]
+
+
+export const UserSignatureScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  sha256: 'sha256',
+  isActive: 'isActive',
+  uploadedAt: 'uploadedAt',
+  supersededAt: 'supersededAt'
+} as const
+
+export type UserSignatureScalarFieldEnum = (typeof UserSignatureScalarFieldEnum)[keyof typeof UserSignatureScalarFieldEnum]
+
+
+export const DocumentSignatureScalarFieldEnum = {
+  id: 'id',
+  capacity: 'capacity',
+  requisitionId: 'requisitionId',
+  sivId: 'sivId',
+  signerId: 'signerId',
+  signerNameSnapshot: 'signerNameSnapshot',
+  signerRankSnapshot: 'signerRankSnapshot',
+  signatureImageId: 'signatureImageId',
+  contentHash: 'contentHash',
+  signedAt: 'signedAt',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  sessionId: 'sessionId',
+  voidedAt: 'voidedAt',
+  voidedReason: 'voidedReason'
+} as const
+
+export type DocumentSignatureScalarFieldEnum = (typeof DocumentSignatureScalarFieldEnum)[keyof typeof DocumentSignatureScalarFieldEnum]
+
+
+export const RequisitionScalarFieldEnum = {
+  id: 'id',
+  requisitionNumber: 'requisitionNumber',
+  stationId: 'stationId',
+  departmentId: 'departmentId',
+  requestedById: 'requestedById',
+  requisitionType: 'requisitionType',
+  status: 'status',
+  purpose: 'purpose',
+  requiredDate: 'requiredDate',
+  contentVersion: 'contentVersion',
+  submittedAt: 'submittedAt',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  postedToStoresAt: 'postedToStoresAt',
+  processingStartedById: 'processingStartedById',
+  processingStartedAt: 'processingStartedAt',
+  issuedAt: 'issuedAt',
+  collectedAt: 'collectedAt',
+  issueOutcome: 'issueOutcome',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type RequisitionScalarFieldEnum = (typeof RequisitionScalarFieldEnum)[keyof typeof RequisitionScalarFieldEnum]
+
+
+export const RequisitionItemScalarFieldEnum = {
+  id: 'id',
+  requisitionId: 'requisitionId',
+  lineNumber: 'lineNumber',
+  itemId: 'itemId',
+  unitOfMeasureId: 'unitOfMeasureId',
+  quantityRequested: 'quantityRequested',
+  worksOrderNumber: 'worksOrderNumber',
+  remarks: 'remarks',
+  quantityIssued: 'quantityIssued',
+  lineOutcome: 'lineOutcome',
+  shortfallReason: 'shortfallReason',
+  storesRemarks: 'storesRemarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RequisitionItemScalarFieldEnum = (typeof RequisitionItemScalarFieldEnum)[keyof typeof RequisitionItemScalarFieldEnum]
+
+
+export const RequisitionEventScalarFieldEnum = {
+  id: 'id',
+  requisitionId: 'requisitionId',
+  action: 'action',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  actorId: 'actorId',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type RequisitionEventScalarFieldEnum = (typeof RequisitionEventScalarFieldEnum)[keyof typeof RequisitionEventScalarFieldEnum]
+
+
+export const SivScalarFieldEnum = {
+  id: 'id',
+  sivNumber: 'sivNumber',
+  stationId: 'stationId',
+  requisitionId: 'requisitionId',
+  status: 'status',
+  issuedById: 'issuedById',
+  requiresCountersignature: 'requiresCountersignature',
+  countersignedById: 'countersignedById',
+  countersignedAt: 'countersignedAt',
+  issueDate: 'issueDate',
+  issuedAt: 'issuedAt',
+  collectedById: 'collectedById',
+  collectedAt: 'collectedAt',
+  collectedOnBehalf: 'collectedOnBehalf',
+  collectionNote: 'collectionNote',
+  problemReportedAt: 'problemReportedAt',
+  problemNote: 'problemNote',
+  remarks: 'remarks',
+  cancelledById: 'cancelledById',
+  cancelledAt: 'cancelledAt',
+  cancelReason: 'cancelReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SivScalarFieldEnum = (typeof SivScalarFieldEnum)[keyof typeof SivScalarFieldEnum]
+
+
+export const SivItemScalarFieldEnum = {
+  id: 'id',
+  sivId: 'sivId',
+  requisitionItemId: 'requisitionItemId',
+  lineNumber: 'lineNumber',
+  itemId: 'itemId',
+  unitOfMeasureId: 'unitOfMeasureId',
+  folioId: 'folioId',
+  folioNumberPrint: 'folioNumberPrint',
+  quantityRequested: 'quantityRequested',
+  quantityIssued: 'quantityIssued',
+  lineOutcome: 'lineOutcome',
+  shortfallReason: 'shortfallReason',
+  unitCost: 'unitCost',
+  totalValue: 'totalValue',
+  notes: 'notes'
+} as const
+
+export type SivItemScalarFieldEnum = (typeof SivItemScalarFieldEnum)[keyof typeof SivItemScalarFieldEnum]
+
+
+export const StockFolioScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  stationId: 'stationId',
+  folioNumber: 'folioNumber',
+  balance: 'balance',
+  averageUnitCost: 'averageUnitCost',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockFolioScalarFieldEnum = (typeof StockFolioScalarFieldEnum)[keyof typeof StockFolioScalarFieldEnum]
+
+
+export const StockLedgerEntryScalarFieldEnum = {
+  id: 'id',
+  folioId: 'folioId',
+  entryType: 'entryType',
+  quantityIn: 'quantityIn',
+  quantityOut: 'quantityOut',
+  balanceAfter: 'balanceAfter',
+  unitCost: 'unitCost',
+  totalValue: 'totalValue',
+  sivId: 'sivId',
+  remarks: 'remarks',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type StockLedgerEntryScalarFieldEnum = (typeof StockLedgerEntryScalarFieldEnum)[keyof typeof StockLedgerEntryScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  body: 'body',
+  linkPath: 'linkPath',
+  recordType: 'recordType',
+  recordId: 'recordId',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {
