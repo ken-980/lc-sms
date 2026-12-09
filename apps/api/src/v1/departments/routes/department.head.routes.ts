@@ -9,6 +9,10 @@ import {
 } from "../../requisitions/controllers/requisition.controller";
 import { AuditModule, AuditAction } from "../../../shared/audit/audit.types";
 import { auditContext } from "../../../shared/audit/audit.context";
+import { authenticate } from "../../../shared/middleware/authenticate";
+import { requireFullSession } from "../../../shared/middleware/guard";
+import { STORES_OPERATOR_ROLES } from "../../../shared/auth/role.code";
+import { requireRole } from "../../../shared/middleware/guard";
 
 const headsRoutes = Router();
 
@@ -19,6 +23,12 @@ const headsRoutes = Router();
 headsRoutes.get("/head", (req, res) => {
   res.send("deapartmend head routes");
 });
+
+headsRoutes.use(
+  authenticate,
+  requireFullSession,
+  requireRole("DEPARTMENT_HEAD"),
+);
 
 // Department-wide approvals queue (defaults to scope=approvals)
 headsRoutes.get("/requisitions", (req, res, next) => {

@@ -16,9 +16,10 @@ export const requisitionsApi = {
     apiRequest({ url: "/auth/reauthenticate", method: "POST", data: payload }),
 
   // Item Search (for Wizard)
+  // api in public
   searchItems: (query: string) =>
     apiRequest({
-      url: `/stores/items/search?q=${encodeURIComponent(query)}`,
+      url: `/items/search?q=${encodeURIComponent(query)}`,
       method: "GET",
     }),
 

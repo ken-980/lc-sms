@@ -9,6 +9,7 @@ import { HttpError, ErrorCode } from "../../shared/errors/http.errors";
 import { verifyPassword } from "../../shared/security/password.hash";
 import { updateSessionLastReauth } from "../../shared/services/session.store.service";
 import { AuditModule, AuditResult } from "../../shared/audit/audit.types";
+import { verifyTotp } from "./otp.service";
 
 /** Zod validation schema for re-authentication requests. */
 export const reauthSchema = z.object({
@@ -78,9 +79,23 @@ export async function reauthenticateSession(
         code: ErrorCode.MFA_REQUIRED,
       });
     }
-    // Integrate with your existing OTP verification service here
-    // e.g., const isValidOtp = verifyTotp(input.otp, user.mfaSecretEncrypted);
-    // if (!isValidOtp) throw HttpError.unauthorized("Invalid OTP code.");
+    if (!user.mfaSecretEncrypted) {
+      throw HttpError.unauthorized("MFA is enabled but no TOTP secret is configured.");
+    }
+    if (!verifyTotp(user.mfaSecretEncrypted, input.otp)) {
+      await prisma.auditLog.create({
+        data: {
+          actorId: user.id,
+          actorUsername: user.username,
+          action: "REAUTH",
+          module: AuditModule.AUTH,
+          result: AuditResult.FAILURE,
+          failureReason: "INVALID_TOTP",
+          ipAddress: ipAddress ?? null,
+        },
+      });
+      throw HttpError.unauthorized("Invalid OTP code.");
+    }
   }
 
   const now = new Date();

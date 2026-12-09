@@ -45,7 +45,7 @@ export const ReauthModal: React.FC<ReauthModalProps> = ({
     setIsSubmitting(true);
     try {
       await apiRequest({
-        url: "/api/v1/auth/reauthenticate",
+        url: "/auth/reauthenticate",
         method: "POST",
         data: { password, otp: otp || undefined },
       });

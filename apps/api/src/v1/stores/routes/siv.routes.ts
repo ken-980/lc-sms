@@ -19,10 +19,10 @@ import {
   updateSivLineHandler,
 } from "../controllers/siv.controller";
 
-// import {
-//   STORES_COUNTERSIGN_ROLES,
-//   STORES_OPERATOR_ROLES,
-// } from "../../../shared/auth/role.codes";
+import {
+  STORES_OPERATOR_ROLES,
+  STORES_COUNTERSIGN_ROLES,
+} from "../../../shared/auth/role.code";
 
 import {
   requireFullSession,
@@ -31,11 +31,11 @@ import {
 
 const sivRouter = Router();
 
-// sivRouter.use(
-//   authenticate,
-//   requireFullSession,
-//   requireRole(...STORES_OPERATOR_ROLES, ...STORES_COUNTERSIGN_ROLES),
-// );
+sivRouter.use(
+  authenticate,
+  requireFullSession,
+  requireRole(...STORES_OPERATOR_ROLES),
+);
 
 sivRouter.use(authenticate);
 
@@ -49,6 +49,7 @@ sivRouter.post(
     action: AuditAction.CREATE,
     recordType: "Siv",
   }),
+  requireRole(...STORES_OPERATOR_ROLES),
   startProcessingHandler,
 );
 
@@ -83,6 +84,7 @@ sivRouter.post(
     action: AuditAction.ISSUE,
     recordType: "Siv",
   }),
+  requireRole(...STORES_COUNTERSIGN_ROLES),
   countersignSivHandler,
 );
 
