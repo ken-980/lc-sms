@@ -10,11 +10,12 @@ import type {
   RequisitionItemInput,
 } from "@/requisitions/types/requisition.types";
 
+// api in requistions
 export const requisitionApi = {
   /** Search active items in the item master (excludes quantities for requesters). */
   searchItems: async (query: string): Promise<ItemMaster[]> => {
     const res = await apiRequest<{ data: ItemMaster[] }>({
-      url: `/api/v1/items/search?q=${encodeURIComponent(query)}`,
+      url: `/department/staffs/items/search?q=${encodeURIComponent(query)}`,
       method: "GET",
     });
     return res.data;
@@ -23,7 +24,7 @@ export const requisitionApi = {
   /** Get list of department requisitions. */
   getMyRequisitions: async (): Promise<Requisition[]> => {
     const res = await apiRequest<{ data: Requisition[] }>({
-      url: "/api/v1/department/requisitions",
+      url: "/department/requisitions",
       method: "GET",
     });
     return res.data;
@@ -32,7 +33,7 @@ export const requisitionApi = {
   /** Get single requisition by ID. */
   getRequisitionById: async (id: string): Promise<Requisition> => {
     const res = await apiRequest<{ data: Requisition }>({
-      url: `/api/v1/department/requisitions/${id}`,
+      url: `/department/requisitions/${id}`,
       method: "GET",
     });
     return res.data;
@@ -45,7 +46,7 @@ export const requisitionApi = {
     items: RequisitionItemInput[];
   }): Promise<Requisition> => {
     const res = await apiRequest<{ data: Requisition }>({
-      url: "/api/v1/department/requisitions",
+      url: "/department/requisitions",
       method: "POST",
       data,
     });
@@ -62,7 +63,7 @@ export const requisitionApi = {
     },
   ): Promise<Requisition> => {
     const res = await apiRequest<{ data: Requisition }>({
-      url: `/api/v1/department/requisitions/${id}`,
+      url: `/department/requisitions/${id}`,
       method: "PUT",
       data,
     });
@@ -72,7 +73,7 @@ export const requisitionApi = {
   /** Submit requisition to Department Head. */
   submitRequisition: async (id: string): Promise<Requisition> => {
     const res = await apiRequest<{ data: Requisition }>({
-      url: `/api/v1/department/requisitions/${id}/submit`,
+      url: `/department/requisitions/${id}/submit`,
       method: "POST",
     });
     return res.data;
@@ -81,7 +82,7 @@ export const requisitionApi = {
   /** Approve requisition (Department Head). */
   approveRequisition: async (id: string): Promise<Requisition> => {
     const res = await apiRequest<{ data: Requisition }>({
-      url: `/api/v1/department/requisitions/${id}/approve`,
+      url: `/department/requisitions/${id}/approve`,
       method: "POST",
     });
     return res.data;
@@ -90,7 +91,7 @@ export const requisitionApi = {
   /** Return requisition to staff with feedback note (Department Head). */
   returnRequisition: async (id: string, note: string): Promise<Requisition> => {
     const res = await apiRequest<{ data: Requisition }>({
-      url: `/api/v1/department/requisitions/${id}/return`,
+      url: `/department/requisitions/${id}/return`,
       method: "POST",
       data: { note },
     });
@@ -103,7 +104,7 @@ export const requisitionApi = {
     reason: string,
   ): Promise<Requisition> => {
     const res = await apiRequest<{ data: Requisition }>({
-      url: `/api/v1/department/requisitions/${id}/reject`,
+      url: `/department/requisitions/${id}/reject`,
       method: "POST",
       data: { reason },
     });
@@ -113,7 +114,7 @@ export const requisitionApi = {
   /** Post approved requisition directly to Stores (Head or Staff depending on workflow). */
   postToStore: async (id: string): Promise<Requisition> => {
     const res = await apiRequest<{ data: Requisition }>({
-      url: `/api/v1/department/requisitions/${id}/post-to-store`,
+      url: `/department/requisitions/${id}/post-to-store`,
       method: "POST",
     });
     return res.data;
@@ -125,7 +126,7 @@ export const requisitionApi = {
     reason: string,
   ): Promise<Requisition> => {
     const res = await apiRequest<{ data: Requisition }>({
-      url: `/api/v1/department/requisitions/${id}/cancel`,
+      url: `/department/requisitions/${id}/cancel`,
       method: "POST",
       data: { reason },
     });
@@ -135,7 +136,7 @@ export const requisitionApi = {
   /** Confirm collection of issued items. */
   confirmCollection: async (sivId: string): Promise<void> => {
     await apiRequest({
-      url: `/api/v1/stores/sivs/${sivId}/confirm-collection`,
+      url: `/stores/sivs/${sivId}/confirm-collection`,
       method: "POST",
     });
   },

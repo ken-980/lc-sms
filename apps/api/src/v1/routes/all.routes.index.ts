@@ -9,8 +9,8 @@ import {
 import storesRoutesIndex from "../stores/stores.routes.index";
 import { loadSession } from "../../shared/middleware/load.session";
 import procurementRoutsIndex from "../procurement/procurement.routes.index.";
-import reauthRouter from "../reauth/auth.routes";
 import notificationRouter from "../notification/notification.routes";
+import reauthRouter from "../reauth/reauth.routes";
 
 const v1Router = Router();
 

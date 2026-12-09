@@ -11,8 +11,21 @@ import {
 } from "../../requisitions/controllers/requisition.controller";
 import { AuditModule, AuditAction } from "../../../shared/audit/audit.types";
 import { auditContext } from "../../../shared/audit/audit.context";
+import { authenticate } from "../../../shared/middleware/authenticate";
+import {
+  requireFullSession,
+  requireRole,
+} from "../../../shared/middleware/guard";
+import { searchActiveItems } from "../../stores/services/item.ledger.service";
+import { sendOk } from "../../../shared/http/respond";
 
 const staffRoutes = Router();
+
+staffRoutes.use(
+  authenticate,
+  requireFullSession,
+  requireRole("DEPARTMENT_STAFF", "DEPARTMENT_HEAD"),
+);
 
 /**
  * Department staff routes only
@@ -21,6 +34,16 @@ const staffRoutes = Router();
 /**
  * Requisitions endpoints
  */
+
+staffRoutes.get("/items/search", async (req, res, next) => {
+  try {
+    const query = typeof req.query.q === "string" ? req.query.q : undefined;
+    const items = await searchActiveItems(query);
+    sendOk(res, items);
+  } catch (error) {
+    next(error);
+  }
+});
 
 // List & Detail
 staffRoutes.get("/requisitions", listRequisitionsHandler);

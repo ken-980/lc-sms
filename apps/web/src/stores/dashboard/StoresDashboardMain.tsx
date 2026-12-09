@@ -1,9 +1,6 @@
 import { useLoaderData, useNavigation } from "react-router";
 import { storekeeperDashboardLoader } from "../loaders/storekeeperDashboardLoader";
-import { StorekeeperDashboardVariationA } from "./StorekeeperDashboardVariationA";
-// Or swap to Variation B / C:
 import { StorekeeperDashboardVariationB } from "./StorekeeperDashboardVariationB";
-import { StorekeeperDashboardVariationC } from "./StorekeeperDashboardVariationC";
 import { Button } from "@/components/ui/button";
 import { RefreshCcw } from "lucide-react";
 import { useRevalidator } from "react-router";

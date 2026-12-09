@@ -5,6 +5,9 @@ import { SuperAdminSignIn } from "./pages/auth/SuperAdminSignIn";
 import { SysAdminSignIn } from "./pages/auth/SysAdminSignIn";
 import { adminLoginAction } from "./actions/adminLogin.action";
 import { requireAdminLoader } from "./admin-guards/requireAdmin.loader";
+import { AdminDashboard } from "./pages/dashboard/AdminDashboard";
+import { SuperAdminDashboard } from "./sueper-admin/SuperAdminDashboard";
+import { AdminLayout } from "./layouts/AdminLayout";
 
 /**
  * Routes for the administrative mini-app.
@@ -50,24 +53,28 @@ export const adminRoutes: RouteObject[] = [
        * Only authenticated users with SUPER_ADMIN or SYSTEM_ADMIN may enter.
        */
       {
+        id: "admin-root",
         loader: requireAdminLoader,
         element: <RequireAdminAuth />,
         children: [
           {
-            path: "dashboard",
-            element: <div>Admin Dashboard Placeholder</div>,
-          },
-          {
-            path: "users",
-            element: <div>User Management Placeholder</div>,
-          },
-          {
-            path: "departments",
-            element: <div>Department Management Placeholder</div>,
-          },
-          {
-            path: "audit-logs",
-            element: <div>Audit Trail Placeholder</div>,
+            element: <AdminLayout />,
+            children: [
+              { path: "dashboard", element: <AdminDashboard /> },
+              { path: "super/dashboard", element: <SuperAdminDashboard /> },
+              {
+                path: "users",
+                element: <div>User Management Placeholder</div>,
+              },
+              {
+                path: "departments",
+                element: <div>Department Management Placeholder</div>,
+              },
+              {
+                path: "audit-logs",
+                element: <div>Audit Trail Placeholder</div>,
+              },
+            ],
           },
         ],
       },

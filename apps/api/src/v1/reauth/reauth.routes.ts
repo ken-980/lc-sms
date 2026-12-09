@@ -5,10 +5,11 @@ import { Router } from "express";
 import { authenticate } from "../../shared/middleware/authenticate";
 import { reauthSchema, reauthenticateSession } from "./reauth.service";
 import { HttpError } from "../../shared/errors/http.errors";
+const isMfaEnabled = process.env.MFA_ENABLED === "true";
 
-const router = Router();
+const reauthRouter = Router();
 
-router.post("/reauthenticate", authenticate, async (req, res, next) => {
+reauthRouter.post("/reauthenticate", authenticate, async (req, res, next) => {
   try {
     if (!req.user || !req.user.sessionId) {
       throw HttpError.unauthorized();
@@ -35,4 +36,4 @@ router.post("/reauthenticate", authenticate, async (req, res, next) => {
   }
 });
 
-export default router;
+export default reauthRouter;

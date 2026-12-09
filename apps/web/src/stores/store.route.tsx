@@ -44,7 +44,7 @@ export const storeRoutes: RouteObject[] = [
           },
           {
             path: "inventory",
-            element: <div>Inventory Placeholder</div>,
+            element: <ServicesPage />,
           },
           {
             path: "requisitions",
