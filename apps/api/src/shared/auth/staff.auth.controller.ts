@@ -1,3 +1,5 @@
+// src/share/auth/staff.auth.ts
+
 /**
  * @file Express authentication controllers for staff portals.
  *
@@ -197,7 +199,6 @@ export function createStaffAuthController(portal: StaffPortal) {
         return;
       }
 
-      console.log(req.user);
       sendOk(res, {
         user: {
           id: req.user.id,

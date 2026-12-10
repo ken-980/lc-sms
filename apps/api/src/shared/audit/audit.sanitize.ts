@@ -1,3 +1,5 @@
+// src/shared/audit/audit.sanitize.ts
+
 /**
  * @file Makes arbitrary values safe to store in an audit `Json` column:
  * redacts secrets, converts non-JSON types, and bounds size.
@@ -16,11 +18,21 @@ const SENSITIVE_KEYS = new Set([
   "newpassword",
   "currentpassword",
   "confirmpassword",
+  "temporarypassword",
   "secret",
   "mfasecret",
+  "mfasecretencrypted",
+  "totpsecret",
+  "otpauthuri",
+  "manualkey",
+  "recoverycode",
+  "recoverycodes",
+  "codehash",
   "otp",
   "mfacode",
   "token",
+  "sessiontoken",
+  "sessionid",
   "accesstoken",
   "refreshtoken",
   "authorization",

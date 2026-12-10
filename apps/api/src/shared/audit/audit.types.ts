@@ -36,6 +36,7 @@ export const AuditAction = {
  */
 export const AuditModule = {
   AUTH: "AUTH",
+  ACCOUNT: "ACCOUNT",
   USERS: "USERS",
   ROLES: "ROLES",
   REQUISITIONS: "REQUISITIONS",
@@ -60,7 +61,6 @@ export const AuditModule = {
   SIGNATURE: "SIGNATURE",
   NOTIFICATION: "NOTIFICATION",
 } as const;
-
 /**
  * Full audit entry as stored.
  * @typedef {object} AuditEntryInput

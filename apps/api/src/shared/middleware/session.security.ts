@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 
 import { HttpError } from "../errors/http.errors";
 import { getSession } from "../services/session.store.service";
+import { readSessionToken } from "../services/session.cookie";
 
 /**
  * Creates a stable, non-reversible fingerprint of the User-Agent header.
@@ -46,13 +47,13 @@ export async function requireValidSession(
   next: NextFunction,
 ): Promise<void> {
   try {
-    const sessionId = request.cookies?.sessionId;
+    const sessionToken = readSessionToken(request);
 
-    if (!sessionId) {
+    if (!sessionToken) {
       throw HttpError.unauthorized();
     }
 
-    const session = await getSession(sessionId);
+    const session = await getSession(sessionToken);
 
     if (!session) {
       throw HttpError.unauthorized("Your session has expired. Sign in again.");
@@ -60,7 +61,8 @@ export async function requireValidSession(
 
     // Security checks and audit handling remain here.
 
-    request.sessionId = sessionId;
+    request.sessionToken = sessionToken;
+    request.sessionRef = session.sessionRef;
 
     request.user = {
       id: session.userId,
@@ -68,7 +70,7 @@ export async function requireValidSession(
       email: session.email,
       fullName: session.fullName,
       profileImageUrl: session.profileImageUrl,
-      sessionId,
+      sessionId: session.sessionRef,
       roles: session.roles,
     };
 

@@ -2,16 +2,15 @@
  * @file Express router for re-authentication endpoint (`POST /auth/reauthenticate`).
  */
 import { Router } from "express";
-import { authenticate } from "../../shared/middleware/authenticate";
+import { loadSession } from "../../shared/middleware/authenticate";
 import { reauthSchema, reauthenticateSession } from "./reauth.service";
 import { HttpError } from "../../shared/errors/http.errors";
-const isMfaEnabled = process.env.MFA_ENABLED === "true";
 
 const reauthRouter = Router();
 
-reauthRouter.post("/reauthenticate", authenticate, async (req, res, next) => {
+reauthRouter.post("/reauthenticate", loadSession, async (req, res, next) => {
   try {
-    if (!req.user || !req.user.sessionId) {
+    if (!req.user || !req.user.sessionId || !req.sessionToken) {
       throw HttpError.unauthorized();
     }
 
@@ -23,12 +22,15 @@ reauthRouter.post("/reauthenticate", authenticate, async (req, res, next) => {
       );
     }
 
-    const result = await reauthenticateSession(
-      req.user.id,
-      req.user.sessionId,
-      validation.data,
-      req.ip,
-    );
+    const result = await reauthenticateSession({
+      userId: req.user.id,
+      sessionToken: req.sessionToken,
+      sessionRef: req.user.sessionId,
+      input: validation.data,
+      ipAddress: req.ip,
+      userAgent: req.get("user-agent"),
+      requestId: req.requestId,
+    });
 
     res.json(result);
   } catch (error) {
