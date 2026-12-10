@@ -44,3 +44,29 @@
 - **Request**: `{ "currentPassword": "...", "newPassword": "...", "confirmPassword": "..." }`.
 - **Response (`200 OK`)**: `{ "data": { "pendingSteps": [...], "passwordChangedAt": "ISO-8601", "recoveryCodesRemaining": 10 } }`. Revokes other active sessions and sets rotated `session-token` cookie.
 - **Error codes**: `400 VALIDATION_ERROR` / `BAD_REQUEST`, `401 UNAUTHORIZED` / `ACCOUNT_LOCKED`, `403 FORBIDDEN`, `429 TOO_MANY_REQUESTS`.
+
+## Slice 2 Endpoints
+
+GET /api/v1/account/me (Full session) -> fresh DB user DTO + security block.
+
+PATCH /api/v1/account/profile (Full session; recent re-auth required when changing email) -> { fullName?, phone?, email? }; immediate email change noted as a known gap until verification mail is added.
+
+POST /api/v1/account/avatar (Full session) -> PNG/JPEG/WebP <= 1 MB, re-encoded to 256x256 WebP in private storage (STORAGE_LOCAL_DIR), returns { profileImageUrl }.
+
+DELETE /api/v1/account/avatar (Full session) -> removes avatar and clears profileImageUrl.
+
+GET /api/v1/account/avatar/:userId (Full session) -> serves authenticated WebP avatar (or redirects https:// seed URLs).
+
+GET /api/v1/account/sessions (Full session) -> lists active sessions from user index with sessionRef, createdAt, lastActiveAt, ipAddress, device, current.
+
+DELETE /api/v1/account/sessions/:sessionRef (Full session) -> revokes another session by sessionRef (204 No Content).
+
+DELETE /api/v1/account/sessions (Full session) -> revokes all other sessions (200 OK { revokedCount }).
+
+GET /api/v1/account/security-activity (Full session) -> last 20 auth/account audit entries for the user.
+
+POST /api/v1/account/mfa/reenrol/start (Full session + recent re-auth, Cache-Control: no-store) -> starts pending TOTP enrolment without disturbing active MFA until verified.
+
+POST /api/v1/account/mfa/recovery-codes/regenerate (Full session + recent re-auth, Cache-Control: no-store) -> rotates recovery codes and session.
+
+POST /api/v1/account/mfa/disable (Full session + recent re-auth) -> forbidden (403) for SUPER_ADMIN / SYSTEM_ADMIN; disables MFA for non-privileged accounts.

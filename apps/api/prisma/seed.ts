@@ -687,11 +687,28 @@ export async function syncReferenceData(): Promise<string> {
       }
 
       // 6. System settings (update: {} preserves runtime admin changes)
-      const settings: ReadonlyArray<readonly [string, number, string]> = [
+      const settings: ReadonlyArray<
+        readonly [string, string | number, string]
+      > = [
         [
           "max_system_admins",
           2,
           "Maximum number of active SYSTEM_ADMIN accounts",
+        ],
+        [
+          "temporary_password_valid_days",
+          "7",
+          "Number of days a temporary password remains valid",
+        ],
+        [
+          "password_history_count",
+          "5",
+          "Number of previous passwords that cannot be reused",
+        ],
+        [
+          "max_login_attempts",
+          "5",
+          "Maximum consecutive failed login attempts before account lockout",
         ],
         [
           "collection_reminder_days",
