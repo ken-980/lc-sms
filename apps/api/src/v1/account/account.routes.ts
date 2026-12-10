@@ -1,11 +1,15 @@
 /**
- * @file Routes for `/api/v1/account` (Slice 1: MFA login/enrol & password change).
+ * @file Routes for `/api/v1/account` (Slices 1 & 2).
  */
-import { Router } from "express";
+import express, { Router } from "express";
 import { rateLimit } from "express-rate-limit";
-import { authenticate } from "../../shared/middleware/authenticate";
-import { allowPendingStep } from "../../shared/middleware/guard";
 import { HttpError } from "../../shared/errors/http.errors";
+import { authenticate } from "../../shared/middleware/authenticate";
+import {
+  allowPendingStep,
+  requireFullSession,
+} from "../../shared/middleware/guard";
+import { requireRecentReauth } from "../../shared/middleware/reauth.guard";
 import { accountController } from "./account.controller";
 
 const passwordChangeLimiter = rateLimit({
@@ -18,6 +22,7 @@ const passwordChangeLimiter = rateLimit({
 
 const accountRouter = Router();
 
+// First-login / setup step routes (limited session allowed in step order)
 accountRouter.post(
   "/mfa/verify-login",
   authenticate,
@@ -45,6 +50,99 @@ accountRouter.post(
   allowPendingStep("CHANGE_PASSWORD"),
   passwordChangeLimiter,
   accountController.changePassword,
+);
+
+// Full-session account routes
+accountRouter.get(
+  "/me",
+  authenticate,
+  requireFullSession,
+  accountController.getMe,
+);
+
+accountRouter.patch(
+  "/profile",
+  authenticate,
+  requireFullSession,
+  requireRecentReauth,
+  accountController.updateProfile,
+);
+
+accountRouter.post(
+  "/avatar",
+  authenticate,
+  requireFullSession,
+  express.raw({
+    type: ["image/png", "image/jpeg", "image/webp"],
+    limit: "2mb",
+  }),
+  accountController.uploadAvatar,
+);
+
+accountRouter.delete(
+  "/avatar",
+  authenticate,
+  requireFullSession,
+  accountController.deleteAvatar,
+);
+
+accountRouter.get(
+  "/avatar/:userId",
+  authenticate,
+  requireFullSession,
+  accountController.getAvatar,
+);
+
+accountRouter.get(
+  "/sessions",
+  authenticate,
+  requireFullSession,
+  accountController.getSessions,
+);
+
+accountRouter.delete(
+  "/sessions/:sessionRef",
+  authenticate,
+  requireFullSession,
+  accountController.revokeSession,
+);
+
+accountRouter.delete(
+  "/sessions",
+  authenticate,
+  requireFullSession,
+  accountController.revokeOtherSessions,
+);
+
+accountRouter.get(
+  "/security-activity",
+  authenticate,
+  requireFullSession,
+  accountController.getSecurityActivity,
+);
+
+accountRouter.post(
+  "/mfa/reenrol/start",
+  authenticate,
+  requireFullSession,
+  requireRecentReauth,
+  accountController.startMfaReenrolment,
+);
+
+accountRouter.post(
+  "/mfa/recovery-codes/regenerate",
+  authenticate,
+  requireFullSession,
+  requireRecentReauth,
+  accountController.regenerateRecoveryCodes,
+);
+
+accountRouter.post(
+  "/mfa/disable",
+  authenticate,
+  requireFullSession,
+  requireRecentReauth,
+  accountController.disableMfa,
 );
 
 export default accountRouter;

@@ -27,6 +27,7 @@ export type RedisSession = {
   fullName: string;
   loginIpAddress: string | null;
   userAgentHash: string | null;
+  userAgentLabel?: string | null;
   createdAt: string;
   lastActiveAt: string;
   lastReauthAt?: string;
@@ -45,6 +46,7 @@ export type SessionUpdates = Partial<
     | "fullName"
     | "email"
     | "profileImageUrl"
+    | "userAgentLabel"
   >
 >;
 
@@ -238,4 +240,191 @@ export async function rotateSession(
   await destroySession(currentSessionToken);
 
   return { newSessionToken, ttlSeconds, session: nextSession };
+}
+
+/**
+ * Derives a compact, human-readable device/browser label from a User-Agent string.
+ *
+ * @param {string | undefined} userAgent
+ * @returns {string | null}
+ */
+export function summarizeUserAgent(
+  userAgent: string | undefined,
+): string | null {
+  if (!userAgent) return null;
+  const ua = userAgent.trim();
+  if (!ua) return null;
+
+  const browser = ua.includes("Edg/")
+    ? "Edge"
+    : ua.includes("Chrome/") && !ua.includes("Chromium/")
+      ? "Chrome"
+      : ua.includes("Firefox/")
+        ? "Firefox"
+        : ua.includes("Safari/") && !ua.includes("Chrome/")
+          ? "Safari"
+          : "Browser";
+
+  const os = ua.includes("Windows")
+    ? "Windows"
+    : ua.includes("Mac OS X") || ua.includes("Macintosh")
+      ? "macOS"
+      : ua.includes("Android")
+        ? "Android"
+        : ua.includes("iPhone") || ua.includes("iPad")
+          ? "iOS"
+          : ua.includes("Linux")
+            ? "Linux"
+            : "Device";
+
+  return `${browser} on ${os}`;
+}
+
+export type ActiveSessionSummary = {
+  sessionRef: string;
+  createdAt: string;
+  lastActiveAt: string;
+  ipAddress: string | null;
+  device: string | null;
+  current: boolean;
+};
+
+/**
+ * Lists active sessions for a user by reading only that user's session index.
+ * Prunes any stale/expired hashes found in the set.
+ *
+ * @param {string} userId
+ * @param {string} currentSessionRef
+ * @returns {Promise<ActiveSessionSummary[]>}
+ */
+export async function listUserSessions(
+  userId: string,
+  currentSessionRef: string,
+): Promise<ActiveSessionSummary[]> {
+  const redis = await getRedisClient();
+  const indexKey = userIndexKey(userId);
+  const hashes = await redis.sMembers(indexKey);
+  const sessions: ActiveSessionSummary[] = [];
+  const staleHashes: string[] = [];
+
+  for (const tokenHash of hashes) {
+    const raw = await redis.get(sessionKeyFromHash(tokenHash));
+    if (!raw) {
+      staleHashes.push(tokenHash);
+      continue;
+    }
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (isRedisSession(parsed) && parsed.userId === userId) {
+        sessions.push({
+          sessionRef: parsed.sessionRef,
+          createdAt: parsed.createdAt,
+          lastActiveAt: parsed.lastActiveAt,
+          ipAddress: parsed.loginIpAddress ?? null,
+          device: parsed.userAgentLabel ?? null,
+          current: parsed.sessionRef === currentSessionRef,
+        });
+      } else {
+        staleHashes.push(tokenHash);
+      }
+    } catch {
+      staleHashes.push(tokenHash);
+    }
+  }
+
+  if (staleHashes.length > 0) {
+    await redis.sRem(indexKey, staleHashes);
+  }
+
+  return sessions.sort((a, b) => b.lastActiveAt.localeCompare(a.lastActiveAt));
+}
+
+/**
+ * Destroys a specific session belonging to `userId` by matching `sessionRef`
+ * exclusively within that user's session index.
+ *
+ * @param {string} userId
+ * @param {string} targetSessionRef
+ * @returns {Promise<boolean>} True if a matching active session was destroyed.
+ */
+export async function destroyUserSessionByRef(
+  userId: string,
+  targetSessionRef: string,
+): Promise<boolean> {
+  const redis = await getRedisClient();
+  const indexKey = userIndexKey(userId);
+  const hashes = await redis.sMembers(indexKey);
+
+  for (const tokenHash of hashes) {
+    const key = sessionKeyFromHash(tokenHash);
+    const raw = await redis.get(key);
+    if (!raw) {
+      await redis.sRem(indexKey, tokenHash);
+      continue;
+    }
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (
+        isRedisSession(parsed) &&
+        parsed.userId === userId &&
+        parsed.sessionRef === targetSessionRef
+      ) {
+        await redis.multi().del(key).sRem(indexKey, tokenHash).exec();
+        return true;
+      }
+    } catch {
+      // ignore malformed entry
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Destroys all sessions for `userId` except the session matching `keepSessionRef`.
+ *
+ * @param {string} userId
+ * @param {string} keepSessionRef
+ * @returns {Promise<number>} Count of revoked sessions.
+ */
+export async function destroyOtherUserSessions(
+  userId: string,
+  keepSessionRef: string,
+): Promise<number> {
+  const redis = await getRedisClient();
+  const indexKey = userIndexKey(userId);
+  const hashes = await redis.sMembers(indexKey);
+  const keysToDelete: string[] = [];
+  const hashesToRemove: string[] = [];
+
+  for (const tokenHash of hashes) {
+    const key = sessionKeyFromHash(tokenHash);
+    const raw = await redis.get(key);
+    if (!raw) {
+      hashesToRemove.push(tokenHash);
+      continue;
+    }
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (isRedisSession(parsed) && parsed.userId === userId) {
+        if (parsed.sessionRef !== keepSessionRef) {
+          keysToDelete.push(key);
+          hashesToRemove.push(tokenHash);
+        }
+      } else {
+        hashesToRemove.push(tokenHash);
+      }
+    } catch {
+      hashesToRemove.push(tokenHash);
+    }
+  }
+
+  if (keysToDelete.length > 0 || hashesToRemove.length > 0) {
+    const multi = redis.multi();
+    if (keysToDelete.length > 0) multi.del(keysToDelete);
+    if (hashesToRemove.length > 0) multi.sRem(indexKey, hashesToRemove);
+    await multi.exec();
+  }
+
+  return keysToDelete.length;
 }
