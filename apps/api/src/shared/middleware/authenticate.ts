@@ -1,63 +1,58 @@
 /**
- * @file Authentication guard middleware verifying that `request.user` has a valid,
- * non-revoked, non-expired session and an active account with current role assignments.
+ * @file Session loader middleware that hydrates `req.user` and session metadata
+ * from the Redis session store without rejecting unauthenticated requests.
  */
 import type { NextFunction, Request, Response } from "express";
-import { prisma } from "../../lib/prisma";
+
+import { getSession as getStoredSession } from "../services/session.store.service";
+import { readSessionToken } from "../services/session.cookie";
 import { HttpError } from "../errors/http.errors";
 import type { AuthenticatedUser } from "../types/auth";
 
 /**
- * Express Request augmented with the authenticated principal.
- */
-export type AuthenticatedRequest = Request & {
-  user: AuthenticatedUser;
-};
-
-/**
- * Verifies the session attached by `loadSession` (`request.user.sessionId`) against
- * active session and user records so revoked sessions or deactivated users are rejected.
+ * Populates `req.user`, `req.sessionToken`, `req.sessionRef`, and `req.pendingSteps`
+ * from the session cookie when it maps to a live session.
  *
- * @param request - Incoming Express request.
- * @param _response - Express response.
- * @param next - Next middleware function.
+ * Never rejects the request. Unauthenticated requests continue with no user,
+ * and guards such as `requireFullSession` decide whether that is allowed.
+ * Limited (setup-only) sessions are loaded too, with their pending steps.
+ *
+ * @param {Request} req Incoming Express request.
+ * @param {Response} _res Express response.
+ * @param {NextFunction} next Next middleware function.
+ * @returns {Promise<void>}
  */
-export async function authenticate(
-  request: Request,
-  _response: Response,
+export async function loadSession(
+  req: Request,
+  _res: Response,
   next: NextFunction,
 ): Promise<void> {
   try {
-    const existingUser = request.user;
+    const token = readSessionToken(req);
 
-    if (!existingUser || !existingUser.sessionId) {
-      throw HttpError.unauthorized();
+    if (!token) {
+      return next();
     }
 
-    const dbUser = await prisma.user.findUnique({
-      where: { id: existingUser.id },
-      include: {
-        userRoles: {
-          where: { status: "ACTIVE" },
-          include: { role: { select: { code: true } } },
-        },
-      },
-    });
+    const session = await getStoredSession(token);
 
-    if (!dbUser || dbUser.deletedAt || dbUser.status !== "ACTIVE") {
-      throw HttpError.unauthorized("User account is inactive.");
+    if (!session) {
+      return next();
     }
 
-    const activeRoles = dbUser.userRoles.map((ur) => ur.role.code);
+    req.sessionToken = token;
+    req.sessionRef = session.sessionRef;
+    req.pendingSteps = session.pendingSteps;
 
-    request.user = {
-      ...existingUser,
-      id: dbUser.id,
-      username: dbUser.username,
-      email: dbUser.email,
-      fullName: dbUser.fullName,
-      profileImageUrl: dbUser.profileImageUrl ?? null,
-      roles: activeRoles.length > 0 ? activeRoles : existingUser.roles,
+    req.user = {
+      id: session.userId,
+      username: session.username,
+      email: session.email,
+      fullName: session.fullName,
+      profileImageUrl: session.profileImageUrl,
+      sessionId: session.sessionRef,
+      roles: session.roles,
+      pendingSteps: session.pendingSteps,
     };
 
     next();
@@ -66,19 +61,12 @@ export async function authenticate(
   }
 }
 
-/**
- * Ensures that an authenticated principal exists on the request.
- *
- * Use this after `authenticate` in routes that require a signed-in user.
- *
- * @param request - Incoming Express request.
- * @returns The authenticated user.
- * @throws {HttpError} When no authenticated user is present.
- */
-export function requireUser(request: Request): AuthenticatedUser {
-  if (!request.user) {
+export const authenticate = loadSession;
+
+export function requireUser(req: Request): AuthenticatedUser {
+  if (!req.user) {
     throw HttpError.unauthorized();
   }
 
-  return request.user;
+  return req.user;
 }

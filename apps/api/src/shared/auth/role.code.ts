@@ -1,3 +1,5 @@
+// src/share/auth/role.code.ts
+
 import { USER_ROLE_CODES } from "./role.constants";
 
 export type UserRoleCode = (typeof USER_ROLE_CODES)[number];

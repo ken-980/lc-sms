@@ -1,8 +1,12 @@
 /**
+ * @file Authentication and department context types shared across middleware and services.
+ */
+import type { SessionStep } from "../services/session.store.service";
+
+/**
  * Minimal authenticated principal attached to an Express request.
- *
- * These fields represent verified session identity and role assignments.
- * They must be populated only by trusted authentication middleware.
+ * `sessionId` holds the public `sessionRef` for audit/log correlation; the raw
+ * secret session token lives on `request.sessionToken` for Redis operations.
  */
 export type AuthenticatedUser = {
   /** Stable database identifier for the authenticated user. */
@@ -11,7 +15,7 @@ export type AuthenticatedUser = {
   /** Username used for authentication and audit references. */
   username: string;
 
-  /** Active session identifier, used for revocation and audit correlation. */
+  /** Public session reference (`sessionRef`), never the secret cookie token. */
   sessionId: string;
 
   fullName: string;
@@ -22,13 +26,13 @@ export type AuthenticatedUser = {
 
   /** Role codes assigned to the user. */
   roles: string[];
+
+  /** Pending first-login / MFA setup steps on the current session. */
+  pendingSteps?: SessionStep[];
 };
 
 /**
  * Department context that may be resolved for a user when required.
- *
- * This is intentionally separate from `AuthenticatedUser` because department
- * membership is business context, not core authentication identity.
  */
 export type UserDepartmentContext = {
   departmentId: string;

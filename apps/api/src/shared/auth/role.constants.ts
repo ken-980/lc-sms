@@ -1,3 +1,5 @@
+// src/share/auth/constants.code.ts
+
 /** All role codes used across the application. */
 export const USER_ROLE_CODES = [
   "SUPER_ADMIN",

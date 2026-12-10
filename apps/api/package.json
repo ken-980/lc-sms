@@ -12,7 +12,9 @@
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
-    "seed:dev": "tsx prisma/seed-dev.ts"
+    "seed:dev": "tsx prisma/seed-dev.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@apps/packages": "workspace:*",
@@ -28,6 +30,7 @@
     "otpauth": "^9.6.0",
     "pg": "^8.23.1",
     "redis": "^6.4.0",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -40,6 +43,7 @@
     "prisma": "^7.10.1",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.15",
-    "typescript": "^5.8.0"
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
   }
 }

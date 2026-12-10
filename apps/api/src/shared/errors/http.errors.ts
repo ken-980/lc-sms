@@ -1,3 +1,5 @@
+// src/shared/http.errors.ts
+
 /**
  * @file Application-level HTTP error type and factory helpers.
  * Throw these from services and controllers. The global error handler turns
@@ -14,6 +16,8 @@ export const ErrorCode = {
   VALIDATION_ERROR: "VALIDATION_ERROR",
   UNAUTHORIZED: "UNAUTHORIZED",
   MFA_REQUIRED: "MFA_REQUIRED",
+  MFA_ALREADY_ENROLLED: "MFA_ALREADY_ENROLLED",
+  INVALID_MFA_CODE: "INVALID_MFA_CODE",
   REAUTH_REQUIRED: "REAUTH_REQUIRED",
   ACCOUNT_LOCKED: "ACCOUNT_LOCKED",
   FORBIDDEN: "FORBIDDEN",
