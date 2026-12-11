@@ -1,7 +1,7 @@
 import {
   createDepartmentSchema,
   updateDepartmentSchema,
-} from "./../department/department.schema";
+} from "../departments/department.schema";
 /**
  * @file Validation and policy checks for Slice 3 admin user & department schemas.
  */

@@ -23,7 +23,7 @@ import type {
   CreateUserInput,
   SetUserStatusInput,
   UpdateUserInput,
-} from "./admin.users.schema";
+} from "../users/admin.users.schema";
 
 async function resolveActiveRoles(roleCodes: string[]) {
   const uniqueCodes = Array.from(
@@ -53,9 +53,9 @@ async function validateOrgRefs(params: {
   if (params.departmentId) {
     const dept = await prisma.department.findUnique({
       where: { id: params.departmentId },
-      select: { id: true, isActive: true },
+      select: { id: true, status: true, deletedAt: true },
     });
-    if (!dept || !dept.isActive) {
+    if (!dept || dept.status !== "ACTIVE" || dept.deletedAt) {
       throw HttpError.badRequest("Invalid or inactive departmentId.", {
         code: ErrorCode.INVALID_REFERENCE,
       });
@@ -218,6 +218,10 @@ export const adminUsersService = {
 
   async createUser(params: { req: Request; input: CreateUserInput }) {
     const { req, input } = params;
+    const staffId = input.staffId?.trim();
+    if (!staffId) {
+      throw HttpError.badRequest("Staff ID is required.");
+    }
 
     // Check uniqueness across ALL users including soft-deleted rows
     const existing = await prisma.user.findFirst({
@@ -225,9 +229,7 @@ export const adminUsersService = {
         OR: [
           { username: { equals: input.username, mode: "insensitive" } },
           { email: { equals: input.email, mode: "insensitive" } },
-          ...(input.staffId
-            ? [{ staffId: { equals: input.staffId, mode: "insensitive" } }]
-            : []),
+          { staffId },
         ],
       },
       select: { id: true },
@@ -243,7 +245,7 @@ export const adminUsersService = {
       passwordContainsIdentity(input.temporaryPassword, {
         username: input.username,
         email: input.email,
-        staffId: input.staffId ?? null,
+        staffId,
       })
     ) {
       throw HttpError.badRequest(
@@ -273,7 +275,7 @@ export const adminUsersService = {
           email: input.email,
           fullName: input.fullName,
           phone: input.phone ?? null,
-          staffId: input.staffId ?? null,
+          staffId,
           rank: input.rank ?? null,
           departmentId: input.departmentId ?? null,
           stationId: input.stationId ?? null,
@@ -372,6 +374,30 @@ export const adminUsersService = {
     }
 
     if (
+      input.staffId !== undefined &&
+      input.staffId !== null &&
+      !input.staffId.trim()
+    ) {
+      throw HttpError.badRequest("Staff ID cannot be empty.");
+    }
+
+    if (
+      input.staffId &&
+      input.staffId.trim().toLowerCase() !== existing.staffId.toLowerCase()
+    ) {
+      const dup = await prisma.user.findFirst({
+        where: {
+          staffId: input.staffId.trim(),
+          id: { not: existing.id },
+        },
+        select: { id: true },
+      });
+      if (dup) {
+        throw HttpError.conflict("Staff ID is already in use by another account.");
+      }
+    }
+
+    if (
       input.email &&
       input.email.toLowerCase() !== existing.email.toLowerCase()
     ) {
@@ -400,7 +426,9 @@ export const adminUsersService = {
     const nextFullName = input.fullName ?? existing.fullName;
     const nextPhone = input.phone !== undefined ? input.phone : existing.phone;
     const nextStaffId =
-      input.staffId !== undefined ? input.staffId : existing.staffId;
+      input.staffId !== undefined && input.staffId !== null
+        ? input.staffId.trim()
+        : existing.staffId;
     const nextRank = input.rank !== undefined ? input.rank : existing.rank;
     const nextDeptId =
       input.departmentId !== undefined
@@ -510,16 +538,8 @@ export const adminUsersService = {
       });
 
       for (const role of resolvedRoles) {
-        await tx.userRole.upsert({
-          where: {
-            userId_roleId: { userId: target.id, roleId: role.id },
-          },
-          update: {
-            status: "ACTIVE",
-            revokedAt: null,
-            assignedById: meta.actorId ?? null,
-          },
-          create: {
+        await tx.userRole.create({
+          data: {
             userId: target.id,
             roleId: role.id,
             status: "ACTIVE",
@@ -770,10 +790,10 @@ export const adminUsersService = {
     });
 
     const redis = await getRedisClient();
-    await redis.del(
-      `sms:mfa-pending:${existing.id}`,
-      `sms:mfa-fail:${existing.id}`,
-    );
+    await Promise.all([
+      redis.del(`sms:mfa-pending:${existing.id}`),
+      redis.del(`sms:mfa-fail:${existing.id}`),
+    ]);
     await destroyUserSessions(existing.id);
 
     return { userId: existing.id, mfaEnabled: false };
