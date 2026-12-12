@@ -1,11 +1,24 @@
 /**
- * This action reads the form data submitted by the sign-in forms, invokes your apiRequest  helper (triggering the automatic CSRF token fetch and header injection), and redirects upon success or returns validation/error messages to the UI.
- *
- * @file Admin Login Action for React Router data mode.
+ * @file adminLogin.action.ts
+ * @description React Router action for admin sign-in; redirects to /admin/setup when setup steps are required.
  */
 import { redirect, type ActionFunctionArgs } from "react-router";
-import { apiRequest, ApiError } from "@/lib/api"; // Adjust path to your apiRequest file
+import { apiRequest, ApiError } from "@/lib/api";
+import type { SetupStepCode } from "@/admin/types/setup.types";
 
+interface AdminLoginResponseBody {
+  data?: {
+    requiredSteps?: SetupStepCode[];
+    pendingSteps?: SetupStepCode[];
+  };
+  requiredSteps?: SetupStepCode[];
+  pendingSteps?: SetupStepCode[];
+}
+
+/**
+ * Submits credentials to /admin/auth/login and routes to /admin/setup if requiredSteps
+ * is non-empty, or /admin/dashboard once ready.
+ */
 export async function adminLoginAction({ request }: ActionFunctionArgs) {
   const formData = await request.formData();
   const identifier = formData.get("identifier");
@@ -13,9 +26,7 @@ export async function adminLoginAction({ request }: ActionFunctionArgs) {
   const roleType = formData.get("roleType"); // "super-admin" or "sys-admin"
 
   try {
-    // Axios interceptor automatically calls GET /csrf if missing,
-    // then attaches X-CSRF-Token and sends withCredentials: true.
-    await apiRequest({
+    const response = await apiRequest<AdminLoginResponseBody>({
       url: "/admin/auth/login",
       method: "POST",
       data: {
@@ -25,8 +36,18 @@ export async function adminLoginAction({ request }: ActionFunctionArgs) {
           roleType === "super-admin" ? "SUPER_ADMIN" : "SYSTEM_ADMIN",
       },
     });
-    console.log("login successful");
-    // Redirect to admin dashboard on success
+
+    const steps =
+      response?.data?.requiredSteps ??
+      response?.data?.pendingSteps ??
+      response?.requiredSteps ??
+      response?.pendingSteps ??
+      [];
+
+    if (steps.length > 0) {
+      return redirect("/admin/setup");
+    }
+
     return redirect("/admin/dashboard");
   } catch (error) {
     if (error instanceof ApiError) {
