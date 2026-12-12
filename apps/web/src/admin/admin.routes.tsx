@@ -1,74 +1,65 @@
+/**
+ * @file admin.routes.tsx
+ * @description Complete route configuration for the Admin portal.
+ */
 import { type RouteObject } from "react-router";
 
 import { RequireAdminAuth } from "@/admin/admin-guards/RequireAdminAuth";
+import { ReauthProvider } from "@/lib/reauth/ReauthContext";
 import { SuperAdminSignIn } from "./pages/auth/SuperAdminSignIn";
 import { SysAdminSignIn } from "./pages/auth/SysAdminSignIn";
 import { adminLoginAction } from "./actions/adminLogin.action";
 import { requireAdminLoader } from "./admin-guards/requireAdmin.loader";
 import { AdminDashboard } from "./pages/dashboard/AdminDashboard";
 import { SuperAdminDashboard } from "./sueper-admin/SuperAdminDashboard";
+import { AdminSetupPage } from "./components/setup/AdminSetupPage";
+import { AdminAccountPage } from "./pages/account/AdminAccountPage";
+import { AdminUsersPage } from "./pages/users/AdminUsersPage";
+import { AdminUserDetailPage } from "./pages/users/AdminUserDetailPage";
+import { AdminDepartmentsPage } from "./pages/departments/AdminDepartmentsPage";
+import { AdminDepartmentDetailPage } from "./pages/departments/AdminDepartmentDetailPage";
 import { AdminLayout } from "./layouts/AdminLayout";
-
-/**
- * Routes for the administrative mini-app.
- *
- * Public routes:
- * - `/admin`: Super Admin sign-in.
- * - `/admin/sys-admin`: System Administrator sign-in.
- *
- * Protected routes:
- * - `/admin/dashboard`
- * - `/admin/users`
- * - `/admin/departments`
- * - `/admin/audit-logs`
- *
- * The guard is placed on the protected route group, not on the sign-in routes.
- */
+import { AdminRouteErrorBoundary } from "./components/AdminRouteErrorBoundary";
 export const adminRoutes: RouteObject[] = [
   {
     path: "/admin",
     children: [
-      /**
-       * Super Admin sign-in.
-       * Public route; no authentication or admin role is required.
-       */
       {
         index: true,
         element: <SuperAdminSignIn />,
         action: adminLoginAction,
       },
-
-      /**
-       * System Administrator sign-in.
-       * Public route; no authentication or admin role is required.
-       */
       {
         path: "sys-admin",
         element: <SysAdminSignIn />,
         action: adminLoginAction,
       },
-
-      /**
-       * Protected administrative routes.
-       * Only authenticated users with SUPER_ADMIN or SYSTEM_ADMIN may enter.
-       */
+      {
+        path: "setup",
+        element: <AdminSetupPage />,
+      },
       {
         id: "admin-root",
         loader: requireAdminLoader,
         element: <RequireAdminAuth />,
+        errorElement: <AdminRouteErrorBoundary />,
         children: [
           {
-            element: <AdminLayout />,
+            element: (
+              <ReauthProvider mfaEnabled>
+                <AdminLayout />
+              </ReauthProvider>
+            ),
             children: [
               { path: "dashboard", element: <AdminDashboard /> },
               { path: "super/dashboard", element: <SuperAdminDashboard /> },
+              { path: "account", element: <AdminAccountPage /> },
+              { path: "users", element: <AdminUsersPage /> },
+              { path: "users/:id", element: <AdminUserDetailPage /> },
+              { path: "departments", element: <AdminDepartmentsPage /> },
               {
-                path: "users",
-                element: <div>User Management Placeholder</div>,
-              },
-              {
-                path: "departments",
-                element: <div>Department Management Placeholder</div>,
+                path: "departments/:id",
+                element: <AdminDepartmentDetailPage />,
               },
               {
                 path: "audit-logs",
