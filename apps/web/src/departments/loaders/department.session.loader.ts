@@ -11,10 +11,17 @@ import {
 import { hasAnyRole } from "../utils/role.util";
 
 interface DepartmentSessionApiResponse {
-  data: {
-    user: (DepartmentSessionUser & { fullname?: string }) | null;
-    pendingSteps: string[];
-  };
+  data?: {
+    user?:
+      | (DepartmentSessionUser & {
+          fullname?: string;
+          pendingSteps?: string[];
+          requiredSteps?: string[];
+        })
+      | null;
+    pendingSteps?: string[];
+    requiredSteps?: string[];
+  } | null;
 }
 
 /**
@@ -39,12 +46,19 @@ export async function departmentSessionLoader({
     throw redirect(`/department?redirectTo=${redirectTo}`);
   }
 
-  const rawUser = response?.data?.user;
-  const pendingSteps = response?.data?.pendingSteps ?? [];
+  const sessionData = response?.data ?? null;
+  const rawUser = sessionData?.user ?? null;
 
   if (!rawUser) {
     throw redirect(`/department?redirectTo=${redirectTo}`);
   }
+
+  const pendingSteps =
+    sessionData?.pendingSteps ??
+    sessionData?.requiredSteps ??
+    rawUser.pendingSteps ??
+    rawUser.requiredSteps ??
+    [];
 
   if (pendingSteps.length > 0) {
     throw redirect("/department/setup");

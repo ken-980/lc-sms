@@ -106,6 +106,7 @@ export const DepartmentLayout = () => {
             name={user?.fullName ?? "Department User"}
             email={user?.email ?? ""}
             avatarUrl={user?.profileImageUrl}
+            onProfileClick={() => navigate("/department/profile")}
             onLogout={handleLogout}
           />
         </div>

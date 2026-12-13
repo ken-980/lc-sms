@@ -54,6 +54,9 @@ export interface UsersListMeta {
 }
 
 export interface ProvisionedCredentials {
+  fullName: string;
   username: string;
+  email: string;
+  roleCodes: string[];
   temporaryPassword: string;
 }

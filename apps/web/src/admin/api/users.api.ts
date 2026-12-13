@@ -166,6 +166,46 @@ export async function fetchAdminUsers(params: {
   };
 }
 
+function extractUserRecord(
+  raw: Record<string, unknown>,
+): Record<string, unknown> {
+  if (raw.user && typeof raw.user === "object") {
+    return raw.user as Record<string, unknown>;
+  }
+  if (raw.data && typeof raw.data === "object") {
+    const inner = raw.data as Record<string, unknown>;
+    if (inner.user && typeof inner.user === "object") {
+      return inner.user as Record<string, unknown>;
+    }
+    return inner;
+  }
+  return raw;
+}
+
+function extractRolesFromRecord(rec: Record<string, unknown>): string[] {
+  const candidates = [
+    rec.roles,
+    rec.roleCodes,
+    rec.role,
+    rec.activeRole,
+    rec.assignments,
+  ];
+  for (const candidate of candidates) {
+    if (Array.isArray(candidate) && candidate.length > 0) {
+      const parsed = normalizeRoles(candidate);
+      if (parsed.length > 0) return parsed;
+    }
+    if (typeof candidate === "string" && candidate.trim()) {
+      return [candidate.trim()];
+    }
+    if (candidate && typeof candidate === "object") {
+      const label = readLabel(candidate);
+      if (label) return [label];
+    }
+  }
+  return [];
+}
+
 /**
  * Fetches full user detail, role history, and MFA/lockout status.
  */
@@ -177,18 +217,37 @@ export async function fetchAdminUserDetail(
     method: "GET",
   });
 
-  const base = normalizeUserListItem(raw);
-  const roleHistoryRaw = Array.isArray(raw.roleHistory) ? raw.roleHistory : [];
+  const rec = extractUserRecord(raw);
+  const base = normalizeUserListItem(rec);
+  const roles =
+    base.roles.length > 0 ? base.roles : extractRolesFromRecord(rec);
+
+  const roleHistoryRaw = Array.isArray(rec.roleHistory)
+    ? rec.roleHistory
+    : Array.isArray(raw.roleHistory)
+      ? raw.roleHistory
+      : [];
 
   return {
     ...base,
-    lockedUntil: readLabel(raw.lockedUntil),
+    roles,
+    fullName: readLabel(rec.fullName) ?? readLabel(rec.name) ?? base.username,
+    email: readLabel(rec.email) ?? "",
+    phone: readLabel(rec.phone),
+    staffId: readLabel(rec.staffId),
+    rank: readLabel(rec.rank),
+    departmentName: readLabel(rec.departmentName) ?? readLabel(rec.department),
+    stationName: readLabel(rec.stationName) ?? readLabel(rec.station),
+    mfaEnabled: Boolean(
+      rec.mfaEnabled ?? rec.totpEnabled ?? rec.hasMfa ?? base.mfaEnabled,
+    ),
+    lockedUntil: readLabel(rec.lockedUntil),
     failedLoginAttempts:
-      typeof raw.failedLoginAttempts === "number" ? raw.failedLoginAttempts : 0,
+      typeof rec.failedLoginAttempts === "number" ? rec.failedLoginAttempts : 0,
     activeSessionCount:
-      typeof raw.activeSessionCount === "number" ? raw.activeSessionCount : 0,
-    allowedActions: Array.isArray(raw.allowedActions)
-      ? raw.allowedActions.map((a) => String(a))
+      typeof rec.activeSessionCount === "number" ? rec.activeSessionCount : 0,
+    allowedActions: Array.isArray(rec.allowedActions)
+      ? rec.allowedActions.map((a) => String(a))
       : undefined,
     roleHistory: roleHistoryRaw.map((entry, idx) => {
       const e = (entry && typeof entry === "object" ? entry : {}) as Record<
@@ -197,9 +256,9 @@ export async function fetchAdminUserDetail(
       >;
       return {
         id: String(e.id ?? idx),
-        role: readLabel(e.role) ?? "",
-        assignedAt: String(e.assignedAt ?? ""),
-        revokedAt: readLabel(e.revokedAt),
+        role: readLabel(e.role ?? e.roleCode) ?? "",
+        assignedAt: readLabel(e.assignedAt ?? e.createdAt) ?? "",
+        revokedAt: readLabel(e.revokedAt ?? e.endedAt),
         assignedBy: readLabel(e.assignedBy),
       };
     }),
@@ -209,45 +268,103 @@ export async function fetchAdminUserDetail(
 /**
  * Provisions a new user account and returns one-time credentials.
  */
-export async function createAdminUser(payload: {
+export interface CreateAdminUserPayload {
   username: string;
   fullName: string;
   email: string;
-  phone?: string;
-  staffId?: string;
-  rank?: string;
-  roles: string[];
-  departmentId?: string | null;
-  stationId?: string | null;
-}): Promise<{
+  phone: string | null;
+  rank: string | null;
+  roleCodes: string[];
+  staffId: string | null;
+  departmentId: string | null;
+  stationId: string | null;
+  temporaryPassword: string;
+}
+
+/**
+ * Provisions a new user account via `POST /api/v1/admin/users` using `roleCodes` and `temporaryPassword`.
+ */
+export async function createAdminUser(
+  payload: CreateAdminUserPayload,
+): Promise<{
   user: AdminUserDetail;
-  credentials?: ProvisionedCredentials;
-  temporaryPassword?: string;
+  credentials: ProvisionedCredentials;
 }> {
+  const cleanRoleCodes = Array.from(payload.roleCodes, (code) => String(code));
+
+  const requestBody: CreateAdminUserPayload = {
+    username: payload.username,
+    fullName: payload.fullName,
+    email: payload.email,
+    phone: payload.phone,
+    rank: payload.rank,
+    roleCodes: cleanRoleCodes,
+    staffId: payload.staffId,
+    departmentId: payload.departmentId,
+    stationId: payload.stationId,
+    temporaryPassword: payload.temporaryPassword,
+  };
+
   const res = await requestWithReauth<
     | {
-        data: {
-          user: Record<string, unknown>;
-          credentials?: ProvisionedCredentials;
+        data?: {
+          user?: Record<string, unknown>;
+          credentials?: Partial<ProvisionedCredentials>;
           temporaryPassword?: string;
         };
-      }
-    | {
-        user: Record<string, unknown>;
-        credentials?: ProvisionedCredentials;
+        user?: Record<string, unknown>;
+        credentials?: Partial<ProvisionedCredentials>;
         temporaryPassword?: string;
       }
+    | Record<string, unknown>
   >({
     url: `${API_V1_PREFIX}/admin/users`,
     method: "POST",
-    data: payload,
+    data: requestBody,
   });
 
-  const body = res && typeof res === "object" && "data" in res ? res.data : res;
+  const envelope =
+    res &&
+    typeof res === "object" &&
+    "data" in res &&
+    res.data &&
+    typeof res.data === "object"
+      ? (res.data as Record<string, unknown>)
+      : (res as Record<string, unknown>);
+
+  const rawUser =
+    envelope.user && typeof envelope.user === "object"
+      ? (envelope.user as Record<string, unknown>)
+      : envelope;
+
+  const user = normalizeUserListItem(rawUser) as AdminUserDetail;
+  const rawCreds =
+    envelope.credentials && typeof envelope.credentials === "object"
+      ? (envelope.credentials as Partial<ProvisionedCredentials>)
+      : {};
+
+  const temporaryPassword =
+    typeof rawCreds.temporaryPassword === "string" && rawCreds.temporaryPassword
+      ? rawCreds.temporaryPassword
+      : typeof envelope.temporaryPassword === "string" &&
+          envelope.temporaryPassword
+        ? envelope.temporaryPassword
+        : payload.temporaryPassword;
+
   return {
-    user: normalizeUserListItem(body.user ?? {}),
-    credentials: body.credentials,
-    temporaryPassword: body.temporaryPassword,
+    user,
+    credentials: {
+      fullName: rawCreds.fullName ?? user.fullName ?? payload.fullName,
+      username: rawCreds.username ?? user.username ?? payload.username,
+      email: rawCreds.email ?? user.email ?? payload.email,
+      roleCodes:
+        Array.isArray(rawCreds.roleCodes) && rawCreds.roleCodes.length > 0
+          ? rawCreds.roleCodes.map(String)
+          : user.roles.length > 0
+            ? user.roles
+            : cleanRoleCodes,
+      temporaryPassword,
+    },
   };
 }
 
