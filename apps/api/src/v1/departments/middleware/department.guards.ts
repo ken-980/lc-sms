@@ -13,6 +13,56 @@ export const DEPARTMENT_PORTAL_ROLES = [
 
 export type DepartmentRoleCode = (typeof DEPARTMENT_PORTAL_ROLES)[number];
 
+function getPendingSteps(req: Request): string[] {
+  return (
+    req.pendingSteps ??
+    (req.user as typeof req.user & { pendingSteps?: string[] })?.pendingSteps ??
+    []
+  );
+}
+
+function hasDepartmentPortalRole(req: Request): boolean {
+  return Boolean(
+    req.user?.roles.some((role) =>
+      (DEPARTMENT_PORTAL_ROLES as readonly string[]).includes(role),
+    ),
+  );
+}
+
+/**
+ * Allows an authenticated department user (including a limited setup session)
+ * onto `/auth/setup/*` routes. Pair with `allowPendingStep(...)` on each step.
+ *
+ * @param {Request} req
+ * @param {Response} _res
+ * @param {NextFunction} next
+ */
+export function requireDepartmentSetupAccess(
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+): void {
+  if (!req.user) {
+    return next(
+      HttpError.unauthorized(
+        "Authentication required.",
+        ErrorCode.UNAUTHORIZED,
+      ),
+    );
+  }
+
+  if (!hasDepartmentPortalRole(req)) {
+    return next(
+      HttpError.forbidden(
+        "Access denied. Department portal role required.",
+        ErrorCode.FORBIDDEN,
+      ),
+    );
+  }
+
+  next();
+}
+
 /**
  * Ensures the request has an active authenticated session, no pending setup
  * steps, and holds at least one Department portal role.
@@ -29,32 +79,29 @@ export function requireDepartmentAccess(
   next: NextFunction,
 ): void {
   if (!req.user) {
-    throw HttpError.unauthorized(
-      "Authentication required.",
-      ErrorCode.UNAUTHORIZED,
+    return next(
+      HttpError.unauthorized(
+        "Authentication required.",
+        ErrorCode.UNAUTHORIZED,
+      ),
     );
   }
 
-  const pendingSteps =
-    req.pendingSteps ??
-    (req.user as typeof req.user & { pendingSteps?: string[] }).pendingSteps ??
-    [];
-
-  if (pendingSteps.length > 0) {
-    throw HttpError.forbidden(
-      "Complete required account setup steps before accessing the department portal.",
-      ErrorCode.FORBIDDEN,
+  if (getPendingSteps(req).length > 0) {
+    return next(
+      HttpError.forbidden(
+        "Complete required account setup steps before accessing the department portal.",
+        ErrorCode.FORBIDDEN,
+      ),
     );
   }
 
-  const hasDepartmentRole = req.user.roles.some((role) =>
-    (DEPARTMENT_PORTAL_ROLES as readonly string[]).includes(role),
-  );
-
-  if (!hasDepartmentRole) {
-    throw HttpError.forbidden(
-      "Access denied. Department portal role required.",
-      ErrorCode.FORBIDDEN,
+  if (!hasDepartmentPortalRole(req)) {
+    return next(
+      HttpError.forbidden(
+        "Access denied. Department portal role required.",
+        ErrorCode.FORBIDDEN,
+      ),
     );
   }
 
@@ -71,9 +118,11 @@ export function requireDepartmentAccess(
 export function requireDepartmentRole(...allowedRoles: DepartmentRoleCode[]) {
   return (req: Request, _res: Response, next: NextFunction): void => {
     if (!req.user) {
-      throw HttpError.unauthorized(
-        "Authentication required.",
-        ErrorCode.UNAUTHORIZED,
+      return next(
+        HttpError.unauthorized(
+          "Authentication required.",
+          ErrorCode.UNAUTHORIZED,
+        ),
       );
     }
 
@@ -82,9 +131,11 @@ export function requireDepartmentRole(...allowedRoles: DepartmentRoleCode[]) {
     );
 
     if (!permitted) {
-      throw HttpError.forbidden(
-        "You do not have permission to access this department resource.",
-        ErrorCode.FORBIDDEN,
+      return next(
+        HttpError.forbidden(
+          "You do not have permission to access this department resource.",
+          ErrorCode.FORBIDDEN,
+        ),
       );
     }
 

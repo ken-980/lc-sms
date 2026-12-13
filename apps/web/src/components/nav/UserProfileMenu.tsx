@@ -14,6 +14,7 @@ export interface UserProfileMenuProps {
   name: string;
   email: string;
   avatarUrl?: string;
+  onProfileClick?: () => void;
   onLogout: () => void;
 }
 
@@ -21,6 +22,7 @@ export const UserProfileMenu = ({
   name,
   email,
   avatarUrl,
+  onProfileClick,
   onLogout,
 }: UserProfileMenuProps) => {
   const initials = name
@@ -58,7 +60,7 @@ export const UserProfileMenu = ({
         <DropdownMenuSeparator className="sm:hidden" />
 
         <DropdownMenuGroup>
-          <DropdownMenuItem>
+          <DropdownMenuItem onClick={onProfileClick}>
             <User className="mr-2 h-4 w-4" />
             Profile Settings
           </DropdownMenuItem>

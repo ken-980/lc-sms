@@ -16,6 +16,8 @@ import { DepartmentLayout } from "./layouts/DepartmentLayout";
 import { NewRequisitionWizard } from "@/requisitions/pages/NewRequisitionWizard";
 import ServicesPage from "@/components/maintainance/ServicePage";
 import { HeadApprovalInboxPage } from "@/requisitions/pages/HeadApprovalInboxPage";
+import { DepartmentSetupPage } from "./pages/setup/DepartmentSetupPage";
+import { DepartmentProfilePage } from "./pages/profile/DepartmentProfilePage";
 
 export const departmentRoutes: RouteObject[] = [
   {
@@ -25,6 +27,10 @@ export const departmentRoutes: RouteObject[] = [
         index: true,
         Component: DepartmentSignIn,
         action: departmentLoginAction,
+      },
+      {
+        path: "setup",
+        element: <DepartmentSetupPage />,
       },
       {
         id: "department-root",
@@ -71,9 +77,8 @@ export const departmentRoutes: RouteObject[] = [
           },
           {
             path: "profile",
-            element: <div>Profile</div>,
+            element: <DepartmentProfilePage />,
           },
-          // Head-only route branch
         ],
       },
     ],

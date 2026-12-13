@@ -203,7 +203,10 @@ export function AdminUserDetailPage() {
           res.credentials?.temporaryPassword ?? res.temporaryPassword ?? "";
         closeModal();
         setResetCredentials({
+          fullName: user.fullName,
           username: user.username,
+          email: user.email,
+          roleCodes: user.roles,
           temporaryPassword: pwd,
         });
         await loadUser();
