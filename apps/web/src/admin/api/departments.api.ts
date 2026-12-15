@@ -25,6 +25,27 @@ interface NamedRef {
   username?: string;
 }
 
+export type DocumentSignatureCapacity =
+  | "REQUESTER"
+  | "DEPARTMENT_HEAD_APPROVER"
+  | "STORE_KEEPER"
+  | "SUPERVISING_OFFICER"
+  | "COLLECTOR"
+  | (string & {});
+
+export interface RequisitionSignatureRecord {
+  id: string;
+  signatureId: string;
+  signatureImageId: string | null;
+  signatureImageUrl?: string | null;
+  capacity: DocumentSignatureCapacity;
+  roleLabel: string;
+  signedByName: string;
+  signerRankSnapshot?: string | null;
+  signedAt: string;
+  contentHash?: string | null;
+}
+
 function readLabel(val: unknown): string | null {
   if (typeof val === "string") return val;
   if (val && typeof val === "object") {

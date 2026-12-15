@@ -39,6 +39,8 @@ import type {
   ProvisionedCredentials,
 } from "../../types/users.types";
 
+import { normalizeRoleCodes } from "../../helpers/roleCode";
+
 type UserActionModal =
   | null
   | "EDIT"
@@ -99,7 +101,7 @@ export function AdminUserDetailPage() {
       setEditFullName(detail.fullName ?? "");
       setEditPhone(detail.phone ?? "");
       setEditEmail(detail.email ?? "");
-      setNextRole(detail.roles[0] ?? "");
+      setNextRole(normalizeRoleCodes(detail.roles)[0] ?? "");
       setNextDeptId(detail.departmentId ?? "");
       setNextStationId(detail.stationId ?? "");
     } catch (err: unknown) {
@@ -177,7 +179,7 @@ export function AdminUserDetailPage() {
         setBanner("User profile updated.");
       } else if (activeModal === "ROLE") {
         await replaceAdminUserRoles(user.id, {
-          roles: [nextRole],
+          roles: normalizeRoleCodes([nextRole]),
           departmentId: nextDeptId || null,
           stationId: nextStationId || null,
           reason: reason.trim() || undefined,

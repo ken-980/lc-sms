@@ -13,6 +13,15 @@ import type {
   UsersListMeta,
 } from "../types/users.types";
 
+// import {
+//   normalizeRoleCode,
+//   normalizeRoleCodes,
+// } from "../helpers/roleCodes";
+
+import { normalizeRoleCode, normalizeRoleCodes } from "../helpers/roleCode";
+
+export { normalizeRoleCode, normalizeRoleCodes };
+
 interface NamedRef {
   id?: string;
   code?: string;
@@ -51,10 +60,9 @@ function readId(val: unknown): string | null {
   }
   return null;
 }
-
 function normalizeRoles(rawRoles: unknown): string[] {
   if (!Array.isArray(rawRoles)) return [];
-  return rawRoles
+  const extracted = rawRoles
     .map((r) => {
       if (typeof r === "string") return r;
       if (r && typeof r === "object") {
@@ -64,6 +72,7 @@ function normalizeRoles(rawRoles: unknown): string[] {
       return null;
     })
     .filter((r): r is string => Boolean(r));
+  return normalizeRoleCodes(extracted);
 }
 
 function normalizeStatus(rawStatus: unknown): UserAccountStatus {

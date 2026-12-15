@@ -7,6 +7,7 @@ import { z } from "zod";
 import { prisma } from "../../../lib/prisma";
 import { requireUser } from "../../../shared/middleware/authenticate";
 import { sendCreated, sendOk } from "../../../shared/http/respond";
+import { SESSION_COOKIE_NAME } from "../../../shared/services/session.store.service";
 import {
   countersignAndIssueSiv,
   startRequisitionProcessing,
@@ -23,6 +24,9 @@ import {
   confirmCollectionOnBehalf,
   reportReceiptProblem,
 } from "../services/collection.service";
+
+import { getSession } from "../../../shared/services/session.store.service";
+import { getSessionReauthTimestamp } from "../../../shared/services/session.store.service";
 
 /** Validation schema for updating a single SIV line decision. */
 const updateSivLineSchema = z.object({
@@ -45,18 +49,32 @@ const noteSchema = z.object({
     .max(500),
 });
 
+function readSessionToken(req: Request): string | undefined {
+  return (
+    req.sessionToken ??
+    (typeof req.cookies?.[SESSION_COOKIE_NAME] === "string"
+      ? req.cookies[SESSION_COOKIE_NAME]
+      : undefined)
+  );
+}
+
 /**
  * Fetches `lastReauthAt` from the active session for legally binding signatures.
  */
-async function getSessionReauthTimestamp(
-  sessionId: string,
-): Promise<Date | null> {
-  const session = await prisma.session.findUnique({
-    where: { id: sessionId },
-    select: { lastReauthAt: true },
-  });
-  return session?.lastReauthAt ?? null;
-}
+/**
+ * Fetches `lastReauthAt` from the active Redis session for legally binding signatures.
+ */
+// async function getSessionReauthTimestamp(
+//   sessionId: string,
+// ): Promise<Date | null> {
+//   if (!sessionId) return null;
+
+//   const session = await getSession(sessionId);
+//   if (!session?.lastReauthAt) return null;
+
+//   const parsed = new Date(session.lastReauthAt);
+//   return Number.isNaN(parsed.getTime()) ? null : parsed;
+// }
 
 /**
  * Lists requisitions waiting in the station's Stores verification queue.
@@ -153,7 +171,6 @@ export async function updateSivLineHandler(
     next(error);
   }
 }
-
 /**
  * Storekeeper signs and submits the SIV:
  * - All lines Nil -> rejects requisition for insufficient stock.
@@ -167,7 +184,7 @@ export async function submitSivHandler(
 ): Promise<void> {
   try {
     const user = requireUser(req);
-    const lastReauthAt = await getSessionReauthTimestamp(user.sessionId);
+    const lastReauthAt = await getSessionReauthTimestamp(readSessionToken(req));
 
     const result = await submitSiv(
       user.id,
@@ -193,7 +210,7 @@ export async function countersignSivHandler(
 ): Promise<void> {
   try {
     const user = requireUser(req);
-    const lastReauthAt = await getSessionReauthTimestamp(user.sessionId);
+    const lastReauthAt = await getSessionReauthTimestamp(readSessionToken(req));
 
     const result = await countersignAndIssueSiv(
       user.id,
@@ -219,7 +236,7 @@ export async function confirmCollectionHandler(
 ): Promise<void> {
   try {
     const user = requireUser(req);
-    const lastReauthAt = await getSessionReauthTimestamp(user.sessionId);
+    const lastReauthAt = await getSessionReauthTimestamp(readSessionToken(req));
 
     const updated = await confirmCollection(
       user.id,
@@ -234,7 +251,6 @@ export async function confirmCollectionHandler(
     next(error);
   }
 }
-
 /**
  * Department Head confirms collection on behalf of an unresponsive requester.
  */

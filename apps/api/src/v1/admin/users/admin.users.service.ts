@@ -63,14 +63,20 @@ async function validateOrgRefs(params: {
   }
 
   if (params.stationId) {
+    const UUID_REGEX =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+    if (!UUID_REGEX.test(params.stationId)) {
+      throw HttpError.badRequest("Invalid station ID format.");
+    }
     const station = await prisma.station.findUnique({
       where: { id: params.stationId },
       select: { id: true, isActive: true },
     });
     if (!station || !station.isActive) {
-      throw HttpError.badRequest("Invalid or inactive stationId.", {
-        code: ErrorCode.INVALID_REFERENCE,
-      });
+      throw HttpError.badRequest(
+        "Selected station does not exist or is inactive.",
+      );
     }
   }
 }

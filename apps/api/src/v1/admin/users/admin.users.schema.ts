@@ -13,12 +13,7 @@ export const createUserSchema = z.object({
     .min(3)
     .max(50)
     .regex(/^[a-z0-9._-]+$/, "Username may only contain a-z, 0-9, ., _, -"),
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .max(254)
-    .pipe(z.email()),
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
   fullName: z.string().trim().min(2).max(150),
   phone: z
     .string()
@@ -51,13 +46,7 @@ export type CreateUserInput = z.infer<typeof createUserSchema>;
 
 export const updateUserSchema = z.object({
   fullName: z.string().trim().min(2).max(150).optional(),
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .max(254)
-    .pipe(z.email())
-    .optional(),
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()).optional(),
   phone: z
     .string()
     .trim()
@@ -79,8 +68,8 @@ export const updateUserSchema = z.object({
     }),
   staffId: z.string().trim().max(50).nullable().optional(),
   rank: z.string().trim().max(80).nullable().optional(),
-  departmentId: z.string().trim().min(1).nullable().optional(),
-  stationId: z.string().trim().min(1).nullable().optional(),
+  stationId: z.string().uuid("Invalid station ID.").nullable().optional(),
+  departmentId: z.string().uuid("Invalid department ID.").nullable().optional(),
 });
 
 export type UpdateUserInput = z.infer<typeof updateUserSchema>;

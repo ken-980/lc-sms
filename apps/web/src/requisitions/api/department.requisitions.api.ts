@@ -29,11 +29,25 @@ export interface RequisitionLineItem {
   remarks?: string | null;
 }
 
+export type DocumentSignatureCapacity =
+  | "REQUESTER"
+  | "DEPARTMENT_HEAD_APPROVER"
+  | "STORE_KEEPER"
+  | "SUPERVISING_OFFICER"
+  | "COLLECTOR"
+  | (string & {});
+
 export interface RequisitionSignatureRecord {
+  id: string;
   signatureId: string;
+  signatureImageId: string | null;
+  signatureImageUrl?: string | null;
+  capacity: DocumentSignatureCapacity;
   roleLabel: string;
   signedByName: string;
+  signerRankSnapshot?: string | null;
   signedAt: string;
+  contentHash?: string | null;
 }
 
 export type RequisitionStatus =
@@ -221,16 +235,73 @@ function normalizeRequisition(
         Boolean(l && typeof l === "object"),
       )
       .map((line, idx) => normalizeLine(line, idx)),
+
+    // <-- REPLACE THE OLD `signatures: rawSigs...` BLOCK HERE:
     signatures: rawSigs
       .filter((s): s is Record<string, unknown> =>
         Boolean(s && typeof s === "object"),
       )
-      .map((s) => ({
-        signatureId: String(s.signatureId ?? s.id ?? ""),
-        roleLabel: String(s.roleLabel ?? s.role ?? "Signer"),
-        signedByName: String(s.signedByName ?? s.signerName ?? ""),
-        signedAt: String(s.signedAt ?? ""),
-      })),
+      .map((s) => {
+        const nestedSig =
+          s.signature && typeof s.signature === "object"
+            ? (s.signature as Record<string, unknown>)
+            : {};
+        const signer =
+          s.signer && typeof s.signer === "object"
+            ? (s.signer as Record<string, unknown>)
+            : {};
+
+        const signatureImageId =
+          pickFirstString(
+            s.signatureImageId,
+            s.signatureId,
+            nestedSig.id,
+            nestedSig.signatureImageId,
+          ) || null;
+
+        const signatureId = pickFirstString(
+          s.signatureId,
+          s.id,
+          signatureImageId,
+        );
+
+        const capacity =
+          pickFirstString(s.capacity, s.role, s.roleLabel) || "REQUESTER";
+
+        const signedByName =
+          pickFirstString(
+            s.signerNameSnapshot,
+            s.signedByName,
+            s.signerName,
+            signer.fullName,
+            signer.name,
+          ) || "Authorized Signatory";
+
+        return {
+          id: String(s.id ?? signatureId),
+          signatureId,
+          signatureImageId,
+          signatureImageUrl:
+            pickFirstString(
+              s.signatureImageUrl,
+              s.imageUrl,
+              nestedSig.imageUrl,
+            ) || null,
+          capacity,
+          roleLabel: pickFirstString(s.roleLabel, capacity) || "Signer",
+          signedByName,
+          signerRankSnapshot:
+            pickFirstString(
+              s.signerRankSnapshot,
+              s.rankSnapshot,
+              s.signerRank,
+              signer.rank,
+            ) || null,
+          signedAt: pickFirstString(s.signedAt, s.createdAt),
+          contentHash:
+            pickFirstString(s.contentHash, s.documentHash, s.hash) || null,
+        };
+      }),
   };
 }
 

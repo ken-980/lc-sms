@@ -10,10 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fetchAdminDepartments } from "../../api/departments.api";
 import { fetchAdminUsers } from "../../api/users.api";
-import {
-  DataTable,
-  type DataTableColumn,
-} from "../../shared/DataTable";
+import { DataTable, type DataTableColumn } from "../../shared/DataTable";
 import { DataTableSkeleton } from "../../shared/DataTableSkeleton";
 import { EmptyState } from "../../shared/EmptyState";
 import { StatusPill } from "../../shared/StatusPill";
@@ -22,6 +19,8 @@ import { CreateUserDialog } from "../../components/users/CreateUserDialog";
 import { OneTimeCredentialsDialog } from "../../components/users/OneTimeCredentialsDialog";
 import { getAdminDashboardRole } from "../../helpers/getAdminDashboardRole";
 import type { DepartmentListItem } from "../../types/departments.types";
+import { normalizeRoleCodes } from "../../helpers/roleCode";
+
 import type {
   AdminUserListItem,
   ProvisionedCredentials,
@@ -118,7 +117,26 @@ export function AdminUsersPage() {
       setUsers(usersRes.users);
       setMeta(usersRes.meta);
       if (usersRes.roleOptions && usersRes.roleOptions.length > 0) {
-        setRoleOptions(usersRes.roleOptions);
+        const normalized = Array.from(
+          new Map(
+            usersRes.roleOptions.map((r) => {
+              const code = normalizeRoleCodes([r.code])[0] ?? r.code;
+              return [
+                code,
+                {
+                  ...r,
+                  code,
+                  label:
+                    code === "SENIOR_STORE_KEEPER" &&
+                    /senior\s*store/i.test(r.label)
+                      ? "Senior Storekeeper"
+                      : r.label,
+                },
+              ];
+            }),
+          ).values(),
+        );
+        setRoleOptions(normalized);
       }
       setDepartments(deptList);
     } catch (err: unknown) {

@@ -127,6 +127,22 @@ export async function fetchDepartmentAccountMe(): Promise<DepartmentAccountMe> {
   const isPrivilegedAdmin = roles.some((r) => PRIVILEGED_ADMIN_ROLES.has(r));
   const userId = String(userRec.id ?? "");
 
+  const hasAvatar =
+    userRec.hasAvatar === true ||
+    raw.hasAvatar === true ||
+    Boolean(
+      typeof userRec.profileImageUrl === "string" &&
+      userRec.profileImageUrl.trim(),
+    );
+
+  const profileImageUrl =
+    typeof userRec.profileImageUrl === "string" &&
+    userRec.profileImageUrl.trim()
+      ? userRec.profileImageUrl.trim()
+      : hasAvatar && userId
+        ? getAccountAvatarUrl(userId)
+        : null;
+
   return {
     user: {
       id: userId,
@@ -142,12 +158,7 @@ export async function fetchDepartmentAccountMe(): Promise<DepartmentAccountMe> {
       phone: typeof userRec.phone === "string" ? userRec.phone : null,
       staffId: typeof userRec.staffId === "string" ? userRec.staffId : null,
       rank: readString(userRec.rank),
-      profileImageUrl:
-        typeof userRec.profileImageUrl === "string"
-          ? userRec.profileImageUrl
-          : userId
-            ? getAccountAvatarUrl(userId)
-            : null,
+      profileImageUrl,
       roles,
       departmentName:
         readString(userRec.departmentName) ?? readString(userRec.department),
