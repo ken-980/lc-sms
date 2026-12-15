@@ -13,9 +13,10 @@ import {
   recordMfaFailure,
   verifyEncryptedTotp,
 } from "./otp.service";
+import { loginPasswordSchema } from "../../shared/validation/password";
 
 export const reauthSchema = z.object({
-  password: z.string().min(1, "Password is required for re-authentication"),
+  password: loginPasswordSchema,
   otp: z
     .string()
     .trim()
@@ -87,7 +88,11 @@ export async function reauthenticateSession(params: {
   }
 
   // Signature is verifyPassword(storedHash, password)
-  const passwordValid = await verifyPassword(user.passwordHash, input.password);
+  const preparedPassword = loginPasswordSchema.parse(input.password);
+  const passwordValid = await verifyPassword(
+    user.passwordHash,
+    preparedPassword,
+  );
   if (!passwordValid) {
     await recordSafe({
       actorId: user.id,

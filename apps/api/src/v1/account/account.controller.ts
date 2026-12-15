@@ -3,7 +3,7 @@
  * activity, MFA management, and password change endpoints.
  */
 import type { Request, Response } from "express";
-import { HttpError } from "../../shared/errors/http.errors";
+import { ErrorCode, HttpError } from "../../shared/errors/http.errors";
 import { sendNoContent, sendOk } from "../../shared/http/respond";
 import {
   SESSION_COOKIE_NAME,
@@ -18,6 +18,7 @@ import {
   verifyLoginMfaSchema,
 } from "./account.schema";
 import { accountService } from "./account.service";
+import { signatureService } from "./signature.service";
 
 async function requireSessionContext(req: Request) {
   if (!req.user || !req.sessionToken) {
@@ -39,6 +40,54 @@ function writeRotatedCookie(
     ...sessionCookieOptions(),
     maxAge: ttlSeconds * 1000,
   });
+}
+
+const ALLOWED_AVATAR_CONTENT_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+]);
+
+function readStrictRawImageBody(req: Request): Buffer {
+  const rawContentType = req.header("content-type");
+  const mediaType = rawContentType?.split(";")[0]?.trim().toLowerCase();
+
+  if (!mediaType || !ALLOWED_AVATAR_CONTENT_TYPES.has(mediaType)) {
+    throw new HttpError(
+      415,
+      "Unsupported Media Type. Send raw image bytes with Content-Type image/png, image/jpeg, or image/webp.",
+      { code: ErrorCode.UNSUPPORTED_MEDIA_TYPE },
+    );
+  }
+
+  if (!Buffer.isBuffer(req.body) || req.body.byteLength === 0) {
+    throw HttpError.badRequest(
+      "Avatar request body is empty. Send the raw image file bytes.",
+    );
+  }
+
+  return req.body;
+}
+
+function readStrictRawSignatureBody(req: Request): Buffer {
+  const rawContentType = req.header("content-type");
+  const mediaType = rawContentType?.split(";")[0]?.trim().toLowerCase();
+
+  if (!mediaType || (mediaType !== "image/png" && mediaType !== "image/jpeg")) {
+    throw new HttpError(
+      415,
+      "Unsupported Media Type. Send raw image bytes with Content-Type image/png or image/jpeg.",
+      { code: ErrorCode.UNSUPPORTED_MEDIA_TYPE },
+    );
+  }
+
+  if (!Buffer.isBuffer(req.body) || req.body.byteLength === 0) {
+    throw HttpError.badRequest(
+      "Signature request body is empty. Send the raw image file bytes.",
+    );
+  }
+
+  return req.body;
 }
 
 function readRawBinaryBody(req: Request): Buffer {
@@ -81,22 +130,12 @@ export const accountController = {
 
   async uploadAvatar(req: Request, res: Response): Promise<void> {
     const ctx = await requireSessionContext(req);
-    const fileBuffer = readRawBinaryBody(req);
+    const fileBuffer = readStrictRawImageBody(req);
     const data = await accountService.uploadAvatar({
       req,
       userId: ctx.userId,
       session: ctx.session,
       fileBuffer,
-    });
-    sendOk(res, data);
-  },
-
-  async deleteAvatar(req: Request, res: Response): Promise<void> {
-    const ctx = await requireSessionContext(req);
-    const data = await accountService.deleteAvatar({
-      req,
-      userId: ctx.userId,
-      session: ctx.session,
     });
     sendOk(res, data);
   },
@@ -108,11 +147,75 @@ export const accountController = {
       throw HttpError.badRequest("User ID is required.");
     }
     const result = await accountService.getAvatar(targetUserId);
+    res.setHeader("X-Content-Type-Options", "nosniff");
     if ("redirectUrl" in result && result.redirectUrl) {
       res.redirect(302, result.redirectUrl);
       return;
     }
     res.setHeader("Content-Type", result.mimeType!);
+    res.setHeader("Cache-Control", "private, max-age=300");
+    res.status(200).send(result.buffer);
+  },
+
+  async getSignature(req: Request, res: Response): Promise<void> {
+    const ctx = await requireSessionContext(req);
+    const data = await signatureService.getCurrentSignatureSummary(ctx.userId);
+    sendOk(res, data);
+  },
+
+  async getSignatureImage(req: Request, res: Response): Promise<void> {
+    const ctx = await requireSessionContext(req);
+    const result = await signatureService.getOwnSignatureImage(ctx.userId);
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Content-Type", result.mimeType);
+    res.setHeader("Cache-Control", "private, no-store");
+    res.status(200).send(result.buffer);
+  },
+
+  async previewSignature(req: Request, res: Response): Promise<void> {
+    await requireSessionContext(req);
+    const fileBuffer = readStrictRawSignatureBody(req);
+    const data = await signatureService.previewSignature(fileBuffer);
+    sendOk(res, data);
+  },
+
+  async saveSignature(req: Request, res: Response): Promise<void> {
+    const ctx = await requireSessionContext(req);
+    const fileBuffer = readStrictRawSignatureBody(req);
+    const data = await signatureService.saveSignature({
+      req,
+      userId: ctx.userId,
+      session: ctx.session,
+      rawBuffer: fileBuffer,
+    });
+    sendOk(res, data);
+  },
+
+  async deleteSignature(req: Request, res: Response): Promise<void> {
+    const ctx = await requireSessionContext(req);
+    await signatureService.removeSignature({
+      req,
+      userId: ctx.userId,
+      session: ctx.session,
+    });
+    sendNoContent(res);
+  },
+
+  async getDocumentSignatureImage(
+    req: Request,
+    res: Response,
+  ): Promise<void> {
+    const ctx = await requireSessionContext(req);
+    const signatureId = String(req.params.id ?? "");
+    if (!signatureId) {
+      throw HttpError.badRequest("Signature ID is required.");
+    }
+    const result = await signatureService.getDocumentSignatureImage(
+      signatureId,
+      ctx.userId,
+    );
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Content-Type", result.mimeType);
     res.setHeader("Cache-Control", "private, max-age=300");
     res.status(200).send(result.buffer);
   },

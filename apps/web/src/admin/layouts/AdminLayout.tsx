@@ -109,6 +109,7 @@ export function AdminLayout() {
           <UserProfileMenu
             name={displayName}
             email={displayEmail}
+            onProfileClick={() => navigate("/admin/profile")}
             onLogout={handleLogout}
           />
         </div>

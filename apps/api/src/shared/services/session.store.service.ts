@@ -243,6 +243,23 @@ export async function rotateSession(
 }
 
 /**
+ * Fetches `lastReauthAt` from the active Redis session addressed by `sessionToken`.
+ *
+ * @param {string | undefined} sessionToken
+ * @returns {Promise<Date | null>}
+ */
+export async function getSessionReauthTimestamp(
+  sessionToken: string | undefined,
+): Promise<Date | null> {
+  if (!sessionToken) return null;
+  const session = await getSession(sessionToken);
+  if (!session?.lastReauthAt) return null;
+
+  const parsed = new Date(session.lastReauthAt);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+/**
  * Derives a compact, human-readable device/browser label from a User-Agent string.
  *
  * @param {string | undefined} userAgent

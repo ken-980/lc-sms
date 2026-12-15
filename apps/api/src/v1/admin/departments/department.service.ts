@@ -41,6 +41,49 @@ async function validateHeadUser(headId: string | null | undefined) {
   return head;
 }
 
+async function validateStation(stationId: string | null | undefined) {
+  if (!stationId) return null;
+
+  const station = await prisma.station.findUnique({
+    where: { id: stationId },
+    select: { id: true, code: true, name: true, isActive: true },
+  });
+
+  if (!station || !station.isActive) {
+    throw HttpError.badRequest("Station must reference an active station.", {
+      code: ErrorCode.INVALID_REFERENCE,
+    });
+  }
+
+  return station;
+}
+
+const departmentSelect = {
+  id: true,
+  code: true,
+  name: true,
+  status: true,
+  stationId: true,
+  station: {
+    select: {
+      id: true,
+      code: true,
+      name: true,
+    },
+  },
+  headId: true,
+  head: {
+    select: {
+      id: true,
+      username: true,
+      fullName: true,
+      email: true,
+    },
+  },
+  createdAt: true,
+  updatedAt: true,
+} as const;
+
 export const departmentService = {
   async listDepartments(includeInactive = false) {
     return prisma.department.findMany({
@@ -49,24 +92,10 @@ export const departmentService = {
         : { status: "ACTIVE", deletedAt: null },
       orderBy: { name: "asc" },
       select: {
-        id: true,
-        code: true,
-        name: true,
-        status: true,
-        headId: true,
-        head: {
-          select: {
-            id: true,
-            username: true,
-            fullName: true,
-            email: true,
-          },
-        },
+        ...departmentSelect,
         _count: {
           select: { members: { where: { deletedAt: null } } },
         },
-        createdAt: true,
-        updatedAt: true,
       },
     });
   },
@@ -75,19 +104,8 @@ export const departmentService = {
     const dept = await prisma.department.findUnique({
       where: { id: departmentId },
       select: {
-        id: true,
-        code: true,
-        name: true,
-        status: true,
-        headId: true,
-        head: {
-          select: {
-            id: true,
-            username: true,
-            fullName: true,
-            email: true,
-          },
-        },
+        ...departmentSelect,
+        deletedAt: true,
         members: {
           where: { deletedAt: null },
           select: {
@@ -98,16 +116,15 @@ export const departmentService = {
             status: true,
           },
         },
-        createdAt: true,
-        updatedAt: true,
       },
     });
 
-    if (!dept) {
+    if (!dept || dept.deletedAt) {
       throw HttpError.notFound("Department not found.");
     }
 
-    return dept;
+    const { deletedAt: _deletedAt, ...result } = dept;
+    return result;
   },
 
   async createDepartment(params: {
@@ -132,29 +149,27 @@ export const departmentService = {
       );
     }
 
-    await validateHeadUser(input.headId);
+    await Promise.all([
+      validateHeadUser(input.headId),
+      validateStation(input.stationId),
+    ]);
 
     const meta = getRequestMeta(req);
     if (!req.user) {
       throw HttpError.unauthorized();
     }
+
     return prisma.$transaction(async (tx) => {
       const created = await tx.department.create({
         data: {
           code: input.code,
           name: input.name,
+          stationId: input.stationId ?? null,
           headId: input.headId ?? null,
           status: "ACTIVE",
           createdById: req.user!.id,
         },
-        select: {
-          id: true,
-          code: true,
-          name: true,
-          status: true,
-          headId: true,
-          createdAt: true,
-        },
+        select: departmentSelect,
       });
 
       await record(
@@ -186,18 +201,23 @@ export const departmentService = {
         id: true,
         code: true,
         name: true,
+        stationId: true,
         headId: true,
         status: true,
         deletedAt: true,
       },
     });
 
-    if (!existing) {
+    if (!existing || existing.deletedAt) {
       throw HttpError.notFound("Department not found.");
     }
 
     if (input.headId !== undefined && input.headId !== null) {
       await validateHeadUser(input.headId);
+    }
+
+    if (input.stationId !== undefined && input.stationId !== null) {
+      await validateStation(input.stationId);
     }
 
     if (input.name && input.name !== existing.name) {
@@ -214,6 +234,8 @@ export const departmentService = {
     }
 
     const nextName = input.name ?? existing.name;
+    const nextStationId =
+      input.stationId !== undefined ? input.stationId : existing.stationId;
     const nextHeadId =
       input.headId !== undefined ? input.headId : existing.headId;
     const nextStatus =
@@ -226,11 +248,13 @@ export const departmentService = {
     const { oldValues, newValues } = diffValues(
       {
         name: existing.name,
+        stationId: existing.stationId,
         headId: existing.headId,
         isActive: existing.status === "ACTIVE",
       },
       {
         name: nextName,
+        stationId: nextStationId,
         headId: nextHeadId,
         isActive: nextStatus === "ACTIVE",
       },
@@ -242,17 +266,11 @@ export const departmentService = {
         where: { id: existing.id },
         data: {
           name: nextName,
+          stationId: nextStationId,
           headId: nextHeadId,
           status: nextStatus,
         },
-        select: {
-          id: true,
-          code: true,
-          name: true,
-          headId: true,
-          status: true,
-          updatedAt: true,
-        },
+        select: departmentSelect,
       });
 
       await record(

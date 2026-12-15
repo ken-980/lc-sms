@@ -1,6 +1,6 @@
 /**
  * @file DepartmentProfilePage.tsx
- * @description Deep-linkable `/department/profile` page with Profile, Security, Sessions, and Activity tabs.
+ * @description Deep-linkable `/department/profile` page with Profile, Security, Signature, Sessions, and Activity tabs.
  */
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -11,6 +11,7 @@ import {
   Copy,
   KeyRound,
   MonitorSmartphone,
+  PenTool,
   RefreshCw,
   ShieldCheck,
   Trash2,
@@ -37,6 +38,7 @@ import {
   updateDepartmentProfile,
   uploadDepartmentAvatar,
   verifyDepartmentMfaReenrol,
+  getAccountAvatarUrl,
   type DepartmentAccountMe,
   type DepartmentSecurityActivity,
   type DepartmentSessionItem,
@@ -46,11 +48,20 @@ import {
   departmentMfaCodeSchema,
 } from "@/departments/schema/setup.schemas";
 
-type ProfileTab = "profile" | "security" | "sessions" | "activity";
+import { AuthenticatedImage } from "@/admin/components/media/AuthenticatedImage";
+import { SignatureSettingsCard } from "@/components/SignatureSettingsCard";
+
+type ProfileTab =
+  | "profile"
+  | "security"
+  | "signature"
+  | "sessions"
+  | "activity";
 
 const TABS: { id: ProfileTab; label: string; icon: typeof User }[] = [
   { id: "profile", label: "Profile", icon: User },
   { id: "security", label: "Security", icon: ShieldCheck },
+  { id: "signature", label: "Signature", icon: PenTool },
   { id: "sessions", label: "Sessions", icon: MonitorSmartphone },
   { id: "activity", label: "Activity", icon: Activity },
 ];
@@ -78,6 +89,7 @@ export function DepartmentProfilePage() {
   const [loadingMe, setLoadingMe] = useState(true);
   const [pageError, setPageError] = useState<string | null>(null);
   const [bannerSuccess, setBannerSuccess] = useState<string | null>(null);
+  const [avatarRevision, setAvatarRevision] = useState(0);
 
   // Profile form state
   const [fullName, setFullName] = useState("");
@@ -256,25 +268,41 @@ export function DepartmentProfilePage() {
     const previewUrl = URL.createObjectURL(file);
     setAvatarPreview(previewUrl);
     setUploadingAvatar(true);
-
     try {
       const res = await uploadDepartmentAvatar(file);
       setMeData((prev) =>
         prev
           ? {
               ...prev,
-              user: { ...prev.user, profileImageUrl: res.profileImageUrl },
+              user: {
+                ...prev.user,
+                profileImageUrl:
+                  res.profileImageUrl ?? getAccountAvatarUrl(prev.user.id),
+              },
             }
           : prev,
       );
+      setAvatarPreview(null);
+      setAvatarRevision((r) => r + 1);
       setBannerSuccess("Profile photo updated.");
     } catch (err: unknown) {
       setAvatarPreview(null);
-      setAvatarError(
-        err instanceof ApiError
-          ? err.message
-          : "Failed to upload profile photo.",
-      );
+      if (err instanceof ApiError) {
+        if (err.status === 413 || err.code === "PAYLOAD_TOO_LARGE") {
+          setAvatarError("Profile photo exceeds the 1 MB server limit.");
+        } else if (
+          err.status === 415 ||
+          err.code === "UNSUPPORTED_MEDIA_TYPE"
+        ) {
+          setAvatarError(
+            "Unsupported image format. Upload a PNG, JPEG, or WebP file.",
+          );
+        } else {
+          setAvatarError(err.message);
+        }
+      } else {
+        setAvatarError("Failed to upload profile photo.");
+      }
     } finally {
       setUploadingAvatar(false);
     }
@@ -456,8 +484,6 @@ export function DepartmentProfilePage() {
     }
   };
 
-  const avatarSrc = avatarPreview ?? meData?.user.profileImageUrl ?? null;
-
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="rounded-md border border-border bg-card p-5 shadow-xs">
@@ -467,8 +493,8 @@ export function DepartmentProfilePage() {
               My Profile &amp; Security
             </h1>
             <p className="mt-1 text-xs text-muted-foreground">
-              Manage your department staff profile, password, authenticator
-              device, and active sessions.
+              Manage your department staff profile, password, signature,
+              authenticator device, and active sessions.
             </p>
           </div>
 
@@ -547,17 +573,20 @@ export function DepartmentProfilePage() {
               Profile Photo
             </h2>
             <div className="flex items-center gap-4">
-              {avatarSrc ? (
-                <img
-                  src={avatarSrc}
-                  alt={meData.user.fullName || meData.user.username}
-                  className="h-14 w-14 rounded-full border border-border object-cover"
-                />
-              ) : (
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-border bg-primary/10 text-sm font-semibold text-primary">
-                  {getInitials(meData.user.fullName || meData.user.username)}
-                </div>
-              )}
+              <AuthenticatedImage
+                src={
+                  avatarPreview ??
+                  (meData.user.id ? getAccountAvatarUrl(meData.user.id) : null)
+                }
+                revisionKey={avatarRevision}
+                alt={meData.user.fullName || meData.user.username}
+                className="h-14 w-14 rounded-full border border-border object-cover"
+                fallback={
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-border bg-primary/10 text-sm font-semibold text-primary">
+                    {getInitials(meData.user.fullName || meData.user.username)}
+                  </div>
+                }
+              />
 
               <div className="min-w-0 space-y-1 text-xs text-muted-foreground">
                 <p className="truncate font-medium text-foreground">
@@ -964,6 +993,11 @@ export function DepartmentProfilePage() {
             </section>
           </div>
         </div>
+      ) : null}
+
+      {/* SIGNATURE TAB */}
+      {!loadingMe && activeTab === "signature" ? (
+        <SignatureSettingsCard />
       ) : null}
 
       {/* SESSIONS TAB */}

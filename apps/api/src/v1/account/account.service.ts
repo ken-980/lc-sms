@@ -43,8 +43,6 @@ import type {
   VerifyLoginMfaInput,
 } from "./account.schema";
 
-
-
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { diffValues } from "../../shared/audit/audit.sanitize";
@@ -56,10 +54,22 @@ import {
 import { getStorageProvider } from "../../shared/storage/local.storage.provider";
 import type { DisableMfaInput, UpdateProfileInput } from "./account.schema";
 
-
-
 const MAX_AVATAR_BYTES = 1024 * 1024; // 1 MB
 const ALLOWED_IMAGE_FORMATS = new Set(["png", "jpeg", "jpg", "webp"]);
+
+function assertSafeStorageKey(
+  storageKey: string,
+  expectedPrefix: string,
+): void {
+  if (
+    !storageKey.startsWith(expectedPrefix) ||
+    storageKey.includes("..") ||
+    storageKey.includes("\\")
+  ) {
+    throw HttpError.badRequest("Invalid storage key.");
+  }
+}
+
 const SECURITY_ACTIONS = new Set([
   "auth.admin.login",
   "auth.staff.login",
@@ -79,7 +89,6 @@ const SECURITY_ACTIONS = new Set([
   "account.avatar.update",
   "account.session.revoke",
 ]);
-
 
 const PENDING_ENROL_TTL_SECONDS = 10 * 60;
 const PASSWORD_HISTORY_LIMIT = 5;
@@ -169,13 +178,29 @@ export const accountService = {
             name: true,
           },
         },
+
         userRoles: {
           where: { status: "ACTIVE" },
           select: {
             role: {
-              select: { code: true, isActive: true },
+              select: {
+                code: true,
+                isActive: true,
+                permissions: {
+                  select: {
+                    permission: {
+                      select: { resource: true, action: true },
+                    },
+                  },
+                },
+              },
             },
           },
+        },
+        signatureImages: {
+          where: { isActive: true },
+          take: 1,
+          select: { id: true },
         },
       },
     });
@@ -189,6 +214,17 @@ export const accountService = {
       .map((ur) => ur.role)
       .filter((r) => r.isActive)
       .map((r) => r.code);
+    const resolvedPermissions = new Set(
+      dbUser.userRoles.flatMap((ur) =>
+        ur.role.permissions.map(
+          ({ permission }) => `${permission.resource}:${permission.action}`,
+        ),
+      ),
+    );
+    const activeSignature = dbUser.signatureImages[0] ?? null;
+    const canSign =
+      roles.includes("signature:manage-own") ||
+      resolvedPermissions.has("signature:manage-own");
 
     return {
       id: dbUser.id,
@@ -200,6 +236,10 @@ export const accountService = {
       rank: dbUser.rank,
       profileImageUrl: dbUser.profileImageUrl,
       roles,
+      capabilities: {
+        canSign,
+        hasSignatureImage: Boolean(activeSignature),
+      },
       department: dbUser.department
         ? {
             id: dbUser.department.id,
@@ -270,8 +310,7 @@ export const accountService = {
     }
 
     const nextFullName = input.fullName ?? existing.fullName;
-    const nextPhone =
-      input.phone !== undefined ? input.phone : existing.phone;
+    const nextPhone = input.phone !== undefined ? input.phone : existing.phone;
 
     const meta = getRequestMeta(req);
     const beforeSnapshot = {
@@ -399,7 +438,10 @@ export const accountService = {
           recordType: "User",
           recordId: existing.id,
           oldValues: { profileImageUrl: existing.profileImageUrl },
-          newValues: { profileImageUrl: avatarUrl, sizeBytes: processedWebp.byteLength },
+          newValues: {
+            profileImageUrl: avatarUrl,
+            sizeBytes: processedWebp.byteLength,
+          },
           result: AuditResult.SUCCESS,
         },
         tx,
@@ -424,7 +466,9 @@ export const accountService = {
     }
 
     const prevUrl = existing.profileImageUrl;
-    const match = prevUrl?.match(/^\/api\/v1\/account\/avatar\/[^?]+\?v=([a-f0-9]+)$/);
+    const match = prevUrl?.match(
+      /^\/api\/v1\/account\/avatar\/[^?]+\?v=([a-f0-9]+)$/,
+    );
     if (match) {
       const storageKey = `avatars/${userId}/${match[1]}.webp`;
       await getStorageProvider().delete(storageKey);
@@ -688,7 +732,9 @@ export const accountService = {
         userRoles: {
           where: { status: "ACTIVE" },
           select: {
-            role: { select: { code: true, isPrivileged: true, isActive: true } },
+            role: {
+              select: { code: true, isPrivileged: true, isActive: true },
+            },
           },
         },
       },

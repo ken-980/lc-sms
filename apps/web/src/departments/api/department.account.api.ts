@@ -1,9 +1,14 @@
 /**
  * @file department.account.api.ts
- * @description API calls for `/api/v1/account/*` used by the Department Portal profile page.
+ * @description Account profile, raw-byte avatar upload, and signature management API integration (`/api/v1/account/*`).
  */
-import { API_V1_PREFIX, unwrapData } from "@/lib/api";
+import { API_V1_PREFIX, ApiError, apiRequest, unwrapData } from "@/lib/api";
 import { requestWithReauth } from "@/lib/reauth/requestWithReauth";
+
+export interface AccountCapabilities {
+  canSign: boolean;
+  hasSignatureImage: boolean;
+}
 
 export interface DepartmentAccountProfile {
   id: string;
@@ -26,9 +31,23 @@ export interface DepartmentAccountSecurity {
   canDisableMfa: boolean;
 }
 
+export interface SignatureMetadata {
+  id: string;
+  uploadedAt: string;
+  width: number;
+  height: number;
+  sizeBytes: number;
+}
+
+export interface AccountSignatureStatus {
+  hasSignature: boolean;
+  current: SignatureMetadata | null;
+}
+
 export interface DepartmentAccountMe {
   user: DepartmentAccountProfile;
   security: DepartmentAccountSecurity;
+  capabilities: AccountCapabilities;
 }
 
 export interface DepartmentSessionItem {
@@ -53,6 +72,20 @@ export interface DepartmentMfaReenrolStart {
   manualKey: string;
 }
 
+const PRIVILEGED_ADMIN_ROLES = new Set(["SUPER_ADMIN", "SYSTEM_ADMIN"]);
+
+export function getAccountAvatarUrl(userId: string): string {
+  return `${API_V1_PREFIX}/account/avatar/${encodeURIComponent(userId)}`;
+}
+
+export function getActiveSignatureImageUrl(): string {
+  return `${API_V1_PREFIX}/account/signature/image`;
+}
+
+export function getDocumentSignatureImageUrl(signatureId: string): string {
+  return `${API_V1_PREFIX}/account/signatures/${encodeURIComponent(signatureId)}/image`;
+}
+
 function readString(val: unknown): string | null {
   if (typeof val === "string") return val;
   if (val && typeof val === "object") {
@@ -64,7 +97,7 @@ function readString(val: unknown): string | null {
 }
 
 /**
- * Fetches the authenticated department user's profile and security block from `/api/v1/account/me`.
+ * Reads `/api/v1/account/me` including `capabilities: { canSign, hasSignatureImage }` and `profileImageUrl`.
  */
 export async function fetchDepartmentAccountMe(): Promise<DepartmentAccountMe> {
   const raw = await unwrapData<Record<string, unknown>>({
@@ -80,14 +113,23 @@ export async function fetchDepartmentAccountMe(): Promise<DepartmentAccountMe> {
     raw.security && typeof raw.security === "object"
       ? (raw.security as Record<string, unknown>)
       : {};
+  const capRec =
+    raw.capabilities && typeof raw.capabilities === "object"
+      ? (raw.capabilities as Record<string, unknown>)
+      : userRec.capabilities && typeof userRec.capabilities === "object"
+        ? (userRec.capabilities as Record<string, unknown>)
+        : {};
 
   const roles = Array.isArray(userRec.roles)
     ? userRec.roles.map((r) => readString(r) ?? String(r)).filter(Boolean)
     : [];
 
+  const isPrivilegedAdmin = roles.some((r) => PRIVILEGED_ADMIN_ROLES.has(r));
+  const userId = String(userRec.id ?? "");
+
   return {
     user: {
-      id: String(userRec.id ?? ""),
+      id: userId,
       username: String(userRec.username ?? ""),
       fullName: String(
         userRec.fullName ??
@@ -103,7 +145,9 @@ export async function fetchDepartmentAccountMe(): Promise<DepartmentAccountMe> {
       profileImageUrl:
         typeof userRec.profileImageUrl === "string"
           ? userRec.profileImageUrl
-          : null,
+          : userId
+            ? getAccountAvatarUrl(userId)
+            : null,
       roles,
       departmentName:
         readString(userRec.departmentName) ?? readString(userRec.department),
@@ -121,6 +165,11 @@ export async function fetchDepartmentAccountMe(): Promise<DepartmentAccountMe> {
           ? secRec.passwordChangedAt
           : null,
       canDisableMfa: Boolean(secRec.canDisableMfa ?? false),
+    },
+    capabilities: {
+      // Business rule: never expose signing setup for SUPER_ADMIN or SYSTEM_ADMIN.
+      canSign: isPrivilegedAdmin ? false : Boolean(capRec.canSign ?? false),
+      hasSignatureImage: Boolean(capRec.hasSignatureImage ?? false),
     },
   };
 }
@@ -147,21 +196,20 @@ export async function updateDepartmentProfile(payload: {
 }
 
 /**
- * Uploads a profile avatar (PNG/JPEG/WebP <= 1 MB).
+ * Uploads raw image bytes (`image/png`, `image/jpeg`, or `image/webp`, <= 1 MB) to `POST /api/v1/account/avatar`.
  */
 export async function uploadDepartmentAvatar(
   file: File,
 ): Promise<{ profileImageUrl: string }> {
-  const formData = new FormData();
-  formData.append("avatar", file);
-
   const res = await requestWithReauth<
     { data?: { profileImageUrl: string } } | { profileImageUrl: string }
   >({
     url: `${API_V1_PREFIX}/account/avatar`,
     method: "POST",
-    data: formData,
-    headers: { "Content-Type": "multipart/form-data" },
+    data: file,
+    headers: {
+      "Content-Type": file.type,
+    },
   });
 
   return res && typeof res === "object" && "data" in res && res.data
@@ -170,7 +218,7 @@ export async function uploadDepartmentAvatar(
 }
 
 /**
- * Removes the current user's profile avatar.
+ * Removes the current user's avatar (`DELETE /api/v1/account/avatar`).
  */
 export async function deleteDepartmentAvatar(): Promise<void> {
   await requestWithReauth({
@@ -180,8 +228,85 @@ export async function deleteDepartmentAvatar(): Promise<void> {
 }
 
 /**
- * Changes the user's password via `/api/v1/account/password/change`.
+ * Fetches current signature status and metadata (`GET /api/v1/account/signature`).
  */
+export async function fetchAccountSignature(): Promise<AccountSignatureStatus> {
+  const raw = await unwrapData<AccountSignatureStatus>({
+    url: `${API_V1_PREFIX}/account/signature`,
+    method: "GET",
+  });
+  return {
+    hasSignature: Boolean(raw?.hasSignature),
+    current: raw?.current ?? null,
+  };
+}
+
+/**
+ * Sends raw PNG/JPEG bytes (<= 5 MB) to `POST /api/v1/account/signature/preview` and returns `{ previewDataUrl }`.
+ */
+export async function previewAccountSignature(
+  file: File,
+): Promise<{ previewDataUrl: string }> {
+  const res = await apiRequest<
+    { data?: { previewDataUrl: string } } | { previewDataUrl: string }
+  >({
+    url: `${API_V1_PREFIX}/account/signature/preview`,
+    method: "POST",
+    data: file,
+    headers: {
+      "Content-Type": file.type,
+    },
+  });
+
+  const payload =
+    res && typeof res === "object" && "data" in res && res.data
+      ? res.data
+      : (res as { previewDataUrl: string });
+
+  if (!payload?.previewDataUrl) {
+    throw new ApiError(500, "Signature preview could not be generated.");
+  }
+  return payload;
+}
+
+/**
+ * Saves raw PNG/JPEG signature bytes (`POST /api/v1/account/signature`). Requires recent re-authentication.
+ */
+export async function saveAccountSignature(
+  file: File,
+): Promise<AccountSignatureStatus> {
+  const res = await requestWithReauth<
+    { data?: AccountSignatureStatus } | AccountSignatureStatus
+  >({
+    url: `${API_V1_PREFIX}/account/signature`,
+    method: "POST",
+    data: file,
+    headers: {
+      "Content-Type": file.type,
+    },
+  });
+
+  const payload =
+    res && typeof res === "object" && "data" in res && res.data
+      ? res.data
+      : (res as AccountSignatureStatus);
+
+  return {
+    hasSignature: Boolean(payload?.hasSignature ?? true),
+    current: payload?.current ?? null,
+  };
+}
+
+/**
+ * Deletes the user's active signature (`DELETE /api/v1/account/signature`). Requires recent re-authentication.
+ */
+export async function deleteAccountSignature(): Promise<void> {
+  await requestWithReauth({
+    url: `${API_V1_PREFIX}/account/signature`,
+    method: "DELETE",
+  });
+}
+
 export async function changeDepartmentAccountPassword(payload: {
   currentPassword: string;
   newPassword: string;
@@ -194,9 +319,6 @@ export async function changeDepartmentAccountPassword(payload: {
   });
 }
 
-/**
- * Starts TOTP authenticator replacement (`POST /api/v1/account/mfa/reenrol/start`).
- */
 export async function startDepartmentMfaReenrol(): Promise<DepartmentMfaReenrolStart> {
   const res = await requestWithReauth<
     { data?: DepartmentMfaReenrolStart } | DepartmentMfaReenrolStart
@@ -209,9 +331,6 @@ export async function startDepartmentMfaReenrol(): Promise<DepartmentMfaReenrolS
     : (res as DepartmentMfaReenrolStart);
 }
 
-/**
- * Verifies the new authenticator device code (`POST /api/v1/account/mfa/enrol/verify`).
- */
 export async function verifyDepartmentMfaReenrol(
   code: string,
 ): Promise<{ recoveryCodes?: string[] }> {
@@ -227,9 +346,6 @@ export async function verifyDepartmentMfaReenrol(
     : (res as { recoveryCodes?: string[] });
 }
 
-/**
- * Regenerates single-use recovery codes (`POST /api/v1/account/mfa/recovery-codes/regenerate`).
- */
 export async function regenerateDepartmentRecoveryCodes(): Promise<{
   recoveryCodes: string[];
 }> {
@@ -244,9 +360,6 @@ export async function regenerateDepartmentRecoveryCodes(): Promise<{
     : (res as { recoveryCodes: string[] });
 }
 
-/**
- * Lists active sessions (`GET /api/v1/account/sessions`).
- */
 export async function fetchDepartmentSessions(): Promise<
   DepartmentSessionItem[]
 > {
@@ -265,9 +378,6 @@ export async function fetchDepartmentSessions(): Promise<
   return [];
 }
 
-/**
- * Revokes one active session by `sessionRef`.
- */
 export async function revokeDepartmentSession(
   sessionRef: string,
 ): Promise<void> {
@@ -277,9 +387,6 @@ export async function revokeDepartmentSession(
   });
 }
 
-/**
- * Revokes all other active sessions.
- */
 export async function revokeAllOtherDepartmentSessions(): Promise<{
   revokedCount: number;
 }> {
@@ -294,9 +401,6 @@ export async function revokeAllOtherDepartmentSessions(): Promise<{
     : (res as { revokedCount: number });
 }
 
-/**
- * Lists recent security events (`GET /api/v1/account/security-activity`).
- */
 export async function fetchDepartmentSecurityActivity(): Promise<
   DepartmentSecurityActivity[]
 > {

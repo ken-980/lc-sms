@@ -30,6 +30,9 @@ import {
   returnRequisition,
   submitRequisition,
 } from "../services/requisition.workflow.service";
+
+import { assertHasActiveSignature } from "../signing.guard";
+
 import {
   getDepartmentRequisitionById,
   listDepartmentRequisitions,
@@ -37,21 +40,23 @@ import {
   rejectRequisition,
 } from "../services/requisition.query.service";
 
-/**
- * Fetches `lastReauthAt` from the active database session for signing checks.
- *
- * @param {string} sessionId
- * @returns {Promise<Date | null>}
- */
-async function getSessionReauthTimestamp(
-  sessionId: string,
-): Promise<Date | null> {
-  const session = await prisma.session.findUnique({
-    where: { id: sessionId },
-    select: { lastReauthAt: true },
-  });
-  return session?.lastReauthAt ?? null;
-}
+import { getSessionReauthTimestamp } from "../../../shared/services/session.store.service";
+
+// /**
+//  * Fetches `lastReauthAt` from the active database session for signing checks.
+//  *
+//  * @param {string} sessionId
+//  * @returns {Promise<Date | null>}
+//  */
+// async function getSessionReauthTimestamp(
+//   sessionId: string,
+// ): Promise<Date | null> {
+//   const session = await prisma.session.findUnique({
+//     where: { id: sessionId },
+//     select: { lastReauthAt: true },
+//   });
+//   return session?.lastReauthAt ?? null;
+// }
 
 /**
  * Lists requisitions for the authenticated department user (`?scope=mine|approvals&status=...`).
@@ -73,6 +78,23 @@ export async function listRequisitionsHandler(
       status,
     );
     sendOk(res, requisitions);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function createRequisitionHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const user = requireUser(req);
+    await assertHasActiveSignature(user.id);
+
+    const input = createRequisitionSchema.parse(req.body);
+    const requisition = await createDraftRequisition(user.id, input);
+    sendCreated(res, requisition);
   } catch (error) {
     next(error);
   }
@@ -170,6 +192,7 @@ export async function copyRequisitionHandler(
 ): Promise<void> {
   try {
     const user = requireUser(req);
+    await assertHasActiveSignature(user.id);
     const copied = await copyRequisition(user.id, String(req.params.id));
     sendCreated(res, copied);
   } catch (error) {
@@ -207,14 +230,13 @@ export async function submitRequisitionHandler(
     const user = requireUser(req);
     const lastReauthAt = await getSessionReauthTimestamp(user.sessionId);
 
-    const submitted = await submitRequisition(
-      user.id,
-      user.sessionId,
+    const submitted = await submitRequisition({
+      req,
+      userId: user.id,
+      sessionId: user.sessionId,
       lastReauthAt,
-      String(req.params.id),
-      req.ip,
-      req.get("user-agent"),
-    );
+      requisitionId: String(req.params.id),
+    });
     sendOk(res, submitted);
   } catch (error) {
     next(error);
@@ -233,14 +255,13 @@ export async function approveRequisitionHandler(
     const user = requireUser(req);
     const lastReauthAt = await getSessionReauthTimestamp(user.sessionId);
 
-    const approved = await approveRequisition(
-      user.id,
-      user.sessionId,
+    const approved = await approveRequisition({
+      req,
+      headUserId: user.id,
+      sessionId: user.sessionId,
       lastReauthAt,
-      String(req.params.id),
-      req.ip,
-      req.get("user-agent"),
-    );
+      requisitionId: String(req.params.id),
+    });
     sendOk(res, approved);
   } catch (error) {
     next(error);
@@ -258,11 +279,13 @@ export async function returnRequisitionHandler(
   try {
     const user = requireUser(req);
     const { note } = requisitionActionWithNoteSchema.parse(req.body);
-    const returned = await returnRequisition(
-      user.id,
-      String(req.params.id),
+    const returned = await returnRequisition({
+      req,
+      headUserId: user.id,
+      sessionId: user.sessionId,
+      requisitionId: String(req.params.id),
       note,
-    );
+    });
     sendOk(res, returned);
   } catch (error) {
     next(error);
@@ -301,10 +324,14 @@ export async function postToStoreHandler(
 ): Promise<void> {
   try {
     const user = requireUser(req);
-    const posted = await postRequisitionToStores(
-      user.id,
-      String(req.params.id),
-    );
+    const lastReauthAt = await getSessionReauthTimestamp(req.sessionToken);
+    const posted = await postRequisitionToStores({
+      req,
+      userId: user.id,
+      sessionId: user.sessionId,
+      lastReauthAt,
+      requisitionId: String(req.params.id),
+    });
     sendOk(res, posted);
   } catch (error) {
     next(error);

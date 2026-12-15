@@ -1,29 +1,43 @@
 /**
  * @file AdminDepartmentsPage.tsx
- * @description `/admin/departments` directory with search, inactive filter, create dialog, and responsive cards.
+ * @description `/admin/departments` directory with search, inactive filter, create/edit modals, and responsive cards.
  */
 import { useCallback, useEffect, useState } from "react";
-import { Building2, Plus, Search, X } from "lucide-react";
+import { Building2, Pencil, Plus, Search, X } from "lucide-react";
 import { Link } from "react-router";
 import { ApiError, extractFieldErrors } from "@/lib/api";
+import { notify } from "@/components/toast/Notify";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   createAdminDepartment,
+  fetchAdminDepartmentStations,
   fetchAdminDepartments,
+  updateAdminDepartment,
+  type AdminStationOption,
 } from "../../api/departments.api";
+import { fetchAdminUsers } from "../../api/users.api";
 import { DataTable, type DataTableColumn } from "../../shared/DataTable";
 import { DataTableSkeleton } from "../../shared/DataTableSkeleton";
 import { EmptyState } from "../../shared/EmptyState";
 import { StatusPill } from "../../shared/StatusPill";
 import type { DepartmentListItem } from "../../types/departments.types";
 
+interface HeadOption {
+  id: string;
+  fullName: string;
+  username?: string;
+}
+
 /**
  * Renders the Departments & Stores administrative directory.
  */
 export function AdminDepartmentsPage() {
   const [departments, setDepartments] = useState<DepartmentListItem[]>([]);
+  const [stations, setStations] = useState<AdminStationOption[]>([]);
+  const [headOptions, setHeadOptions] = useState<HeadOption[]>([]);
+
   const [search, setSearch] = useState("");
   const [includeInactive, setIncludeInactive] = useState(true);
   const [statusFilter, setStatusFilter] = useState<
@@ -33,16 +47,23 @@ export function AdminDepartmentsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Create modal state
-  const [createOpen, setCreateOpen] = useState(false);
+  // Create / Edit modal state (`editingDept === null` means Create mode)
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editingDept, setEditingDept] = useState<DepartmentListItem | null>(
+    null,
+  );
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
   const [stationId, setStationId] = useState("");
+  const [headId, setHeadId] = useState("");
+  const [headSearch, setHeadSearch] = useState("");
   const [parentId, setParentId] = useState("");
   const [isActive, setIsActive] = useState(true);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [modalError, setModalError] = useState<string | null>(null);
-  const [creating, setCreating] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const isEdit = Boolean(editingDept);
 
   const loadDepartments = useCallback(async () => {
     setLoading(true);
@@ -59,9 +80,92 @@ export function AdminDepartmentsPage() {
     }
   }, [includeInactive]);
 
+  const loadModalOptions = useCallback(async () => {
+    try {
+      const [stationList, usersRes] = await Promise.all([
+        fetchAdminDepartmentStations(),
+        fetchAdminUsers({ status: "ACTIVE", limit: 200 }).catch(() => ({
+          items: [],
+        })),
+      ]);
+      setStations(stationList);
+
+      const recContainer =
+        usersRes && typeof usersRes === "object"
+          ? (usersRes as Record<string, unknown>)
+          : {};
+      const rawItems = Array.isArray(usersRes)
+        ? usersRes
+        : Array.isArray(recContainer.items)
+          ? recContainer.items
+          : Array.isArray(recContainer.users)
+            ? recContainer.users
+            : Array.isArray(recContainer.data)
+              ? recContainer.data
+              : [];
+
+      const mappedUsers: HeadOption[] = rawItems
+        .filter((u): u is Record<string, unknown> =>
+          Boolean(u && typeof u === "object"),
+        )
+        .filter((u) => {
+          if (typeof u.isActive === "boolean" && !u.isActive) return false;
+          const statusVal = String(u.status ?? "").toUpperCase();
+          return (
+            statusVal !== "INACTIVE" &&
+            statusVal !== "SUSPENDED" &&
+            statusVal !== "DISABLED" &&
+            statusVal !== "LOCKED"
+          );
+        })
+        .map((u) => ({
+          id: String(u.id ?? ""),
+          fullName: String(
+            u.fullName ?? u.fullname ?? u.name ?? u.username ?? u.id ?? "",
+          ),
+          username: typeof u.username === "string" ? u.username : undefined,
+        }))
+        .filter((u) => Boolean(u.id));
+
+      setHeadOptions(mappedUsers);
+    } catch {
+      // Station errors are handled on load
+    }
+  }, []);
+
   useEffect(() => {
     void loadDepartments();
   }, [loadDepartments]);
+
+  const openCreateModal = () => {
+    setEditingDept(null);
+    setCode("");
+    setName("");
+    setStationId("");
+    setHeadId("");
+    setHeadSearch("");
+    setParentId("");
+    setIsActive(true);
+    setFieldErrors({});
+    setModalError(null);
+    setModalOpen(true);
+    void loadModalOptions();
+  };
+
+  const openEditModal = (dept: DepartmentListItem) => {
+    setEditingDept(dept);
+    setCode(dept.code);
+    setName(dept.name);
+    setStationId(dept.stationId ?? "");
+    setHeadId(dept.headUserId ?? "");
+    setHeadSearch("");
+    setParentId(dept.parentId ?? "");
+    setIsActive(dept.isActive);
+    setFieldErrors({});
+    setModalError(null);
+    setModalOpen(true);
+    void loadModalOptions();
+  };
 
   const departmentList = Array.isArray(departments) ? departments : [];
 
@@ -78,44 +182,120 @@ export function AdminDepartmentsPage() {
     );
   });
 
-  const handleCreate = async (e: React.FormEvent) => {
+  // Include current assigned head if not present in the fetched active users slice
+  const combinedHeads: HeadOption[] = (() => {
+    const map = new Map<string, HeadOption>();
+    for (const h of headOptions) {
+      map.set(h.id, h);
+    }
+    if (editingDept?.headUserId) {
+      const existing = map.get(editingDept.headUserId);
+      map.set(editingDept.headUserId, {
+        id: editingDept.headUserId,
+        fullName:
+          existing?.fullName || editingDept.headName || editingDept.headUserId,
+        username: existing?.username,
+      });
+    }
+    return Array.from(map.values());
+  })();
+
+  const filteredHeads = combinedHeads.filter((u) => {
+    if (u.id === headId) return true;
+    const q = headSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      u.fullName.toLowerCase().includes(q) ||
+      (u.username ?? "").toLowerCase().includes(q)
+    );
+  });
+
+  const handleSubmitModal = async (e: React.FormEvent) => {
     e.preventDefault();
     setFieldErrors({});
     setModalError(null);
 
-    if (!code.trim() || !name.trim()) {
-      setFieldErrors({
-        ...(code.trim() ? {} : { code: "Department code is required." }),
-        ...(name.trim() ? {} : { name: "Department name is required." }),
-      });
+    const trimmedName = name.trim();
+    const trimmedCode = code.trim().toUpperCase();
+    const nextFieldErrors: Record<string, string> = {};
+
+    if (!isEdit && !trimmedCode) {
+      nextFieldErrors.code = "Department code is required.";
+    }
+    if (trimmedName.length < 2 || trimmedName.length > 120) {
+      nextFieldErrors.name =
+        "Department name must be between 2 and 120 characters.";
+    }
+
+    if (Object.keys(nextFieldErrors).length > 0) {
+      setFieldErrors(nextFieldErrors);
       return;
     }
 
-    setCreating(true);
+    setSubmitting(true);
     try {
-      await createAdminDepartment({
-        code: code.trim().toUpperCase(),
-        name: name.trim(),
-        stationId: stationId.trim() || null,
-        parentId: parentId || null,
-        isActive,
-      });
-      setCode("");
-      setName("");
-      setStationId("");
-      setParentId("");
-      setIsActive(true);
-      setCreateOpen(false);
+      const normalizedStationId = stationId ? stationId : null;
+      const normalizedHeadId = headId ? headId : null;
+
+      if (isEdit && editingDept) {
+        await updateAdminDepartment(editingDept.id, {
+          name: trimmedName,
+          stationId: normalizedStationId,
+          headId: normalizedHeadId,
+          parentId: parentId || null,
+          isActive,
+        });
+        notify.success({
+          title: "Department updated",
+          description: `${trimmedName} has been updated.`,
+        });
+      } else {
+        await createAdminDepartment({
+          code: trimmedCode,
+          name: trimmedName,
+          stationId: normalizedStationId,
+          headId: normalizedHeadId,
+          parentId: parentId || null,
+          isActive,
+        });
+        notify.success({
+          title: "Department created",
+          description: `${trimmedName} (${trimmedCode}) has been created.`,
+        });
+      }
+
+      setModalOpen(false);
+      setEditingDept(null);
       await loadDepartments();
     } catch (err: unknown) {
       if (err instanceof ApiError) {
         setFieldErrors(extractFieldErrors(err));
-        setModalError(err.message);
+        if (err.status === 409 || err.code === "CONFLICT") {
+          setModalError(
+            err.message || "A department with this name already exists.",
+          );
+        } else if (err.status === 400 && err.code === "INVALID_REFERENCE") {
+          setModalError(
+            err.message ||
+              "Selected station or department head is invalid or inactive.",
+          );
+        } else {
+          setModalError(
+            err.message ||
+              (isEdit
+                ? "Could not update department."
+                : "Could not create department."),
+          );
+        }
       } else {
-        setModalError("Could not create department.");
+        setModalError(
+          isEdit
+            ? "Could not update department."
+            : "Could not create department.",
+        );
       }
     } finally {
-      setCreating(false);
+      setSubmitting(false);
     }
   };
 
@@ -163,6 +343,23 @@ export function AdminDepartmentsPage() {
         />
       ),
     },
+    {
+      key: "actions",
+      header: "Actions",
+      align: "right",
+      render: (d) => (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => openEditModal(d)}
+          className="h-7 rounded-md px-2.5 text-xs"
+        >
+          <Pencil aria-hidden="true" className="mr-1 h-3 w-3" />
+          Edit
+        </Button>
+      ),
+    },
   ];
 
   return (
@@ -173,14 +370,14 @@ export function AdminDepartmentsPage() {
             Departments &amp; Stores
           </h1>
           <p className="text-xs text-muted-foreground">
-            Manage regional department units, hierarchy, and department head
+            Manage regional department units, stations, and department head
             assignments.
           </p>
         </div>
 
         <Button
           type="button"
-          onClick={() => setCreateOpen(true)}
+          onClick={openCreateModal}
           className="rounded-md bg-primary text-primary-foreground"
         >
           <Plus aria-hidden="true" className="mr-1.5 h-4 w-4" />
@@ -242,7 +439,7 @@ export function AdminDepartmentsPage() {
 
       {loading ? (
         <div aria-busy="true">
-          <DataTableSkeleton columns={5} rows={5} />
+          <DataTableSkeleton columns={7} rows={5} />
         </div>
       ) : filtered.length === 0 ? (
         <EmptyState
@@ -261,10 +458,9 @@ export function AdminDepartmentsPage() {
 
           <div className="space-y-3 md:hidden">
             {filtered.map((d) => (
-              <Link
+              <div
                 key={d.id}
-                to={`/admin/departments/${d.id}`}
-                className="block space-y-2.5 rounded-md border border-border bg-card p-4 shadow-xs"
+                className="space-y-2.5 rounded-md border border-border bg-card p-4 shadow-xs"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs font-semibold text-primary">
@@ -275,25 +471,41 @@ export function AdminDepartmentsPage() {
                     tone={d.isActive ? "success" : "neutral"}
                   />
                 </div>
-                <div className="text-sm font-semibold text-foreground">
+                <Link
+                  to={`/admin/departments/${d.id}`}
+                  className="block text-sm font-semibold text-foreground hover:underline"
+                >
                   {d.name}
+                </Link>
+                <div className="text-xs text-muted-foreground">
+                  Station: {d.stationName ?? "—"} &bull; Head:{" "}
+                  {d.headName ?? "Unassigned"}
                 </div>
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>Head: {d.headName ?? "Unassigned"}</span>
+                <div className="flex items-center justify-between pt-1 text-xs text-muted-foreground">
                   <span>{d.memberCount} members</span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => openEditModal(d)}
+                    className="h-7 rounded-md px-2.5 text-xs"
+                  >
+                    <Pencil aria-hidden="true" className="mr-1 h-3 w-3" />
+                    Edit
+                  </Button>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </>
       )}
 
-      {/* Create Department Modal */}
-      {createOpen ? (
+      {/* Create / Edit Department Modal */}
+      {modalOpen ? (
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="create-dept-title"
+          aria-labelledby="dept-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-xs"
         >
           <div className="w-full max-w-md rounded-md border border-border bg-card p-5 text-card-foreground shadow-sm">
@@ -301,10 +513,10 @@ export function AdminDepartmentsPage() {
               <div className="flex items-center gap-2">
                 <Building2 className="h-4 w-4 text-muted-foreground" />
                 <h2
-                  id="create-dept-title"
+                  id="dept-modal-title"
                   className="text-base font-semibold text-foreground"
                 >
-                  Create Department
+                  {isEdit ? `Edit Department — ${code}` : "Create Department"}
                 </h2>
               </div>
               <Button
@@ -312,14 +524,15 @@ export function AdminDepartmentsPage() {
                 variant="ghost"
                 size="icon"
                 aria-label="Close dialog"
-                onClick={() => setCreateOpen(false)}
+                disabled={submitting}
+                onClick={() => setModalOpen(false)}
                 className="h-8 w-8 rounded-md"
               >
                 <X className="h-4 w-4" />
               </Button>
             </div>
 
-            <form onSubmit={handleCreate} className="mt-4 space-y-4">
+            <form onSubmit={handleSubmitModal} className="mt-4 space-y-4">
               {modalError ? (
                 <div
                   role="alert"
@@ -331,12 +544,16 @@ export function AdminDepartmentsPage() {
 
               <div className="space-y-1">
                 <Label htmlFor="dept-code">
-                  Department code * (cannot be changed later)
+                  {isEdit
+                    ? "Department code (read-only)"
+                    : "Department code * (cannot be changed later)"}
                 </Label>
                 <Input
                   id="dept-code"
                   placeholder="e.g. SMD-GAR"
                   value={code}
+                  disabled={isEdit || submitting}
+                  readOnly={isEdit}
                   onChange={(e) => setCode(e.target.value)}
                   className="rounded-md font-mono uppercase"
                 />
@@ -353,6 +570,7 @@ export function AdminDepartmentsPage() {
                   id="dept-name"
                   placeholder="Survey & Mapping Division"
                   value={name}
+                  disabled={submitting}
                   onChange={(e) => setName(e.target.value)}
                   className="rounded-md"
                 />
@@ -365,13 +583,75 @@ export function AdminDepartmentsPage() {
 
               <div className="space-y-1">
                 <Label htmlFor="dept-station">Station</Label>
-                <Input
+                <select
                   id="dept-station"
-                  placeholder="Greater Accra"
                   value={stationId}
+                  disabled={submitting}
                   onChange={(e) => setStationId(e.target.value)}
-                  className="rounded-md"
-                />
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs"
+                >
+                  <option value="">Unassigned</option>
+                  {stations
+                    .filter((s) => s.isActive || s.id === stationId)
+                    .map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name} ({s.code})
+                      </option>
+                    ))}
+                </select>
+                {fieldErrors.stationId ? (
+                  <p role="alert" className="text-xs text-destructive">
+                    {fieldErrors.stationId}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="dept-head">
+                  Department Head ({filteredHeads.length})
+                </Label>
+                <div className="relative">
+                  <Search
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2.5 left-3 h-3.5 w-3.5 text-muted-foreground"
+                  />
+                  <Input
+                    id="dept-head-search"
+                    type="search"
+                    aria-label="Filter department head users"
+                    placeholder="Filter users by name or @username..."
+                    value={headSearch}
+                    disabled={submitting}
+                    onChange={(e) => setHeadSearch(e.target.value)}
+                    className="h-8 rounded-md pl-8 text-xs"
+                  />
+                </div>
+                <select
+                  id="dept-head"
+                  value={headId}
+                  disabled={submitting}
+                  onChange={(e) => setHeadId(e.target.value)}
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs"
+                >
+                  <option value="">Unassigned</option>
+                  {filteredHeads.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.fullName}
+                      {u.username ? ` (@${u.username})` : ""}
+                    </option>
+                  ))}
+                </select>
+                {headSearch.trim() && filteredHeads.length === 0 ? (
+                  <p className="text-[11px] text-muted-foreground">
+                    No matching users found for &ldquo;{headSearch.trim()}
+                    &rdquo;.
+                  </p>
+                ) : null}
+                {fieldErrors.headId ? (
+                  <p role="alert" className="text-xs text-destructive">
+                    {fieldErrors.headId}
+                  </p>
+                ) : null}
               </div>
 
               <div className="space-y-1">
@@ -379,46 +659,59 @@ export function AdminDepartmentsPage() {
                 <select
                   id="dept-parent"
                   value={parentId}
+                  disabled={submitting}
                   onChange={(e) => setParentId(e.target.value)}
                   className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs"
                 >
                   <option value="">None (top-level)</option>
-                  {departmentList.map((d) => (
-                    <option key={d.id} value={d.id}>
-                      {d.name} ({d.code})
-                    </option>
-                  ))}
+                  {departmentList
+                    .filter((d) => d.id !== editingDept?.id)
+                    .map((d) => (
+                      <option key={d.id} value={d.id}>
+                        {d.name} ({d.code})
+                      </option>
+                    ))}
                 </select>
               </div>
 
-              <div className="flex items-center gap-2">
-                <input
-                  id="dept-active"
-                  type="checkbox"
-                  checked={isActive}
-                  onChange={(e) => setIsActive(e.target.checked)}
-                  className="h-4 w-4 rounded-md border-border accent-primary"
-                />
-                <Label htmlFor="dept-active" className="text-xs">
-                  Department is active
-                </Label>
-              </div>
+              {isEdit ? (
+                <div className="flex items-center gap-2">
+                  <input
+                    id="dept-active"
+                    type="checkbox"
+                    checked={isActive}
+                    disabled={submitting}
+                    onChange={(e) => setIsActive(e.target.checked)}
+                    className="h-4 w-4 rounded-md border-border accent-primary"
+                  />
+                  <Label htmlFor="dept-active" className="text-xs">
+                    Department is active
+                  </Label>
+                </div>
+              ) : null}
 
               <div className="flex justify-end gap-2 border-t border-border pt-3">
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => setCreateOpen(false)}
+                  disabled={submitting}
+                  onClick={() => setModalOpen(false)}
                   className="rounded-md"
                 >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
-                  disabled={creating}
+                  disabled={submitting}
                   className="rounded-md bg-primary text-primary-foreground"
                 >
-                  {creating ? "Creating..." : "Create"}
+                  {submitting
+                    ? isEdit
+                      ? "Saving..."
+                      : "Creating..."
+                    : isEdit
+                      ? "Save changes"
+                      : "Create"}
                 </Button>
               </div>
             </form>

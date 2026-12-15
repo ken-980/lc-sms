@@ -1,134 +1,157 @@
 /**
  * @file ReauthModal.tsx
- * @description Mandatory re-authentication dialog required before signing or submitting official documents.
+ * @description Step-up re-authentication modal for requisition signing, approval, and posting to Stores.
  */
-
 import React, { useState } from "react";
-import { Lock, ShieldCheck } from "lucide-react";
+import { Lock, ShieldCheck, X } from "lucide-react";
+import { API_V1_PREFIX, ApiError, apiRequest } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ApiError, apiRequest } from "@/lib/api";
-import { notify } from "@/components/toast/Notify";
 
 interface ReauthModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSuccess: () => void;
+  onSuccess: () => void | Promise<void>;
   title?: string;
-  description?: string;
 }
 
 export const ReauthModal: React.FC<ReauthModalProps> = ({
   isOpen,
   onClose,
   onSuccess,
-  title = "Verify Identity to Sign",
-  description = "Please re-enter your password to authorize this legally binding store document.",
+  title = "Confirm Your Identity",
 }) => {
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!password) {
-      notify.error({
-        title: "Password Required",
-        description: "Please enter your account password.",
-      });
+    setError(null);
+
+    if (!password.trim()) {
+      setError("Password is required.");
       return;
     }
 
-    setIsSubmitting(true);
+    setSubmitting(true);
     try {
       await apiRequest({
-        url: "/auth/reauthenticate",
+        url: "/reauth/reauthenticate",
         method: "POST",
-        data: { password, otp: otp || undefined },
+        data: {
+          password,
+          ...(otp.trim() ? { otp: otp.trim() } : {}),
+        },
       });
-      notify.success({
-        title: "Identity Verified",
-        description: "Signature authorization granted successfully.",
-      });
-      onSuccess();
+
+      setPassword("");
+      setOtp("");
       onClose();
+      await onSuccess();
     } catch (err: unknown) {
-      notify.error({
-        title: "Authentication Failed",
-        description:
-          err instanceof ApiError
-            ? err.message
-            : "Invalid password or verification code.",
-      });
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Re-authentication failed. Check your password and OTP.",
+      );
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-      <div className="bg-card border border-border rounded-md w-full max-w-md p-6 shadow-lg">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-            <ShieldCheck className="h-5 w-5" />
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reauth-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-xs"
+    >
+      <div className="w-full max-w-md rounded-md border border-border bg-card p-5 text-card-foreground shadow-sm">
+        <div className="flex items-center justify-between border-b border-border pb-3">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4 text-primary" />
+            <h2
+              id="reauth-modal-title"
+              className="text-base font-semibold text-foreground"
+            >
+              {title}
+            </h2>
           </div>
-          <div>
-            <h3 className="text-base font-semibold text-foreground">{title}</h3>
-            <p className="text-xs text-muted-foreground">{description}</p>
-          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Close dialog"
+            disabled={submitting}
+            onClick={onClose}
+            className="h-8 w-8 rounded-md"
+          >
+            <X className="h-4 w-4" />
+          </Button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <Label htmlFor="reauth-password">Password</Label>
-            <div className="relative mt-1">
-              <Lock className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+          {error ? (
+            <div
+              role="alert"
+              className="rounded-md border border-destructive/40 bg-destructive/15 p-2.5 text-xs text-destructive"
+            >
+              {error}
+            </div>
+          ) : null}
+
+          <div className="space-y-1">
+            <Label htmlFor="reauth-password">Password *</Label>
+            <div className="relative">
+              <Lock className="pointer-events-none absolute top-2.5 left-3 h-3.5 w-3.5 text-muted-foreground" />
               <Input
                 id="reauth-password"
                 type="password"
-                placeholder="••••••••••••"
+                autoComplete="current-password"
                 value={password}
+                disabled={submitting}
                 onChange={(e) => setPassword(e.target.value)}
-                className="pl-9 rounded-md"
-                autoFocus
+                className="rounded-md pl-8"
                 required
               />
             </div>
           </div>
 
-          <div>
-            <Label htmlFor="reauth-otp">
-              MFA / OTP Code (Optional if MFA disabled)
-            </Label>
+          <div className="space-y-1">
+            <Label htmlFor="reauth-otp">Authenticator Code (OTP)</Label>
             <Input
               id="reauth-otp"
-              type="text"
-              placeholder="123456"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              placeholder="6-digit code (if MFA enabled)"
               value={otp}
+              disabled={submitting}
               onChange={(e) => setOtp(e.target.value)}
-              className="mt-1 rounded-md"
+              className="rounded-md font-mono"
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex justify-end gap-2 border-t border-border pt-3">
             <Button
               type="button"
               variant="outline"
+              disabled={submitting}
               onClick={onClose}
-              disabled={isSubmitting}
               className="rounded-md"
             >
               Cancel
             </Button>
             <Button
               type="submit"
-              disabled={isSubmitting}
+              disabled={submitting}
               className="rounded-md bg-primary text-primary-foreground"
             >
-              {isSubmitting ? "Verifying..." : "Authorize & Sign"}
+              {submitting ? "Verifying..." : "Verify & Continue"}
             </Button>
           </div>
         </form>
