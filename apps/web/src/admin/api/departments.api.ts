@@ -10,6 +10,13 @@ import type {
   DepartmentMember,
 } from "../types/departments.types";
 
+export interface AdminStationOption {
+  id: string;
+  code: string;
+  name: string;
+  isActive: boolean;
+}
+
 interface NamedRef {
   id?: string;
   code?: string;
@@ -42,6 +49,22 @@ function readId(val: unknown): string | null {
   return null;
 }
 
+function formatStationLabel(
+  rawStation: unknown,
+  fallbackName: unknown,
+): string | null {
+  if (rawStation && typeof rawStation === "object") {
+    const st = rawStation as NamedRef;
+    const name =
+      typeof st.name === "string" && st.name.trim() ? st.name.trim() : null;
+    const code =
+      typeof st.code === "string" && st.code.trim() ? st.code.trim() : null;
+    if (name && code) return `${name} (${code})`;
+    if (name || code) return name ?? code;
+  }
+  return readLabel(fallbackName) ?? readLabel(rawStation);
+}
+
 function normalizeDepartmentItem(
   raw: Record<string, unknown>,
 ): DepartmentListItem {
@@ -59,11 +82,12 @@ function normalizeDepartmentItem(
     id: String(raw.id ?? ""),
     code: String(raw.code ?? ""),
     name: readLabel(raw.name) ?? "",
-    stationName: readLabel(raw.stationName) ?? readLabel(raw.station),
+    stationName: formatStationLabel(raw.station, raw.stationName),
     stationId: readId(raw.stationId) ?? readId(raw.station),
     parentId: readId(raw.parentId) ?? readId(raw.parent),
     parentName: readLabel(raw.parentName) ?? readLabel(raw.parent),
-    headUserId: readId(raw.headUserId) ?? readId(raw.head),
+    headUserId:
+      readId(raw.headId) ?? readId(raw.headUserId) ?? readId(raw.head),
     headName: readLabel(raw.headName) ?? readLabel(raw.head),
     memberCount,
     isActive: typeof raw.isActive === "boolean" ? raw.isActive : true,
@@ -143,20 +167,84 @@ export async function fetchAdminDepartments(
 }
 
 /**
+ * Fetches stations for station assignment dropdowns (`GET /api/v1/admin/departments/stations`).
+ */
+export async function fetchAdminDepartmentStations(): Promise<
+  AdminStationOption[]
+> {
+  const raw = await unwrapData<unknown>({
+    url: `${API_V1_PREFIX}/admin/departments/stations`,
+    method: "GET",
+  });
+
+  const list = Array.isArray(raw)
+    ? raw
+    : raw && typeof raw === "object"
+      ? Array.isArray((raw as { stations?: unknown[] }).stations)
+        ? (raw as { stations: unknown[] }).stations
+        : Array.isArray((raw as { items?: unknown[] }).items)
+          ? (raw as { items: unknown[] }).items
+          : Array.isArray((raw as { data?: unknown[] }).data)
+            ? (raw as { data: unknown[] }).data
+            : []
+      : [];
+
+  return list
+    .filter((item): item is Record<string, unknown> =>
+      Boolean(item && typeof item === "object"),
+    )
+    .map((s) => ({
+      id: String(s.id ?? ""),
+      code: readLabel(s.code) ?? "",
+      name: readLabel(s.name) ?? "",
+      isActive: typeof s.isActive === "boolean" ? s.isActive : true,
+    }));
+}
+
+/**
+ * Fetches single department details and active staff members.
+ */
+function unwrapDepartmentPayload(
+  raw: unknown,
+  fallbackId: string,
+): Record<string, unknown> {
+  const rec =
+    raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  const inner =
+    rec.department && typeof rec.department === "object"
+      ? (rec.department as Record<string, unknown>)
+      : rec;
+
+  const resolvedId =
+    typeof inner.id === "string" && inner.id.trim().length > 0
+      ? inner.id
+      : typeof rec.id === "string" && rec.id.trim().length > 0
+        ? rec.id
+        : fallbackId;
+
+  return {
+    ...inner,
+    id: resolvedId,
+  };
+}
+
+/**
  * Fetches single department details and active staff members.
  */
 export async function fetchAdminDepartmentDetail(
   id: string,
 ): Promise<DepartmentDetail> {
-  const raw = await unwrapData<Record<string, unknown>>({
+  const raw = await unwrapData<unknown>({
     url: `${API_V1_PREFIX}/admin/departments/${encodeURIComponent(id)}`,
     method: "GET",
   });
-  const base = normalizeDepartmentItem(raw);
-  const rawMembers = Array.isArray(raw.members)
-    ? raw.members
-    : Array.isArray(raw.staff)
-      ? raw.staff
+
+  const deptObj = unwrapDepartmentPayload(raw, id);
+  const base = normalizeDepartmentItem(deptObj);
+  const rawMembers = Array.isArray(deptObj.members)
+    ? deptObj.members
+    : Array.isArray(deptObj.staff)
+      ? deptObj.staff
       : [];
 
   return {
@@ -171,8 +259,10 @@ export async function fetchAdminDepartmentDetail(
 export async function createAdminDepartment(payload: {
   code: string;
   name: string;
+  description?: string | null;
   stationId?: string | null;
   parentId?: string | null;
+  headId?: string | null;
   isActive?: boolean;
 }): Promise<DepartmentListItem> {
   const res = await requestWithReauth<
@@ -194,35 +284,51 @@ export async function createAdminDepartment(payload: {
 }
 
 /**
- * Updates department metadata, head assignment, or active status.
+ * Updates department metadata, station/head assignment, or active status.
+ */
+/**
+ * Updates department metadata, station/head assignment, or active status.
  */
 export async function updateAdminDepartment(
   id: string,
   payload: {
     name?: string;
+    description?: string | null;
     stationId?: string | null;
     parentId?: string | null;
+    headId?: string | null;
     headUserId?: string | null;
     isActive?: boolean;
   },
 ): Promise<DepartmentDetail> {
+  const trimmedId = id?.trim();
+  if (!trimmedId) {
+    throw new Error("Department ID is required to update a department.");
+  }
+
+  const body = {
+    ...payload,
+    ...(payload.headId !== undefined
+      ? { headId: payload.headId, headUserId: payload.headId }
+      : {}),
+  };
+
   const res = await requestWithReauth<
     { data?: Record<string, unknown> } | Record<string, unknown>
   >({
-    url: `${API_V1_PREFIX}/admin/departments/${encodeURIComponent(id)}`,
+    url: `${API_V1_PREFIX}/admin/departments/${encodeURIComponent(trimmedId)}`,
     method: "PATCH",
-    data: payload,
+    data: body,
   });
-  const record =
-    res &&
-    typeof res === "object" &&
-    "data" in res &&
-    res.data &&
-    typeof res.data === "object"
-      ? (res.data as Record<string, unknown>)
-      : (res as Record<string, unknown>);
-  const base = normalizeDepartmentItem(record);
-  const rawMembers = Array.isArray(record.members) ? record.members : [];
+
+  const deptObj = unwrapDepartmentPayload(res, trimmedId);
+  const base = normalizeDepartmentItem(deptObj);
+  const rawMembers = Array.isArray(deptObj.members)
+    ? deptObj.members
+    : Array.isArray(deptObj.staff)
+      ? deptObj.staff
+      : [];
+
   return {
     ...base,
     members: rawMembers.map(normalizeMember),

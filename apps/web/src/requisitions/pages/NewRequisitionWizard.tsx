@@ -3,8 +3,8 @@
  * @description Multi-step wizard for raising departmental requisitions (Store Form 6 workflow).
  */
 
-import React, { useState, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import React, { useState, useEffect, useRef } from "react";
+import { useNavigate, useRouteLoaderData, useSearchParams } from "react-router";
 import {
   Plus,
   Trash2,
@@ -18,13 +18,26 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { notify } from "@/components/toast/Notify";
 import { ApiError } from "@/lib/api";
+import { SignatureRequiredAlert } from "@/departments/components/SignatureRequiredAlert";
+import type { DepartmentSessionLoaderData } from "@/departments/types/auth.types.department";
 import { RequisitionStepper } from "../components/RequistionStepper";
 import { requisitionApi } from "../api/requisition.api";
+import {
+  postHeadRequisitionToStore,
+  submitStaffRequisition,
+} from "../api/department.requisitions.api";
 import type {
   ItemMaster,
   RequisitionItemInput,
 } from "@/requisitions/types/requisition.types";
 import { ReauthModal } from "../reauth/ReauthModal";
+
+interface WizardLineItem extends RequisitionItemInput {
+  code?: string;
+  itemDescription: string;
+  unitLabel: string;
+}
+
 const STEPS = [
   { id: "start", label: "Start" },
   { id: "details", label: "Details" },
@@ -33,15 +46,78 @@ const STEPS = [
   { id: "success", label: "Success" },
 ];
 
+function resolveItemDescription(item: ItemMaster): string {
+  const rec = item as unknown as Record<string, unknown>;
+  const candidate =
+    rec.description ??
+    rec.itemDescription ??
+    item.name ??
+    rec.itemName ??
+    item.code;
+  return typeof candidate === "string" && candidate.trim()
+    ? candidate.trim()
+    : "Item";
+}
+
+function resolveUnitLabel(item: ItemMaster): string {
+  const uom = item.unitOfMeasure as unknown;
+  if (typeof uom === "string" && uom.trim()) {
+    return uom.trim();
+  }
+  if (uom && typeof uom === "object") {
+    const rec = uom as Record<string, unknown>;
+    const candidate = rec.name ?? rec.code ?? rec.symbol ?? rec.unitName;
+    if (typeof candidate === "string" && candidate.trim()) {
+      return candidate.trim();
+    }
+  }
+  const rec = item as unknown as Record<string, unknown>;
+  const fallback = rec.unit ?? rec.unitName ?? rec.uom;
+  return typeof fallback === "string" && fallback.trim()
+    ? fallback.trim()
+    : "Unit";
+}
+
+function toRequisitionItemInputs(
+  lines: WizardLineItem[],
+): RequisitionItemInput[] {
+  return lines.map(({ itemId, quantity, remarks }) => ({
+    itemId,
+    quantity,
+    remarks,
+  }));
+}
+
+function toDateOnlyString(raw?: string): string {
+  if (!raw) return "";
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+  const parsed = new Date(trimmed);
+  if (Number.isNaN(parsed.getTime())) return "";
+  return parsed.toISOString().slice(0, 10);
+}
+
 export const NewRequisitionWizard: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const currentStep = searchParams.get("step") || "start";
 
+  const rootData = useRouteLoaderData("department-root") as
+    | DepartmentSessionLoaderData
+    | undefined;
+  const isDepartmentHead = Boolean(
+    rootData?.user?.roles?.includes("DEPARTMENT_HEAD"),
+  );
+
   // Wizard state
   const [purpose, setPurpose] = useState("");
   const [requiredDate, setRequiredDate] = useState("");
-  const [items, setItems] = useState<RequisitionItemInput[]>([]);
+  const [items, setItems] = useState<WizardLineItem[]>([]);
+  const [missingFieldErrors, setMissingFieldErrors] = useState<{
+    purpose?: string;
+    requiredDate?: string;
+  }>({});
 
   // Item catalog picker state
   const [searchQuery, setSearchQuery] = useState("");
@@ -51,16 +127,49 @@ export const NewRequisitionWizard: React.FC = () => {
   // Saved draft ID & Re-auth modal
   const [draftId, setDraftId] = useState<string | null>(null);
   const [showReauth, setShowReauth] = useState(false);
+  const [signatureMissingMsg, setSignatureMissingMsg] = useState<string | null>(
+    null,
+  );
   const [successData, setSuccessData] = useState<{
     referenceNo: string;
     message: string;
   } | null>(null);
+
+  // Always-current snapshot ref for re-auth continuation callbacks
+  const latestFormRef = useRef({
+    purpose,
+    requiredDate,
+    items,
+    draftId,
+  });
+  latestFormRef.current = {
+    purpose,
+    requiredDate,
+    items,
+    draftId,
+  };
 
   useEffect(() => {
     if (!searchParams.get("step")) {
       setSearchParams({ step: "start" });
     }
   }, [searchParams, setSearchParams]);
+
+  const validateRequiredDetails = (): boolean => {
+    const trimmedPurpose = purpose.trim();
+    const normalizedDate = toDateOnlyString(requiredDate);
+    const nextErrors: { purpose?: string; requiredDate?: string } = {};
+
+    if (!trimmedPurpose) {
+      nextErrors.purpose = "Purpose of requisition is required.";
+    }
+    if (!normalizedDate) {
+      nextErrors.requiredDate = "Required date is required.";
+    }
+
+    setMissingFieldErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
 
   const handleSearchItems = async (q: string) => {
     setSearchQuery(q);
@@ -90,33 +199,54 @@ export const NewRequisitionWizard: React.FC = () => {
       });
       return;
     }
-    setItems([...items, { itemId: item.id, quantity: 1, remarks: "" }]);
+
+    setItems([
+      ...items,
+      {
+        itemId: item.id,
+        code: item.code,
+        itemDescription: resolveItemDescription(item),
+        unitLabel: resolveUnitLabel(item),
+        quantity: 1,
+        remarks: "",
+      },
+    ]);
     setSearchQuery("");
     setSearchResults([]);
   };
 
-  const handleSaveDraft = async () => {
+  const handleSaveDraft = async (): Promise<string | null> => {
     try {
+      const normalizedDate = toDateOnlyString(requiredDate);
       const payload = {
-        purpose: purpose || "General Requisition",
-        requiredDate: requiredDate || new Date().toISOString(),
-        items,
+        purpose: purpose.trim() || "General Requisition",
+        ...(normalizedDate ? { requiredDate: normalizedDate } : {}),
+        items: toRequisitionItemInputs(items),
       };
       if (draftId) {
         await requisitionApi.updateDraft(draftId, payload);
-      } else {
-        const created = await requisitionApi.createDraft(payload);
-        setDraftId(created.id);
+        notify.success({
+          title: "Draft Saved",
+          description: "Your requisition draft has been saved successfully.",
+        });
+        return draftId;
       }
+      const created = await requisitionApi.createDraft(payload);
+      setDraftId(created.id);
       notify.success({
         title: "Draft Saved",
         description: "Your requisition draft has been saved successfully.",
       });
-    } catch {
+      return created.id;
+    } catch (err: unknown) {
       notify.error({
         title: "Error",
-        description: "Failed to save draft requisition.",
+        description:
+          err instanceof ApiError
+            ? err.message
+            : "Failed to save draft requisition.",
       });
+      return null;
     }
   };
 
@@ -124,15 +254,23 @@ export const NewRequisitionWizard: React.FC = () => {
     if (currentStep === "start") {
       setSearchParams({ step: "details" });
     } else if (currentStep === "details") {
-      if (!purpose.trim() || !requiredDate) {
+      if (!validateRequiredDetails()) {
         notify.warning({
           title: "Missing Information",
-          description: "Please provide a purpose and required date.",
+          description: "Please provide both a purpose and a required date.",
         });
         return;
       }
       setSearchParams({ step: "items" });
     } else if (currentStep === "items") {
+      if (!validateRequiredDetails()) {
+        notify.warning({
+          title: "Missing Details",
+          description: "Please complete the purpose and required date first.",
+        });
+        setSearchParams({ step: "details" });
+        return;
+      }
       if (items.length === 0) {
         notify.warning({
           title: "No Items Added",
@@ -140,41 +278,104 @@ export const NewRequisitionWizard: React.FC = () => {
         });
         return;
       }
-      // Save draft before review
-      await handleSaveDraft();
+      const savedId = await handleSaveDraft();
+      if (!savedId) return;
       setSearchParams({ step: "review" });
     }
   };
 
   const handleSignAndSubmit = () => {
+    setSignatureMissingMsg(null);
+    if (!validateRequiredDetails()) {
+      notify.warning({
+        title: "Missing Information",
+        description:
+          "Please fill in the highlighted purpose and required date before signing.",
+      });
+      setSearchParams({ step: "details" });
+      return;
+    }
+    if (items.length === 0) {
+      notify.warning({
+        title: "No Items Added",
+        description: "Please add at least one item before signing.",
+      });
+      setSearchParams({ step: "items" });
+      return;
+    }
     setShowReauth(true);
   };
 
   const handleReauthSuccess = async () => {
+    setSignatureMissingMsg(null);
+    const snapshot = latestFormRef.current;
+    const currentPurpose = snapshot.purpose.trim();
+    const currentDate = toDateOnlyString(snapshot.requiredDate);
+    const currentItems = toRequisitionItemInputs(snapshot.items);
+
+    if (!currentPurpose || !currentDate) {
+      setMissingFieldErrors({
+        ...(currentPurpose
+          ? {}
+          : { purpose: "Purpose of requisition is required." }),
+        ...(currentDate ? {} : { requiredDate: "Required date is required." }),
+      });
+      setSearchParams({ step: "details" });
+      notify.warning({
+        title: "Missing Information",
+        description:
+          "Purpose and required date are required before submitting.",
+      });
+      return;
+    }
+
     try {
-      // Ensure draft is saved
-      let targetId = draftId;
-      if (!targetId) {
-        const created = await requisitionApi.createDraft({
-          purpose,
-          requiredDate,
-          items,
-        });
+      const payload = {
+        purpose: currentPurpose,
+        requiredDate: currentDate,
+        items: currentItems,
+      };
+
+      let targetId = snapshot.draftId;
+      if (targetId) {
+        await requisitionApi.updateDraft(targetId, payload);
+      } else {
+        const created = await requisitionApi.createDraft(payload);
         targetId = created.id;
         setDraftId(targetId);
       }
-      const submitted = await requisitionApi.submitRequisition(targetId);
+
+      const submitted = isDepartmentHead
+        ? await postHeadRequisitionToStore(targetId)
+        : await submitStaffRequisition(targetId);
+
       setSuccessData({
-        referenceNo: submitted.referenceNo,
-        message:
-          submitted.headApprovalNote || "Requisition submitted successfully.",
+        referenceNo: submitted.requisitionNumber || targetId,
+        message: isDepartmentHead
+          ? "Requisition signed and posted directly to Stores."
+          : "Requisition signed and submitted for Department Head approval.",
       });
       setSearchParams({ step: "success" });
       notify.success({
-        title: "Submitted",
-        description: "Requisition successfully submitted for approval.",
+        title: isDepartmentHead ? "Posted to Stores" : "Submitted",
+        description: isDepartmentHead
+          ? "Requisition signed and posted directly to Stores."
+          : "Requisition successfully submitted for approval.",
       });
     } catch (err: unknown) {
+      if (
+        err instanceof ApiError &&
+        err.status === 422 &&
+        err.code === "SIGNATURE_IMAGE_REQUIRED"
+      ) {
+        setSignatureMissingMsg(err.message);
+        notify.error({
+          title: "Signature Required",
+          description: err.message,
+        });
+        return;
+      }
+
       notify.error({
         title: "Submission Failed",
         description:
@@ -199,6 +400,10 @@ export const NewRequisitionWizard: React.FC = () => {
           Back to Dashboard
         </Button>
       </div>
+
+      {signatureMissingMsg ? (
+        <SignatureRequiredAlert message={signatureMissingMsg} />
+      ) : null}
 
       <RequisitionStepper steps={STEPS} currentStepId={currentStep} />
 
@@ -229,7 +434,8 @@ export const NewRequisitionWizard: React.FC = () => {
                 onClick={() =>
                   notify.info({
                     title: "Feature",
-                    description: "Past requisitions copy feature available soon.",
+                    description:
+                      "Past requisitions copy feature available soon.",
                   })
                 }
                 className="border border-border rounded-md p-6 cursor-pointer hover:border-primary transition-all bg-muted/20 hover:bg-muted/40"
@@ -264,32 +470,68 @@ export const NewRequisitionWizard: React.FC = () => {
               Requisition Details
             </h2>
             <div>
-              <Label>Department (Issued To)</Label>
+              <Label>Issued To (Issuing Store)</Label>
               <Input
-                value="Lands Commission — Greater Accra Regional Office"
+                value="Lands Commission — Greater Accra Head Office"
                 disabled
                 className="mt-1 rounded-md bg-muted"
               />
             </div>
             <div>
-              <Label htmlFor="purpose">Purpose of Requisition</Label>
+              <Label htmlFor="purpose">Purpose of Requisition *</Label>
               <Input
                 id="purpose"
                 placeholder="e.g. Quarterly office stationery restock"
                 value={purpose}
-                onChange={(e) => setPurpose(e.target.value)}
-                className="mt-1 rounded-md"
+                aria-invalid={Boolean(missingFieldErrors.purpose)}
+                onChange={(e) => {
+                  setPurpose(e.target.value);
+                  if (missingFieldErrors.purpose) {
+                    setMissingFieldErrors((prev) => ({
+                      ...prev,
+                      purpose: undefined,
+                    }));
+                  }
+                }}
+                className={`mt-1 rounded-md ${
+                  missingFieldErrors.purpose
+                    ? "border-destructive ring-1 ring-destructive"
+                    : ""
+                }`}
               />
+              {missingFieldErrors.purpose ? (
+                <p role="alert" className="mt-1 text-xs text-destructive">
+                  {missingFieldErrors.purpose}
+                </p>
+              ) : null}
             </div>
             <div>
-              <Label htmlFor="requiredDate">Required Date</Label>
+              <Label htmlFor="requiredDate">Required Date *</Label>
               <Input
                 id="requiredDate"
                 type="date"
                 value={requiredDate}
-                onChange={(e) => setRequiredDate(e.target.value)}
-                className="mt-1 rounded-md"
+                aria-invalid={Boolean(missingFieldErrors.requiredDate)}
+                onChange={(e) => {
+                  setRequiredDate(e.target.value);
+                  if (missingFieldErrors.requiredDate) {
+                    setMissingFieldErrors((prev) => ({
+                      ...prev,
+                      requiredDate: undefined,
+                    }));
+                  }
+                }}
+                className={`mt-1 rounded-md ${
+                  missingFieldErrors.requiredDate
+                    ? "border-destructive ring-1 ring-destructive"
+                    : ""
+                }`}
               />
+              {missingFieldErrors.requiredDate ? (
+                <p role="alert" className="mt-1 text-xs text-destructive">
+                  {missingFieldErrors.requiredDate}
+                </p>
+              ) : null}
             </div>
 
             <div className="flex justify-between pt-4">
@@ -343,11 +585,11 @@ export const NewRequisitionWizard: React.FC = () => {
                           {item.code}
                         </p>
                         <p className="text-sm font-medium text-foreground">
-                          {item.name}
+                          {resolveItemDescription(item)}
                         </p>
                       </div>
                       <span className="text-xs bg-muted px-2 py-1 rounded-md text-muted-foreground">
-                        {item.unitOfMeasure.name}
+                        {resolveUnitLabel(item)}
                       </span>
                     </div>
                   ))}
@@ -381,9 +623,16 @@ export const NewRequisitionWizard: React.FC = () => {
                     items.map((line, idx) => (
                       <tr key={line.itemId}>
                         <td className="p-3 font-medium text-foreground">
-                          Item #{idx + 1}
+                          <div>{line.itemDescription}</div>
+                          {line.code ? (
+                            <div className="font-mono text-[11px] text-muted-foreground">
+                              {line.code}
+                            </div>
+                          ) : null}
                         </td>
-                        <td className="p-3 text-muted-foreground">Unit</td>
+                        <td className="p-3 text-muted-foreground">
+                          {line.unitLabel}
+                        </td>
                         <td className="p-3">
                           <Input
                             type="number"
@@ -446,13 +695,13 @@ export const NewRequisitionWizard: React.FC = () => {
               <div className="flex gap-2">
                 <Button
                   variant="outline"
-                  onClick={handleSaveDraft}
+                  onClick={() => void handleSaveDraft()}
                   className="rounded-md"
                 >
                   Save Draft
                 </Button>
                 <Button
-                  onClick={handleProceedToNext}
+                  onClick={() => void handleProceedToNext()}
                   className="rounded-md bg-primary text-primary-foreground"
                 >
                   Review & Sign <ArrowRight className="ml-2 h-4 w-4" />
@@ -500,7 +749,9 @@ export const NewRequisitionWizard: React.FC = () => {
                 onClick={handleSignAndSubmit}
                 className="rounded-md bg-primary text-primary-foreground w-full"
               >
-                Sign & Submit Requisition
+                {isDepartmentHead
+                  ? "Sign & Post to Stores"
+                  : "Sign & Submit Requisition"}
               </Button>
             </div>
 
@@ -524,7 +775,9 @@ export const NewRequisitionWizard: React.FC = () => {
             </div>
             <div>
               <h2 className="text-lg font-bold text-foreground">
-                Requisition Successfully Submitted!
+                {isDepartmentHead
+                  ? "Requisition Posted to Stores!"
+                  : "Requisition Successfully Submitted!"}
               </h2>
               <p className="text-xs font-mono text-primary mt-1">
                 Reference: {successData.referenceNo}

@@ -1,19 +1,12 @@
 /**
  * @file Requisition core service for draft creation, line item management,
  * editing, and copying existing requisitions.
-//  */
-// import { Prisma } from "../../generated/prisma/client";
-// import { prisma } from "../../lib/prisma";
-// import { HttpError, ErrorCode } from "../../shared/errors/http.errors";
-// import { AuditModule, AuditResult } from "../../shared/audit/audit.types";
-// import { RequisitionStatus } from "./requisition.statemachine";
-
+ */
 import { Prisma } from "../../../generated/prisma/client";
 import { prisma } from "../../../lib/prisma";
 import { HttpError, ErrorCode } from "../../../shared/errors/http.errors";
 import { AuditModule, AuditResult } from "../../../shared/audit/audit.types";
 import { RequisitionStatus } from "../requisition.statemachine";
-
 import type {
   CreateRequisitionInput,
   UpdateRequisitionInput,
@@ -22,12 +15,12 @@ import type {
 
 /**
  * Creates a new requisition draft for the authenticated user's department.
- * Automatically derives requisition type (DEPARTMENT_STAFF or DEPARTMENT_HEAD)
- * based on whether the user is the head of their department.
+ * Supports creating an empty draft shell (`items: []`) before adding lines via
+ * `PUT /requisitions/:id/items`, or creating a draft directly with item lines.
  *
  * @param {string} userId The ID of the acting user.
- * @param {CreateRequisitionInput} input Requisition purpose, required date, and lines.
- * @returns {Promise<object>} The newly created requisition record.
+ * @param {CreateRequisitionInput} input Requisition purpose, required date, and optional lines.
+ * @returns {Promise<object>} The newly created requisition record with normalized items.
  */
 export async function createDraftRequisition(
   userId: string,
@@ -64,21 +57,28 @@ export async function createDraftRequisition(
   const isHead = user.department.headId === user.id;
   const requisitionType = isHead ? "DEPARTMENT_HEAD" : "DEPARTMENT_STAFF";
 
-  // 3. Validate items and fetch Units of Measure
-  const itemIds = input.items.map((i) => i.itemId);
-  const items = await prisma.item.findMany({
-    where: { id: { in: itemIds }, status: "ACTIVE", deletedAt: null },
-    select: { id: true, unitOfMeasureId: true },
-  });
+  // 3. Validate items and fetch Units of Measure only when lines are provided
+  const lineInputs = input.items ?? [];
+  const uomMap = new Map<string, string>();
 
-  if (items.length !== itemIds.length) {
-    throw HttpError.badRequest(
-      "One or more selected items are invalid, inactive, or deleted.",
-      { code: ErrorCode.INVALID_REFERENCE },
-    );
+  if (lineInputs.length > 0) {
+    const uniqueItemIds = Array.from(new Set(lineInputs.map((i) => i.itemId)));
+    const items = await prisma.item.findMany({
+      where: { id: { in: uniqueItemIds }, status: "ACTIVE", deletedAt: null },
+      select: { id: true, unitOfMeasureId: true },
+    });
+
+    if (items.length !== uniqueItemIds.length) {
+      throw HttpError.badRequest(
+        "One or more selected items are invalid, inactive, or deleted.",
+        { code: ErrorCode.INVALID_REFERENCE },
+      );
+    }
+
+    for (const item of items) {
+      uomMap.set(item.id, item.unitOfMeasureId);
+    }
   }
-
-  const uomMap = new Map(items.map((i) => [i.id, i.unitOfMeasureId]));
 
   // 4. Perform creation in a transaction with audit log & event
   return prisma.$transaction(async (tx) => {
@@ -93,7 +93,7 @@ export async function createDraftRequisition(
         requiredDate: input.requiredDate,
         contentVersion: 1,
         items: {
-          create: input.items.map((line, index) => ({
+          create: lineInputs.map((line, index) => ({
             lineNumber: index + 1,
             itemId: line.itemId,
             quantityRequested: new Prisma.Decimal(line.quantity),
@@ -113,7 +113,10 @@ export async function createDraftRequisition(
         },
       },
       include: {
-        items: { include: { item: true, unitOfMeasure: true } },
+        items: {
+          orderBy: { lineNumber: "asc" },
+          include: { item: true, unitOfMeasure: true },
+        },
         events: true,
       },
     });
@@ -126,12 +129,24 @@ export async function createDraftRequisition(
         module: AuditModule.REQUISITION,
         recordType: "Requisition",
         recordId: requisition.id,
-        newValues: { purpose: input.purpose, type: requisitionType },
+        newValues: {
+          purpose: input.purpose,
+          type: requisitionType,
+          itemCount: lineInputs.length,
+        },
         result: AuditResult.SUCCESS,
       },
     });
 
-    return requisition;
+    return {
+      ...requisition,
+      items: requisition.items.map((line) => ({
+        ...line,
+        quantityRequested: Number(line.quantityRequested),
+        quantityIssued:
+          line.quantityIssued !== null ? Number(line.quantityIssued) : null,
+      })),
+    };
   });
 }
 

@@ -5,7 +5,7 @@
 import axios, { type AxiosRequestConfig } from "axios";
 
 /** Base version prefix for v1 API endpoints. */
-export const API_V1_PREFIX = import.meta.env.VITE_API_URL;
+export const API_V1_PREFIX = import.meta.env.VITE_API_URL ?? "";
 
 /** Expected field error map returned inside error details. */
 export type ApiFieldErrors = Record<string, string[] | string>;
@@ -133,6 +133,11 @@ function getCookie(name: string): string | null {
 
 // Business rule: mutating requests must include X-CSRF-Token synced from the csrf-token cookie.
 client.interceptors.request.use(async (config) => {
+  // Ensure any legacy `/reauth` endpoint targets `/reauth/reauthenticate`
+  if (typeof config.url === "string") {
+    config.url = config.url.replace(/\/reauth\/?$/, "/reauth/reauthenticate");
+  }
+
   const method = config.method?.toUpperCase();
   if (method && ["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
     let token = getCookie("csrf-token");

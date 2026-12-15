@@ -202,6 +202,11 @@ export const adminUsersService = {
           where: { status: "ACTIVE" },
           select: { role: { select: { id: true, code: true, name: true } } },
         },
+        signatureImages: {
+          where: { isActive: true },
+          select: { id: true },
+          take: 1,
+        },
       },
     });
 
@@ -209,10 +214,12 @@ export const adminUsersService = {
       throw HttpError.notFound("User not found.");
     }
 
+    const { signatureImages, userRoles, ...profile } = user;
+
     return {
-      ...user,
-      roles: user.userRoles.map((ur) => ur.role),
-      userRoles: undefined,
+      ...profile,
+      roles: userRoles.map((ur) => ur.role),
+      hasSignatureImage: signatureImages.length > 0,
     };
   },
 
@@ -227,9 +234,23 @@ export const adminUsersService = {
     const existing = await prisma.user.findFirst({
       where: {
         OR: [
-          { username: { equals: input.username, mode: "insensitive" } },
-          { email: { equals: input.email, mode: "insensitive" } },
-          { staffId },
+          {
+            username: {
+              equals: input.username,
+              mode: "insensitive" as const,
+            },
+          },
+          { email: { equals: input.email, mode: "insensitive" as const } },
+          ...(input.staffId
+            ? [
+                {
+                  staffId: {
+                    equals: input.staffId,
+                    mode: "insensitive" as const,
+                  },
+                },
+              ]
+            : []),
         ],
       },
       select: { id: true },
@@ -374,30 +395,6 @@ export const adminUsersService = {
     }
 
     if (
-      input.staffId !== undefined &&
-      input.staffId !== null &&
-      !input.staffId.trim()
-    ) {
-      throw HttpError.badRequest("Staff ID cannot be empty.");
-    }
-
-    if (
-      input.staffId &&
-      input.staffId.trim().toLowerCase() !== existing.staffId.toLowerCase()
-    ) {
-      const dup = await prisma.user.findFirst({
-        where: {
-          staffId: input.staffId.trim(),
-          id: { not: existing.id },
-        },
-        select: { id: true },
-      });
-      if (dup) {
-        throw HttpError.conflict("Staff ID is already in use by another account.");
-      }
-    }
-
-    if (
       input.email &&
       input.email.toLowerCase() !== existing.email.toLowerCase()
     ) {
@@ -425,10 +422,10 @@ export const adminUsersService = {
     const nextEmail = input.email ? input.email.toLowerCase() : existing.email;
     const nextFullName = input.fullName ?? existing.fullName;
     const nextPhone = input.phone !== undefined ? input.phone : existing.phone;
-    const nextStaffId =
-      input.staffId !== undefined && input.staffId !== null
-        ? input.staffId.trim()
-        : existing.staffId;
+    if (input.staffId === null) {
+      throw HttpError.badRequest("Staff ID cannot be removed.");
+    }
+    const nextStaffId = input.staffId ?? existing.staffId;
     const nextRank = input.rank !== undefined ? input.rank : existing.rank;
     const nextDeptId =
       input.departmentId !== undefined

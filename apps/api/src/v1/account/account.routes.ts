@@ -68,6 +68,7 @@ accountRouter.patch(
   accountController.updateProfile,
 );
 
+// /api/v1/account
 accountRouter.post(
   "/avatar",
   authenticate,
@@ -79,18 +80,63 @@ accountRouter.post(
   accountController.uploadAvatar,
 );
 
-accountRouter.delete(
-  "/avatar",
-  authenticate,
-  requireFullSession,
-  accountController.deleteAvatar,
-);
-
 accountRouter.get(
   "/avatar/:userId",
   authenticate,
   requireFullSession,
   accountController.getAvatar,
+);
+
+accountRouter.get(
+  "/signature",
+  authenticate,
+  requireFullSession,
+  accountController.getSignature,
+);
+
+accountRouter.get(
+  "/signature/image",
+  authenticate,
+  requireFullSession,
+  accountController.getSignatureImage,
+);
+
+accountRouter.post(
+  "/signature/preview",
+  authenticate,
+  requireFullSession,
+  express.raw({
+    type: ["image/png", "image/jpeg"],
+    limit: "5mb",
+  }),
+  accountController.previewSignature,
+);
+
+accountRouter.post(
+  "/signature",
+  authenticate,
+  requireFullSession,
+  requireRecentReauth,
+  express.raw({
+    type: ["image/png", "image/jpeg"],
+    limit: "5mb",
+  }),
+  accountController.saveSignature,
+);
+
+accountRouter.delete(
+  "/signature",
+  authenticate,
+  requireFullSession,
+  requireRecentReauth,
+  accountController.deleteSignature,
+);
+
+accountRouter.get(
+  "/signatures/:id/image",
+  authenticate,
+  requireFullSession,
+  accountController.getDocumentSignatureImage,
 );
 
 accountRouter.get(

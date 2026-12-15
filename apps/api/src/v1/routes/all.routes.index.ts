@@ -17,7 +17,7 @@ import { loadSession } from "../../shared/middleware/load.session";
 import procurementRoutsIndex from "../procurement/procurement.routes.index.";
 import notificationRouter from "../notification/notification.routes";
 import accountRouter from "../account/account.routes";
-import reauthRouter from "../auth/auth.routes";
+import reauthRouter from "../reauth/reauth.routes";
 
 /**
  * Express router for the complete API v1 route tree.

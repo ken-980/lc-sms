@@ -10,6 +10,75 @@ import type {
   DepartmentSetupStepCode,
 } from "../types/setup.types";
 
+export interface AccountCapabilities {
+  canSign: boolean;
+  hasSignatureImage: boolean;
+}
+
+export interface DepartmentAccountProfile {
+  id: string;
+  username: string;
+  fullName: string;
+  email: string;
+  phone?: string | null;
+  staffId?: string | null;
+  rank?: string | null;
+  profileImageUrl?: string | null;
+  roles: string[];
+  departmentName?: string | null;
+  stationName?: string | null;
+}
+
+export interface DepartmentAccountSecurity {
+  mfaEnabled: boolean;
+  recoveryCodesRemaining: number;
+  passwordChangedAt?: string | null;
+  canDisableMfa: boolean;
+}
+
+export interface SignatureMetadata {
+  id: string;
+  uploadedAt: string;
+  width: number;
+  height: number;
+  sizeBytes: number;
+}
+
+export interface AccountSignatureStatus {
+  hasSignature: boolean;
+  current: SignatureMetadata | null;
+}
+
+export interface DepartmentAccountMe {
+  user: DepartmentAccountProfile;
+  security: DepartmentAccountSecurity;
+  capabilities: AccountCapabilities;
+}
+
+export interface DepartmentSessionItem {
+  sessionRef: string;
+  createdAt: string;
+  lastActiveAt: string;
+  ipAddress: string;
+  device: string;
+  current: boolean;
+}
+
+export interface DepartmentSecurityActivity {
+  id: string;
+  action: string;
+  description?: string;
+  ipAddress?: string | null;
+  createdAt: string;
+}
+
+export interface DepartmentMfaReenrolStart {
+  otpauthUri: string;
+  manualKey: string;
+}
+
+const PRIVILEGED_ADMIN_ROLES = new Set(["SUPER_ADMIN", "SYSTEM_ADMIN"]);
+
 function extractSteps(
   source: Record<string, unknown>,
 ): DepartmentSetupStepCode[] {
