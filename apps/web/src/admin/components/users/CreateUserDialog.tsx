@@ -2,12 +2,16 @@
  * @file CreateUserDialog.tsx
  * @description User provisioning dialog with `roleCodes`, `temporaryPassword` generator, and backend `details.issues` mapping.
  */
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Eye, EyeOff, RefreshCw, X } from "lucide-react";
 import { ApiError, extractFieldErrors } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  fetchAdminDepartmentStations,
+  type AdminStationOption,
+} from "../../api/departments.api";
 import { createAdminUser } from "../../api/users.api";
 import {
   generateCompliantTemporaryPassword,
@@ -19,8 +23,17 @@ import type {
   RoleOption,
 } from "../../types/users.types";
 
-const DEPARTMENT_ROLES = new Set(["DEPARTMENT_STAFF", "DEPARTMENT_HEAD"]);
-const STATION_ROLES = new Set(["STOREKEEPER", "STORE_SENIOR", "STOCK_CONTROL"]);
+import { normalizeRoleCode, normalizeRoleCodes } from "../../api/users.api";
+
+const DEPARTMENT_ROLES = new Set([
+  "DEPARTMENT_STAFF",
+  "DEPARTMENT_HEAD",
+]);
+const STATION_ROLES = new Set([
+  "STORE_KEEPER",
+  "SENIOR_STORE_KEEPER",
+  "STOCK_CONTROL",
+]);
 
 export interface CreateUserDialogProps {
   open: boolean;
@@ -78,6 +91,8 @@ export function CreateUserDialog({
   const [selectedRole, setSelectedRole] = useState("");
   const [departmentId, setDepartmentId] = useState("");
   const [stationId, setStationId] = useState("");
+  const [stations, setStations] = useState<AdminStationOption[]>([]);
+  const [loadingStations, setLoadingStations] = useState(false);
 
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -88,6 +103,24 @@ export function CreateUserDialog({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const loadStations = useCallback(async () => {
+    setLoadingStations(true);
+    try {
+      const list = await fetchAdminDepartmentStations();
+      setStations(list);
+    } catch {
+      setStations([]);
+    } finally {
+      setLoadingStations(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (open) {
+      void loadStations();
+    }
+  }, [open, loadStations]);
 
   // Clear sensitive temporary password when dialog closes or unmounts
   useEffect(() => {
@@ -102,11 +135,28 @@ export function CreateUserDialog({
 
   if (!open) return null;
 
-  const allowedRoles = roleOptions.filter(
+  const allowedRoles = Array.from(
+    new Map(
+      roleOptions.map((r) => {
+        const canonicalCode = normalizeRoleCode(r.code);
+        return [
+          canonicalCode,
+          {
+            ...r,
+            code: canonicalCode,
+            label:
+              canonicalCode === "SENIOR_STORE_KEEPER" &&
+              /senior\s*store/i.test(r.label)
+                ? "Senior Storekeeper"
+                : r.label,
+          },
+        ];
+      }),
+    ).values(),
+  ).filter(
     (r) =>
       isSuperAdmin || (r.code !== "SYSTEM_ADMIN" && r.code !== "SUPER_ADMIN"),
   );
-
   const needsDepartment = DEPARTMENT_ROLES.has(selectedRole);
   const needsStation = STATION_ROLES.has(selectedRole);
 
@@ -177,10 +227,11 @@ export function CreateUserDialog({
         email: email.trim(),
         phone: normalizeOptionalString(phone),
         rank: normalizeOptionalString(rank),
-        roleCodes: [selectedRole],
+        roleCodes: normalizeRoleCodes([selectedRole]),
         staffId: normalizeOptionalString(staffId),
         departmentId: needsDepartment && departmentId ? departmentId : null,
-        stationId: needsStation ? normalizeOptionalString(stationId) : null,
+        stationId:
+          needsStation && stationId ? normalizeOptionalString(stationId) : null,
         temporaryPassword: submittedPassword,
       });
 
@@ -383,14 +434,25 @@ export function CreateUserDialog({
 
               {needsStation ? (
                 <div className="space-y-1">
-                  <Label htmlFor="cu-station">Station *</Label>
-                  <Input
+                  <Label htmlFor="cu-station">
+                    {loadingStations ? "Station (loading...) *" : "Station *"}
+                  </Label>
+                  <select
                     id="cu-station"
-                    placeholder="e.g. Greater Accra Regional Store"
                     value={stationId}
+                    disabled={loadingStations}
                     onChange={(e) => setStationId(e.target.value)}
-                    className="rounded-md"
-                  />
+                    className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs text-foreground"
+                  >
+                    <option value="">Select station...</option>
+                    {stations
+                      .filter((s) => s.isActive || s.id === stationId)
+                      .map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name} ({s.code})
+                        </option>
+                      ))}
+                  </select>
                   {fieldErrors.stationId ? (
                     <p role="alert" className="text-xs text-destructive">
                       {fieldErrors.stationId}

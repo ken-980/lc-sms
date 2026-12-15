@@ -37,8 +37,10 @@ export const PROCUREMENT_ROLE_CODES: UserRoleCode[] = [
 ];
 
 /** Roles allowed to use the store portal. */
+/** Roles allowed to use the store portal. */
 export const STORE_ROLE_CODES: UserRoleCode[] = [
   "STORE_KEEPER",
+  "SENIOR_STORE_KEEPER",
   "STOCK_CONTROL_OFFICER",
   "STORES_APPROVER",
   "ACCOUNTS_OFFICER",

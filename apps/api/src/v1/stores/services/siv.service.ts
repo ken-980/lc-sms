@@ -115,7 +115,22 @@ export async function startRequisitionProcessing(
       },
     });
 
-    // Create SIV Draft with default full-issue lines
+    const itemIds = Array.from(new Set(reqRecord.items.map((l) => l.itemId)));
+    const folios = await tx.stockFolio.findMany({
+      where: {
+        stationId: reqRecord.stationId,
+        itemId: { in: itemIds },
+      },
+      select: {
+        id: true,
+        itemId: true,
+        folioNumber: true,
+        balance: true,
+      },
+    });
+    const folioByItemId = new Map(folios.map((f) => [f.itemId, f]));
+
+    // Create SIV Draft; only default to full issue when a station folio exists
     const siv = await tx.siv.create({
       data: {
         stationId: reqRecord.stationId,
@@ -125,17 +140,26 @@ export async function startRequisitionProcessing(
         requiresCountersignature: isJunior,
         issueDate: new Date(),
         items: {
-          create: reqRecord.items.map((line, index) => ({
-            lineNumber: index + 1,
-            requisitionItemId: line.id,
-            itemId: line.itemId,
-            unitOfMeasureId: line.unitOfMeasureId,
-            quantityRequested: line.quantityRequested,
-            quantityIssued: line.quantityRequested, // Default full issue
-            lineOutcome: "ISSUED_IN_FULL",
-            unitCost: new Prisma.Decimal(0),
-            totalValue: new Prisma.Decimal(0),
-          })),
+          create: reqRecord.items.map((line, index) => {
+            const folio = folioByItemId.get(line.itemId);
+            const hasFolio = Boolean(folio);
+
+            return {
+              lineNumber: index + 1,
+              requisitionItemId: line.id,
+              itemId: line.itemId,
+              unitOfMeasureId: line.unitOfMeasureId,
+              folioId: hasFolio ? folio!.id : null,
+              folioNumberPrint: hasFolio ? folio!.folioNumber : null,
+              quantityRequested: line.quantityRequested,
+              quantityIssued: hasFolio
+                ? line.quantityRequested
+                : new Prisma.Decimal(0),
+              lineOutcome: hasFolio ? "ISSUED_IN_FULL" : "NIL",
+              unitCost: new Prisma.Decimal(0),
+              totalValue: new Prisma.Decimal(0),
+            };
+          }),
         },
       },
       include: { items: true },

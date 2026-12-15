@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Trash2,
   User,
+  PenTool,
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useSearchParams } from "react-router";
@@ -38,6 +39,8 @@ import {
   verifyMfaReenrol,
 } from "../../api/account.api";
 
+import { SignatureSettingsCard } from "@/components/SignatureSettingsCard";
+
 import { UserAvatar } from "@/admin/shared/UserAvatar";
 import { StatusPill } from "@/admin/shared/StatusPill";
 
@@ -52,14 +55,23 @@ import type {
   SecurityActivityItem,
 } from "../../types/account.types";
 
-type AccountTab = "profile" | "security" | "sessions" | "activity";
+// 2. Tabs & role check inside AdminAccountPage()
+type AccountTab =
+  | "profile"
+  | "security"
+  | "signature"
+  | "sessions"
+  | "activity";
 
 const TABS: { id: AccountTab; label: string; icon: typeof User }[] = [
   { id: "profile", label: "Profile", icon: User },
   { id: "security", label: "Security", icon: ShieldCheck },
+  { id: "signature", label: "Signature", icon: PenTool },
   { id: "sessions", label: "Sessions", icon: MonitorSmartphone },
   { id: "activity", label: "Activity", icon: Activity },
 ];
+
+const PRIVILEGED_ADMIN_ROLES = new Set(["SUPER_ADMIN", "SYSTEM_ADMIN"]);
 
 const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const MAX_AVATAR_BYTES = 1024 * 1024; // 1 MB
@@ -70,13 +82,25 @@ const MAX_AVATAR_BYTES = 1024 * 1024; // 1 MB
 export function AdminAccountPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = searchParams.get("tab") as AccountTab | null;
-  const activeTab: AccountTab =
-    rawTab && TABS.some((t) => t.id === rawTab) ? rawTab : "profile";
 
   const [meData, setMeData] = useState<AccountMeData | null>(null);
   const [loadingMe, setLoadingMe] = useState(true);
   const [pageError, setPageError] = useState<string | null>(null);
   const [bannerSuccess, setBannerSuccess] = useState<string | null>(null);
+
+  const userRoles = meData?.user.roles ?? [];
+  const isPrivilegedAdmin = userRoles.some((role: string) =>
+    PRIVILEGED_ADMIN_ROLES.has(role),
+  );
+  const visibleTabs = isPrivilegedAdmin
+    ? TABS.filter((tab) => tab.id !== "signature")
+    : TABS;
+  const requestedTab: AccountTab =
+    rawTab && TABS.some((tab) => tab.id === rawTab) ? rawTab : "profile";
+  const activeTab: AccountTab =
+    requestedTab === "signature" && isPrivilegedAdmin
+      ? "profile"
+      : requestedTab;
 
   // Profile form state
   const [fullName, setFullName] = useState("");
@@ -467,7 +491,7 @@ export function AdminAccountPage() {
           aria-label="Account sections"
           className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4"
         >
-          {TABS.map((tab) => {
+          {visibleTabs.map((tab) => {
             const Icon = tab.icon;
             const selected = activeTab === tab.id;
             return (
@@ -911,6 +935,13 @@ export function AdminAccountPage() {
               ) : null}
             </section>
           </div>
+        </div>
+      ) : null}
+
+      {/* SIGNATURE TAB */}
+      {!loadingMe && activeTab === "signature" && !isPrivilegedAdmin ? (
+        <div className="rounded-md border border-border bg-card p-5 shadow-xs">
+          <SignatureSettingsCard />
         </div>
       ) : null}
 
