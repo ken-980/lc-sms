@@ -1,25 +1,37 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import { NavLink, useLocation } from "react-router";
+import { NavLink, useLocation, useRouteLoaderData } from "react-router";
 import {
   LayoutDashboard,
   Boxes,
   ClipboardCheck,
   Trash2,
-  Warehouse,
+  BookOpen,
   History,
   ChevronDown,
 } from "lucide-react";
+import type { StoresSessionLoaderData } from "@/stores/types/auth.types.stores";
 
 interface NavItem {
   label: string;
   to?: string;
   icon: React.ElementType;
+  allowedRoles?: string[];
   children?: {
     label: string;
     to: string;
   }[];
 }
+
+const LEDGER_ALLOWED_ROLES = [
+  "STORE_KEEPER",
+  "SENIOR_STORE_KEEPER",
+  "STOCK_CONTROL_OFFICER",
+  "ACCOUNTS_OFFICER",
+  "INTERNAL_AUDITOR",
+];
+
+const ADMIN_ROLES = new Set(["SUPER_ADMIN", "SYSTEM_ADMIN"]);
 
 const STOREKEEPER_NAV: NavItem[] = [
   {
@@ -52,9 +64,10 @@ const STOREKEEPER_NAV: NavItem[] = [
     icon: Trash2,
   },
   {
-    label: "Stock",
+    label: "Stores Ledger",
     to: "/storekeeper/stock",
-    icon: Warehouse,
+    icon: BookOpen,
+    allowedRoles: LEDGER_ALLOWED_ROLES,
   },
   {
     label: "Activity Log",
@@ -75,6 +88,22 @@ export const StoresSidebarNavContent = ({
   onNavigate,
 }: SidebarNavContentProps) => {
   const { pathname } = useLocation();
+  const rootData = useRouteLoaderData("storekeeper-root") as
+    | StoresSessionLoaderData
+    | undefined;
+  const userRoles = rootData?.user?.roles ?? [];
+  const isAdmin = userRoles.some((r) => ADMIN_ROLES.has(r));
+
+  const visibleNav = STOREKEEPER_NAV.filter((item) => {
+    if (!item.allowedRoles) return true;
+    if (isAdmin) return false;
+    // If roles are present, require at least one matching role
+    return (
+      userRoles.length === 0 ||
+      userRoles.some((role) => item.allowedRoles!.includes(role))
+    );
+  });
+
   const isRequisitionsActive = pathname.startsWith("/storekeeper/requisitions");
   const [requisitionsOpen, setRequisitionsOpen] =
     React.useState(isRequisitionsActive);
@@ -99,7 +128,7 @@ export const StoresSidebarNavContent = ({
       aria-label="Storekeeper navigation"
       className={cn("flex-1 space-y-1", collapsed ? "p-2" : "p-3")}
     >
-      {STOREKEEPER_NAV.map((item) => {
+      {visibleNav.map((item) => {
         const Icon = item.icon;
 
         if (item.children) {

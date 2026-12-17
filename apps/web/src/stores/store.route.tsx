@@ -23,6 +23,16 @@ import { RequisitionVerificationPage } from "@/requisitions/pages/RequisitionVer
 import { SivIssuesListPage } from "@/requisitions/pages/SivIssuesListPage";
 import { StoresSetupPage } from "@/stores/pages/setup/StoresSetupPage";
 import { StoresProfilePage } from "./pages/account/StoresProfilePage";
+import {
+  balancesLoader,
+  folioDetailLoader,
+  folioListLoader,
+} from "@/stores/loaders/ledger.loaders";
+
+import { LedgerIndexPage } from "./components/ledger/LedgerIndexPage";
+import { BalanceSummaryPage } from "./components/ledger/BalanceSummaryPage";
+import { FolioDetailPage } from "./components/ledger/FolioDetailPage";
+import { FolioPrintPage } from "./components/ledger/FolioPrintPage";
 
 export const storeRoutes: RouteObject[] = [
   {
@@ -40,6 +50,12 @@ export const storeRoutes: RouteObject[] = [
         HydrateFallback: RouteLoaderFallback,
         loader: storekeeperSetupLoader,
         Component: StoresSetupPage,
+      },
+      {
+        path: "ledger/:folioId/print",
+        HydrateFallback: RouteLoaderFallback,
+        loader: requireStorekeeperLoader,
+        Component: FolioPrintPage,
       },
 
       {
@@ -94,7 +110,26 @@ export const storeRoutes: RouteObject[] = [
             ],
           },
           { path: "disposal", element: <ServicesPage /> },
-          { path: "stock", element: <ServicesPage /> },
+          {
+            path: "stock",
+            children: [
+              {
+                index: true,
+                Component: LedgerIndexPage,
+                loader: folioListLoader,
+              },
+              {
+                path: "balances",
+                Component: BalanceSummaryPage,
+                loader: balancesLoader,
+              },
+              {
+                path: ":folioId",
+                Component: FolioDetailPage,
+                loader: folioDetailLoader,
+              },
+            ],
+          },
           { path: "activity-log", element: <ServicesPage /> },
         ],
       },

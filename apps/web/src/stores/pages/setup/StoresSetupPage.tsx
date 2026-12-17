@@ -931,7 +931,9 @@ export function StoresSetupPage() {
             <div>
               <Button
                 type="button"
-                onClick={() => navigate("/storekeeper/dashboard", { replace: true })}
+                onClick={() =>
+                  navigate("/storekeeper/dashboard", { replace: true })
+                }
                 className="rounded-md bg-primary text-primary-foreground"
               >
                 Go to Stores Dashboard
