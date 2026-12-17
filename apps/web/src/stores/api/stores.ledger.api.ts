@@ -18,6 +18,47 @@ import type {
   LedgerSortField,
 } from "../types/ledger.types";
 
+import { unwrapPaginated } from "@/lib/api";
+
+function extractCollectionAndMeta(
+  rawData: unknown,
+  outerMeta?: Record<string, unknown>,
+  arrayKeys: string[] = ["items", "folios", "entries", "rows"],
+): { rows: Record<string, unknown>[]; meta: Record<string, unknown> } {
+  const mergedMeta: Record<string, unknown> = { ...(outerMeta ?? {}) };
+
+  if (Array.isArray(rawData)) {
+    return {
+      rows: rawData.filter((r): r is Record<string, unknown> =>
+        Boolean(r && typeof r === "object"),
+      ),
+      meta: mergedMeta,
+    };
+  }
+
+  if (rawData && typeof rawData === "object") {
+    const obj = rawData as Record<string, unknown>;
+
+    if (obj.meta && typeof obj.meta === "object") {
+      Object.assign(mergedMeta, obj.meta as Record<string, unknown>);
+    }
+
+    for (const key of ["data", ...arrayKeys]) {
+      const candidate = obj[key];
+      if (Array.isArray(candidate)) {
+        return {
+          rows: candidate.filter((r): r is Record<string, unknown> =>
+            Boolean(r && typeof r === "object"),
+          ),
+          meta: mergedMeta,
+        };
+      }
+    }
+  }
+
+  return { rows: [], meta: mergedMeta };
+}
+
 function unwrapEnvelope<T>(raw: unknown): {
   data: T;
   meta: Record<string, unknown>;
@@ -160,6 +201,21 @@ function normalizeBalanceRow(raw: Record<string, unknown>): BalanceRow {
 }
 
 /**
+ * Fetches folio header and item metadata (`GET /api/v1/stores/ledger/folios/:id`).
+ */
+export async function fetchLedgerFolioDetail(
+  folioId: string,
+): Promise<FolioHeader> {
+  const raw = await apiRequest<unknown>({
+    url: `${API_V1_PREFIX}/stores/ledger/folios/${encodeURIComponent(folioId)}`,
+    method: "GET",
+  });
+
+  const { data } = unwrapEnvelope<Record<string, unknown>>(raw);
+  return normalizeFolioHeader(data ?? {});
+}
+
+/**
  * Fetches paginated ledger folios for the authenticated user's station (`GET /api/v1/stores/ledger/folios`).
  */
 export async function fetchLedgerFolios(params?: {
@@ -170,7 +226,10 @@ export async function fetchLedgerFolios(params?: {
   page?: number;
   pageSize?: number;
 }): Promise<FolioListResponse> {
-  const raw = await apiRequest<unknown>({
+  const { data, meta: outerMeta } = await unwrapPaginated<
+    unknown,
+    Record<string, unknown>
+  >({
     url: `${API_V1_PREFIX}/stores/ledger/folios`,
     method: "GET",
     params: {
@@ -183,20 +242,11 @@ export async function fetchLedgerFolios(params?: {
     },
   });
 
-  const { data, meta } = unwrapEnvelope<unknown>(raw);
-  const list = Array.isArray(data)
-    ? data
-    : data &&
-        typeof data === "object" &&
-        Array.isArray((data as Record<string, unknown>).items)
-      ? ((data as Record<string, unknown>).items as unknown[])
-      : [];
-
-  const items = list
-    .filter((row): row is Record<string, unknown> =>
-      Boolean(row && typeof row === "object"),
-    )
-    .map(normalizeFolioRow);
+  const { rows, meta } = extractCollectionAndMeta(data, outerMeta, [
+    "items",
+    "folios",
+  ]);
+  const items = rows.map(normalizeFolioRow);
 
   const page = toNum(meta.page, params?.page ?? 1);
   const pageSize = toNum(meta.pageSize, params?.pageSize ?? 25);
@@ -222,21 +272,6 @@ export async function fetchLedgerFolios(params?: {
 }
 
 /**
- * Fetches folio header and item metadata (`GET /api/v1/stores/ledger/folios/:id`).
- */
-export async function fetchLedgerFolioDetail(
-  folioId: string,
-): Promise<FolioHeader> {
-  const raw = await apiRequest<unknown>({
-    url: `${API_V1_PREFIX}/stores/ledger/folios/${encodeURIComponent(folioId)}`,
-    method: "GET",
-  });
-
-  const { data } = unwrapEnvelope<Record<string, unknown>>(raw);
-  return normalizeFolioHeader(data ?? {});
-}
-
-/**
  * Fetches cursor-paginated ledger entries for a folio (`GET /api/v1/stores/ledger/folios/:id/entries`).
  */
 export async function fetchLedgerFolioEntries(
@@ -250,7 +285,10 @@ export async function fetchLedgerFolioEntries(
     limit?: number;
   },
 ): Promise<LedgerEntriesResponse> {
-  const raw = await apiRequest<unknown>({
+  const { data, meta: outerMeta } = await unwrapPaginated<
+    unknown,
+    Record<string, unknown>
+  >({
     url: `${API_V1_PREFIX}/stores/ledger/folios/${encodeURIComponent(folioId)}/entries`,
     method: "GET",
     params: {
@@ -263,20 +301,11 @@ export async function fetchLedgerFolioEntries(
     },
   });
 
-  const { data, meta } = unwrapEnvelope<unknown>(raw);
-  const list = Array.isArray(data)
-    ? data
-    : data &&
-        typeof data === "object" &&
-        Array.isArray((data as Record<string, unknown>).entries)
-      ? ((data as Record<string, unknown>).entries as unknown[])
-      : [];
-
-  const entries = list
-    .filter((row): row is Record<string, unknown> =>
-      Boolean(row && typeof row === "object"),
-    )
-    .map(normalizeLedgerEntry);
+  const { rows, meta } = extractCollectionAndMeta(data, outerMeta, [
+    "entries",
+    "items",
+  ]);
+  const entries = rows.map(normalizeLedgerEntry);
 
   const parsedMeta: LedgerPageMeta = {
     nextCursor: toNullableStr(meta.nextCursor),
@@ -305,7 +334,10 @@ export async function fetchLedgerBalances(params?: {
   page?: number;
   pageSize?: number;
 }): Promise<BalanceSummaryResponse> {
-  const raw = await apiRequest<unknown>({
+  const { data, meta: outerMeta } = await unwrapPaginated<
+    unknown,
+    Record<string, unknown>
+  >({
     url: `${API_V1_PREFIX}/stores/ledger/balances`,
     method: "GET",
     params: {
@@ -317,20 +349,11 @@ export async function fetchLedgerBalances(params?: {
     },
   });
 
-  const { data, meta } = unwrapEnvelope<unknown>(raw);
-  const list = Array.isArray(data)
-    ? data
-    : data &&
-        typeof data === "object" &&
-        Array.isArray((data as Record<string, unknown>).items)
-      ? ((data as Record<string, unknown>).items as unknown[])
-      : [];
-
-  const items = list
-    .filter((row): row is Record<string, unknown> =>
-      Boolean(row && typeof row === "object"),
-    )
-    .map(normalizeBalanceRow);
+  const { rows, meta } = extractCollectionAndMeta(data, outerMeta, [
+    "items",
+    "balances",
+  ]);
+  const items = rows.map(normalizeBalanceRow);
 
   const parsedMeta: BalanceSummaryMeta = {
     total: toNum(meta.total, items.length),
