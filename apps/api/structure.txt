@@ -1,0 +1,257 @@
+.
+├── nodemon.json
+├── package.json
+├── prisma
+│   ├── migrations
+│   │   ├── 20261126075937_init_admin
+│   │   │   └── migration.sql
+│   │   ├── 20261128154010_audit_log_append_only
+│   │   │   └── migration.sql
+│   │   ├── 20261129070239_staff_id_length
+│   │   │   └── migration.sql
+│   │   ├── 20261201154731_add_user_role_code_enum
+│   │   │   └── migration.sql
+│   │   ├── 20261201202708_complete_user_role_codes
+│   │   │   └── migration.sql
+│   │   ├── 20261201203701_add_remaining_role_codes
+│   │   │   └── migration.sql
+│   │   ├── 20261202082817_revert_role_code_to_varchar
+│   │   │   └── migration.sql
+│   │   ├── 20261204094924_add_user_profile_fields
+│   │   │   └── migration.sql
+│   │   ├── 20261206211909_requisitions_and_stores_foundation
+│   │   │   └── migration.sql
+│   │   ├── 20261215152412_stock_receipts
+│   │   │   └── migration.sql
+│   │   ├── 20261215153530_stock_receipts
+│   │   │   └── migration.sql
+│   │   └── migration_lock.toml
+│   ├── schema.prisma
+│   ├── schema.prisma.bak
+│   ├── seed-dev.ts
+│   └── seed.ts
+├── prisma.config.ts
+├── src
+│   ├── generated
+│   │   └── prisma
+│   │       ├── browser.ts
+│   │       ├── client.ts
+│   │       ├── commonInputTypes.ts
+│   │       ├── enums.ts
+│   │       ├── internal
+│   │       │   ├── class.ts
+│   │       │   ├── prismaNamespace.ts
+│   │       │   └── prismaNamespaceBrowser.ts
+│   │       ├── models
+│   │       │   ├── AuditLog.ts
+│   │       │   ├── Department.ts
+│   │       │   ├── DocumentSequence.ts
+│   │       │   ├── DocumentSignature.ts
+│   │       │   ├── Item.ts
+│   │       │   ├── ItemCategory.ts
+│   │       │   ├── ItemUnitConversion.ts
+│   │       │   ├── MfaRecoveryCode.ts
+│   │       │   ├── Notification.ts
+│   │       │   ├── PasswordHistory.ts
+│   │       │   ├── PasswordResetToken.ts
+│   │       │   ├── Permission.ts
+│   │       │   ├── Requisition.ts
+│   │       │   ├── RequisitionEvent.ts
+│   │       │   ├── RequisitionItem.ts
+│   │       │   ├── Role.ts
+│   │       │   ├── RolePermission.ts
+│   │       │   ├── Session.ts
+│   │       │   ├── Siv.ts
+│   │       │   ├── SivItem.ts
+│   │       │   ├── Srv.ts
+│   │       │   ├── SrvItem.ts
+│   │       │   ├── Station.ts
+│   │       │   ├── StockFolio.ts
+│   │       │   ├── StockLedgerEntry.ts
+│   │       │   ├── StoreContract.ts
+│   │       │   ├── StoreContractItem.ts
+│   │       │   ├── StoredDocument.ts
+│   │       │   ├── SystemSetting.ts
+│   │       │   ├── UnitOfMeasure.ts
+│   │       │   ├── User.ts
+│   │       │   ├── UserRole.ts
+│   │       │   └── UserSignature.ts
+│   │       └── models.ts
+│   ├── index.ts
+│   ├── lib
+│   │   └── prisma.ts
+│   ├── server.health.check.ts
+│   ├── shared
+│   │   ├── audit
+│   │   │   ├── README.md
+│   │   │   ├── audit.context.ts
+│   │   │   ├── audit.sanitize.ts
+│   │   │   ├── audit.service.ts
+│   │   │   └── audit.types.ts
+│   │   ├── auth
+│   │   │   ├── role.code.ts
+│   │   │   ├── role.constants.ts
+│   │   │   ├── staff.auth.controller.ts
+│   │   │   └── staff.auth.schema.ts
+│   │   ├── errors
+│   │   │   └── http.errors.ts
+│   │   ├── http
+│   │   │   ├── rate.limt.ts
+│   │   │   └── respond.ts
+│   │   ├── middleware
+│   │   │   ├── authenticate.ts
+│   │   │   ├── error.handler.ts
+│   │   │   ├── guard.ts
+│   │   │   ├── load.session.ts
+│   │   │   ├── reauth.guard.ts
+│   │   │   └── session.security.ts
+│   │   ├── security
+│   │   │   └── password.hash.ts
+│   │   ├── services
+│   │   │   ├── redis.service.ts
+│   │   │   ├── session-guide.md
+│   │   │   ├── session.cookie.ts
+│   │   │   ├── session.store.service.ts
+│   │   │   ├── staff.auth.service.ts
+│   │   │   └── user.context.service.ts
+│   │   ├── storage
+│   │   │   ├── local.storage.provider.ts
+│   │   │   └── storage.provider.ts
+│   │   ├── types
+│   │   │   └── auth.ts
+│   │   └── validation
+│   │       ├── password.ts
+│   │       ├── role.ts
+│   │       └── staff.id.ts
+│   └── v1
+│       ├── account
+│       │   ├── __test__
+│       │   │   ├── slice1.auth-mfa-password.test.ts
+│       │   │   └── slice2.account-mfa.test.ts
+│       │   ├── account-admin-users-departments.md
+│       │   ├── account.controller.ts
+│       │   ├── account.routes.ts
+│       │   ├── account.scheam.ts
+│       │   ├── account.schema.ts
+│       │   ├── account.service.ts
+│       │   ├── password
+│       │   └── signature.service.ts
+│       ├── admin
+│       │   ├── __test__
+│       │   │   └── slice3.admin-departments.test.ts
+│       │   ├── admin.routes.index.ts
+│       │   ├── controllers
+│       │   │   └── admin.auth.controller.ts
+│       │   ├── departments
+│       │   │   ├── admin.users.service.ts
+│       │   │   ├── department.controller.ts
+│       │   │   ├── department.routes.ts
+│       │   │   ├── department.schema.ts
+│       │   │   └── department.service.ts
+│       │   ├── documentation
+│       │   │   └── account-admin-users-departments.md
+│       │   ├── services
+│       │   │   ├── admin.auth.schema.ts
+│       │   │   ├── admin.auth.service.guide.md
+│       │   │   └── admin.auth.service.ts
+│       │   ├── shared
+│       │   │   └── admin.auth.route.ts
+│       │   ├── super-admin-routes
+│       │   │   ├── super.admin.route.auth.ts
+│       │   │   └── super.admin.routes.index.ts
+│       │   ├── sys-admin-routes
+│       │   │   ├── sys.admin.route.auth.ts
+│       │   │   └── sys.admin.route.index.ts
+│       │   └── users
+│       │       ├── admin.users.controller.ts
+│       │       ├── admin.users.routes.ts
+│       │       ├── admin.users.schema.ts
+│       │       └── admin.users.service.ts
+│       ├── departments
+│       │   ├── controllers
+│       │   │   └── catalogue.search.controllers.ts
+│       │   ├── department.routes.index.ts
+│       │   ├── middleware
+│       │   │   └── department.guards.ts
+│       │   ├── policies
+│       │   │   └── requistion.policy.ts
+│       │   ├── routes
+│       │   │   ├── auth.routes.ts
+│       │   │   ├── department.head.routes.ts
+│       │   │   └── department.staff.routes.ts
+│       │   └── shared
+│       ├── documentation
+│       │   └── authentication.md
+│       ├── middleware
+│       │   └── general
+│       │       └── csrf.middleware.ts
+│       ├── notification
+│       │   ├── notification.routes.ts
+│       │   └── notification.service.ts
+│       ├── procurement
+│       │   ├── controllers
+│       │   ├── head-staff
+│       │   │   └── head.staff.routes.ts
+│       │   ├── procurement.routes.index..ts
+│       │   ├── services
+│       │   ├── shared
+│       │   │   └── auth.route.ts
+│       │   └── staff
+│       │       └── staff.routes.ts
+│       ├── reauth
+│       │   ├── mfa.crypto.ts
+│       │   ├── otp.service.ts
+│       │   ├── reauth.routes.ts
+│       │   └── reauth.service.ts
+│       ├── requisitions
+│       │   ├── controllers
+│       │   │   └── requisition.controller.ts
+│       │   ├── documentation.md
+│       │   ├── requisition.schema.ts
+│       │   ├── requisition.statemachine.ts
+│       │   ├── services
+│       │   │   ├── requisition.query.service.ts
+│       │   │   ├── requisition.service.ts
+│       │   │   └── requisition.workflow.service.ts
+│       │   ├── signature.hash.ts
+│       │   └── signing.guard.ts
+│       ├── routes
+│       │   └── all.routes.index.ts
+│       ├── schemas
+│       │   └── auth.schema.ts
+│       ├── stores
+│       │   ├── controllers
+│       │   │   └── siv.controller.ts
+│       │   ├── jobs
+│       │   │   └── collection.job.ts
+│       │   ├── middleware
+│       │   │   └── stores.guards.ts
+│       │   ├── routes
+│       │   │   ├── auth.route.ts
+│       │   │   ├── item.ledger.routes.ts
+│       │   │   └── siv.routes.ts
+│       │   ├── services
+│       │   │   ├── collection.service.ts
+│       │   │   ├── item.ledger.service.ts
+│       │   │   ├── siv.query.service.ts
+│       │   │   └── siv.service.ts
+│       │   └── stores.routes.index.ts
+│       └── types
+│           └── express.d.ts
+├── structure.txt
+├── tsconfig.json
+└── var
+    └── storage
+        ├── avatars
+        │   ├── 408d78dc-93fb-4511-b5f6-4fad2508cbd3
+        │   │   ├── 00b17e51442a.webp
+        │   │   └── 7d3dcd298812.webp
+        │   └── 983dc0b1-707e-4a04-8d0d-bf276bdbe10b
+        │       └── 55cdc51320aa.webp
+        └── signatures
+            ├── 408d78dc-93fb-4511-b5f6-4fad2508cbd3
+            │   └── 5e7b5b9d08b078659678db22a088e907442ef830389194bc6917e340ddaefb3b.png
+            └── 983dc0b1-707e-4a04-8d0d-bf276bdbe10b
+                └── 31668c42a06276bf2b6d504aff70e5f4656b7a329966de0fe1d04b302b54975d.png
+
+82 directories, 173 files

@@ -174,3 +174,41 @@ export type StockLedgerEntry = Prisma.StockLedgerEntryModel
  * 
  */
 export type Notification = Prisma.NotificationModel
+/**
+ * Model ItemUnitConversion
+ * How many ledger (base) units one unit of another measure contains.
+ * Example: item "A4 Paper", base unit REAM, conversion BOX -> factorToBase 5.
+ */
+export type ItemUnitConversion = Prisma.ItemUnitConversionModel
+/**
+ * Model StoreContract
+ * The contract (Notification of Award) that a restock delivery is received
+ * against. Procurement itself is out of scope: Stores records the contract
+ * here, keeps photos of it, and links receipts to it.
+ */
+export type StoreContract = Prisma.StoreContractModel
+/**
+ * Model StoreContractItem
+ * 
+ */
+export type StoreContractItem = Prisma.StoreContractItemModel
+/**
+ * Model Srv
+ * Stores Receipt Voucher (Store Form 3).
+ * Flow: DRAFT -> PENDING_VERIFICATION -> POSTED (or CANCELLED).
+ * The verifier is always a different person from the recorder (SQL CHECK +
+ * role trigger). Posted and cancelled SRVs never change.
+ */
+export type Srv = Prisma.SrvModel
+/**
+ * Model SrvItem
+ * Lines lock when the SRV leaves DRAFT (trigger). Costs are computed BEFORE that.
+ */
+export type SrvItem = Prisma.SrvItemModel
+/**
+ * Model StoredDocument
+ * Photos of contracts, tax invoices and delivery notes. Exactly one parent
+ * (contract OR srv, SQL CHECK). Rows are never deleted; a wrong photo is
+ * marked removed with a reason (trigger allows only those fields to change).
+ */
+export type StoredDocument = Prisma.StoredDocumentModel

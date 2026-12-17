@@ -55,6 +55,7 @@ export type StockLedgerEntryMinAggregateOutputType = {
   remarks: string | null
   createdById: string | null
   createdAt: Date | null
+  srvId: string | null
 }
 
 export type StockLedgerEntryMaxAggregateOutputType = {
@@ -70,6 +71,7 @@ export type StockLedgerEntryMaxAggregateOutputType = {
   remarks: string | null
   createdById: string | null
   createdAt: Date | null
+  srvId: string | null
 }
 
 export type StockLedgerEntryCountAggregateOutputType = {
@@ -85,6 +87,7 @@ export type StockLedgerEntryCountAggregateOutputType = {
   remarks: number
   createdById: number
   createdAt: number
+  srvId: number
   _all: number
 }
 
@@ -118,6 +121,7 @@ export type StockLedgerEntryMinAggregateInputType = {
   remarks?: true
   createdById?: true
   createdAt?: true
+  srvId?: true
 }
 
 export type StockLedgerEntryMaxAggregateInputType = {
@@ -133,6 +137,7 @@ export type StockLedgerEntryMaxAggregateInputType = {
   remarks?: true
   createdById?: true
   createdAt?: true
+  srvId?: true
 }
 
 export type StockLedgerEntryCountAggregateInputType = {
@@ -148,6 +153,7 @@ export type StockLedgerEntryCountAggregateInputType = {
   remarks?: true
   createdById?: true
   createdAt?: true
+  srvId?: true
   _all?: true
 }
 
@@ -250,6 +256,7 @@ export type StockLedgerEntryGroupByOutputType = {
   remarks: string | null
   createdById: string
   createdAt: Date
+  srvId: string | null
   _count: StockLedgerEntryCountAggregateOutputType | null
   _avg: StockLedgerEntryAvgAggregateOutputType | null
   _sum: StockLedgerEntrySumAggregateOutputType | null
@@ -288,9 +295,11 @@ export type StockLedgerEntryWhereInput = {
   remarks?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
   createdById?: Prisma.UuidFilter<"StockLedgerEntry"> | string
   createdAt?: Prisma.DateTimeFilter<"StockLedgerEntry"> | Date | string
+  srvId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   folio?: Prisma.XOR<Prisma.StockFolioScalarRelationFilter, Prisma.StockFolioWhereInput>
   siv?: Prisma.XOR<Prisma.SivNullableScalarRelationFilter, Prisma.SivWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  srv?: Prisma.XOR<Prisma.SrvNullableScalarRelationFilter, Prisma.SrvWhereInput> | null
 }
 
 export type StockLedgerEntryOrderByWithRelationInput = {
@@ -306,9 +315,11 @@ export type StockLedgerEntryOrderByWithRelationInput = {
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
   folio?: Prisma.StockFolioOrderByWithRelationInput
   siv?: Prisma.SivOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
+  srv?: Prisma.SrvOrderByWithRelationInput
 }
 
 export type StockLedgerEntryWhereUniqueInput = Prisma.AtLeast<{
@@ -327,9 +338,11 @@ export type StockLedgerEntryWhereUniqueInput = Prisma.AtLeast<{
   remarks?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
   createdById?: Prisma.UuidFilter<"StockLedgerEntry"> | string
   createdAt?: Prisma.DateTimeFilter<"StockLedgerEntry"> | Date | string
+  srvId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   folio?: Prisma.XOR<Prisma.StockFolioScalarRelationFilter, Prisma.StockFolioWhereInput>
   siv?: Prisma.XOR<Prisma.SivNullableScalarRelationFilter, Prisma.SivWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  srv?: Prisma.XOR<Prisma.SrvNullableScalarRelationFilter, Prisma.SrvWhereInput> | null
 }, "id">
 
 export type StockLedgerEntryOrderByWithAggregationInput = {
@@ -345,6 +358,7 @@ export type StockLedgerEntryOrderByWithAggregationInput = {
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.StockLedgerEntryCountOrderByAggregateInput
   _avg?: Prisma.StockLedgerEntryAvgOrderByAggregateInput
   _max?: Prisma.StockLedgerEntryMaxOrderByAggregateInput
@@ -368,6 +382,7 @@ export type StockLedgerEntryScalarWhereWithAggregatesInput = {
   remarks?: Prisma.StringNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
   createdById?: Prisma.UuidWithAggregatesFilter<"StockLedgerEntry"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StockLedgerEntry"> | Date | string
+  srvId?: Prisma.UuidNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
 }
 
 export type StockLedgerEntryCreateInput = {
@@ -383,6 +398,7 @@ export type StockLedgerEntryCreateInput = {
   folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
   siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
   createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+  srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type StockLedgerEntryUncheckedCreateInput = {
@@ -398,6 +414,7 @@ export type StockLedgerEntryUncheckedCreateInput = {
   remarks?: string | null
   createdById: string
   createdAt?: Date | string
+  srvId?: string | null
 }
 
 export type StockLedgerEntryUpdateInput = {
@@ -413,6 +430,7 @@ export type StockLedgerEntryUpdateInput = {
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
   siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type StockLedgerEntryUncheckedUpdateInput = {
@@ -428,6 +446,7 @@ export type StockLedgerEntryUncheckedUpdateInput = {
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryCreateManyInput = {
@@ -443,6 +462,7 @@ export type StockLedgerEntryCreateManyInput = {
   remarks?: string | null
   createdById: string
   createdAt?: Date | string
+  srvId?: string | null
 }
 
 export type StockLedgerEntryUpdateManyMutationInput = {
@@ -470,6 +490,7 @@ export type StockLedgerEntryUncheckedUpdateManyInput = {
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryListRelationFilter = {
@@ -495,6 +516,7 @@ export type StockLedgerEntryCountOrderByAggregateInput = {
   remarks?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  srvId?: Prisma.SortOrder
 }
 
 export type StockLedgerEntryAvgOrderByAggregateInput = {
@@ -518,6 +540,7 @@ export type StockLedgerEntryMaxOrderByAggregateInput = {
   remarks?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  srvId?: Prisma.SortOrder
 }
 
 export type StockLedgerEntryMinOrderByAggregateInput = {
@@ -533,6 +556,7 @@ export type StockLedgerEntryMinOrderByAggregateInput = {
   remarks?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  srvId?: Prisma.SortOrder
 }
 
 export type StockLedgerEntrySumOrderByAggregateInput = {
@@ -673,6 +697,48 @@ export type EnumLedgerEntryTypeFieldUpdateOperationsInput = {
   set?: $Enums.LedgerEntryType
 }
 
+export type StockLedgerEntryCreateNestedManyWithoutSrvInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSrvInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput> | Prisma.StockLedgerEntryCreateWithoutSrvInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutSrvInput | Prisma.StockLedgerEntryCreateOrConnectWithoutSrvInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManySrvInputEnvelope
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+}
+
+export type StockLedgerEntryUncheckedCreateNestedManyWithoutSrvInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSrvInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput> | Prisma.StockLedgerEntryCreateWithoutSrvInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutSrvInput | Prisma.StockLedgerEntryCreateOrConnectWithoutSrvInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManySrvInputEnvelope
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+}
+
+export type StockLedgerEntryUpdateManyWithoutSrvNestedInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSrvInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput> | Prisma.StockLedgerEntryCreateWithoutSrvInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutSrvInput | Prisma.StockLedgerEntryCreateOrConnectWithoutSrvInput[]
+  upsert?: Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutSrvInput | Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutSrvInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManySrvInputEnvelope
+  set?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  update?: Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSrvInput | Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSrvInput[]
+  updateMany?: Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSrvInput | Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSrvInput[]
+  deleteMany?: Prisma.StockLedgerEntryScalarWhereInput | Prisma.StockLedgerEntryScalarWhereInput[]
+}
+
+export type StockLedgerEntryUncheckedUpdateManyWithoutSrvNestedInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSrvInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput> | Prisma.StockLedgerEntryCreateWithoutSrvInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutSrvInput | Prisma.StockLedgerEntryCreateOrConnectWithoutSrvInput[]
+  upsert?: Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutSrvInput | Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutSrvInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManySrvInputEnvelope
+  set?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  update?: Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSrvInput | Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSrvInput[]
+  updateMany?: Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSrvInput | Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSrvInput[]
+  deleteMany?: Prisma.StockLedgerEntryScalarWhereInput | Prisma.StockLedgerEntryScalarWhereInput[]
+}
+
 export type StockLedgerEntryCreateWithoutCreatedByInput = {
   id?: string
   entryType: $Enums.LedgerEntryType
@@ -685,6 +751,7 @@ export type StockLedgerEntryCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
   siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
+  srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type StockLedgerEntryUncheckedCreateWithoutCreatedByInput = {
@@ -699,6 +766,7 @@ export type StockLedgerEntryUncheckedCreateWithoutCreatedByInput = {
   sivId?: string | null
   remarks?: string | null
   createdAt?: Date | string
+  srvId?: string | null
 }
 
 export type StockLedgerEntryCreateOrConnectWithoutCreatedByInput = {
@@ -743,6 +811,7 @@ export type StockLedgerEntryScalarWhereInput = {
   remarks?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
   createdById?: Prisma.UuidFilter<"StockLedgerEntry"> | string
   createdAt?: Prisma.DateTimeFilter<"StockLedgerEntry"> | Date | string
+  srvId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
 }
 
 export type StockLedgerEntryCreateWithoutSivInput = {
@@ -757,6 +826,7 @@ export type StockLedgerEntryCreateWithoutSivInput = {
   createdAt?: Date | string
   folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
   createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+  srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type StockLedgerEntryUncheckedCreateWithoutSivInput = {
@@ -771,6 +841,7 @@ export type StockLedgerEntryUncheckedCreateWithoutSivInput = {
   remarks?: string | null
   createdById: string
   createdAt?: Date | string
+  srvId?: string | null
 }
 
 export type StockLedgerEntryCreateOrConnectWithoutSivInput = {
@@ -811,6 +882,7 @@ export type StockLedgerEntryCreateWithoutFolioInput = {
   createdAt?: Date | string
   siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
   createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+  srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type StockLedgerEntryUncheckedCreateWithoutFolioInput = {
@@ -825,6 +897,7 @@ export type StockLedgerEntryUncheckedCreateWithoutFolioInput = {
   remarks?: string | null
   createdById: string
   createdAt?: Date | string
+  srvId?: string | null
 }
 
 export type StockLedgerEntryCreateOrConnectWithoutFolioInput = {
@@ -853,6 +926,62 @@ export type StockLedgerEntryUpdateManyWithWhereWithoutFolioInput = {
   data: Prisma.XOR<Prisma.StockLedgerEntryUpdateManyMutationInput, Prisma.StockLedgerEntryUncheckedUpdateManyWithoutFolioInput>
 }
 
+export type StockLedgerEntryCreateWithoutSrvInput = {
+  id?: string
+  entryType: $Enums.LedgerEntryType
+  quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: string | null
+  createdAt?: Date | string
+  folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
+  siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+}
+
+export type StockLedgerEntryUncheckedCreateWithoutSrvInput = {
+  id?: string
+  folioId: string
+  entryType: $Enums.LedgerEntryType
+  quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sivId?: string | null
+  remarks?: string | null
+  createdById: string
+  createdAt?: Date | string
+}
+
+export type StockLedgerEntryCreateOrConnectWithoutSrvInput = {
+  where: Prisma.StockLedgerEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSrvInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput>
+}
+
+export type StockLedgerEntryCreateManySrvInputEnvelope = {
+  data: Prisma.StockLedgerEntryCreateManySrvInput | Prisma.StockLedgerEntryCreateManySrvInput[]
+  skipDuplicates?: boolean
+}
+
+export type StockLedgerEntryUpsertWithWhereUniqueWithoutSrvInput = {
+  where: Prisma.StockLedgerEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.StockLedgerEntryUpdateWithoutSrvInput, Prisma.StockLedgerEntryUncheckedUpdateWithoutSrvInput>
+  create: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSrvInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSrvInput>
+}
+
+export type StockLedgerEntryUpdateWithWhereUniqueWithoutSrvInput = {
+  where: Prisma.StockLedgerEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.StockLedgerEntryUpdateWithoutSrvInput, Prisma.StockLedgerEntryUncheckedUpdateWithoutSrvInput>
+}
+
+export type StockLedgerEntryUpdateManyWithWhereWithoutSrvInput = {
+  where: Prisma.StockLedgerEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.StockLedgerEntryUpdateManyMutationInput, Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSrvInput>
+}
+
 export type StockLedgerEntryCreateManyCreatedByInput = {
   id?: string
   folioId: string
@@ -865,6 +994,7 @@ export type StockLedgerEntryCreateManyCreatedByInput = {
   sivId?: string | null
   remarks?: string | null
   createdAt?: Date | string
+  srvId?: string | null
 }
 
 export type StockLedgerEntryUpdateWithoutCreatedByInput = {
@@ -879,6 +1009,7 @@ export type StockLedgerEntryUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
   siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type StockLedgerEntryUncheckedUpdateWithoutCreatedByInput = {
@@ -893,6 +1024,7 @@ export type StockLedgerEntryUncheckedUpdateWithoutCreatedByInput = {
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryUncheckedUpdateManyWithoutCreatedByInput = {
@@ -907,6 +1039,7 @@ export type StockLedgerEntryUncheckedUpdateManyWithoutCreatedByInput = {
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryCreateManySivInput = {
@@ -921,6 +1054,7 @@ export type StockLedgerEntryCreateManySivInput = {
   remarks?: string | null
   createdById: string
   createdAt?: Date | string
+  srvId?: string | null
 }
 
 export type StockLedgerEntryUpdateWithoutSivInput = {
@@ -935,6 +1069,7 @@ export type StockLedgerEntryUpdateWithoutSivInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type StockLedgerEntryUncheckedUpdateWithoutSivInput = {
@@ -949,6 +1084,7 @@ export type StockLedgerEntryUncheckedUpdateWithoutSivInput = {
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryUncheckedUpdateManyWithoutSivInput = {
@@ -963,6 +1099,7 @@ export type StockLedgerEntryUncheckedUpdateManyWithoutSivInput = {
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryCreateManyFolioInput = {
@@ -977,6 +1114,7 @@ export type StockLedgerEntryCreateManyFolioInput = {
   remarks?: string | null
   createdById: string
   createdAt?: Date | string
+  srvId?: string | null
 }
 
 export type StockLedgerEntryUpdateWithoutFolioInput = {
@@ -991,6 +1129,7 @@ export type StockLedgerEntryUpdateWithoutFolioInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type StockLedgerEntryUncheckedUpdateWithoutFolioInput = {
@@ -1005,10 +1144,72 @@ export type StockLedgerEntryUncheckedUpdateWithoutFolioInput = {
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryUncheckedUpdateManyWithoutFolioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type StockLedgerEntryCreateManySrvInput = {
+  id?: string
+  folioId: string
+  entryType: $Enums.LedgerEntryType
+  quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sivId?: string | null
+  remarks?: string | null
+  createdById: string
+  createdAt?: Date | string
+}
+
+export type StockLedgerEntryUpdateWithoutSrvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
+  siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+}
+
+export type StockLedgerEntryUncheckedUpdateWithoutSrvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StockLedgerEntryUncheckedUpdateManyWithoutSrvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  folioId?: Prisma.StringFieldUpdateOperationsInput | string
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1036,9 +1237,11 @@ export type StockLedgerEntrySelect<ExtArgs extends runtime.Types.Extensions.Inte
   remarks?: boolean
   createdById?: boolean
   createdAt?: boolean
+  srvId?: boolean
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
 }, ExtArgs["result"]["stockLedgerEntry"]>
 
 export type StockLedgerEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1054,9 +1257,11 @@ export type StockLedgerEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   remarks?: boolean
   createdById?: boolean
   createdAt?: boolean
+  srvId?: boolean
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
 }, ExtArgs["result"]["stockLedgerEntry"]>
 
 export type StockLedgerEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1072,9 +1277,11 @@ export type StockLedgerEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   remarks?: boolean
   createdById?: boolean
   createdAt?: boolean
+  srvId?: boolean
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
 }, ExtArgs["result"]["stockLedgerEntry"]>
 
 export type StockLedgerEntrySelectScalar = {
@@ -1090,23 +1297,27 @@ export type StockLedgerEntrySelectScalar = {
   remarks?: boolean
   createdById?: boolean
   createdAt?: boolean
+  srvId?: boolean
 }
 
-export type StockLedgerEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "folioId" | "entryType" | "quantityIn" | "quantityOut" | "balanceAfter" | "unitCost" | "totalValue" | "sivId" | "remarks" | "createdById" | "createdAt", ExtArgs["result"]["stockLedgerEntry"]>
+export type StockLedgerEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "folioId" | "entryType" | "quantityIn" | "quantityOut" | "balanceAfter" | "unitCost" | "totalValue" | "sivId" | "remarks" | "createdById" | "createdAt" | "srvId", ExtArgs["result"]["stockLedgerEntry"]>
 export type StockLedgerEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
 }
 export type StockLedgerEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
 }
 export type StockLedgerEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
 }
 
 export type $StockLedgerEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1115,6 +1326,7 @@ export type $StockLedgerEntryPayload<ExtArgs extends runtime.Types.Extensions.In
     folio: Prisma.$StockFolioPayload<ExtArgs>
     siv: Prisma.$SivPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs>
+    srv: Prisma.$SrvPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1136,6 +1348,7 @@ export type $StockLedgerEntryPayload<ExtArgs extends runtime.Types.Extensions.In
     remarks: string | null
     createdById: string
     createdAt: Date
+    srvId: string | null
   }, ExtArgs["result"]["stockLedgerEntry"]>
   composites: {}
 }
@@ -1533,6 +1746,7 @@ export interface Prisma__StockLedgerEntryClient<T, Null = never, ExtArgs extends
   folio<T extends Prisma.StockFolioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockFolioDefaultArgs<ExtArgs>>): Prisma.Prisma__StockFolioClient<runtime.Types.Result.GetResult<Prisma.$StockFolioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   siv<T extends Prisma.StockLedgerEntry$sivArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLedgerEntry$sivArgs<ExtArgs>>): Prisma.Prisma__SivClient<runtime.Types.Result.GetResult<Prisma.$SivPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  srv<T extends Prisma.StockLedgerEntry$srvArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLedgerEntry$srvArgs<ExtArgs>>): Prisma.Prisma__SrvClient<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1574,6 +1788,7 @@ export interface StockLedgerEntryFieldRefs {
   readonly remarks: Prisma.FieldRef<"StockLedgerEntry", 'String'>
   readonly createdById: Prisma.FieldRef<"StockLedgerEntry", 'String'>
   readonly createdAt: Prisma.FieldRef<"StockLedgerEntry", 'DateTime'>
+  readonly srvId: Prisma.FieldRef<"StockLedgerEntry", 'String'>
 }
     
 
@@ -1991,6 +2206,25 @@ export type StockLedgerEntry$sivArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.SivInclude<ExtArgs> | null
   where?: Prisma.SivWhereInput
+}
+
+/**
+ * StockLedgerEntry.srv
+ */
+export type StockLedgerEntry$srvArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Srv
+   */
+  select?: Prisma.SrvSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Srv
+   */
+  omit?: Prisma.SrvOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SrvInclude<ExtArgs> | null
+  where?: Prisma.SrvWhereInput
 }
 
 /**

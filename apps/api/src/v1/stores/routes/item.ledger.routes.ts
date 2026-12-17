@@ -12,10 +12,76 @@ import {
   recordOpeningBalance,
   searchActiveItems,
 } from "../services/item.ledger.service";
+import {
+  listFolioEntriesQuerySchema,
+  listFoliosQuerySchema,
+  listLedgerBalancesQuerySchema,
+} from "../schemas/ledger.query.schema";
+import {
+  assertNotAdminUser,
+  getStationFolioById,
+  listFolioEntries,
+  listStationBalances,
+  listStationFolios,
+  resolveStationId,
+} from "../services/ledger.read.service";
 
 const ledgerRouter = Router();
 
 ledgerRouter.use(authenticate);
+
+// Read-only Stores Ledger endpoints
+ledgerRouter.get("/ledger/folios", async (req, res, next) => {
+  try {
+    const stationId = await resolveStationId(req);
+    const query = listFoliosQuerySchema.parse(req.query);
+    const result = await listStationFolios(stationId, query);
+    sendOk(res, result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+ledgerRouter.get("/ledger/folios/:id", async (req, res, next) => {
+  try {
+    const user = assertNotAdminUser(req.user);
+    const stationId = await resolveStationId(req);
+    const detail = await getStationFolioById(
+      stationId,
+      String(req.params.id),
+      user.roles,
+    );
+    sendOk(res, { data: detail });
+  } catch (error) {
+    next(error);
+  }
+});
+
+ledgerRouter.get("/ledger/folios/:id/entries", async (req, res, next) => {
+  try {
+    const stationId = await resolveStationId(req);
+    const query = listFolioEntriesQuerySchema.parse(req.query);
+    const result = await listFolioEntries(
+      stationId,
+      String(req.params.id),
+      query,
+    );
+    sendOk(res, result);
+  } catch (error) {
+    next(error);
+  }
+});
+
+ledgerRouter.get("/ledger/balances", async (req, res, next) => {
+  try {
+    const stationId = await resolveStationId(req);
+    const query = listLedgerBalancesQuerySchema.parse(req.query);
+    const result = await listStationBalances(stationId, query);
+    sendOk(res, result);
+  } catch (error) {
+    next(error);
+  }
+});
 
 // moved to public
 // Public requester item search (no quantities leaked)

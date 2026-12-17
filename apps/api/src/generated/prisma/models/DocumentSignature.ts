@@ -38,6 +38,7 @@ export type DocumentSignatureMinAggregateOutputType = {
   ipAddress: string | null
   userAgent: string | null
   sessionId: string | null
+  srvId: string | null
   voidedAt: Date | null
   voidedReason: string | null
 }
@@ -56,6 +57,7 @@ export type DocumentSignatureMaxAggregateOutputType = {
   ipAddress: string | null
   userAgent: string | null
   sessionId: string | null
+  srvId: string | null
   voidedAt: Date | null
   voidedReason: string | null
 }
@@ -74,6 +76,7 @@ export type DocumentSignatureCountAggregateOutputType = {
   ipAddress: number
   userAgent: number
   sessionId: number
+  srvId: number
   voidedAt: number
   voidedReason: number
   _all: number
@@ -94,6 +97,7 @@ export type DocumentSignatureMinAggregateInputType = {
   ipAddress?: true
   userAgent?: true
   sessionId?: true
+  srvId?: true
   voidedAt?: true
   voidedReason?: true
 }
@@ -112,6 +116,7 @@ export type DocumentSignatureMaxAggregateInputType = {
   ipAddress?: true
   userAgent?: true
   sessionId?: true
+  srvId?: true
   voidedAt?: true
   voidedReason?: true
 }
@@ -130,6 +135,7 @@ export type DocumentSignatureCountAggregateInputType = {
   ipAddress?: true
   userAgent?: true
   sessionId?: true
+  srvId?: true
   voidedAt?: true
   voidedReason?: true
   _all?: true
@@ -221,6 +227,7 @@ export type DocumentSignatureGroupByOutputType = {
   ipAddress: string | null
   userAgent: string | null
   sessionId: string | null
+  srvId: string | null
   voidedAt: Date | null
   voidedReason: string | null
   _count: DocumentSignatureCountAggregateOutputType | null
@@ -260,12 +267,14 @@ export type DocumentSignatureWhereInput = {
   ipAddress?: Prisma.StringNullableFilter<"DocumentSignature"> | string | null
   userAgent?: Prisma.StringNullableFilter<"DocumentSignature"> | string | null
   sessionId?: Prisma.UuidNullableFilter<"DocumentSignature"> | string | null
+  srvId?: Prisma.UuidNullableFilter<"DocumentSignature"> | string | null
   voidedAt?: Prisma.DateTimeNullableFilter<"DocumentSignature"> | Date | string | null
   voidedReason?: Prisma.StringNullableFilter<"DocumentSignature"> | string | null
   requisition?: Prisma.XOR<Prisma.RequisitionNullableScalarRelationFilter, Prisma.RequisitionWhereInput> | null
   siv?: Prisma.XOR<Prisma.SivNullableScalarRelationFilter, Prisma.SivWhereInput> | null
   signer?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   signatureImage?: Prisma.XOR<Prisma.UserSignatureNullableScalarRelationFilter, Prisma.UserSignatureWhereInput> | null
+  srv?: Prisma.XOR<Prisma.SrvNullableScalarRelationFilter, Prisma.SrvWhereInput> | null
 }
 
 export type DocumentSignatureOrderByWithRelationInput = {
@@ -282,12 +291,14 @@ export type DocumentSignatureOrderByWithRelationInput = {
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   sessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
   voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   voidedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   requisition?: Prisma.RequisitionOrderByWithRelationInput
   siv?: Prisma.SivOrderByWithRelationInput
   signer?: Prisma.UserOrderByWithRelationInput
   signatureImage?: Prisma.UserSignatureOrderByWithRelationInput
+  srv?: Prisma.SrvOrderByWithRelationInput
 }
 
 export type DocumentSignatureWhereUniqueInput = Prisma.AtLeast<{
@@ -307,12 +318,14 @@ export type DocumentSignatureWhereUniqueInput = Prisma.AtLeast<{
   ipAddress?: Prisma.StringNullableFilter<"DocumentSignature"> | string | null
   userAgent?: Prisma.StringNullableFilter<"DocumentSignature"> | string | null
   sessionId?: Prisma.UuidNullableFilter<"DocumentSignature"> | string | null
+  srvId?: Prisma.UuidNullableFilter<"DocumentSignature"> | string | null
   voidedAt?: Prisma.DateTimeNullableFilter<"DocumentSignature"> | Date | string | null
   voidedReason?: Prisma.StringNullableFilter<"DocumentSignature"> | string | null
   requisition?: Prisma.XOR<Prisma.RequisitionNullableScalarRelationFilter, Prisma.RequisitionWhereInput> | null
   siv?: Prisma.XOR<Prisma.SivNullableScalarRelationFilter, Prisma.SivWhereInput> | null
   signer?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   signatureImage?: Prisma.XOR<Prisma.UserSignatureNullableScalarRelationFilter, Prisma.UserSignatureWhereInput> | null
+  srv?: Prisma.XOR<Prisma.SrvNullableScalarRelationFilter, Prisma.SrvWhereInput> | null
 }, "id">
 
 export type DocumentSignatureOrderByWithAggregationInput = {
@@ -329,6 +342,7 @@ export type DocumentSignatureOrderByWithAggregationInput = {
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
   sessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
   voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   voidedReason?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DocumentSignatureCountOrderByAggregateInput
@@ -353,6 +367,7 @@ export type DocumentSignatureScalarWhereWithAggregatesInput = {
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"DocumentSignature"> | string | null
   userAgent?: Prisma.StringNullableWithAggregatesFilter<"DocumentSignature"> | string | null
   sessionId?: Prisma.UuidNullableWithAggregatesFilter<"DocumentSignature"> | string | null
+  srvId?: Prisma.UuidNullableWithAggregatesFilter<"DocumentSignature"> | string | null
   voidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"DocumentSignature"> | Date | string | null
   voidedReason?: Prisma.StringNullableWithAggregatesFilter<"DocumentSignature"> | string | null
 }
@@ -373,6 +388,7 @@ export type DocumentSignatureCreateInput = {
   siv?: Prisma.SivCreateNestedOneWithoutSignaturesInput
   signer: Prisma.UserCreateNestedOneWithoutDocumentSignaturesInput
   signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutDocumentSignaturesInput
+  srv?: Prisma.SrvCreateNestedOneWithoutSignaturesInput
 }
 
 export type DocumentSignatureUncheckedCreateInput = {
@@ -389,6 +405,7 @@ export type DocumentSignatureUncheckedCreateInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -409,6 +426,7 @@ export type DocumentSignatureUpdateInput = {
   siv?: Prisma.SivUpdateOneWithoutSignaturesNestedInput
   signer?: Prisma.UserUpdateOneRequiredWithoutDocumentSignaturesNestedInput
   signatureImage?: Prisma.UserSignatureUpdateOneWithoutDocumentSignaturesNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutSignaturesNestedInput
 }
 
 export type DocumentSignatureUncheckedUpdateInput = {
@@ -425,6 +443,7 @@ export type DocumentSignatureUncheckedUpdateInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -443,6 +462,7 @@ export type DocumentSignatureCreateManyInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -475,6 +495,7 @@ export type DocumentSignatureUncheckedUpdateManyInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -503,6 +524,7 @@ export type DocumentSignatureCountOrderByAggregateInput = {
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   sessionId?: Prisma.SortOrder
+  srvId?: Prisma.SortOrder
   voidedAt?: Prisma.SortOrder
   voidedReason?: Prisma.SortOrder
 }
@@ -521,6 +543,7 @@ export type DocumentSignatureMaxOrderByAggregateInput = {
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   sessionId?: Prisma.SortOrder
+  srvId?: Prisma.SortOrder
   voidedAt?: Prisma.SortOrder
   voidedReason?: Prisma.SortOrder
 }
@@ -539,6 +562,7 @@ export type DocumentSignatureMinOrderByAggregateInput = {
   ipAddress?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
   sessionId?: Prisma.SortOrder
+  srvId?: Prisma.SortOrder
   voidedAt?: Prisma.SortOrder
   voidedReason?: Prisma.SortOrder
 }
@@ -715,6 +739,48 @@ export type DocumentSignatureUncheckedUpdateManyWithoutSivNestedInput = {
   deleteMany?: Prisma.DocumentSignatureScalarWhereInput | Prisma.DocumentSignatureScalarWhereInput[]
 }
 
+export type DocumentSignatureCreateNestedManyWithoutSrvInput = {
+  create?: Prisma.XOR<Prisma.DocumentSignatureCreateWithoutSrvInput, Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput> | Prisma.DocumentSignatureCreateWithoutSrvInput[] | Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput[]
+  connectOrCreate?: Prisma.DocumentSignatureCreateOrConnectWithoutSrvInput | Prisma.DocumentSignatureCreateOrConnectWithoutSrvInput[]
+  createMany?: Prisma.DocumentSignatureCreateManySrvInputEnvelope
+  connect?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+}
+
+export type DocumentSignatureUncheckedCreateNestedManyWithoutSrvInput = {
+  create?: Prisma.XOR<Prisma.DocumentSignatureCreateWithoutSrvInput, Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput> | Prisma.DocumentSignatureCreateWithoutSrvInput[] | Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput[]
+  connectOrCreate?: Prisma.DocumentSignatureCreateOrConnectWithoutSrvInput | Prisma.DocumentSignatureCreateOrConnectWithoutSrvInput[]
+  createMany?: Prisma.DocumentSignatureCreateManySrvInputEnvelope
+  connect?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+}
+
+export type DocumentSignatureUpdateManyWithoutSrvNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentSignatureCreateWithoutSrvInput, Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput> | Prisma.DocumentSignatureCreateWithoutSrvInput[] | Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput[]
+  connectOrCreate?: Prisma.DocumentSignatureCreateOrConnectWithoutSrvInput | Prisma.DocumentSignatureCreateOrConnectWithoutSrvInput[]
+  upsert?: Prisma.DocumentSignatureUpsertWithWhereUniqueWithoutSrvInput | Prisma.DocumentSignatureUpsertWithWhereUniqueWithoutSrvInput[]
+  createMany?: Prisma.DocumentSignatureCreateManySrvInputEnvelope
+  set?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+  disconnect?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+  delete?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+  connect?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+  update?: Prisma.DocumentSignatureUpdateWithWhereUniqueWithoutSrvInput | Prisma.DocumentSignatureUpdateWithWhereUniqueWithoutSrvInput[]
+  updateMany?: Prisma.DocumentSignatureUpdateManyWithWhereWithoutSrvInput | Prisma.DocumentSignatureUpdateManyWithWhereWithoutSrvInput[]
+  deleteMany?: Prisma.DocumentSignatureScalarWhereInput | Prisma.DocumentSignatureScalarWhereInput[]
+}
+
+export type DocumentSignatureUncheckedUpdateManyWithoutSrvNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentSignatureCreateWithoutSrvInput, Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput> | Prisma.DocumentSignatureCreateWithoutSrvInput[] | Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput[]
+  connectOrCreate?: Prisma.DocumentSignatureCreateOrConnectWithoutSrvInput | Prisma.DocumentSignatureCreateOrConnectWithoutSrvInput[]
+  upsert?: Prisma.DocumentSignatureUpsertWithWhereUniqueWithoutSrvInput | Prisma.DocumentSignatureUpsertWithWhereUniqueWithoutSrvInput[]
+  createMany?: Prisma.DocumentSignatureCreateManySrvInputEnvelope
+  set?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+  disconnect?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+  delete?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+  connect?: Prisma.DocumentSignatureWhereUniqueInput | Prisma.DocumentSignatureWhereUniqueInput[]
+  update?: Prisma.DocumentSignatureUpdateWithWhereUniqueWithoutSrvInput | Prisma.DocumentSignatureUpdateWithWhereUniqueWithoutSrvInput[]
+  updateMany?: Prisma.DocumentSignatureUpdateManyWithWhereWithoutSrvInput | Prisma.DocumentSignatureUpdateManyWithWhereWithoutSrvInput[]
+  deleteMany?: Prisma.DocumentSignatureScalarWhereInput | Prisma.DocumentSignatureScalarWhereInput[]
+}
+
 export type DocumentSignatureCreateWithoutSignerInput = {
   id?: string
   capacity: $Enums.SignatureCapacity
@@ -730,6 +796,7 @@ export type DocumentSignatureCreateWithoutSignerInput = {
   requisition?: Prisma.RequisitionCreateNestedOneWithoutSignaturesInput
   siv?: Prisma.SivCreateNestedOneWithoutSignaturesInput
   signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutDocumentSignaturesInput
+  srv?: Prisma.SrvCreateNestedOneWithoutSignaturesInput
 }
 
 export type DocumentSignatureUncheckedCreateWithoutSignerInput = {
@@ -745,6 +812,7 @@ export type DocumentSignatureUncheckedCreateWithoutSignerInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -792,6 +860,7 @@ export type DocumentSignatureScalarWhereInput = {
   ipAddress?: Prisma.StringNullableFilter<"DocumentSignature"> | string | null
   userAgent?: Prisma.StringNullableFilter<"DocumentSignature"> | string | null
   sessionId?: Prisma.UuidNullableFilter<"DocumentSignature"> | string | null
+  srvId?: Prisma.UuidNullableFilter<"DocumentSignature"> | string | null
   voidedAt?: Prisma.DateTimeNullableFilter<"DocumentSignature"> | Date | string | null
   voidedReason?: Prisma.StringNullableFilter<"DocumentSignature"> | string | null
 }
@@ -811,6 +880,7 @@ export type DocumentSignatureCreateWithoutSignatureImageInput = {
   requisition?: Prisma.RequisitionCreateNestedOneWithoutSignaturesInput
   siv?: Prisma.SivCreateNestedOneWithoutSignaturesInput
   signer: Prisma.UserCreateNestedOneWithoutDocumentSignaturesInput
+  srv?: Prisma.SrvCreateNestedOneWithoutSignaturesInput
 }
 
 export type DocumentSignatureUncheckedCreateWithoutSignatureImageInput = {
@@ -826,6 +896,7 @@ export type DocumentSignatureUncheckedCreateWithoutSignatureImageInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -871,6 +942,7 @@ export type DocumentSignatureCreateWithoutRequisitionInput = {
   siv?: Prisma.SivCreateNestedOneWithoutSignaturesInput
   signer: Prisma.UserCreateNestedOneWithoutDocumentSignaturesInput
   signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutDocumentSignaturesInput
+  srv?: Prisma.SrvCreateNestedOneWithoutSignaturesInput
 }
 
 export type DocumentSignatureUncheckedCreateWithoutRequisitionInput = {
@@ -886,6 +958,7 @@ export type DocumentSignatureUncheckedCreateWithoutRequisitionInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -931,6 +1004,7 @@ export type DocumentSignatureCreateWithoutSivInput = {
   requisition?: Prisma.RequisitionCreateNestedOneWithoutSignaturesInput
   signer: Prisma.UserCreateNestedOneWithoutDocumentSignaturesInput
   signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutDocumentSignaturesInput
+  srv?: Prisma.SrvCreateNestedOneWithoutSignaturesInput
 }
 
 export type DocumentSignatureUncheckedCreateWithoutSivInput = {
@@ -946,6 +1020,7 @@ export type DocumentSignatureUncheckedCreateWithoutSivInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -976,6 +1051,68 @@ export type DocumentSignatureUpdateManyWithWhereWithoutSivInput = {
   data: Prisma.XOR<Prisma.DocumentSignatureUpdateManyMutationInput, Prisma.DocumentSignatureUncheckedUpdateManyWithoutSivInput>
 }
 
+export type DocumentSignatureCreateWithoutSrvInput = {
+  id?: string
+  capacity: $Enums.SignatureCapacity
+  signerNameSnapshot: string
+  signerRankSnapshot?: string | null
+  contentHash: string
+  signedAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  sessionId?: string | null
+  voidedAt?: Date | string | null
+  voidedReason?: string | null
+  requisition?: Prisma.RequisitionCreateNestedOneWithoutSignaturesInput
+  siv?: Prisma.SivCreateNestedOneWithoutSignaturesInput
+  signer: Prisma.UserCreateNestedOneWithoutDocumentSignaturesInput
+  signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutDocumentSignaturesInput
+}
+
+export type DocumentSignatureUncheckedCreateWithoutSrvInput = {
+  id?: string
+  capacity: $Enums.SignatureCapacity
+  requisitionId?: string | null
+  sivId?: string | null
+  signerId: string
+  signerNameSnapshot: string
+  signerRankSnapshot?: string | null
+  signatureImageId?: string | null
+  contentHash: string
+  signedAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  sessionId?: string | null
+  voidedAt?: Date | string | null
+  voidedReason?: string | null
+}
+
+export type DocumentSignatureCreateOrConnectWithoutSrvInput = {
+  where: Prisma.DocumentSignatureWhereUniqueInput
+  create: Prisma.XOR<Prisma.DocumentSignatureCreateWithoutSrvInput, Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput>
+}
+
+export type DocumentSignatureCreateManySrvInputEnvelope = {
+  data: Prisma.DocumentSignatureCreateManySrvInput | Prisma.DocumentSignatureCreateManySrvInput[]
+  skipDuplicates?: boolean
+}
+
+export type DocumentSignatureUpsertWithWhereUniqueWithoutSrvInput = {
+  where: Prisma.DocumentSignatureWhereUniqueInput
+  update: Prisma.XOR<Prisma.DocumentSignatureUpdateWithoutSrvInput, Prisma.DocumentSignatureUncheckedUpdateWithoutSrvInput>
+  create: Prisma.XOR<Prisma.DocumentSignatureCreateWithoutSrvInput, Prisma.DocumentSignatureUncheckedCreateWithoutSrvInput>
+}
+
+export type DocumentSignatureUpdateWithWhereUniqueWithoutSrvInput = {
+  where: Prisma.DocumentSignatureWhereUniqueInput
+  data: Prisma.XOR<Prisma.DocumentSignatureUpdateWithoutSrvInput, Prisma.DocumentSignatureUncheckedUpdateWithoutSrvInput>
+}
+
+export type DocumentSignatureUpdateManyWithWhereWithoutSrvInput = {
+  where: Prisma.DocumentSignatureScalarWhereInput
+  data: Prisma.XOR<Prisma.DocumentSignatureUpdateManyMutationInput, Prisma.DocumentSignatureUncheckedUpdateManyWithoutSrvInput>
+}
+
 export type DocumentSignatureCreateManySignerInput = {
   id?: string
   capacity: $Enums.SignatureCapacity
@@ -989,6 +1126,7 @@ export type DocumentSignatureCreateManySignerInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -1008,6 +1146,7 @@ export type DocumentSignatureUpdateWithoutSignerInput = {
   requisition?: Prisma.RequisitionUpdateOneWithoutSignaturesNestedInput
   siv?: Prisma.SivUpdateOneWithoutSignaturesNestedInput
   signatureImage?: Prisma.UserSignatureUpdateOneWithoutDocumentSignaturesNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutSignaturesNestedInput
 }
 
 export type DocumentSignatureUncheckedUpdateWithoutSignerInput = {
@@ -1023,6 +1162,7 @@ export type DocumentSignatureUncheckedUpdateWithoutSignerInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1040,6 +1180,7 @@ export type DocumentSignatureUncheckedUpdateManyWithoutSignerInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1057,6 +1198,7 @@ export type DocumentSignatureCreateManySignatureImageInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -1076,6 +1218,7 @@ export type DocumentSignatureUpdateWithoutSignatureImageInput = {
   requisition?: Prisma.RequisitionUpdateOneWithoutSignaturesNestedInput
   siv?: Prisma.SivUpdateOneWithoutSignaturesNestedInput
   signer?: Prisma.UserUpdateOneRequiredWithoutDocumentSignaturesNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutSignaturesNestedInput
 }
 
 export type DocumentSignatureUncheckedUpdateWithoutSignatureImageInput = {
@@ -1091,6 +1234,7 @@ export type DocumentSignatureUncheckedUpdateWithoutSignatureImageInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1108,6 +1252,7 @@ export type DocumentSignatureUncheckedUpdateManyWithoutSignatureImageInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1125,6 +1270,7 @@ export type DocumentSignatureCreateManyRequisitionInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -1144,6 +1290,7 @@ export type DocumentSignatureUpdateWithoutRequisitionInput = {
   siv?: Prisma.SivUpdateOneWithoutSignaturesNestedInput
   signer?: Prisma.UserUpdateOneRequiredWithoutDocumentSignaturesNestedInput
   signatureImage?: Prisma.UserSignatureUpdateOneWithoutDocumentSignaturesNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutSignaturesNestedInput
 }
 
 export type DocumentSignatureUncheckedUpdateWithoutRequisitionInput = {
@@ -1159,6 +1306,7 @@ export type DocumentSignatureUncheckedUpdateWithoutRequisitionInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1176,6 +1324,7 @@ export type DocumentSignatureUncheckedUpdateManyWithoutRequisitionInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1193,6 +1342,7 @@ export type DocumentSignatureCreateManySivInput = {
   ipAddress?: string | null
   userAgent?: string | null
   sessionId?: string | null
+  srvId?: string | null
   voidedAt?: Date | string | null
   voidedReason?: string | null
 }
@@ -1212,6 +1362,7 @@ export type DocumentSignatureUpdateWithoutSivInput = {
   requisition?: Prisma.RequisitionUpdateOneWithoutSignaturesNestedInput
   signer?: Prisma.UserUpdateOneRequiredWithoutDocumentSignaturesNestedInput
   signatureImage?: Prisma.UserSignatureUpdateOneWithoutDocumentSignaturesNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutSignaturesNestedInput
 }
 
 export type DocumentSignatureUncheckedUpdateWithoutSivInput = {
@@ -1227,6 +1378,7 @@ export type DocumentSignatureUncheckedUpdateWithoutSivInput = {
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -1235,6 +1387,79 @@ export type DocumentSignatureUncheckedUpdateManyWithoutSivInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   capacity?: Prisma.EnumSignatureCapacityFieldUpdateOperationsInput | $Enums.SignatureCapacity
   requisitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerId?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signerRankSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  signedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type DocumentSignatureCreateManySrvInput = {
+  id?: string
+  capacity: $Enums.SignatureCapacity
+  requisitionId?: string | null
+  sivId?: string | null
+  signerId: string
+  signerNameSnapshot: string
+  signerRankSnapshot?: string | null
+  signatureImageId?: string | null
+  contentHash: string
+  signedAt?: Date | string
+  ipAddress?: string | null
+  userAgent?: string | null
+  sessionId?: string | null
+  voidedAt?: Date | string | null
+  voidedReason?: string | null
+}
+
+export type DocumentSignatureUpdateWithoutSrvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.EnumSignatureCapacityFieldUpdateOperationsInput | $Enums.SignatureCapacity
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signerRankSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  signedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requisition?: Prisma.RequisitionUpdateOneWithoutSignaturesNestedInput
+  siv?: Prisma.SivUpdateOneWithoutSignaturesNestedInput
+  signer?: Prisma.UserUpdateOneRequiredWithoutDocumentSignaturesNestedInput
+  signatureImage?: Prisma.UserSignatureUpdateOneWithoutDocumentSignaturesNestedInput
+}
+
+export type DocumentSignatureUncheckedUpdateWithoutSrvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.EnumSignatureCapacityFieldUpdateOperationsInput | $Enums.SignatureCapacity
+  requisitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerId?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signerRankSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentHash?: Prisma.StringFieldUpdateOperationsInput | string
+  signedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type DocumentSignatureUncheckedUpdateManyWithoutSrvInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  capacity?: Prisma.EnumSignatureCapacityFieldUpdateOperationsInput | $Enums.SignatureCapacity
+  requisitionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signerId?: Prisma.StringFieldUpdateOperationsInput | string
   signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   signerRankSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1264,12 +1489,14 @@ export type DocumentSignatureSelect<ExtArgs extends runtime.Types.Extensions.Int
   ipAddress?: boolean
   userAgent?: boolean
   sessionId?: boolean
+  srvId?: boolean
   voidedAt?: boolean
   voidedReason?: boolean
   requisition?: boolean | Prisma.DocumentSignature$requisitionArgs<ExtArgs>
   siv?: boolean | Prisma.DocumentSignature$sivArgs<ExtArgs>
   signer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   signatureImage?: boolean | Prisma.DocumentSignature$signatureImageArgs<ExtArgs>
+  srv?: boolean | Prisma.DocumentSignature$srvArgs<ExtArgs>
 }, ExtArgs["result"]["documentSignature"]>
 
 export type DocumentSignatureSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1286,12 +1513,14 @@ export type DocumentSignatureSelectCreateManyAndReturn<ExtArgs extends runtime.T
   ipAddress?: boolean
   userAgent?: boolean
   sessionId?: boolean
+  srvId?: boolean
   voidedAt?: boolean
   voidedReason?: boolean
   requisition?: boolean | Prisma.DocumentSignature$requisitionArgs<ExtArgs>
   siv?: boolean | Prisma.DocumentSignature$sivArgs<ExtArgs>
   signer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   signatureImage?: boolean | Prisma.DocumentSignature$signatureImageArgs<ExtArgs>
+  srv?: boolean | Prisma.DocumentSignature$srvArgs<ExtArgs>
 }, ExtArgs["result"]["documentSignature"]>
 
 export type DocumentSignatureSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1308,12 +1537,14 @@ export type DocumentSignatureSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   ipAddress?: boolean
   userAgent?: boolean
   sessionId?: boolean
+  srvId?: boolean
   voidedAt?: boolean
   voidedReason?: boolean
   requisition?: boolean | Prisma.DocumentSignature$requisitionArgs<ExtArgs>
   siv?: boolean | Prisma.DocumentSignature$sivArgs<ExtArgs>
   signer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   signatureImage?: boolean | Prisma.DocumentSignature$signatureImageArgs<ExtArgs>
+  srv?: boolean | Prisma.DocumentSignature$srvArgs<ExtArgs>
 }, ExtArgs["result"]["documentSignature"]>
 
 export type DocumentSignatureSelectScalar = {
@@ -1330,28 +1561,32 @@ export type DocumentSignatureSelectScalar = {
   ipAddress?: boolean
   userAgent?: boolean
   sessionId?: boolean
+  srvId?: boolean
   voidedAt?: boolean
   voidedReason?: boolean
 }
 
-export type DocumentSignatureOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "capacity" | "requisitionId" | "sivId" | "signerId" | "signerNameSnapshot" | "signerRankSnapshot" | "signatureImageId" | "contentHash" | "signedAt" | "ipAddress" | "userAgent" | "sessionId" | "voidedAt" | "voidedReason", ExtArgs["result"]["documentSignature"]>
+export type DocumentSignatureOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "capacity" | "requisitionId" | "sivId" | "signerId" | "signerNameSnapshot" | "signerRankSnapshot" | "signatureImageId" | "contentHash" | "signedAt" | "ipAddress" | "userAgent" | "sessionId" | "srvId" | "voidedAt" | "voidedReason", ExtArgs["result"]["documentSignature"]>
 export type DocumentSignatureInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requisition?: boolean | Prisma.DocumentSignature$requisitionArgs<ExtArgs>
   siv?: boolean | Prisma.DocumentSignature$sivArgs<ExtArgs>
   signer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   signatureImage?: boolean | Prisma.DocumentSignature$signatureImageArgs<ExtArgs>
+  srv?: boolean | Prisma.DocumentSignature$srvArgs<ExtArgs>
 }
 export type DocumentSignatureIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requisition?: boolean | Prisma.DocumentSignature$requisitionArgs<ExtArgs>
   siv?: boolean | Prisma.DocumentSignature$sivArgs<ExtArgs>
   signer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   signatureImage?: boolean | Prisma.DocumentSignature$signatureImageArgs<ExtArgs>
+  srv?: boolean | Prisma.DocumentSignature$srvArgs<ExtArgs>
 }
 export type DocumentSignatureIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requisition?: boolean | Prisma.DocumentSignature$requisitionArgs<ExtArgs>
   siv?: boolean | Prisma.DocumentSignature$sivArgs<ExtArgs>
   signer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   signatureImage?: boolean | Prisma.DocumentSignature$signatureImageArgs<ExtArgs>
+  srv?: boolean | Prisma.DocumentSignature$srvArgs<ExtArgs>
 }
 
 export type $DocumentSignaturePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1361,6 +1596,7 @@ export type $DocumentSignaturePayload<ExtArgs extends runtime.Types.Extensions.I
     siv: Prisma.$SivPayload<ExtArgs> | null
     signer: Prisma.$UserPayload<ExtArgs>
     signatureImage: Prisma.$UserSignaturePayload<ExtArgs> | null
+    srv: Prisma.$SrvPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1388,6 +1624,7 @@ export type $DocumentSignaturePayload<ExtArgs extends runtime.Types.Extensions.I
     ipAddress: string | null
     userAgent: string | null
     sessionId: string | null
+    srvId: string | null
     /**
      * A signature is voided (never deleted) when the document is returned for
      * correction or recalled. A SQL trigger allows ONLY these two fields to change.
@@ -1792,6 +2029,7 @@ export interface Prisma__DocumentSignatureClient<T, Null = never, ExtArgs extend
   siv<T extends Prisma.DocumentSignature$sivArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DocumentSignature$sivArgs<ExtArgs>>): Prisma.Prisma__SivClient<runtime.Types.Result.GetResult<Prisma.$SivPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   signer<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   signatureImage<T extends Prisma.DocumentSignature$signatureImageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DocumentSignature$signatureImageArgs<ExtArgs>>): Prisma.Prisma__UserSignatureClient<runtime.Types.Result.GetResult<Prisma.$UserSignaturePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  srv<T extends Prisma.DocumentSignature$srvArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DocumentSignature$srvArgs<ExtArgs>>): Prisma.Prisma__SrvClient<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1834,6 +2072,7 @@ export interface DocumentSignatureFieldRefs {
   readonly ipAddress: Prisma.FieldRef<"DocumentSignature", 'String'>
   readonly userAgent: Prisma.FieldRef<"DocumentSignature", 'String'>
   readonly sessionId: Prisma.FieldRef<"DocumentSignature", 'String'>
+  readonly srvId: Prisma.FieldRef<"DocumentSignature", 'String'>
   readonly voidedAt: Prisma.FieldRef<"DocumentSignature", 'DateTime'>
   readonly voidedReason: Prisma.FieldRef<"DocumentSignature", 'String'>
 }
@@ -2291,6 +2530,25 @@ export type DocumentSignature$signatureImageArgs<ExtArgs extends runtime.Types.E
    */
   include?: Prisma.UserSignatureInclude<ExtArgs> | null
   where?: Prisma.UserSignatureWhereInput
+}
+
+/**
+ * DocumentSignature.srv
+ */
+export type DocumentSignature$srvArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Srv
+   */
+  select?: Prisma.SrvSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Srv
+   */
+  omit?: Prisma.SrvOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SrvInclude<ExtArgs> | null
+  where?: Prisma.SrvWhereInput
 }
 
 /**

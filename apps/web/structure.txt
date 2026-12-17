@@ -1,0 +1,395 @@
+.
+├── README.md
+├── components.json
+├── dist
+│   ├── assets
+│   │   ├── index-CZLJ8DnD.js
+│   │   ├── index-rMf0YBKL.css
+│   │   ├── inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2
+│   │   ├── inter-cyrillic-wght-normal-DqGufNeO.woff2
+│   │   ├── inter-greek-ext-wght-normal-DlzME5K_.woff2
+│   │   ├── inter-greek-wght-normal-CkhJZR-_.woff2
+│   │   ├── inter-latin-ext-wght-normal-DO1Apj_S.woff2
+│   │   ├── inter-latin-wght-normal-Dx4kXJAl.woff2
+│   │   └── inter-vietnamese-wght-normal-CBcvBZtf.woff2
+│   ├── favicon.svg
+│   ├── icons.svg
+│   ├── index.html
+│   └── logo
+│       ├── lc-logo-emblem.png
+│       └── lc-logo.png
+├── eslint.config.js
+├── index.html
+├── package.json
+├── pnpm-lock.yaml
+├── public
+│   ├── favicon.svg
+│   ├── icons.svg
+│   └── logo
+│       ├── lc-logo-emblem.png
+│       └── lc-logo.png
+├── src
+│   ├── App.tsx
+│   ├── admin
+│   │   ├── account
+│   │   ├── actions
+│   │   │   └── adminLogin.action.ts
+│   │   ├── admin-guards
+│   │   │   ├── RequireAdminAuth.tsx
+│   │   │   └── requireAdmin.loader.ts
+│   │   ├── admin.routes.tsx
+│   │   ├── api
+│   │   │   ├── account.api.ts
+│   │   │   ├── admin.auth.api.ts
+│   │   │   ├── departments.api.ts
+│   │   │   ├── setup.api.ts
+│   │   │   └── users.api.ts
+│   │   ├── components
+│   │   │   ├── AdminRouteErrorBoundary.tsx
+│   │   │   ├── AdminSidebarContent.tsx
+│   │   │   ├── auth
+│   │   │   │   ├── AdminSignInForm.tsx
+│   │   │   │   ├── FormInputs.tsx
+│   │   │   │   └── UserProfileMenu.tsx
+│   │   │   ├── media
+│   │   │   │   └── AuthenticatedImage.tsx
+│   │   │   ├── setup
+│   │   │   │   ├── AdminSetupPage.tsx
+│   │   │   │   ├── ChangePasswordStep.tsx
+│   │   │   │   ├── EnrolMfaStep.tsx
+│   │   │   │   ├── RecoveryCodesStep.tsx
+│   │   │   │   ├── SetupStepper.tsx
+│   │   │   │   └── VerifyIdentityStep.tsx
+│   │   │   └── users
+│   │   │       ├── CreateUserDialog.tsx
+│   │   │       └── OneTimeCredentialsDialog.tsx
+│   │   ├── config
+│   │   │   └── adminSidebar.config.tsx
+│   │   ├── data
+│   │   │   ├── admin-dashboard.placeholder.ts
+│   │   │   └── super-admin-dashboard.placeholder.ts
+│   │   ├── helpers
+│   │   │   ├── getAdminDashboardRole.ts
+│   │   │   ├── roleCode.ts
+│   │   │   └── temporaryPassword.ts
+│   │   ├── hooks
+│   │   │   └── useAdminAuth.ts
+│   │   ├── layouts
+│   │   │   └── AdminLayout.tsx
+│   │   ├── pages
+│   │   │   ├── account
+│   │   │   │   └── AdminAccountPage.tsx
+│   │   │   ├── auth
+│   │   │   │   ├── SuperAdminSignIn.tsx
+│   │   │   │   └── SysAdminSignIn.tsx
+│   │   │   ├── dashboard
+│   │   │   │   ├── AdminDashboard.tsx
+│   │   │   │   ├── AdminDashboardVariationA.tsx
+│   │   │   │   ├── AdminDashboardVariationB.tsx
+│   │   │   │   └── AdminDashboardVariationC.tsx
+│   │   │   ├── departments
+│   │   │   │   ├── AdminDepartmentDetailPage.tsx
+│   │   │   │   └── AdminDepartmentsPage.tsx
+│   │   │   └── users
+│   │   │       ├── AdminUserDetailPage.tsx
+│   │   │       └── AdminUsersPage.tsx
+│   │   ├── schema
+│   │   │   └── setup.schemas.ts
+│   │   ├── shared
+│   │   │   ├── ActivityList.tsx
+│   │   │   ├── ActivityListSkeleton.tsx
+│   │   │   ├── AdminAttentionList.tsx
+│   │   │   ├── AdminAttentionListSkeleton.tsx
+│   │   │   ├── BarChart.tsx
+│   │   │   ├── BarChartSkeleton.tsx
+│   │   │   ├── BreakdownList.tsx
+│   │   │   ├── BreakdownListSkeleton.tsx
+│   │   │   ├── DashboardSection.tsx
+│   │   │   ├── DashboardSectionSkeleton.tsx
+│   │   │   ├── DataTable.tsx
+│   │   │   ├── DataTableSkeleton.tsx
+│   │   │   ├── EmptyState.tsx
+│   │   │   ├── HealthStatusRow.tsx
+│   │   │   ├── HealthStatusRowSkeleton.tsx
+│   │   │   ├── KpiCard.tsx
+│   │   │   ├── KpiCardSkeleton.tsx
+│   │   │   ├── KpiIconBadge.tsx
+│   │   │   ├── KpiIconBadgeSkeleton.tsx
+│   │   │   ├── PriorityKpiCard.tsx
+│   │   │   ├── PriorityKpiCardSkeleton.tsx
+│   │   │   ├── QuickActions.tsx
+│   │   │   ├── SegmentedProgress.tsx
+│   │   │   ├── SeverityPill.tsx
+│   │   │   ├── SparklineKpiCard.tsx
+│   │   │   ├── SparklineKpiCardSkeleton.tsx
+│   │   │   ├── StatusPill.tsx
+│   │   │   ├── TrendIndicator.tsx
+│   │   │   ├── UserAvatar.tsx
+│   │   │   └── UserAvatarSkeleton.tsx
+│   │   ├── sueper-admin
+│   │   │   ├── SecurityEventsList.tsx
+│   │   │   ├── SecurityEventsListSkeleton.tsx
+│   │   │   ├── SessionsTable.tsx
+│   │   │   ├── SessionsTableSkeleton.tsx
+│   │   │   ├── SuperAdminDashboard.tsx
+│   │   │   ├── SuperAdminDashboardVariationA.tsx
+│   │   │   ├── SuperAdminDashboardVariationB.tsx
+│   │   │   └── SuperAdminDashboardVariationC.tsx
+│   │   └── types
+│   │       ├── account.types.ts
+│   │       ├── admin-dashboard.types.ts
+│   │       ├── auth.ts
+│   │       ├── departments.types.ts
+│   │       ├── setup.types.ts
+│   │       └── users.types.ts
+│   ├── api
+│   │   └── requisition.api.ts
+│   ├── assets
+│   │   ├── hero.png
+│   │   ├── react.svg
+│   │   ├── underConstructonData.json
+│   │   └── vite.svg
+│   ├── components
+│   │   ├── RouteLoaderFallback.tsx
+│   │   ├── SignatureSettingsCard.tsx
+│   │   ├── Tabs
+│   │   │   └── RouteTabSwitcher.tsx
+│   │   ├── auth
+│   │   │   ├── AuthCard.tsx
+│   │   │   └── StaffSignInForm.tsx
+│   │   ├── loaders
+│   │   │   └── Spinner.tsx
+│   │   ├── maintainance
+│   │   │   ├── ServicePage.tsx
+│   │   │   └── UnderConstruction.tsx
+│   │   ├── nav
+│   │   │   ├── BrandLogo.tsx
+│   │   │   ├── NotificationBell.tsx
+│   │   │   └── UserProfileMenu.tsx
+│   │   ├── settings
+│   │   │   └── SignatureSettingsPage.tsx
+│   │   ├── signatures
+│   │   │   └── ocumentSignatureBlock.tsx
+│   │   ├── theme-provider.tsx
+│   │   ├── theme-switcher.tsx
+│   │   ├── toast
+│   │   │   └── Notify.tsx
+│   │   └── ui
+│   │       ├── alert.tsx
+│   │       ├── avatar.tsx
+│   │       ├── button.tsx
+│   │       ├── card.tsx
+│   │       ├── dropdown-menu.tsx
+│   │       ├── input.tsx
+│   │       ├── label.tsx
+│   │       ├── popover.tsx
+│   │       ├── sheet.tsx
+│   │       ├── skeleton.tsx
+│   │       └── toast.tsx
+│   ├── departments
+│   │   ├── actions
+│   │   │   └── login.ts
+│   │   ├── api
+│   │   │   ├── department.account.api.ts
+│   │   │   └── department.setup.api.ts
+│   │   ├── components
+│   │   │   ├── DepartmentSidebarContent.tsx
+│   │   │   ├── SignatureRequiredAlert.tsx
+│   │   │   ├── SignatureSettingsCard.tsx
+│   │   │   └── dashboard
+│   │   │       ├── head
+│   │   │       │   ├── ApprovalQueueTable.tsx
+│   │   │       │   ├── HeadDashboardVariationA.tsx
+│   │   │       │   ├── HeadDashboardVariationB.tsx
+│   │   │       │   ├── HeadDashboardVariationC.tsx
+│   │   │       │   └── TopRequesterList.tsx
+│   │   │       ├── shared
+│   │   │       │   ├── ActivityBarChart.tsx
+│   │   │       │   ├── DashboardSection.tsx
+│   │   │       │   ├── EmptyState.tsx
+│   │   │       │   ├── KpiCard.tsx
+│   │   │       │   ├── KpiIconBadge.tsx
+│   │   │       │   ├── RequisitionTable.tsx
+│   │   │       │   ├── StatusPill.tsx
+│   │   │       │   ├── TrendIndicator.tsx
+│   │   │       │   └── UserAvatar.tsx
+│   │   │       ├── skeletons
+│   │   │       │   └── dashboard
+│   │   │       │       ├── head
+│   │   │       │       │   ├── ApprovalQueueTableSkeleton.tsx
+│   │   │       │       │   └── TopRequestersListSkeleton.tsx
+│   │   │       │       ├── shared
+│   │   │       │       │   ├── ActivityBarSkeleton.tsx
+│   │   │       │       │   ├── DashboardSectionSkeleton.tsx
+│   │   │       │       │   ├── KpiCardSkeleton.tsx
+│   │   │       │       │   ├── KpiIconBadgeSkeleton.tsx
+│   │   │       │       │   ├── RequistionTableSkeleton.tsx
+│   │   │       │       │   └── UserAvatarSkeleton.tsx
+│   │   │       │       └── staff
+│   │   │       │           └── StaffAttenListSkeleton.tsx
+│   │   │       └── staff
+│   │   │           ├── StaffAttentionList.tsx
+│   │   │           ├── StaffDashboardVariationA.tsx
+│   │   │           ├── StaffDashboardVariationB.tsx
+│   │   │           └── StaffDashboardVariationC.tsx
+│   │   ├── config
+│   │   │   └── departmentSidebar.config.tsx
+│   │   ├── dashboard
+│   │   │   └── DepartmentMainDashboard.tsx
+│   │   ├── data
+│   │   │   └── department-dashboard.placeholder.ts
+│   │   ├── department.routes.tsx
+│   │   ├── guards
+│   │   │   └── RequireDepartmentAuth.tsx
+│   │   ├── helpers
+│   │   │   └── dashboard
+│   │   │       └── getDashboardRole.ts
+│   │   ├── layouts
+│   │   │   └── DepartmentLayout.tsx
+│   │   ├── loaders
+│   │   │   ├── department.session.loader.ts
+│   │   │   └── requisition.loaders.ts
+│   │   ├── pages
+│   │   │   ├── auth
+│   │   │   │   └── DepartmentSignIn.tsx
+│   │   │   ├── profile
+│   │   │   │   └── DepartmentProfilePage.tsx
+│   │   │   └── setup
+│   │   │       └── DepartmentSetupPage.tsx
+│   │   ├── schema
+│   │   │   └── setup.schemas.ts
+│   │   ├── types
+│   │   │   ├── auth.types.department.ts
+│   │   │   ├── department-dashboard.types.ts
+│   │   │   └── setup.types.ts
+│   │   └── utils
+│   │       └── role.util.ts
+│   ├── documentation
+│   │   └── department.requestFlow.md
+│   ├── hooks
+│   │   └── useSignedAction.ts
+│   ├── index.css
+│   ├── lib
+│   │   ├── api.ts
+│   │   ├── reauth
+│   │   │   ├── ReauthContext.tsx
+│   │   │   ├── ReauthModal.tsx
+│   │   │   ├── reauth.constants.ts
+│   │   │   └── requestWithReauth.ts
+│   │   └── utils.ts
+│   ├── main.tsx
+│   ├── procurement
+│   │   ├── actions
+│   │   │   └── auth
+│   │   │       └── login.ts
+│   │   ├── pages
+│   │   │   ├── auth
+│   │   │   │   └── ProcurementSignIn.tsx
+│   │   │   └── dashboard
+│   │   │       └── ProcurementDashboardMain.tsx
+│   │   └── procurement.route.tsx
+│   ├── requisitions
+│   │   ├── api
+│   │   │   ├── department.requisitions.api.ts
+│   │   │   └── requisition.api.ts
+│   │   ├── components
+│   │   │   ├── RequisitionSignaturesPanel.tsx
+│   │   │   └── RequistionStepper.tsx
+│   │   ├── pages
+│   │   │   ├── DepartmentRequisitionsPage.tsx
+│   │   │   ├── DepartmentRequistionDetailPage.tsx
+│   │   │   ├── HeadApprovalInboxPage.tsx
+│   │   │   ├── NewRequisitionWizard.tsx
+│   │   │   ├── RequisitionVerificationPage.tsx
+│   │   │   ├── SivIssuesListPage.tsx
+│   │   │   └── StoreSivDetailPage.tsx
+│   │   ├── reauth
+│   │   │   └── ReauthModal.tsx
+│   │   └── types
+│   │       └── requisition.types.ts
+│   ├── router
+│   │   ├── guards
+│   │   │   ├── RedirectIfAuthenticated.tsx
+│   │   │   ├── RequireAuth.tsx
+│   │   │   └── RequireRole.tsx
+│   │   └── index.tsx
+│   ├── shared
+│   │   ├── actions
+│   │   │   └── loginRequest.ts
+│   │   ├── auth
+│   │   └── constants
+│   │       └── authTabs.tsx
+│   ├── stores
+│   │   ├── action
+│   │   │   └── auth
+│   │   │       └── login.ts
+│   │   ├── api
+│   │   │   ├── stores.auth.api.ts
+│   │   │   └── stores.siv.api.ts
+│   │   ├── components
+│   │   │   ├── StoresSidebarContent.tsx
+│   │   │   ├── dashboard
+│   │   │   │   ├── DashboardSection.tsx
+│   │   │   │   ├── DashboardSectionSkeleton.tsx
+│   │   │   │   ├── FulfilmentBarChart.tsx
+│   │   │   │   ├── FulfilmentBarChartSkeleton.tsx
+│   │   │   │   ├── KpiCard.tsx
+│   │   │   │   ├── KpiCardSkeleton.tsx
+│   │   │   │   ├── KpiIconBadge.tsx
+│   │   │   │   ├── KpiIconBadgeSkeleton.tsx
+│   │   │   │   ├── NeedsAttentionList.tsx
+│   │   │   │   ├── NeedsAttentionListSkeleton.tsx
+│   │   │   │   ├── PriorityKpiCard.tsx
+│   │   │   │   ├── PriorityKpiCardSkeleton.tsx
+│   │   │   │   ├── QuickActions.tsx
+│   │   │   │   ├── RecentMovementsTable.tsx
+│   │   │   │   ├── RecentMovementsTableSkeleton.tsx
+│   │   │   │   ├── SegmentedProgress.tsx
+│   │   │   │   ├── SparklineKpiCard.tsx
+│   │   │   │   ├── SparklineKpiCardSkeleton.tsx
+│   │   │   │   ├── StatusPill.tsx
+│   │   │   │   ├── TrendIndicator.tsx
+│   │   │   │   ├── UserAvatar.tsx
+│   │   │   │   └── UserAvatarSkeleton.tsx
+│   │   │   └── data
+│   │   │       └── dashboard-kpis.ts
+│   │   ├── dashboard
+│   │   │   ├── StorekeeperDashboardVariationA.tsx
+│   │   │   ├── StorekeeperDashboardVariationB.tsx
+│   │   │   ├── StorekeeperDashboardVariationC.tsx
+│   │   │   └── StoresDashboardMain.tsx
+│   │   ├── guards
+│   │   │   └── RequireStoresAuth.tsx
+│   │   ├── inventory
+│   │   ├── loaders
+│   │   │   ├── requireStorekeeperLoader.tsx
+│   │   │   ├── store.loader.ts
+│   │   │   ├── storekeeperDashboardLoader.ts
+│   │   │   └── stores.session.loader.ts
+│   │   ├── pages
+│   │   │   ├── account
+│   │   │   │   └── StoresProfilePage.tsx
+│   │   │   ├── auth
+│   │   │   │   ├── StoreKeeperSignIn.tsx
+│   │   │   │   ├── StoresLayout.tsx
+│   │   │   │   └── StoresSignIn.tsx
+│   │   │   ├── requisition
+│   │   │   │   ├── SivProcessingPage.tsx
+│   │   │   │   └── SivProcessingRoute.tsx
+│   │   │   └── setup
+│   │   │       └── StoresSetupPage.tsx
+│   │   ├── store.route.tsx
+│   │   └── types
+│   │       └── auth.types.stores.ts
+│   ├── styles
+│   │   ├── README.md
+│   │   └── tokens.css
+│   ├── tests
+│   └── types
+├── structure.txt
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
+
+114 directories, 279 files

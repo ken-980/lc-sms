@@ -158,7 +158,49 @@ export type LedgerEntryType = (typeof LedgerEntryType)[keyof typeof LedgerEntryT
 
 export const DocumentType = {
   REQUISITION: 'REQUISITION',
-  SIV: 'SIV'
+  SIV: 'SIV',
+  SRV: 'SRV'
 } as const
 
 export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType]
+
+
+export const StockReceiptSource = {
+  CONTRACT_DELIVERY: 'CONTRACT_DELIVERY',
+  RETURN: 'RETURN',
+  TRANSFER_IN: 'TRANSFER_IN',
+  DONATION: 'DONATION',
+  OPENING_BALANCE: 'OPENING_BALANCE',
+  OTHER: 'OTHER'
+} as const
+
+export type StockReceiptSource = (typeof StockReceiptSource)[keyof typeof StockReceiptSource]
+
+
+export const SrvStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+  POSTED: 'POSTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type SrvStatus = (typeof SrvStatus)[keyof typeof SrvStatus]
+
+
+export const StoredDocumentKind = {
+  CONTRACT: 'CONTRACT',
+  TAX_INVOICE: 'TAX_INVOICE',
+  DELIVERY_NOTE: 'DELIVERY_NOTE',
+  OTHER: 'OTHER'
+} as const
+
+export type StoredDocumentKind = (typeof StoredDocumentKind)[keyof typeof StoredDocumentKind]
+
+
+export const ContractStatus = {
+  ACTIVE: 'ACTIVE',
+  CLOSED: 'CLOSED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ContractStatus = (typeof ContractStatus)[keyof typeof ContractStatus]
