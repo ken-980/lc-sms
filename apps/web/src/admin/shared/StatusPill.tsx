@@ -17,7 +17,7 @@ const STATUS_STYLES: Record<StatusTone, string> = {
 };
 
 export interface StatusPillProps {
-  label: string;
+  label?: string;
   tone?: StatusTone;
   className?: string;
 }
@@ -30,6 +30,10 @@ export function StatusPill({
   tone = "neutral",
   className,
 }: StatusPillProps) {
+  if (label === undefined) {
+    return null;
+  }
+
   return (
     <span
       className={cn(

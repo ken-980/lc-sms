@@ -1,0 +1,65 @@
+/**
+ * @file ledger.print.css
+ * @description A4 portrait (12mm) print styling for Allocated Store Ledger (Store Form 1).
+ */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .ledger-print-sheet {
+    width: 100%;
+    color: #000000;
+    background: #ffffff;
+  }
+
+  .ledger-print-table {
+    width: 100%;
+    border-collapse: collapse;
+    page-break-inside: auto;
+  }
+
+  .ledger-print-table thead {
+    display: table-header-group;
+  }
+
+  .ledger-print-table tfoot {
+    display: table-footer-group;
+  }
+
+  .ledger-print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ledger-print-table th,
+  .ledger-print-table td {
+    border: 1px solid #000000;
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+
+  .ledger-row-reversed {
+    text-decoration: line-through;
+  }
+
+  .ledger-period-row td {
+    border-top: 2px solid #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+    font-weight: 600;
+  }
+}
