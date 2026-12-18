@@ -1,0 +1,159 @@
+/**
+ * @file stores.srv.api.ts
+ * @description API wrappers for SRV drafts, lines, workflow transitions, and raw-body document uploads.
+ */
+import {
+  API_V1_PREFIX,
+  apiRequest,
+  unwrapData,
+  unwrapPaginated,
+} from "@/lib/api";
+import { requestWithReauth } from "@/lib/reauth/requestWithReauth";
+import { resizeImageForUpload } from "./stores.stock.api";
+import type { DocumentKind, StoredDocument } from "../types/stock.types";
+import type {
+  SrvDetail,
+  SrvInvoiceDetails,
+  SrvLineInput,
+  SrvListMeta,
+  SrvSource,
+  SrvSummary,
+} from "../types/srv.types";
+
+/**
+ * Fetches paginated Stores Receipt Vouchers (`GET /api/v1/stores/srvs`).
+ */
+export async function fetchSrvs(params?: {
+  q?: string;
+  status?: string;
+  source?: SrvSource | string;
+  from?: string;
+  to?: string;
+  scope?: "mine" | "station";
+  page?: number;
+  pageSize?: number;
+}): Promise<{ items: SrvSummary[]; meta: SrvListMeta }> {
+  const { data, meta } = await unwrapPaginated<
+    SrvSummary[],
+    Record<string, unknown>
+  >({
+    url: `${API_V1_PREFIX}/stores/srvs`,
+    method: "GET",
+    params: {
+      ...(params?.q ? { q: params.q } : {}),
+      ...(params?.status ? { status: params.status } : {}),
+      ...(params?.source ? { source: params.source } : {}),
+      ...(params?.from ? { from: params.from } : {}),
+      ...(params?.to ? { to: params.to } : {}),
+      ...(params?.scope ? { scope: params.scope } : {}),
+      page: params?.page ?? 1,
+      pageSize: params?.pageSize ?? 25,
+    },
+  });
+
+  const items = Array.isArray(data) ? data : [];
+  const page = Number(meta?.page ?? params?.page ?? 1);
+  const pageSize = Number(meta?.pageSize ?? params?.pageSize ?? 25);
+  const total = Number(meta?.total ?? items.length);
+  const totalPages = Math.max(1, Math.ceil(total / Math.max(1, pageSize)));
+
+  return { items, meta: { page, pageSize, total, totalPages } };
+}
+
+/**
+ * Fetches full SRV detail (`GET /api/v1/stores/srvs/:id`).
+ */
+export async function fetchSrvDetail(srvId: string): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}`,
+    method: "GET",
+  });
+}
+
+/**
+ * Creates a draft SRV (`POST /api/v1/stores/srvs`).
+ */
+export async function createSrvDraft(payload: {
+  source: SrvSource;
+  receiptDate: string;
+  receivedFrom: string;
+  onAccountOf: string;
+  contractId?: string;
+  deliveryNoteNumber?: string;
+  returnVoucherNumber?: string;
+  invoice?: SrvInvoiceDetails;
+}): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs`,
+    method: "POST",
+    data: payload,
+  });
+}
+
+/**
+ * Replaces SRV lines on a draft (`PUT /api/v1/stores/srvs/:id/lines`).
+ */
+export async function replaceSrvLines(
+  srvId: string,
+  lines: SrvLineInput[],
+): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/lines`,
+    method: "PUT",
+    data: { lines },
+  });
+}
+
+/**
+ * Uploads an SRV document photo as raw binary after resizing to ~2400 px (`POST /api/v1/stores/srvs/:id/documents`).
+ */
+export async function uploadSrvDocumentPhoto(
+  srvId: string,
+  file: File,
+  options: { kind: DocumentKind; page?: number; description?: string },
+): Promise<StoredDocument> {
+  const { blob, contentType } = await resizeImageForUpload(file, 2400);
+  const raw = await apiRequest<{ data?: StoredDocument } | StoredDocument>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/documents`,
+    method: "POST",
+    params: {
+      kind: options.kind,
+      ...(options.page ? { page: options.page } : {}),
+      ...(options.description ? { description: options.description } : {}),
+    },
+    headers: {
+      "Content-Type": contentType,
+      "x-file-name": file.name,
+    },
+    data: blob,
+  });
+  return raw && typeof raw === "object" && "data" in raw && raw.data
+    ? raw.data
+    : (raw as StoredDocument);
+}
+
+/**
+ * Submits an SRV for verification using `requestWithReauth` (`POST /api/v1/stores/srvs/:id/submit`).
+ */
+export async function submitSrvForVerification(
+  srvId: string,
+): Promise<SrvDetail> {
+  return requestWithReauth<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/submit`,
+    method: "POST",
+  });
+}
+
+/**
+ * Cancels an SRV with a required reason (`POST /api/v1/stores/srvs/:id/cancel`).
+ */
+export async function cancelSrv(
+  srvId: string,
+  reason: string,
+): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/cancel`,
+    method: "POST",
+    data: { reason },
+  });
+}

@@ -29,10 +29,14 @@ import {
   folioListLoader,
 } from "@/stores/loaders/ledger.loaders";
 
-import { LedgerIndexPage } from "./components/ledger/LedgerIndexPage";
 import { BalanceSummaryPage } from "./components/ledger/BalanceSummaryPage";
 import { FolioDetailPage } from "./components/ledger/FolioDetailPage";
 import { FolioPrintPage } from "./components/ledger/FolioPrintPage";
+import { LedgerIndexPage } from "./components/ledger/LedgerIndexPage";
+import { ItemsPage } from "@/stores/pages/stock/ItemsPage";
+import { ContractsListPage } from "@/stores/pages/contracts/ContractsListPage";
+import { ContractCreatePage } from "./pages/contracts/ContractCreatePage";
+import { ContractDetailPage } from "./pages/contracts/ContractDetailPage";
 
 export const storeRoutes: RouteObject[] = [
   {
@@ -70,6 +74,34 @@ export const storeRoutes: RouteObject[] = [
           },
           {
             path: "inventory",
+            element: <ServicesPage />,
+          },
+          {
+            path: "items",
+            Component: ItemsPage,
+          },
+          {
+            path: "contracts",
+            children: [
+              {
+                index: true,
+                Component: ContractsListPage,
+              },
+              {
+                path: "new",
+                // Replace with ContractCreatePage once created
+                element: <ContractCreatePage />,
+              },
+              {
+                path: ":id",
+                // Replace with ContractDetailPage once created
+                element: <ContractDetailPage />,
+              },
+            ],
+          },
+          {
+            path: "receipts",
+            // Replace with SRV list/wizard/detail routes in Slice 2
             element: <ServicesPage />,
           },
           {

@@ -429,7 +429,8 @@ export const ModelName = {
   StoreContractItem: 'StoreContractItem',
   Srv: 'Srv',
   SrvItem: 'SrvItem',
-  StoredDocument: 'StoredDocument'
+  StoredDocument: 'StoredDocument',
+  SrvEvent: 'SrvEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -445,7 +446,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "station" | "user" | "department" | "role" | "permission" | "rolePermission" | "userRole" | "session" | "mfaRecoveryCode" | "passwordResetToken" | "passwordHistory" | "systemSetting" | "auditLog" | "itemCategory" | "unitOfMeasure" | "item" | "documentSequence" | "userSignature" | "documentSignature" | "requisition" | "requisitionItem" | "requisitionEvent" | "siv" | "sivItem" | "stockFolio" | "stockLedgerEntry" | "notification" | "itemUnitConversion" | "storeContract" | "storeContractItem" | "srv" | "srvItem" | "storedDocument"
+    modelProps: "station" | "user" | "department" | "role" | "permission" | "rolePermission" | "userRole" | "session" | "mfaRecoveryCode" | "passwordResetToken" | "passwordHistory" | "systemSetting" | "auditLog" | "itemCategory" | "unitOfMeasure" | "item" | "documentSequence" | "userSignature" | "documentSignature" | "requisition" | "requisitionItem" | "requisitionEvent" | "siv" | "sivItem" | "stockFolio" | "stockLedgerEntry" | "notification" | "itemUnitConversion" | "storeContract" | "storeContractItem" | "srv" | "srvItem" | "storedDocument" | "srvEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2891,6 +2892,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SrvEvent: {
+      payload: Prisma.$SrvEventPayload<ExtArgs>
+      fields: Prisma.SrvEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SrvEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SrvEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
+        }
+        findFirst: {
+          args: Prisma.SrvEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SrvEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
+        }
+        findMany: {
+          args: Prisma.SrvEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>[]
+        }
+        create: {
+          args: Prisma.SrvEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
+        }
+        createMany: {
+          args: Prisma.SrvEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SrvEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>[]
+        }
+        delete: {
+          args: Prisma.SrvEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
+        }
+        update: {
+          args: Prisma.SrvEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.SrvEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SrvEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SrvEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.SrvEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
+        }
+        aggregate: {
+          args: Prisma.SrvEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSrvEvent>
+        }
+        groupBy: {
+          args: Prisma.SrvEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SrvEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SrvEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SrvEventCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3448,8 +3523,6 @@ export const SrvScalarFieldEnum = {
   invoiceDate: 'invoiceDate',
   supplierTin: 'supplierTin',
   invoiceExclusiveTotal: 'invoiceExclusiveTotal',
-  nhilAmount: 'nhilAmount',
-  getFundAmount: 'getFundAmount',
   vatAmount: 'vatAmount',
   invoiceTotal: 'invoiceTotal',
   remarks: 'remarks',
@@ -3518,6 +3591,20 @@ export const StoredDocumentScalarFieldEnum = {
 } as const
 
 export type StoredDocumentScalarFieldEnum = (typeof StoredDocumentScalarFieldEnum)[keyof typeof StoredDocumentScalarFieldEnum]
+
+
+export const SrvEventScalarFieldEnum = {
+  id: 'id',
+  srvId: 'srvId',
+  action: 'action',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  actorId: 'actorId',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type SrvEventScalarFieldEnum = (typeof SrvEventScalarFieldEnum)[keyof typeof SrvEventScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3918,6 +4005,20 @@ export type ListEnumStoredDocumentKindFieldRefInput<$PrismaModel> = FieldRefInpu
 
 
 /**
+ * Reference to a field of type 'SrvAction'
+ */
+export type EnumSrvActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SrvAction'>
+    
+
+
+/**
+ * Reference to a field of type 'SrvAction[]'
+ */
+export type ListEnumSrvActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SrvAction[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -4114,6 +4215,7 @@ export type GlobalOmitConfig = {
   srv?: Prisma.SrvOmit
   srvItem?: Prisma.SrvItemOmit
   storedDocument?: Prisma.StoredDocumentOmit
+  srvEvent?: Prisma.SrvEventOmit
 }
 
 /* Types for Logging */

@@ -1,18 +1,30 @@
 /**
- * All stores routes (including junior staff)
+ * @file Aggregated Express router for the Stores module (`/api/v1/stores`).
  */
-
 import { Router } from "express";
+import itemLedgerRouter from "./routes/item.ledger.routes";
+import contractsDocumentsRouter from "./routes/contracts.documents.routes";
+import srvRouter from "./routes/srv.routes";
+import srvWorkflowRouter from "./routes/srv.workflow.routes";
 import storesAuthRoute from "./routes/auth.route";
 import sivRouter from "./routes/siv.routes";
-import ledgerRouter from "./routes/item.ledger.routes";
 
 const storesRoutesIndex = Router();
 
 storesRoutesIndex.use("/auth", storesAuthRoute);
 
-storesRoutesIndex.use(ledgerRouter);
+// Item master, unit conversions, categories/UoMs, and read-only ledger endpoints
+storesRoutesIndex.use(itemLedgerRouter);
+
+// Store contracts and sharp-backed document photo routes
+storesRoutesIndex.use(contractsDocumentsRouter);
 
 storesRoutesIndex.use(sivRouter);
+
+// SRV drafts, lines, queries, and print routes
+storesRoutesIndex.use(srvRouter);
+
+// SRV submit, return, post, and cancel workflow transitions
+storesRoutesIndex.use(srvWorkflowRouter);
 
 export default storesRoutesIndex;

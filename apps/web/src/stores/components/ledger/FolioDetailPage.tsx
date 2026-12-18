@@ -57,6 +57,18 @@ export function FolioDetailPage() {
   const [showValues, setShowValues] = useState(false);
   const [selectedEntry, setSelectedEntry] = useState<LedgerEntry | null>(null);
 
+  function toIsoStartOfDay(dateStr: string): string {
+    if (!dateStr) return "";
+    if (dateStr.includes("T")) return dateStr;
+    return `${dateStr}T00:00:00.000Z`;
+  }
+
+  function toIsoEndOfDay(dateStr: string): string {
+    if (!dateStr) return "";
+    if (dateStr.includes("T")) return dateStr;
+    return `${dateStr}T23:59:59.999Z`;
+  }
+
   const [entriesState, setEntriesState] = useState<LedgerEntriesResponse>({
     entries: [],
     meta: {
@@ -78,8 +90,8 @@ export function FolioDetailPage() {
     setEntriesError(null);
 
     fetchLedgerFolioEntries(folioId, {
-      from: fromParam || undefined,
-      to: toParam || undefined,
+      from: fromParam ? toIsoStartOfDay(fromParam) : undefined,
+      to: toParam ? toIsoEndOfDay(toParam) : undefined,
       type: typeParam || undefined,
       q: qParam || undefined,
       cursor: cursorParam || undefined,

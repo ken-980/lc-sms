@@ -742,6 +742,40 @@ export type EnumStoredDocumentKindWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStoredDocumentKindFilter<$PrismaModel>
 }
 
+export type EnumSrvActionFilter<$PrismaModel = never> = {
+  equals?: $Enums.SrvAction | Prisma.EnumSrvActionFieldRefInput<$PrismaModel>
+  in?: $Enums.SrvAction[] | Prisma.ListEnumSrvActionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SrvAction[] | Prisma.ListEnumSrvActionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSrvActionFilter<$PrismaModel> | $Enums.SrvAction
+}
+
+export type EnumSrvStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.SrvStatus | Prisma.EnumSrvStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SrvStatus[] | Prisma.ListEnumSrvStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SrvStatus[] | Prisma.ListEnumSrvStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSrvStatusNullableFilter<$PrismaModel> | $Enums.SrvStatus | null
+}
+
+export type EnumSrvActionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SrvAction | Prisma.EnumSrvActionFieldRefInput<$PrismaModel>
+  in?: $Enums.SrvAction[] | Prisma.ListEnumSrvActionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SrvAction[] | Prisma.ListEnumSrvActionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSrvActionWithAggregatesFilter<$PrismaModel> | $Enums.SrvAction
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSrvActionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSrvActionFilter<$PrismaModel>
+}
+
+export type EnumSrvStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SrvStatus | Prisma.EnumSrvStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SrvStatus[] | Prisma.ListEnumSrvStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SrvStatus[] | Prisma.ListEnumSrvStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSrvStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.SrvStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSrvStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSrvStatusNullableFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1423,6 +1457,40 @@ export type NestedEnumStoredDocumentKindWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStoredDocumentKindFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStoredDocumentKindFilter<$PrismaModel>
+}
+
+export type NestedEnumSrvActionFilter<$PrismaModel = never> = {
+  equals?: $Enums.SrvAction | Prisma.EnumSrvActionFieldRefInput<$PrismaModel>
+  in?: $Enums.SrvAction[] | Prisma.ListEnumSrvActionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SrvAction[] | Prisma.ListEnumSrvActionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSrvActionFilter<$PrismaModel> | $Enums.SrvAction
+}
+
+export type NestedEnumSrvStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.SrvStatus | Prisma.EnumSrvStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SrvStatus[] | Prisma.ListEnumSrvStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SrvStatus[] | Prisma.ListEnumSrvStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSrvStatusNullableFilter<$PrismaModel> | $Enums.SrvStatus | null
+}
+
+export type NestedEnumSrvActionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SrvAction | Prisma.EnumSrvActionFieldRefInput<$PrismaModel>
+  in?: $Enums.SrvAction[] | Prisma.ListEnumSrvActionFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SrvAction[] | Prisma.ListEnumSrvActionFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSrvActionWithAggregatesFilter<$PrismaModel> | $Enums.SrvAction
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSrvActionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSrvActionFilter<$PrismaModel>
+}
+
+export type NestedEnumSrvStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SrvStatus | Prisma.EnumSrvStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.SrvStatus[] | Prisma.ListEnumSrvStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.SrvStatus[] | Prisma.ListEnumSrvStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumSrvStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.SrvStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSrvStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSrvStatusNullableFilter<$PrismaModel>
 }
 
 
