@@ -177,6 +177,346 @@ const DEV_ITEMS = [
 ] as const;
 
 /**
+ * Seeds demonstration ledger data for the Stores Ledger UI.
+ *
+ * Creates five realistic articles, one folio each for the station, and a
+ * chronologically consistent set of ledger entries whose running balance
+ * always equals the previous balance plus receipts minus issues.
+ *
+ * @param prisma Prisma client instance.
+ * @param stationId Station the folios belong to.
+ * @returns Resolves when all folios and entries are written.
+ */
+export async function seedDemoLedger(
+  prisma: PrismaClient,
+  stationId: string,
+): Promise<void> {
+  const storekeeper = await prisma.user.findFirst({
+    where: { userRoles: { some: { role: { code: "STOREKEEPER" } } } },
+    select: { id: true },
+  });
+
+  if (!storekeeper) {
+    throw new Error("Seed a STOREKEEPER user before seeding ledger demo data.");
+  }
+
+  const categories = await prisma.itemCategory.findMany({
+    select: { id: true, name: true },
+  });
+  const units = await prisma.unitOfMeasure.findMany({
+    select: { id: true, symbol: true },
+  });
+  const stationery = categories.find((c) => /station/i.test(c.name))?.id;
+  const itCategory = categories.find((c) => /\bit\b|ict/i.test(c.name))?.id;
+  const ream = units.find((u) => /ream/i.test(u.symbol))?.id;
+  const piece = units.find((u) => /pc|piece|unit/i.test(u.symbol))?.id;
+
+  if (!stationery || !itCategory || !ream || !piece) {
+    throw new Error(
+      "Seed ItemCategory and UnitOfMeasure reference data first.",
+    );
+  }
+
+  type Article = {
+    code: string;
+    name: string;
+    categoryId: string;
+    unitOfMeasureId: string;
+    reorderLevel: string;
+    averageUnitCost: string;
+    entries: Array<{
+      date: string;
+      entryType: "OPENING_BALANCE" | "RECEIPT" | "ISSUE" | "RETURN";
+      in?: number;
+      out?: number;
+      remarks: string;
+    }>;
+  };
+
+  const articles: Article[] = [
+    {
+      code: "STN-0001",
+      name: "A4 Paper 80gsm",
+      categoryId: stationery,
+      unitOfMeasureId: ream,
+      reorderLevel: "20.0000",
+      averageUnitCost: "25.4000",
+      entries: [
+        {
+          date: "2026-01-04",
+          entryType: "OPENING_BALANCE",
+          in: 0,
+          remarks: "Balance brought forward",
+        },
+        {
+          date: "2026-02-15",
+          entryType: "RECEIPT",
+          in: 120,
+          remarks: "Received from Lands Commission, replenishment",
+        },
+        {
+          date: "2026-02-20",
+          entryType: "ISSUE",
+          out: 10,
+          remarks: "Issued to GAR Office, registry stationery",
+        },
+        {
+          date: "2026-03-02",
+          entryType: "ISSUE",
+          out: 5,
+          remarks: "Issued to GAR Office, records unit",
+        },
+        {
+          date: "2026-03-18",
+          entryType: "ISSUE",
+          out: 5,
+          remarks: "Issued to Survey Department, field schedules",
+        },
+        {
+          date: "2026-04-07",
+          entryType: "ISSUE",
+          out: 5,
+          remarks: "Issued to GAR Office, administration",
+        },
+        {
+          date: "2026-05-11",
+          entryType: "RETURN",
+          in: 2,
+          remarks: "Returned by records unit, unused reams",
+        },
+      ],
+    },
+    {
+      code: "STN-0002",
+      name: "Ballpoint Pen Blue",
+      categoryId: stationery,
+      unitOfMeasureId: piece,
+      reorderLevel: "50.0000",
+      averageUnitCost: "2.1500",
+      entries: [
+        {
+          date: "2026-01-04",
+          entryType: "OPENING_BALANCE",
+          in: 0,
+          remarks: "Balance brought forward",
+        },
+        {
+          date: "2026-02-10",
+          entryType: "RECEIPT",
+          in: 300,
+          remarks: "Received from Kingdom Books and Stationery",
+        },
+        {
+          date: "2026-02-24",
+          entryType: "ISSUE",
+          out: 40,
+          remarks: "Issued to GAR Office, registry",
+        },
+        {
+          date: "2026-03-12",
+          entryType: "ISSUE",
+          out: 25,
+          remarks: "Issued to Human Resource, staff onboarding",
+        },
+        {
+          date: "2026-04-15",
+          entryType: "ISSUE",
+          out: 30,
+          remarks: "Issued to Finance Unit, voucher preparation",
+        },
+      ],
+    },
+    {
+      code: "STN-0003",
+      name: "Box File Legal",
+      categoryId: stationery,
+      unitOfMeasureId: piece,
+      reorderLevel: "15.0000",
+      averageUnitCost: "18.7500",
+      entries: [
+        {
+          date: "2026-01-04",
+          entryType: "OPENING_BALANCE",
+          in: 0,
+          remarks: "Balance brought forward",
+        },
+        {
+          date: "2026-02-18",
+          entryType: "RECEIPT",
+          in: 60,
+          remarks: "Received from Benedicta Venture",
+        },
+        {
+          date: "2026-03-05",
+          entryType: "ISSUE",
+          out: 12,
+          remarks: "Issued to Land Title Registry, deed filing",
+        },
+        {
+          date: "2026-04-22",
+          entryType: "ISSUE",
+          out: 8,
+          remarks: "Issued to Survey Department, cadastral records",
+        },
+        {
+          date: "2026-05-30",
+          entryType: "ISSUE",
+          out: 6,
+          remarks: "Issued to GAR Office, general filing",
+        },
+      ],
+    },
+    {
+      code: "IT-0001",
+      name: "HP 85A Toner Cartridge",
+      categoryId: itCategory,
+      unitOfMeasureId: piece,
+      reorderLevel: "6.0000",
+      averageUnitCost: "480.0000",
+      entries: [
+        {
+          date: "2026-01-04",
+          entryType: "OPENING_BALANCE",
+          in: 0,
+          remarks: "Balance brought forward",
+        },
+        {
+          date: "2026-02-05",
+          entryType: "RECEIPT",
+          in: 12,
+          remarks: "Received from Techno Systems Ghana",
+        },
+        {
+          date: "2026-02-27",
+          entryType: "ISSUE",
+          out: 2,
+          remarks: "Issued to ICT Unit, registry printers",
+        },
+        {
+          date: "2026-03-20",
+          entryType: "ISSUE",
+          out: 2,
+          remarks: "Issued to Accounts, payroll printing",
+        },
+        {
+          date: "2026-04-28",
+          entryType: "ISSUE",
+          out: 1,
+          remarks: "Issued to GAR Office, correspondence",
+        },
+        {
+          date: "2026-05-15",
+          entryType: "RECEIPT",
+          in: 6,
+          remarks: "Received from Techno Systems Ghana, restock",
+        },
+      ],
+    },
+    {
+      code: "IT-0002",
+      name: "USB Flash Drive 32GB",
+      categoryId: itCategory,
+      unitOfMeasureId: piece,
+      reorderLevel: "10.0000",
+      averageUnitCost: "95.0000",
+      entries: [
+        {
+          date: "2026-01-04",
+          entryType: "OPENING_BALANCE",
+          in: 0,
+          remarks: "Balance brought forward",
+        },
+        {
+          date: "2026-02-12",
+          entryType: "RECEIPT",
+          in: 25,
+          remarks: "Received from Digital Hub Ltd",
+        },
+        {
+          date: "2026-03-03",
+          entryType: "ISSUE",
+          out: 4,
+          remarks: "Issued to ICT Unit, system backups",
+        },
+        {
+          date: "2026-03-25",
+          entryType: "ISSUE",
+          out: 3,
+          remarks: "Issued to Survey Department, field data transfer",
+        },
+        {
+          date: "2026-04-30",
+          entryType: "ISSUE",
+          out: 2,
+          remarks: "Issued to GAR Office, correspondence archive",
+        },
+      ],
+    },
+  ];
+
+  for (const [index, article] of articles.entries()) {
+    const item = await prisma.item.upsert({
+      where: { code: article.code },
+      update: {},
+      create: {
+        code: article.code,
+        name: article.name,
+        categoryId: article.categoryId,
+        unitOfMeasureId: article.unitOfMeasureId,
+        reorderLevel: article.reorderLevel,
+        status: "ACTIVE",
+        createdById: storekeeper.id,
+      },
+    });
+
+    const folio = await prisma.stockFolio.upsert({
+      where: { itemId_stationId: { itemId: item.id, stationId } },
+      update: {},
+      create: {
+        itemId: item.id,
+        stationId,
+        folioNumber: String(index + 1),
+        balance: "0.0000",
+        averageUnitCost: article.averageUnitCost,
+      },
+    });
+
+    const existing = await prisma.stockLedgerEntry.count({
+      where: { folioId: folio.id },
+    });
+    if (existing > 0) continue;
+
+    let balance = 0;
+
+    for (const entry of article.entries) {
+      balance += (entry.in ?? 0) - (entry.out ?? 0);
+
+      await prisma.stockLedgerEntry.create({
+        data: {
+          folioId: folio.id,
+          entryType: entry.entryType,
+          quantityIn: (entry.in ?? 0).toFixed(4),
+          quantityOut: (entry.out ?? 0).toFixed(4),
+          balanceAfter: balance.toFixed(4),
+          unitCost: article.averageUnitCost,
+          totalValue: (
+            (entry.in ?? 0) * Number(article.averageUnitCost)
+          ).toFixed(2),
+          remarks: entry.remarks,
+          createdById: storekeeper.id,
+          createdAt: new Date(`${entry.date}T09:00:00.000Z`),
+        },
+      });
+    }
+
+    await prisma.stockFolio.update({
+      where: { id: folio.id },
+      data: { balance: balance.toFixed(4) },
+    });
+  }
+}
+
+/**
  * Seeds development departments, users, stationery items, opening ledger
  * balances, and document sequences.
  *
