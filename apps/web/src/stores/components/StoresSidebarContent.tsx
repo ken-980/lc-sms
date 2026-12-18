@@ -9,6 +9,9 @@ import {
   BookOpen,
   History,
   ChevronDown,
+  FileText,
+  PackagePlus,
+  Layers,
 } from "lucide-react";
 import type { StoresSessionLoaderData } from "@/stores/types/auth.types.stores";
 
@@ -23,13 +26,15 @@ interface NavItem {
   }[];
 }
 
-const LEDGER_ALLOWED_ROLES = [
+const LEDGER_AND_READ_ROLES = [
   "STORE_KEEPER",
   "SENIOR_STORE_KEEPER",
   "STOCK_CONTROL_OFFICER",
   "ACCOUNTS_OFFICER",
   "INTERNAL_AUDITOR",
 ];
+
+const STOCK_CONTROL_ROLES = ["STOCK_CONTROL_OFFICER"];
 
 const ADMIN_ROLES = new Set(["SUPER_ADMIN", "SYSTEM_ADMIN"]);
 
@@ -59,15 +64,33 @@ const STOREKEEPER_NAV: NavItem[] = [
     ],
   },
   {
-    label: "Disposal",
-    to: "/storekeeper/disposal",
-    icon: Trash2,
+    label: "Receipts",
+    to: "/storekeeper/receipts",
+    icon: PackagePlus,
+    allowedRoles: LEDGER_AND_READ_ROLES,
+  },
+  {
+    label: "Contracts",
+    to: "/storekeeper/contracts",
+    icon: FileText,
+    allowedRoles: LEDGER_AND_READ_ROLES,
+  },
+  {
+    label: "Items",
+    to: "/storekeeper/items",
+    icon: Layers,
+    allowedRoles: STOCK_CONTROL_ROLES,
   },
   {
     label: "Stores Ledger",
     to: "/storekeeper/stock",
     icon: BookOpen,
-    allowedRoles: LEDGER_ALLOWED_ROLES,
+    allowedRoles: LEDGER_AND_READ_ROLES,
+  },
+  {
+    label: "Disposal",
+    to: "/storekeeper/disposal",
+    icon: Trash2,
   },
   {
     label: "Activity Log",
@@ -97,7 +120,6 @@ export const StoresSidebarNavContent = ({
   const visibleNav = STOREKEEPER_NAV.filter((item) => {
     if (!item.allowedRoles) return true;
     if (isAdmin) return false;
-    // If roles are present, require at least one matching role
     return (
       userRoles.length === 0 ||
       userRoles.some((role) => item.allowedRoles!.includes(role))

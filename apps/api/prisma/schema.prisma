@@ -220,6 +220,7 @@ model User {
   failedLoginAttempts Int        @default(0) @map("failed_login_attempts")
   lockedUntil         DateTime?  @map("locked_until")
   lastLoginAt         DateTime?  @map("last_login_at")
+  
 
   /// Optional: SUPER_ADMIN / SYSTEM_ADMIN / auditors may have no department.
   /// Departmental roles (HEAD, STAFF, ...) REQUIRE one (application rule).
@@ -255,6 +256,7 @@ model User {
   departmentsCreated   Department[]         @relation("DepartmentCreatedBy")
   settingsUpdated      SystemSetting[]      @relation("SettingUpdatedBy")
   auditLogs            AuditLog[]           @relation("AuditActor")
+  srvEvents SrvEvent[] @relation("SrvEventActor")
 
   // --- Phase 2 relations ---
   signatureImages       UserSignature[]
@@ -277,6 +279,7 @@ model User {
   srvsCancelled     Srv[]            @relation("SrvCanceller")
   documentsUploaded StoredDocument[] @relation("DocumentUploader")
   documentsRemoved  StoredDocument[] @relation("DocumentRemover")
+
 
   @@index([departmentId, status])
   @@index([stationId])
@@ -1277,8 +1280,6 @@ model Srv {
   invoiceDate           DateTime? @map("invoice_date") @db.Date
   supplierTin           String?   @map("supplier_tin") @db.VarChar(40)
   invoiceExclusiveTotal Decimal?  @map("invoice_exclusive_total") @db.Decimal(18, 2)
-  nhilAmount            Decimal?  @map("nhil_amount") @db.Decimal(18, 2)
-  getFundAmount         Decimal?  @map("get_fund_amount") @db.Decimal(18, 2)
   vatAmount             Decimal?  @map("vat_amount") @db.Decimal(18, 2)
   invoiceTotal          Decimal?  @map("invoice_total") @db.Decimal(18, 2)
 
@@ -1307,14 +1308,18 @@ model Srv {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   items         SrvItem[]
+  events        SrvEvent[]                      // add this line
+
   documents     StoredDocument[]
   signatures    DocumentSignature[]
   ledgerEntries StockLedgerEntry[]
+
 
   @@unique([stationId, srvNumber])
   @@index([stationId, status])
   @@index([contractId])
   @@index([receiptDate])
+  @@index([supplierTin, invoiceNumber])
   @@index([recordedById])
   @@map("srvs")
 }
@@ -1419,4 +1424,49 @@ model StoredDocument {
   @@index([contractId, kind])
   @@index([srvId, kind])
   @@map("stored_documents")
+}
+
+
+
+// =============================================================================
+// SRV history. Append this to the END of schema.prisma, then make the small
+// edits to the existing Srv and User models listed in the chat message.
+// Append-only (trigger in srv_events_rules.sql): one row per workflow action,
+// including the verifier's return note.
+// =============================================================================
+
+enum SrvAction {
+  CREATED
+  SUBMITTED
+  RETURNED
+  POSTED
+  CANCELLED
+  DOCUMENT_ADDED
+  DOCUMENT_REMOVED
+}
+
+model SrvEvent {
+  id String @id @default(uuid()) @db.Uuid
+
+  srvId String @map("srv_id") @db.Uuid
+  srv   Srv    @relation(fields: [srvId], references: [id], onDelete: Restrict)
+
+  action     SrvAction
+  /// NULL only for CREATED.
+  fromStatus SrvStatus? @map("from_status")
+  /// For document events this is the SRV's current status (unchanged).
+  toStatus   SrvStatus  @map("to_status")
+
+  actorId String @map("actor_id") @db.Uuid
+  actor   User   @relation("SrvEventActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  /// Required for RETURNED and CANCELLED (SQL CHECK): the verifier's note or the reason.
+  note String? @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([srvId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([action])
+  @@map("srv_events")
 }

@@ -204,3 +204,16 @@ export const ContractStatus = {
 } as const
 
 export type ContractStatus = (typeof ContractStatus)[keyof typeof ContractStatus]
+
+
+export const SrvAction = {
+  CREATED: 'CREATED',
+  SUBMITTED: 'SUBMITTED',
+  RETURNED: 'RETURNED',
+  POSTED: 'POSTED',
+  CANCELLED: 'CANCELLED',
+  DOCUMENT_ADDED: 'DOCUMENT_ADDED',
+  DOCUMENT_REMOVED: 'DOCUMENT_REMOVED'
+} as const
+
+export type SrvAction = (typeof SrvAction)[keyof typeof SrvAction]

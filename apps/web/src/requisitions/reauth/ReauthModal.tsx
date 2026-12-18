@@ -4,7 +4,7 @@
  */
 import React, { useState } from "react";
 import { Lock, ShieldCheck, X } from "lucide-react";
-import { API_V1_PREFIX, ApiError, apiRequest } from "@/lib/api";
+import { ApiError, apiRequest } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

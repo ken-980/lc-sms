@@ -77,8 +77,6 @@ export interface DepartmentMfaReenrolStart {
   manualKey: string;
 }
 
-const PRIVILEGED_ADMIN_ROLES = new Set(["SUPER_ADMIN", "SYSTEM_ADMIN"]);
-
 function extractSteps(
   source: Record<string, unknown>,
 ): DepartmentSetupStepCode[] {

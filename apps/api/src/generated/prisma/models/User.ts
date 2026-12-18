@@ -384,6 +384,7 @@ export type UserWhereInput = {
   departmentsCreated?: Prisma.DepartmentListRelationFilter
   settingsUpdated?: Prisma.SystemSettingListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  srvEvents?: Prisma.SrvEventListRelationFilter
   signatureImages?: Prisma.UserSignatureListRelationFilter
   documentSignatures?: Prisma.DocumentSignatureListRelationFilter
   requisitionsRequested?: Prisma.RequisitionListRelationFilter
@@ -446,6 +447,7 @@ export type UserOrderByWithRelationInput = {
   departmentsCreated?: Prisma.DepartmentOrderByRelationAggregateInput
   settingsUpdated?: Prisma.SystemSettingOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  srvEvents?: Prisma.SrvEventOrderByRelationAggregateInput
   signatureImages?: Prisma.UserSignatureOrderByRelationAggregateInput
   documentSignatures?: Prisma.DocumentSignatureOrderByRelationAggregateInput
   requisitionsRequested?: Prisma.RequisitionOrderByRelationAggregateInput
@@ -511,6 +513,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   departmentsCreated?: Prisma.DepartmentListRelationFilter
   settingsUpdated?: Prisma.SystemSettingListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  srvEvents?: Prisma.SrvEventListRelationFilter
   signatureImages?: Prisma.UserSignatureListRelationFilter
   documentSignatures?: Prisma.DocumentSignatureListRelationFilter
   requisitionsRequested?: Prisma.RequisitionListRelationFilter
@@ -632,6 +635,7 @@ export type UserCreateInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -691,6 +695,7 @@ export type UserUncheckedCreateInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -750,6 +755,7 @@ export type UserUpdateInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -809,6 +815,7 @@ export type UserUncheckedUpdateInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -1641,6 +1648,20 @@ export type UserUpdateOneWithoutDocumentsRemovedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDocumentsRemovedInput, Prisma.UserUpdateWithoutDocumentsRemovedInput>, Prisma.UserUncheckedUpdateWithoutDocumentsRemovedInput>
 }
 
+export type UserCreateNestedOneWithoutSrvEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSrvEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSrvEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSrvEventsInput
+  upsert?: Prisma.UserUpsertWithoutSrvEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSrvEventsInput, Prisma.UserUpdateWithoutSrvEventsInput>, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
+}
+
 export type UserCreateWithoutStationInput = {
   id?: string
   username: string
@@ -1678,6 +1699,7 @@ export type UserCreateWithoutStationInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -1736,6 +1758,7 @@ export type UserUncheckedCreateWithoutStationInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -1850,6 +1873,7 @@ export type UserCreateWithoutCreatedUsersInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -1908,6 +1932,7 @@ export type UserUncheckedCreateWithoutCreatedUsersInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -1971,6 +1996,7 @@ export type UserCreateWithoutCreatedByInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -2029,6 +2055,7 @@ export type UserUncheckedCreateWithoutCreatedByInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2108,6 +2135,7 @@ export type UserUpdateWithoutCreatedUsersInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -2166,6 +2194,7 @@ export type UserUncheckedUpdateWithoutCreatedUsersInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2240,6 +2269,7 @@ export type UserCreateWithoutHeadOfDepartmentInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -2298,6 +2328,7 @@ export type UserUncheckedCreateWithoutHeadOfDepartmentInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2361,6 +2392,7 @@ export type UserCreateWithoutDepartmentInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -2419,6 +2451,7 @@ export type UserUncheckedCreateWithoutDepartmentInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2487,6 +2520,7 @@ export type UserCreateWithoutDepartmentsCreatedInput = {
   passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -2545,6 +2579,7 @@ export type UserUncheckedCreateWithoutDepartmentsCreatedInput = {
   passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2619,6 +2654,7 @@ export type UserUpdateWithoutHeadOfDepartmentInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -2677,6 +2713,7 @@ export type UserUncheckedUpdateWithoutHeadOfDepartmentInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2762,6 +2799,7 @@ export type UserUpdateWithoutDepartmentsCreatedInput = {
   passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -2820,6 +2858,7 @@ export type UserUncheckedUpdateWithoutDepartmentsCreatedInput = {
   passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -2878,6 +2917,7 @@ export type UserCreateWithoutUserRolesInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -2936,6 +2976,7 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -2999,6 +3040,7 @@ export type UserCreateWithoutRolesAssignedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -3057,6 +3099,7 @@ export type UserUncheckedCreateWithoutRolesAssignedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3120,6 +3163,7 @@ export type UserCreateWithoutRolesRevokedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -3178,6 +3222,7 @@ export type UserUncheckedCreateWithoutRolesRevokedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3252,6 +3297,7 @@ export type UserUpdateWithoutUserRolesInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -3310,6 +3356,7 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3379,6 +3426,7 @@ export type UserUpdateWithoutRolesAssignedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -3437,6 +3485,7 @@ export type UserUncheckedUpdateWithoutRolesAssignedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3506,6 +3555,7 @@ export type UserUpdateWithoutRolesRevokedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -3564,6 +3614,7 @@ export type UserUncheckedUpdateWithoutRolesRevokedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3622,6 +3673,7 @@ export type UserCreateWithoutSessionsInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -3680,6 +3732,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -3754,6 +3807,7 @@ export type UserUpdateWithoutSessionsInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -3812,6 +3866,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -3870,6 +3925,7 @@ export type UserCreateWithoutMfaRecoveryCodesInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -3928,6 +3984,7 @@ export type UserUncheckedCreateWithoutMfaRecoveryCodesInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4002,6 +4059,7 @@ export type UserUpdateWithoutMfaRecoveryCodesInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -4060,6 +4118,7 @@ export type UserUncheckedUpdateWithoutMfaRecoveryCodesInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4118,6 +4177,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -4176,6 +4236,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4239,6 +4300,7 @@ export type UserCreateWithoutPasswordResetsIssuedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -4297,6 +4359,7 @@ export type UserUncheckedCreateWithoutPasswordResetsIssuedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4371,6 +4434,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -4429,6 +4493,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4498,6 +4563,7 @@ export type UserUpdateWithoutPasswordResetsIssuedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -4556,6 +4622,7 @@ export type UserUncheckedUpdateWithoutPasswordResetsIssuedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4614,6 +4681,7 @@ export type UserCreateWithoutPasswordHistoryInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -4672,6 +4740,7 @@ export type UserUncheckedCreateWithoutPasswordHistoryInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4746,6 +4815,7 @@ export type UserUpdateWithoutPasswordHistoryInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -4804,6 +4874,7 @@ export type UserUncheckedUpdateWithoutPasswordHistoryInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -4862,6 +4933,7 @@ export type UserCreateWithoutSettingsUpdatedInput = {
   passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -4920,6 +4992,7 @@ export type UserUncheckedCreateWithoutSettingsUpdatedInput = {
   passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -4994,6 +5067,7 @@ export type UserUpdateWithoutSettingsUpdatedInput = {
   passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -5052,6 +5126,7 @@ export type UserUncheckedUpdateWithoutSettingsUpdatedInput = {
   passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -5110,6 +5185,7 @@ export type UserCreateWithoutAuditLogsInput = {
   passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -5168,6 +5244,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5242,6 +5319,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -5300,6 +5378,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -5359,6 +5438,7 @@ export type UserCreateWithoutItemsCreatedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -5417,6 +5497,7 @@ export type UserUncheckedCreateWithoutItemsCreatedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -5491,6 +5572,7 @@ export type UserUpdateWithoutItemsCreatedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -5549,6 +5631,7 @@ export type UserUncheckedUpdateWithoutItemsCreatedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -5607,6 +5690,7 @@ export type UserCreateWithoutSignatureImagesInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
   requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
@@ -5665,6 +5749,7 @@ export type UserUncheckedCreateWithoutSignatureImagesInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
   requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
@@ -5739,6 +5824,7 @@ export type UserUpdateWithoutSignatureImagesInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
   requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
@@ -5797,6 +5883,7 @@ export type UserUncheckedUpdateWithoutSignatureImagesInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
   requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
@@ -5855,6 +5942,7 @@ export type UserCreateWithoutDocumentSignaturesInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
   requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
@@ -5913,6 +6001,7 @@ export type UserUncheckedCreateWithoutDocumentSignaturesInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
   requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
@@ -5987,6 +6076,7 @@ export type UserUpdateWithoutDocumentSignaturesInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
   requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
@@ -6045,6 +6135,7 @@ export type UserUncheckedUpdateWithoutDocumentSignaturesInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
   requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
@@ -6103,6 +6194,7 @@ export type UserCreateWithoutRequisitionsRequestedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
@@ -6161,6 +6253,7 @@ export type UserUncheckedCreateWithoutRequisitionsRequestedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
@@ -6224,6 +6317,7 @@ export type UserCreateWithoutRequisitionsApprovedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -6282,6 +6376,7 @@ export type UserUncheckedCreateWithoutRequisitionsApprovedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -6345,6 +6440,7 @@ export type UserCreateWithoutRequisitionsProcessedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -6403,6 +6499,7 @@ export type UserUncheckedCreateWithoutRequisitionsProcessedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -6477,6 +6574,7 @@ export type UserUpdateWithoutRequisitionsRequestedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
@@ -6535,6 +6633,7 @@ export type UserUncheckedUpdateWithoutRequisitionsRequestedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
@@ -6604,6 +6703,7 @@ export type UserUpdateWithoutRequisitionsApprovedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -6662,6 +6762,7 @@ export type UserUncheckedUpdateWithoutRequisitionsApprovedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6731,6 +6832,7 @@ export type UserUpdateWithoutRequisitionsProcessedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -6789,6 +6891,7 @@ export type UserUncheckedUpdateWithoutRequisitionsProcessedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -6847,6 +6950,7 @@ export type UserCreateWithoutRequisitionEventsInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -6905,6 +7009,7 @@ export type UserUncheckedCreateWithoutRequisitionEventsInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -6979,6 +7084,7 @@ export type UserUpdateWithoutRequisitionEventsInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -7037,6 +7143,7 @@ export type UserUncheckedUpdateWithoutRequisitionEventsInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7095,6 +7202,7 @@ export type UserCreateWithoutSivsIssuedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -7153,6 +7261,7 @@ export type UserUncheckedCreateWithoutSivsIssuedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7216,6 +7325,7 @@ export type UserCreateWithoutSivsCountersignedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -7274,6 +7384,7 @@ export type UserUncheckedCreateWithoutSivsCountersignedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7337,6 +7448,7 @@ export type UserCreateWithoutSivsCollectedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -7395,6 +7507,7 @@ export type UserUncheckedCreateWithoutSivsCollectedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7458,6 +7571,7 @@ export type UserCreateWithoutSivsCancelledInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -7516,6 +7630,7 @@ export type UserUncheckedCreateWithoutSivsCancelledInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -7590,6 +7705,7 @@ export type UserUpdateWithoutSivsIssuedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -7648,6 +7764,7 @@ export type UserUncheckedUpdateWithoutSivsIssuedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7717,6 +7834,7 @@ export type UserUpdateWithoutSivsCountersignedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -7775,6 +7893,7 @@ export type UserUncheckedUpdateWithoutSivsCountersignedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7844,6 +7963,7 @@ export type UserUpdateWithoutSivsCollectedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -7902,6 +8022,7 @@ export type UserUncheckedUpdateWithoutSivsCollectedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -7971,6 +8092,7 @@ export type UserUpdateWithoutSivsCancelledInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -8029,6 +8151,7 @@ export type UserUncheckedUpdateWithoutSivsCancelledInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8087,6 +8210,7 @@ export type UserCreateWithoutLedgerEntriesCreatedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -8145,6 +8269,7 @@ export type UserUncheckedCreateWithoutLedgerEntriesCreatedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8219,6 +8344,7 @@ export type UserUpdateWithoutLedgerEntriesCreatedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -8277,6 +8403,7 @@ export type UserUncheckedUpdateWithoutLedgerEntriesCreatedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8335,6 +8462,7 @@ export type UserCreateWithoutNotificationsInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -8393,6 +8521,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8467,6 +8596,7 @@ export type UserUpdateWithoutNotificationsInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -8525,6 +8655,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8583,6 +8714,7 @@ export type UserCreateWithoutContractsCreatedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -8641,6 +8773,7 @@ export type UserUncheckedCreateWithoutContractsCreatedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8715,6 +8848,7 @@ export type UserUpdateWithoutContractsCreatedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -8773,6 +8907,7 @@ export type UserUncheckedUpdateWithoutContractsCreatedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -8831,6 +8966,7 @@ export type UserCreateWithoutSrvsRecordedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -8889,6 +9025,7 @@ export type UserUncheckedCreateWithoutSrvsRecordedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8952,6 +9089,7 @@ export type UserCreateWithoutSrvsVerifiedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -9010,6 +9148,7 @@ export type UserUncheckedCreateWithoutSrvsVerifiedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9073,6 +9212,7 @@ export type UserCreateWithoutSrvsCancelledInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -9131,6 +9271,7 @@ export type UserUncheckedCreateWithoutSrvsCancelledInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9205,6 +9346,7 @@ export type UserUpdateWithoutSrvsRecordedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -9263,6 +9405,7 @@ export type UserUncheckedUpdateWithoutSrvsRecordedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -9332,6 +9475,7 @@ export type UserUpdateWithoutSrvsVerifiedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -9390,6 +9534,7 @@ export type UserUncheckedUpdateWithoutSrvsVerifiedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -9459,6 +9604,7 @@ export type UserUpdateWithoutSrvsCancelledInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -9517,6 +9663,7 @@ export type UserUncheckedUpdateWithoutSrvsCancelledInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -9575,6 +9722,7 @@ export type UserCreateWithoutDocumentsUploadedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -9633,6 +9781,7 @@ export type UserUncheckedCreateWithoutDocumentsUploadedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9696,6 +9845,7 @@ export type UserCreateWithoutDocumentsRemovedInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -9754,6 +9904,7 @@ export type UserUncheckedCreateWithoutDocumentsRemovedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -9828,6 +9979,7 @@ export type UserUpdateWithoutDocumentsUploadedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -9886,6 +10038,7 @@ export type UserUncheckedUpdateWithoutDocumentsUploadedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -9955,6 +10108,7 @@ export type UserUpdateWithoutDocumentsRemovedInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -10013,6 +10167,7 @@ export type UserUncheckedUpdateWithoutDocumentsRemovedInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10031,6 +10186,258 @@ export type UserUncheckedUpdateWithoutDocumentsRemovedInput = {
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutSrvEventsInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput
+  station?: Prisma.StationCreateNestedOneWithoutUsersInput
+  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
+  srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserUncheckedCreateWithoutSrvEventsInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  departmentId?: string | null
+  stationId?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleUncheckedCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivUncheckedCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivUncheckedCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivUncheckedCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivUncheckedCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
+  srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+}
+
+export type UserCreateOrConnectWithoutSrvEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
+}
+
+export type UserUpsertWithoutSrvEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSrvEventsInput, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSrvEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSrvEventsInput, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
+}
+
+export type UserUpdateWithoutSrvEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput
+  station?: Prisma.StationUpdateOneWithoutUsersNestedInput
+  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
+  srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSrvEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUncheckedUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUncheckedUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUncheckedUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUncheckedUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUncheckedUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUncheckedUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
+  srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
 }
 
 export type UserCreateManyStationInput = {
@@ -10096,6 +10503,7 @@ export type UserUpdateWithoutStationInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -10154,6 +10562,7 @@ export type UserUncheckedUpdateWithoutStationInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10264,6 +10673,7 @@ export type UserUpdateWithoutCreatedByInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -10322,6 +10732,7 @@ export type UserUncheckedUpdateWithoutCreatedByInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10432,6 +10843,7 @@ export type UserUpdateWithoutDepartmentInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -10490,6 +10902,7 @@ export type UserUncheckedUpdateWithoutDepartmentInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -10555,6 +10968,7 @@ export type UserCountOutputType = {
   departmentsCreated: number
   settingsUpdated: number
   auditLogs: number
+  srvEvents: number
   signatureImages: number
   documentSignatures: number
   requisitionsRequested: number
@@ -10589,6 +11003,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   departmentsCreated?: boolean | UserCountOutputTypeCountDepartmentsCreatedArgs
   settingsUpdated?: boolean | UserCountOutputTypeCountSettingsUpdatedArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  srvEvents?: boolean | UserCountOutputTypeCountSrvEventsArgs
   signatureImages?: boolean | UserCountOutputTypeCountSignatureImagesArgs
   documentSignatures?: boolean | UserCountOutputTypeCountDocumentSignaturesArgs
   requisitionsRequested?: boolean | UserCountOutputTypeCountRequisitionsRequestedArgs
@@ -10702,6 +11117,13 @@ export type UserCountOutputTypeCountSettingsUpdatedArgs<ExtArgs extends runtime.
  */
 export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AuditLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSrvEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SrvEventWhereInput
 }
 
 /**
@@ -10879,6 +11301,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   departmentsCreated?: boolean | Prisma.User$departmentsCreatedArgs<ExtArgs>
   settingsUpdated?: boolean | Prisma.User$settingsUpdatedArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  srvEvents?: boolean | Prisma.User$srvEventsArgs<ExtArgs>
   signatureImages?: boolean | Prisma.User$signatureImagesArgs<ExtArgs>
   documentSignatures?: boolean | Prisma.User$documentSignaturesArgs<ExtArgs>
   requisitionsRequested?: boolean | Prisma.User$requisitionsRequestedArgs<ExtArgs>
@@ -11006,6 +11429,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   departmentsCreated?: boolean | Prisma.User$departmentsCreatedArgs<ExtArgs>
   settingsUpdated?: boolean | Prisma.User$settingsUpdatedArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  srvEvents?: boolean | Prisma.User$srvEventsArgs<ExtArgs>
   signatureImages?: boolean | Prisma.User$signatureImagesArgs<ExtArgs>
   documentSignatures?: boolean | Prisma.User$documentSignaturesArgs<ExtArgs>
   requisitionsRequested?: boolean | Prisma.User$requisitionsRequestedArgs<ExtArgs>
@@ -11060,6 +11484,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     departmentsCreated: Prisma.$DepartmentPayload<ExtArgs>[]
     settingsUpdated: Prisma.$SystemSettingPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    srvEvents: Prisma.$SrvEventPayload<ExtArgs>[]
     signatureImages: Prisma.$UserSignaturePayload<ExtArgs>[]
     documentSignatures: Prisma.$DocumentSignaturePayload<ExtArgs>[]
     requisitionsRequested: Prisma.$RequisitionPayload<ExtArgs>[]
@@ -11548,6 +11973,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   departmentsCreated<T extends Prisma.User$departmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$departmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   settingsUpdated<T extends Prisma.User$settingsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$settingsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SystemSettingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  srvEvents<T extends Prisma.User$srvEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$srvEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SrvEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   signatureImages<T extends Prisma.User$signatureImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$signatureImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserSignaturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documentSignatures<T extends Prisma.User$documentSignaturesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$documentSignaturesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentSignaturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requisitionsRequested<T extends Prisma.User$requisitionsRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$requisitionsRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequisitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -12382,6 +12808,30 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.srvEvents
+ */
+export type User$srvEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SrvEvent
+   */
+  select?: Prisma.SrvEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SrvEvent
+   */
+  omit?: Prisma.SrvEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SrvEventInclude<ExtArgs> | null
+  where?: Prisma.SrvEventWhereInput
+  orderBy?: Prisma.SrvEventOrderByWithRelationInput | Prisma.SrvEventOrderByWithRelationInput[]
+  cursor?: Prisma.SrvEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SrvEventScalarFieldEnum | Prisma.SrvEventScalarFieldEnum[]
 }
 
 /**
