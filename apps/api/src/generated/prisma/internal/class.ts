@@ -537,6 +537,16 @@ export interface PrismaClient<
     * ```
     */
   get storedDocument(): Prisma.StoredDocumentDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.srvEvent`: Exposes CRUD operations for the **SrvEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SrvEvents
+    * const srvEvents = await prisma.srvEvent.findMany()
+    * ```
+    */
+  get srvEvent(): Prisma.SrvEventDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {

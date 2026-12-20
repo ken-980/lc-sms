@@ -85,7 +85,8 @@ export const ModelName = {
   StockLedgerEntry: 'StockLedgerEntry',
   Srv: 'Srv',
   SrvItem: 'SrvItem',
-  StoredDocument: 'StoredDocument'
+  StoredDocument: 'StoredDocument',
+  SrvEvent: 'SrvEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -724,6 +725,20 @@ export const StoredDocumentScalarFieldEnum = {
 } as const
 
 export type StoredDocumentScalarFieldEnum = (typeof StoredDocumentScalarFieldEnum)[keyof typeof StoredDocumentScalarFieldEnum]
+
+
+export const SrvEventScalarFieldEnum = {
+  id: 'id',
+  srvId: 'srvId',
+  action: 'action',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  actorId: 'actorId',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type SrvEventScalarFieldEnum = (typeof SrvEventScalarFieldEnum)[keyof typeof SrvEventScalarFieldEnum]
 
 
 export const SortOrder = {

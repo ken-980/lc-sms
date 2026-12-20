@@ -274,6 +274,7 @@ ledgerYearsOpened  LedgerYear[] @relation("LedgerYearOpener")
 ledgerYearsClosed  LedgerYear[] @relation("LedgerYearCloser")
 
 
+
   @@index([departmentId, status])
   @@index([stationId])
   @@index([status])
@@ -1449,14 +1450,18 @@ model Srv {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   items         SrvItem[]
+  events        SrvEvent[]                      // add this line
+
   documents     StoredDocument[]
   signatures    DocumentSignature[]
   ledgerEntries StockLedgerEntry[]
   events        SrvEvent[]
 
+
   @@unique([stationId, srvNumber])
   @@index([stationId, status])
   @@index([receiptDate])
+  @@index([supplierTin, invoiceNumber])
   @@index([recordedById])
   @@index([supplierTin, invoiceNumber])
   @@index([receiptVoucherNumber])

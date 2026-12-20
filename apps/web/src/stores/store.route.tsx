@@ -29,7 +29,6 @@ import {
   folioListLoader,
 } from "@/stores/loaders/ledger.loaders";
 
-import { LedgerIndexPage } from "./components/ledger/LedgerIndexPage";
 import { BalanceSummaryPage } from "./components/ledger/BalanceSummaryPage";
 import { FolioDetailPage } from "./components/ledger/FolioDetailPage";
 import { ItemsPage } from "./pages/stock/ItemsPage";
