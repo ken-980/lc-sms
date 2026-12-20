@@ -312,7 +312,6 @@ export type ItemWhereInput = {
   sivItems?: Prisma.SivItemListRelationFilter
   itemConversions?: Prisma.ItemUnitConversionListRelationFilter
   srvItems?: Prisma.SrvItemListRelationFilter
-  contractItems?: Prisma.StoreContractItemListRelationFilter
 }
 
 export type ItemOrderByWithRelationInput = {
@@ -339,7 +338,6 @@ export type ItemOrderByWithRelationInput = {
   sivItems?: Prisma.SivItemOrderByRelationAggregateInput
   itemConversions?: Prisma.ItemUnitConversionOrderByRelationAggregateInput
   srvItems?: Prisma.SrvItemOrderByRelationAggregateInput
-  contractItems?: Prisma.StoreContractItemOrderByRelationAggregateInput
 }
 
 export type ItemWhereUniqueInput = Prisma.AtLeast<{
@@ -369,7 +367,6 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   sivItems?: Prisma.SivItemListRelationFilter
   itemConversions?: Prisma.ItemUnitConversionListRelationFilter
   srvItems?: Prisma.SrvItemListRelationFilter
-  contractItems?: Prisma.StoreContractItemListRelationFilter
 }, "id" | "code">
 
 export type ItemOrderByWithAggregationInput = {
@@ -437,7 +434,6 @@ export type ItemCreateInput = {
   sivItems?: Prisma.SivItemCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateInput = {
@@ -461,7 +457,6 @@ export type ItemUncheckedCreateInput = {
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemUpdateInput = {
@@ -485,7 +480,6 @@ export type ItemUpdateInput = {
   sivItems?: Prisma.SivItemUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateInput = {
@@ -509,7 +503,6 @@ export type ItemUncheckedUpdateInput = {
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateManyInput = {
@@ -642,11 +635,6 @@ export type ItemSumOrderByAggregateInput = {
 export type ItemScalarRelationFilter = {
   is?: Prisma.ItemWhereInput
   isNot?: Prisma.ItemWhereInput
-}
-
-export type ItemNullableScalarRelationFilter = {
-  is?: Prisma.ItemWhereInput | null
-  isNot?: Prisma.ItemWhereInput | null
 }
 
 export type ItemCreateNestedManyWithoutCreatedByInput = {
@@ -815,20 +803,6 @@ export type ItemUpdateOneRequiredWithoutSivItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutSivItemsInput, Prisma.ItemUpdateWithoutSivItemsInput>, Prisma.ItemUncheckedUpdateWithoutSivItemsInput>
 }
 
-export type ItemCreateNestedOneWithoutFoliosInput = {
-  create?: Prisma.XOR<Prisma.ItemCreateWithoutFoliosInput, Prisma.ItemUncheckedCreateWithoutFoliosInput>
-  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutFoliosInput
-  connect?: Prisma.ItemWhereUniqueInput
-}
-
-export type ItemUpdateOneRequiredWithoutFoliosNestedInput = {
-  create?: Prisma.XOR<Prisma.ItemCreateWithoutFoliosInput, Prisma.ItemUncheckedCreateWithoutFoliosInput>
-  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutFoliosInput
-  upsert?: Prisma.ItemUpsertWithoutFoliosInput
-  connect?: Prisma.ItemWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutFoliosInput, Prisma.ItemUpdateWithoutFoliosInput>, Prisma.ItemUncheckedUpdateWithoutFoliosInput>
-}
-
 export type ItemCreateNestedOneWithoutItemConversionsInput = {
   create?: Prisma.XOR<Prisma.ItemCreateWithoutItemConversionsInput, Prisma.ItemUncheckedCreateWithoutItemConversionsInput>
   connectOrCreate?: Prisma.ItemCreateOrConnectWithoutItemConversionsInput
@@ -843,20 +817,18 @@ export type ItemUpdateOneRequiredWithoutItemConversionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutItemConversionsInput, Prisma.ItemUpdateWithoutItemConversionsInput>, Prisma.ItemUncheckedUpdateWithoutItemConversionsInput>
 }
 
-export type ItemCreateNestedOneWithoutContractItemsInput = {
-  create?: Prisma.XOR<Prisma.ItemCreateWithoutContractItemsInput, Prisma.ItemUncheckedCreateWithoutContractItemsInput>
-  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutContractItemsInput
+export type ItemCreateNestedOneWithoutFoliosInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutFoliosInput, Prisma.ItemUncheckedCreateWithoutFoliosInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutFoliosInput
   connect?: Prisma.ItemWhereUniqueInput
 }
 
-export type ItemUpdateOneWithoutContractItemsNestedInput = {
-  create?: Prisma.XOR<Prisma.ItemCreateWithoutContractItemsInput, Prisma.ItemUncheckedCreateWithoutContractItemsInput>
-  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutContractItemsInput
-  upsert?: Prisma.ItemUpsertWithoutContractItemsInput
-  disconnect?: Prisma.ItemWhereInput | boolean
-  delete?: Prisma.ItemWhereInput | boolean
+export type ItemUpdateOneRequiredWithoutFoliosNestedInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutFoliosInput, Prisma.ItemUncheckedCreateWithoutFoliosInput>
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutFoliosInput
+  upsert?: Prisma.ItemUpsertWithoutFoliosInput
   connect?: Prisma.ItemWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutContractItemsInput, Prisma.ItemUpdateWithoutContractItemsInput>, Prisma.ItemUncheckedUpdateWithoutContractItemsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutFoliosInput, Prisma.ItemUpdateWithoutFoliosInput>, Prisma.ItemUncheckedUpdateWithoutFoliosInput>
 }
 
 export type ItemCreateNestedOneWithoutSrvItemsInput = {
@@ -893,7 +865,6 @@ export type ItemCreateWithoutCreatedByInput = {
   sivItems?: Prisma.SivItemCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutCreatedByInput = {
@@ -916,7 +887,6 @@ export type ItemUncheckedCreateWithoutCreatedByInput = {
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutCreatedByInput = {
@@ -986,7 +956,6 @@ export type ItemCreateWithoutCategoryInput = {
   sivItems?: Prisma.SivItemCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutCategoryInput = {
@@ -1009,7 +978,6 @@ export type ItemUncheckedCreateWithoutCategoryInput = {
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutCategoryInput = {
@@ -1058,7 +1026,6 @@ export type ItemCreateWithoutUnitOfMeasureInput = {
   sivItems?: Prisma.SivItemCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutUnitOfMeasureInput = {
@@ -1081,7 +1048,6 @@ export type ItemUncheckedCreateWithoutUnitOfMeasureInput = {
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutUnitOfMeasureInput = {
@@ -1130,7 +1096,6 @@ export type ItemCreateWithoutRequisitionItemsInput = {
   sivItems?: Prisma.SivItemCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutRequisitionItemsInput = {
@@ -1153,7 +1118,6 @@ export type ItemUncheckedCreateWithoutRequisitionItemsInput = {
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutRequisitionItemsInput = {
@@ -1192,7 +1156,6 @@ export type ItemUpdateWithoutRequisitionItemsInput = {
   sivItems?: Prisma.SivItemUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutRequisitionItemsInput = {
@@ -1215,7 +1178,6 @@ export type ItemUncheckedUpdateWithoutRequisitionItemsInput = {
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutSivItemsInput = {
@@ -1238,7 +1200,6 @@ export type ItemCreateWithoutSivItemsInput = {
   requisitionItems?: Prisma.RequisitionItemCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutSivItemsInput = {
@@ -1261,7 +1222,6 @@ export type ItemUncheckedCreateWithoutSivItemsInput = {
   requisitionItems?: Prisma.RequisitionItemUncheckedCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutSivItemsInput = {
@@ -1300,7 +1260,6 @@ export type ItemUpdateWithoutSivItemsInput = {
   requisitionItems?: Prisma.RequisitionItemUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutSivItemsInput = {
@@ -1323,115 +1282,6 @@ export type ItemUncheckedUpdateWithoutSivItemsInput = {
   requisitionItems?: Prisma.RequisitionItemUncheckedUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUncheckedUpdateManyWithoutItemNestedInput
-}
-
-export type ItemCreateWithoutFoliosInput = {
-  id?: string
-  code: string
-  name: string
-  description?: string | null
-  minimumStock?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  maximumStock?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  isSensitive?: boolean
-  status?: $Enums.ItemStatus
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  category: Prisma.ItemCategoryCreateNestedOneWithoutItemsInput
-  unitOfMeasure: Prisma.UnitOfMeasureCreateNestedOneWithoutItemsInput
-  createdBy: Prisma.UserCreateNestedOneWithoutItemsCreatedInput
-  requisitionItems?: Prisma.RequisitionItemCreateNestedManyWithoutItemInput
-  sivItems?: Prisma.SivItemCreateNestedManyWithoutItemInput
-  itemConversions?: Prisma.ItemUnitConversionCreateNestedManyWithoutItemInput
-  srvItems?: Prisma.SrvItemCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemCreateNestedManyWithoutItemInput
-}
-
-export type ItemUncheckedCreateWithoutFoliosInput = {
-  id?: string
-  code: string
-  name: string
-  description?: string | null
-  categoryId: string
-  unitOfMeasureId: string
-  minimumStock?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  maximumStock?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  reorderLevel?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  isSensitive?: boolean
-  status?: $Enums.ItemStatus
-  createdById: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  requisitionItems?: Prisma.RequisitionItemUncheckedCreateNestedManyWithoutItemInput
-  sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutItemInput
-  itemConversions?: Prisma.ItemUnitConversionUncheckedCreateNestedManyWithoutItemInput
-  srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemUncheckedCreateNestedManyWithoutItemInput
-}
-
-export type ItemCreateOrConnectWithoutFoliosInput = {
-  where: Prisma.ItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.ItemCreateWithoutFoliosInput, Prisma.ItemUncheckedCreateWithoutFoliosInput>
-}
-
-export type ItemUpsertWithoutFoliosInput = {
-  update: Prisma.XOR<Prisma.ItemUpdateWithoutFoliosInput, Prisma.ItemUncheckedUpdateWithoutFoliosInput>
-  create: Prisma.XOR<Prisma.ItemCreateWithoutFoliosInput, Prisma.ItemUncheckedCreateWithoutFoliosInput>
-  where?: Prisma.ItemWhereInput
-}
-
-export type ItemUpdateToOneWithWhereWithoutFoliosInput = {
-  where?: Prisma.ItemWhereInput
-  data: Prisma.XOR<Prisma.ItemUpdateWithoutFoliosInput, Prisma.ItemUncheckedUpdateWithoutFoliosInput>
-}
-
-export type ItemUpdateWithoutFoliosInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  minimumStock?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  maximumStock?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  reorderLevel?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  isSensitive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  category?: Prisma.ItemCategoryUpdateOneRequiredWithoutItemsNestedInput
-  unitOfMeasure?: Prisma.UnitOfMeasureUpdateOneRequiredWithoutItemsNestedInput
-  createdBy?: Prisma.UserUpdateOneRequiredWithoutItemsCreatedNestedInput
-  requisitionItems?: Prisma.RequisitionItemUpdateManyWithoutItemNestedInput
-  sivItems?: Prisma.SivItemUpdateManyWithoutItemNestedInput
-  itemConversions?: Prisma.ItemUnitConversionUpdateManyWithoutItemNestedInput
-  srvItems?: Prisma.SrvItemUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUpdateManyWithoutItemNestedInput
-}
-
-export type ItemUncheckedUpdateWithoutFoliosInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  unitOfMeasureId?: Prisma.StringFieldUpdateOperationsInput | string
-  minimumStock?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  maximumStock?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  reorderLevel?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  isSensitive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumItemStatusFieldUpdateOperationsInput | $Enums.ItemStatus
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  requisitionItems?: Prisma.RequisitionItemUncheckedUpdateManyWithoutItemNestedInput
-  sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutItemNestedInput
-  itemConversions?: Prisma.ItemUnitConversionUncheckedUpdateManyWithoutItemNestedInput
-  srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateWithoutItemConversionsInput = {
@@ -1454,7 +1304,6 @@ export type ItemCreateWithoutItemConversionsInput = {
   requisitionItems?: Prisma.RequisitionItemCreateNestedManyWithoutItemInput
   sivItems?: Prisma.SivItemCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutItemConversionsInput = {
@@ -1477,7 +1326,6 @@ export type ItemUncheckedCreateWithoutItemConversionsInput = {
   requisitionItems?: Prisma.RequisitionItemUncheckedCreateNestedManyWithoutItemInput
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutItemConversionsInput = {
@@ -1516,7 +1364,6 @@ export type ItemUpdateWithoutItemConversionsInput = {
   requisitionItems?: Prisma.RequisitionItemUpdateManyWithoutItemNestedInput
   sivItems?: Prisma.SivItemUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutItemConversionsInput = {
@@ -1539,10 +1386,9 @@ export type ItemUncheckedUpdateWithoutItemConversionsInput = {
   requisitionItems?: Prisma.RequisitionItemUncheckedUpdateManyWithoutItemNestedInput
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
-export type ItemCreateWithoutContractItemsInput = {
+export type ItemCreateWithoutFoliosInput = {
   id?: string
   code: string
   name: string
@@ -1558,14 +1404,13 @@ export type ItemCreateWithoutContractItemsInput = {
   category: Prisma.ItemCategoryCreateNestedOneWithoutItemsInput
   unitOfMeasure: Prisma.UnitOfMeasureCreateNestedOneWithoutItemsInput
   createdBy: Prisma.UserCreateNestedOneWithoutItemsCreatedInput
-  folios?: Prisma.StockFolioCreateNestedManyWithoutItemInput
   requisitionItems?: Prisma.RequisitionItemCreateNestedManyWithoutItemInput
   sivItems?: Prisma.SivItemCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutItemInput
 }
 
-export type ItemUncheckedCreateWithoutContractItemsInput = {
+export type ItemUncheckedCreateWithoutFoliosInput = {
   id?: string
   code: string
   name: string
@@ -1581,30 +1426,29 @@ export type ItemUncheckedCreateWithoutContractItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
-  folios?: Prisma.StockFolioUncheckedCreateNestedManyWithoutItemInput
   requisitionItems?: Prisma.RequisitionItemUncheckedCreateNestedManyWithoutItemInput
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedCreateNestedManyWithoutItemInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutItemInput
 }
 
-export type ItemCreateOrConnectWithoutContractItemsInput = {
+export type ItemCreateOrConnectWithoutFoliosInput = {
   where: Prisma.ItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.ItemCreateWithoutContractItemsInput, Prisma.ItemUncheckedCreateWithoutContractItemsInput>
+  create: Prisma.XOR<Prisma.ItemCreateWithoutFoliosInput, Prisma.ItemUncheckedCreateWithoutFoliosInput>
 }
 
-export type ItemUpsertWithoutContractItemsInput = {
-  update: Prisma.XOR<Prisma.ItemUpdateWithoutContractItemsInput, Prisma.ItemUncheckedUpdateWithoutContractItemsInput>
-  create: Prisma.XOR<Prisma.ItemCreateWithoutContractItemsInput, Prisma.ItemUncheckedCreateWithoutContractItemsInput>
+export type ItemUpsertWithoutFoliosInput = {
+  update: Prisma.XOR<Prisma.ItemUpdateWithoutFoliosInput, Prisma.ItemUncheckedUpdateWithoutFoliosInput>
+  create: Prisma.XOR<Prisma.ItemCreateWithoutFoliosInput, Prisma.ItemUncheckedCreateWithoutFoliosInput>
   where?: Prisma.ItemWhereInput
 }
 
-export type ItemUpdateToOneWithWhereWithoutContractItemsInput = {
+export type ItemUpdateToOneWithWhereWithoutFoliosInput = {
   where?: Prisma.ItemWhereInput
-  data: Prisma.XOR<Prisma.ItemUpdateWithoutContractItemsInput, Prisma.ItemUncheckedUpdateWithoutContractItemsInput>
+  data: Prisma.XOR<Prisma.ItemUpdateWithoutFoliosInput, Prisma.ItemUncheckedUpdateWithoutFoliosInput>
 }
 
-export type ItemUpdateWithoutContractItemsInput = {
+export type ItemUpdateWithoutFoliosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1620,14 +1464,13 @@ export type ItemUpdateWithoutContractItemsInput = {
   category?: Prisma.ItemCategoryUpdateOneRequiredWithoutItemsNestedInput
   unitOfMeasure?: Prisma.UnitOfMeasureUpdateOneRequiredWithoutItemsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutItemsCreatedNestedInput
-  folios?: Prisma.StockFolioUpdateManyWithoutItemNestedInput
   requisitionItems?: Prisma.RequisitionItemUpdateManyWithoutItemNestedInput
   sivItems?: Prisma.SivItemUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutItemNestedInput
 }
 
-export type ItemUncheckedUpdateWithoutContractItemsInput = {
+export type ItemUncheckedUpdateWithoutFoliosInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1643,7 +1486,6 @@ export type ItemUncheckedUpdateWithoutContractItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  folios?: Prisma.StockFolioUncheckedUpdateManyWithoutItemNestedInput
   requisitionItems?: Prisma.RequisitionItemUncheckedUpdateManyWithoutItemNestedInput
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedUpdateManyWithoutItemNestedInput
@@ -1670,7 +1512,6 @@ export type ItemCreateWithoutSrvItemsInput = {
   requisitionItems?: Prisma.RequisitionItemCreateNestedManyWithoutItemInput
   sivItems?: Prisma.SivItemCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemCreateNestedManyWithoutItemInput
 }
 
 export type ItemUncheckedCreateWithoutSrvItemsInput = {
@@ -1693,7 +1534,6 @@ export type ItemUncheckedCreateWithoutSrvItemsInput = {
   requisitionItems?: Prisma.RequisitionItemUncheckedCreateNestedManyWithoutItemInput
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutItemInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedCreateNestedManyWithoutItemInput
-  contractItems?: Prisma.StoreContractItemUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type ItemCreateOrConnectWithoutSrvItemsInput = {
@@ -1732,7 +1572,6 @@ export type ItemUpdateWithoutSrvItemsInput = {
   requisitionItems?: Prisma.RequisitionItemUpdateManyWithoutItemNestedInput
   sivItems?: Prisma.SivItemUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutSrvItemsInput = {
@@ -1755,7 +1594,6 @@ export type ItemUncheckedUpdateWithoutSrvItemsInput = {
   requisitionItems?: Prisma.RequisitionItemUncheckedUpdateManyWithoutItemNestedInput
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemCreateManyCreatedByInput = {
@@ -1795,7 +1633,6 @@ export type ItemUpdateWithoutCreatedByInput = {
   sivItems?: Prisma.SivItemUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutCreatedByInput = {
@@ -1818,7 +1655,6 @@ export type ItemUncheckedUpdateWithoutCreatedByInput = {
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1875,7 +1711,6 @@ export type ItemUpdateWithoutCategoryInput = {
   sivItems?: Prisma.SivItemUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutCategoryInput = {
@@ -1898,7 +1733,6 @@ export type ItemUncheckedUpdateWithoutCategoryInput = {
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateManyWithoutCategoryInput = {
@@ -1955,7 +1789,6 @@ export type ItemUpdateWithoutUnitOfMeasureInput = {
   sivItems?: Prisma.SivItemUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutUnitOfMeasureInput = {
@@ -1978,7 +1811,6 @@ export type ItemUncheckedUpdateWithoutUnitOfMeasureInput = {
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutItemNestedInput
   itemConversions?: Prisma.ItemUnitConversionUncheckedUpdateManyWithoutItemNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutItemNestedInput
-  contractItems?: Prisma.StoreContractItemUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type ItemUncheckedUpdateManyWithoutUnitOfMeasureInput = {
@@ -2009,7 +1841,6 @@ export type ItemCountOutputType = {
   sivItems: number
   itemConversions: number
   srvItems: number
-  contractItems: number
 }
 
 export type ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2018,7 +1849,6 @@ export type ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   sivItems?: boolean | ItemCountOutputTypeCountSivItemsArgs
   itemConversions?: boolean | ItemCountOutputTypeCountItemConversionsArgs
   srvItems?: boolean | ItemCountOutputTypeCountSrvItemsArgs
-  contractItems?: boolean | ItemCountOutputTypeCountContractItemsArgs
 }
 
 /**
@@ -2066,13 +1896,6 @@ export type ItemCountOutputTypeCountSrvItemsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.SrvItemWhereInput
 }
 
-/**
- * ItemCountOutputType without action
- */
-export type ItemCountOutputTypeCountContractItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.StoreContractItemWhereInput
-}
-
 
 export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2098,7 +1921,6 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   sivItems?: boolean | Prisma.Item$sivItemsArgs<ExtArgs>
   itemConversions?: boolean | Prisma.Item$itemConversionsArgs<ExtArgs>
   srvItems?: boolean | Prisma.Item$srvItemsArgs<ExtArgs>
-  contractItems?: boolean | Prisma.Item$contractItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -2172,7 +1994,6 @@ export type ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sivItems?: boolean | Prisma.Item$sivItemsArgs<ExtArgs>
   itemConversions?: boolean | Prisma.Item$itemConversionsArgs<ExtArgs>
   srvItems?: boolean | Prisma.Item$srvItemsArgs<ExtArgs>
-  contractItems?: boolean | Prisma.Item$contractItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2197,7 +2018,6 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     sivItems: Prisma.$SivItemPayload<ExtArgs>[]
     itemConversions: Prisma.$ItemUnitConversionPayload<ExtArgs>[]
     srvItems: Prisma.$SrvItemPayload<ExtArgs>[]
-    contractItems: Prisma.$StoreContractItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2621,7 +2441,6 @@ export interface Prisma__ItemClient<T, Null = never, ExtArgs extends runtime.Typ
   sivItems<T extends Prisma.Item$sivItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$sivItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SivItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   itemConversions<T extends Prisma.Item$itemConversionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$itemConversionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ItemUnitConversionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   srvItems<T extends Prisma.Item$srvItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$srvItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SrvItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  contractItems<T extends Prisma.Item$contractItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$contractItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreContractItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3184,30 +3003,6 @@ export type Item$srvItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SrvItemScalarFieldEnum | Prisma.SrvItemScalarFieldEnum[]
-}
-
-/**
- * Item.contractItems
- */
-export type Item$contractItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StoreContractItem
-   */
-  select?: Prisma.StoreContractItemSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the StoreContractItem
-   */
-  omit?: Prisma.StoreContractItemOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StoreContractItemInclude<ExtArgs> | null
-  where?: Prisma.StoreContractItemWhereInput
-  orderBy?: Prisma.StoreContractItemOrderByWithRelationInput | Prisma.StoreContractItemOrderByWithRelationInput[]
-  cursor?: Prisma.StoreContractItemWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.StoreContractItemScalarFieldEnum | Prisma.StoreContractItemScalarFieldEnum[]
 }
 
 /**

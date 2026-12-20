@@ -194,9 +194,9 @@ export type StationWhereInput = {
   departments?: Prisma.DepartmentListRelationFilter
   requisitions?: Prisma.RequisitionListRelationFilter
   sivs?: Prisma.SivListRelationFilter
-  folios?: Prisma.StockFolioListRelationFilter
   sequences?: Prisma.DocumentSequenceListRelationFilter
-  contracts?: Prisma.StoreContractListRelationFilter
+  ledgerBooks?: Prisma.LedgerBookListRelationFilter
+  ledgerYears?: Prisma.LedgerYearListRelationFilter
   srvs?: Prisma.SrvListRelationFilter
 }
 
@@ -211,9 +211,9 @@ export type StationOrderByWithRelationInput = {
   departments?: Prisma.DepartmentOrderByRelationAggregateInput
   requisitions?: Prisma.RequisitionOrderByRelationAggregateInput
   sivs?: Prisma.SivOrderByRelationAggregateInput
-  folios?: Prisma.StockFolioOrderByRelationAggregateInput
   sequences?: Prisma.DocumentSequenceOrderByRelationAggregateInput
-  contracts?: Prisma.StoreContractOrderByRelationAggregateInput
+  ledgerBooks?: Prisma.LedgerBookOrderByRelationAggregateInput
+  ledgerYears?: Prisma.LedgerYearOrderByRelationAggregateInput
   srvs?: Prisma.SrvOrderByRelationAggregateInput
 }
 
@@ -231,9 +231,9 @@ export type StationWhereUniqueInput = Prisma.AtLeast<{
   departments?: Prisma.DepartmentListRelationFilter
   requisitions?: Prisma.RequisitionListRelationFilter
   sivs?: Prisma.SivListRelationFilter
-  folios?: Prisma.StockFolioListRelationFilter
   sequences?: Prisma.DocumentSequenceListRelationFilter
-  contracts?: Prisma.StoreContractListRelationFilter
+  ledgerBooks?: Prisma.LedgerBookListRelationFilter
+  ledgerYears?: Prisma.LedgerYearListRelationFilter
   srvs?: Prisma.SrvListRelationFilter
 }, "id" | "code">
 
@@ -272,9 +272,9 @@ export type StationCreateInput = {
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvCreateNestedManyWithoutStationInput
 }
 
@@ -289,9 +289,9 @@ export type StationUncheckedCreateInput = {
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioUncheckedCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceUncheckedCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractUncheckedCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvUncheckedCreateNestedManyWithoutStationInput
 }
 
@@ -306,9 +306,9 @@ export type StationUpdateInput = {
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUpdateManyWithoutStationNestedInput
 }
 
@@ -323,9 +323,9 @@ export type StationUncheckedUpdateInput = {
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUncheckedUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUncheckedUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUncheckedUpdateManyWithoutStationNestedInput
 }
 
@@ -479,32 +479,32 @@ export type StationUpdateOneRequiredWithoutSivsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StationUpdateToOneWithWhereWithoutSivsInput, Prisma.StationUpdateWithoutSivsInput>, Prisma.StationUncheckedUpdateWithoutSivsInput>
 }
 
-export type StationCreateNestedOneWithoutFoliosInput = {
-  create?: Prisma.XOR<Prisma.StationCreateWithoutFoliosInput, Prisma.StationUncheckedCreateWithoutFoliosInput>
-  connectOrCreate?: Prisma.StationCreateOrConnectWithoutFoliosInput
+export type StationCreateNestedOneWithoutLedgerBooksInput = {
+  create?: Prisma.XOR<Prisma.StationCreateWithoutLedgerBooksInput, Prisma.StationUncheckedCreateWithoutLedgerBooksInput>
+  connectOrCreate?: Prisma.StationCreateOrConnectWithoutLedgerBooksInput
   connect?: Prisma.StationWhereUniqueInput
 }
 
-export type StationUpdateOneRequiredWithoutFoliosNestedInput = {
-  create?: Prisma.XOR<Prisma.StationCreateWithoutFoliosInput, Prisma.StationUncheckedCreateWithoutFoliosInput>
-  connectOrCreate?: Prisma.StationCreateOrConnectWithoutFoliosInput
-  upsert?: Prisma.StationUpsertWithoutFoliosInput
+export type StationUpdateOneRequiredWithoutLedgerBooksNestedInput = {
+  create?: Prisma.XOR<Prisma.StationCreateWithoutLedgerBooksInput, Prisma.StationUncheckedCreateWithoutLedgerBooksInput>
+  connectOrCreate?: Prisma.StationCreateOrConnectWithoutLedgerBooksInput
+  upsert?: Prisma.StationUpsertWithoutLedgerBooksInput
   connect?: Prisma.StationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.StationUpdateToOneWithWhereWithoutFoliosInput, Prisma.StationUpdateWithoutFoliosInput>, Prisma.StationUncheckedUpdateWithoutFoliosInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StationUpdateToOneWithWhereWithoutLedgerBooksInput, Prisma.StationUpdateWithoutLedgerBooksInput>, Prisma.StationUncheckedUpdateWithoutLedgerBooksInput>
 }
 
-export type StationCreateNestedOneWithoutContractsInput = {
-  create?: Prisma.XOR<Prisma.StationCreateWithoutContractsInput, Prisma.StationUncheckedCreateWithoutContractsInput>
-  connectOrCreate?: Prisma.StationCreateOrConnectWithoutContractsInput
+export type StationCreateNestedOneWithoutLedgerYearsInput = {
+  create?: Prisma.XOR<Prisma.StationCreateWithoutLedgerYearsInput, Prisma.StationUncheckedCreateWithoutLedgerYearsInput>
+  connectOrCreate?: Prisma.StationCreateOrConnectWithoutLedgerYearsInput
   connect?: Prisma.StationWhereUniqueInput
 }
 
-export type StationUpdateOneRequiredWithoutContractsNestedInput = {
-  create?: Prisma.XOR<Prisma.StationCreateWithoutContractsInput, Prisma.StationUncheckedCreateWithoutContractsInput>
-  connectOrCreate?: Prisma.StationCreateOrConnectWithoutContractsInput
-  upsert?: Prisma.StationUpsertWithoutContractsInput
+export type StationUpdateOneRequiredWithoutLedgerYearsNestedInput = {
+  create?: Prisma.XOR<Prisma.StationCreateWithoutLedgerYearsInput, Prisma.StationUncheckedCreateWithoutLedgerYearsInput>
+  connectOrCreate?: Prisma.StationCreateOrConnectWithoutLedgerYearsInput
+  upsert?: Prisma.StationUpsertWithoutLedgerYearsInput
   connect?: Prisma.StationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.StationUpdateToOneWithWhereWithoutContractsInput, Prisma.StationUpdateWithoutContractsInput>, Prisma.StationUncheckedUpdateWithoutContractsInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StationUpdateToOneWithWhereWithoutLedgerYearsInput, Prisma.StationUpdateWithoutLedgerYearsInput>, Prisma.StationUncheckedUpdateWithoutLedgerYearsInput>
 }
 
 export type StationCreateNestedOneWithoutSrvsInput = {
@@ -531,9 +531,9 @@ export type StationCreateWithoutUsersInput = {
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvCreateNestedManyWithoutStationInput
 }
 
@@ -547,9 +547,9 @@ export type StationUncheckedCreateWithoutUsersInput = {
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioUncheckedCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceUncheckedCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractUncheckedCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvUncheckedCreateNestedManyWithoutStationInput
 }
 
@@ -579,9 +579,9 @@ export type StationUpdateWithoutUsersInput = {
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUpdateManyWithoutStationNestedInput
 }
 
@@ -595,9 +595,9 @@ export type StationUncheckedUpdateWithoutUsersInput = {
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUncheckedUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUncheckedUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUncheckedUpdateManyWithoutStationNestedInput
 }
 
@@ -611,9 +611,9 @@ export type StationCreateWithoutDepartmentsInput = {
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvCreateNestedManyWithoutStationInput
 }
 
@@ -627,9 +627,9 @@ export type StationUncheckedCreateWithoutDepartmentsInput = {
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioUncheckedCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceUncheckedCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractUncheckedCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvUncheckedCreateNestedManyWithoutStationInput
 }
 
@@ -659,9 +659,9 @@ export type StationUpdateWithoutDepartmentsInput = {
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUpdateManyWithoutStationNestedInput
 }
 
@@ -675,9 +675,9 @@ export type StationUncheckedUpdateWithoutDepartmentsInput = {
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUncheckedUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUncheckedUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUncheckedUpdateManyWithoutStationNestedInput
 }
 
@@ -692,8 +692,8 @@ export type StationCreateWithoutSequencesInput = {
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvCreateNestedManyWithoutStationInput
 }
 
@@ -708,8 +708,8 @@ export type StationUncheckedCreateWithoutSequencesInput = {
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioUncheckedCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractUncheckedCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvUncheckedCreateNestedManyWithoutStationInput
 }
 
@@ -740,8 +740,8 @@ export type StationUpdateWithoutSequencesInput = {
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUpdateManyWithoutStationNestedInput
 }
 
@@ -756,8 +756,8 @@ export type StationUncheckedUpdateWithoutSequencesInput = {
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUncheckedUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUncheckedUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUncheckedUpdateManyWithoutStationNestedInput
 }
 
@@ -771,9 +771,9 @@ export type StationCreateWithoutRequisitionsInput = {
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvCreateNestedManyWithoutStationInput
 }
 
@@ -787,9 +787,9 @@ export type StationUncheckedCreateWithoutRequisitionsInput = {
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioUncheckedCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceUncheckedCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractUncheckedCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvUncheckedCreateNestedManyWithoutStationInput
 }
 
@@ -819,9 +819,9 @@ export type StationUpdateWithoutRequisitionsInput = {
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUpdateManyWithoutStationNestedInput
 }
 
@@ -835,9 +835,9 @@ export type StationUncheckedUpdateWithoutRequisitionsInput = {
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUncheckedUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUncheckedUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUncheckedUpdateManyWithoutStationNestedInput
 }
 
@@ -851,9 +851,9 @@ export type StationCreateWithoutSivsInput = {
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvCreateNestedManyWithoutStationInput
 }
 
@@ -867,9 +867,9 @@ export type StationUncheckedCreateWithoutSivsInput = {
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioUncheckedCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceUncheckedCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractUncheckedCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvUncheckedCreateNestedManyWithoutStationInput
 }
 
@@ -899,9 +899,9 @@ export type StationUpdateWithoutSivsInput = {
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUpdateManyWithoutStationNestedInput
 }
 
@@ -915,13 +915,13 @@ export type StationUncheckedUpdateWithoutSivsInput = {
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUncheckedUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUncheckedUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUncheckedUpdateManyWithoutStationNestedInput
 }
 
-export type StationCreateWithoutFoliosInput = {
+export type StationCreateWithoutLedgerBooksInput = {
   id?: string
   code: string
   name: string
@@ -933,11 +933,11 @@ export type StationCreateWithoutFoliosInput = {
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvCreateNestedManyWithoutStationInput
 }
 
-export type StationUncheckedCreateWithoutFoliosInput = {
+export type StationUncheckedCreateWithoutLedgerBooksInput = {
   id?: string
   code: string
   name: string
@@ -949,27 +949,27 @@ export type StationUncheckedCreateWithoutFoliosInput = {
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceUncheckedCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractUncheckedCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvUncheckedCreateNestedManyWithoutStationInput
 }
 
-export type StationCreateOrConnectWithoutFoliosInput = {
+export type StationCreateOrConnectWithoutLedgerBooksInput = {
   where: Prisma.StationWhereUniqueInput
-  create: Prisma.XOR<Prisma.StationCreateWithoutFoliosInput, Prisma.StationUncheckedCreateWithoutFoliosInput>
+  create: Prisma.XOR<Prisma.StationCreateWithoutLedgerBooksInput, Prisma.StationUncheckedCreateWithoutLedgerBooksInput>
 }
 
-export type StationUpsertWithoutFoliosInput = {
-  update: Prisma.XOR<Prisma.StationUpdateWithoutFoliosInput, Prisma.StationUncheckedUpdateWithoutFoliosInput>
-  create: Prisma.XOR<Prisma.StationCreateWithoutFoliosInput, Prisma.StationUncheckedCreateWithoutFoliosInput>
+export type StationUpsertWithoutLedgerBooksInput = {
+  update: Prisma.XOR<Prisma.StationUpdateWithoutLedgerBooksInput, Prisma.StationUncheckedUpdateWithoutLedgerBooksInput>
+  create: Prisma.XOR<Prisma.StationCreateWithoutLedgerBooksInput, Prisma.StationUncheckedCreateWithoutLedgerBooksInput>
   where?: Prisma.StationWhereInput
 }
 
-export type StationUpdateToOneWithWhereWithoutFoliosInput = {
+export type StationUpdateToOneWithWhereWithoutLedgerBooksInput = {
   where?: Prisma.StationWhereInput
-  data: Prisma.XOR<Prisma.StationUpdateWithoutFoliosInput, Prisma.StationUncheckedUpdateWithoutFoliosInput>
+  data: Prisma.XOR<Prisma.StationUpdateWithoutLedgerBooksInput, Prisma.StationUncheckedUpdateWithoutLedgerBooksInput>
 }
 
-export type StationUpdateWithoutFoliosInput = {
+export type StationUpdateWithoutLedgerBooksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -981,11 +981,11 @@ export type StationUpdateWithoutFoliosInput = {
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUpdateManyWithoutStationNestedInput
 }
 
-export type StationUncheckedUpdateWithoutFoliosInput = {
+export type StationUncheckedUpdateWithoutLedgerBooksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -997,11 +997,11 @@ export type StationUncheckedUpdateWithoutFoliosInput = {
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUncheckedUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUncheckedUpdateManyWithoutStationNestedInput
 }
 
-export type StationCreateWithoutContractsInput = {
+export type StationCreateWithoutLedgerYearsInput = {
   id?: string
   code: string
   name: string
@@ -1012,12 +1012,12 @@ export type StationCreateWithoutContractsInput = {
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvCreateNestedManyWithoutStationInput
 }
 
-export type StationUncheckedCreateWithoutContractsInput = {
+export type StationUncheckedCreateWithoutLedgerYearsInput = {
   id?: string
   code: string
   name: string
@@ -1028,28 +1028,28 @@ export type StationUncheckedCreateWithoutContractsInput = {
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioUncheckedCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceUncheckedCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutStationInput
   srvs?: Prisma.SrvUncheckedCreateNestedManyWithoutStationInput
 }
 
-export type StationCreateOrConnectWithoutContractsInput = {
+export type StationCreateOrConnectWithoutLedgerYearsInput = {
   where: Prisma.StationWhereUniqueInput
-  create: Prisma.XOR<Prisma.StationCreateWithoutContractsInput, Prisma.StationUncheckedCreateWithoutContractsInput>
+  create: Prisma.XOR<Prisma.StationCreateWithoutLedgerYearsInput, Prisma.StationUncheckedCreateWithoutLedgerYearsInput>
 }
 
-export type StationUpsertWithoutContractsInput = {
-  update: Prisma.XOR<Prisma.StationUpdateWithoutContractsInput, Prisma.StationUncheckedUpdateWithoutContractsInput>
-  create: Prisma.XOR<Prisma.StationCreateWithoutContractsInput, Prisma.StationUncheckedCreateWithoutContractsInput>
+export type StationUpsertWithoutLedgerYearsInput = {
+  update: Prisma.XOR<Prisma.StationUpdateWithoutLedgerYearsInput, Prisma.StationUncheckedUpdateWithoutLedgerYearsInput>
+  create: Prisma.XOR<Prisma.StationCreateWithoutLedgerYearsInput, Prisma.StationUncheckedCreateWithoutLedgerYearsInput>
   where?: Prisma.StationWhereInput
 }
 
-export type StationUpdateToOneWithWhereWithoutContractsInput = {
+export type StationUpdateToOneWithWhereWithoutLedgerYearsInput = {
   where?: Prisma.StationWhereInput
-  data: Prisma.XOR<Prisma.StationUpdateWithoutContractsInput, Prisma.StationUncheckedUpdateWithoutContractsInput>
+  data: Prisma.XOR<Prisma.StationUpdateWithoutLedgerYearsInput, Prisma.StationUncheckedUpdateWithoutLedgerYearsInput>
 }
 
-export type StationUpdateWithoutContractsInput = {
+export type StationUpdateWithoutLedgerYearsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1060,12 +1060,12 @@ export type StationUpdateWithoutContractsInput = {
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUpdateManyWithoutStationNestedInput
 }
 
-export type StationUncheckedUpdateWithoutContractsInput = {
+export type StationUncheckedUpdateWithoutLedgerYearsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1076,8 +1076,8 @@ export type StationUncheckedUpdateWithoutContractsInput = {
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUncheckedUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
   srvs?: Prisma.SrvUncheckedUpdateManyWithoutStationNestedInput
 }
 
@@ -1092,9 +1092,9 @@ export type StationCreateWithoutSrvsInput = {
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearCreateNestedManyWithoutStationInput
 }
 
 export type StationUncheckedCreateWithoutSrvsInput = {
@@ -1108,9 +1108,9 @@ export type StationUncheckedCreateWithoutSrvsInput = {
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
-  folios?: Prisma.StockFolioUncheckedCreateNestedManyWithoutStationInput
   sequences?: Prisma.DocumentSequenceUncheckedCreateNestedManyWithoutStationInput
-  contracts?: Prisma.StoreContractUncheckedCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutStationInput
 }
 
 export type StationCreateOrConnectWithoutSrvsInput = {
@@ -1140,9 +1140,9 @@ export type StationUpdateWithoutSrvsInput = {
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUpdateManyWithoutStationNestedInput
 }
 
 export type StationUncheckedUpdateWithoutSrvsInput = {
@@ -1156,9 +1156,9 @@ export type StationUncheckedUpdateWithoutSrvsInput = {
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
-  folios?: Prisma.StockFolioUncheckedUpdateManyWithoutStationNestedInput
   sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
-  contracts?: Prisma.StoreContractUncheckedUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
 }
 
 
@@ -1171,9 +1171,9 @@ export type StationCountOutputType = {
   departments: number
   requisitions: number
   sivs: number
-  folios: number
   sequences: number
-  contracts: number
+  ledgerBooks: number
+  ledgerYears: number
   srvs: number
 }
 
@@ -1182,9 +1182,9 @@ export type StationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   departments?: boolean | StationCountOutputTypeCountDepartmentsArgs
   requisitions?: boolean | StationCountOutputTypeCountRequisitionsArgs
   sivs?: boolean | StationCountOutputTypeCountSivsArgs
-  folios?: boolean | StationCountOutputTypeCountFoliosArgs
   sequences?: boolean | StationCountOutputTypeCountSequencesArgs
-  contracts?: boolean | StationCountOutputTypeCountContractsArgs
+  ledgerBooks?: boolean | StationCountOutputTypeCountLedgerBooksArgs
+  ledgerYears?: boolean | StationCountOutputTypeCountLedgerYearsArgs
   srvs?: boolean | StationCountOutputTypeCountSrvsArgs
 }
 
@@ -1229,13 +1229,6 @@ export type StationCountOutputTypeCountSivsArgs<ExtArgs extends runtime.Types.Ex
 /**
  * StationCountOutputType without action
  */
-export type StationCountOutputTypeCountFoliosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.StockFolioWhereInput
-}
-
-/**
- * StationCountOutputType without action
- */
 export type StationCountOutputTypeCountSequencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DocumentSequenceWhereInput
 }
@@ -1243,8 +1236,15 @@ export type StationCountOutputTypeCountSequencesArgs<ExtArgs extends runtime.Typ
 /**
  * StationCountOutputType without action
  */
-export type StationCountOutputTypeCountContractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.StoreContractWhereInput
+export type StationCountOutputTypeCountLedgerBooksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LedgerBookWhereInput
+}
+
+/**
+ * StationCountOutputType without action
+ */
+export type StationCountOutputTypeCountLedgerYearsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LedgerYearWhereInput
 }
 
 /**
@@ -1266,9 +1266,9 @@ export type StationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   departments?: boolean | Prisma.Station$departmentsArgs<ExtArgs>
   requisitions?: boolean | Prisma.Station$requisitionsArgs<ExtArgs>
   sivs?: boolean | Prisma.Station$sivsArgs<ExtArgs>
-  folios?: boolean | Prisma.Station$foliosArgs<ExtArgs>
   sequences?: boolean | Prisma.Station$sequencesArgs<ExtArgs>
-  contracts?: boolean | Prisma.Station$contractsArgs<ExtArgs>
+  ledgerBooks?: boolean | Prisma.Station$ledgerBooksArgs<ExtArgs>
+  ledgerYears?: boolean | Prisma.Station$ledgerYearsArgs<ExtArgs>
   srvs?: boolean | Prisma.Station$srvsArgs<ExtArgs>
   _count?: boolean | Prisma.StationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["station"]>
@@ -1306,9 +1306,9 @@ export type StationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   departments?: boolean | Prisma.Station$departmentsArgs<ExtArgs>
   requisitions?: boolean | Prisma.Station$requisitionsArgs<ExtArgs>
   sivs?: boolean | Prisma.Station$sivsArgs<ExtArgs>
-  folios?: boolean | Prisma.Station$foliosArgs<ExtArgs>
   sequences?: boolean | Prisma.Station$sequencesArgs<ExtArgs>
-  contracts?: boolean | Prisma.Station$contractsArgs<ExtArgs>
+  ledgerBooks?: boolean | Prisma.Station$ledgerBooksArgs<ExtArgs>
+  ledgerYears?: boolean | Prisma.Station$ledgerYearsArgs<ExtArgs>
   srvs?: boolean | Prisma.Station$srvsArgs<ExtArgs>
   _count?: boolean | Prisma.StationCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1322,9 +1322,9 @@ export type $StationPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     departments: Prisma.$DepartmentPayload<ExtArgs>[]
     requisitions: Prisma.$RequisitionPayload<ExtArgs>[]
     sivs: Prisma.$SivPayload<ExtArgs>[]
-    folios: Prisma.$StockFolioPayload<ExtArgs>[]
     sequences: Prisma.$DocumentSequencePayload<ExtArgs>[]
-    contracts: Prisma.$StoreContractPayload<ExtArgs>[]
+    ledgerBooks: Prisma.$LedgerBookPayload<ExtArgs>[]
+    ledgerYears: Prisma.$LedgerYearPayload<ExtArgs>[]
     srvs: Prisma.$SrvPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1732,9 +1732,9 @@ export interface Prisma__StationClient<T, Null = never, ExtArgs extends runtime.
   departments<T extends Prisma.Station$departmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$departmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requisitions<T extends Prisma.Station$requisitionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$requisitionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequisitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sivs<T extends Prisma.Station$sivsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$sivsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SivPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  folios<T extends Prisma.Station$foliosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$foliosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockFolioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sequences<T extends Prisma.Station$sequencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$sequencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentSequencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  contracts<T extends Prisma.Station$contractsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$contractsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledgerBooks<T extends Prisma.Station$ledgerBooksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$ledgerBooksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LedgerBookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledgerYears<T extends Prisma.Station$ledgerYearsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$ledgerYearsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LedgerYearPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   srvs<T extends Prisma.Station$srvsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$srvsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2260,30 +2260,6 @@ export type Station$sivsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 /**
- * Station.folios
- */
-export type Station$foliosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StockFolio
-   */
-  select?: Prisma.StockFolioSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the StockFolio
-   */
-  omit?: Prisma.StockFolioOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StockFolioInclude<ExtArgs> | null
-  where?: Prisma.StockFolioWhereInput
-  orderBy?: Prisma.StockFolioOrderByWithRelationInput | Prisma.StockFolioOrderByWithRelationInput[]
-  cursor?: Prisma.StockFolioWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.StockFolioScalarFieldEnum | Prisma.StockFolioScalarFieldEnum[]
-}
-
-/**
  * Station.sequences
  */
 export type Station$sequencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2308,27 +2284,51 @@ export type Station$sequencesArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Station.contracts
+ * Station.ledgerBooks
  */
-export type Station$contractsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Station$ledgerBooksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the StoreContract
+   * Select specific fields to fetch from the LedgerBook
    */
-  select?: Prisma.StoreContractSelect<ExtArgs> | null
+  select?: Prisma.LedgerBookSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the StoreContract
+   * Omit specific fields from the LedgerBook
    */
-  omit?: Prisma.StoreContractOmit<ExtArgs> | null
+  omit?: Prisma.LedgerBookOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.StoreContractInclude<ExtArgs> | null
-  where?: Prisma.StoreContractWhereInput
-  orderBy?: Prisma.StoreContractOrderByWithRelationInput | Prisma.StoreContractOrderByWithRelationInput[]
-  cursor?: Prisma.StoreContractWhereUniqueInput
+  include?: Prisma.LedgerBookInclude<ExtArgs> | null
+  where?: Prisma.LedgerBookWhereInput
+  orderBy?: Prisma.LedgerBookOrderByWithRelationInput | Prisma.LedgerBookOrderByWithRelationInput[]
+  cursor?: Prisma.LedgerBookWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.StoreContractScalarFieldEnum | Prisma.StoreContractScalarFieldEnum[]
+  distinct?: Prisma.LedgerBookScalarFieldEnum | Prisma.LedgerBookScalarFieldEnum[]
+}
+
+/**
+ * Station.ledgerYears
+ */
+export type Station$ledgerYearsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LedgerYear
+   */
+  select?: Prisma.LedgerYearSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LedgerYear
+   */
+  omit?: Prisma.LedgerYearOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LedgerYearInclude<ExtArgs> | null
+  where?: Prisma.LedgerYearWhereInput
+  orderBy?: Prisma.LedgerYearOrderByWithRelationInput | Prisma.LedgerYearOrderByWithRelationInput[]
+  cursor?: Prisma.LedgerYearWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LedgerYearScalarFieldEnum | Prisma.LedgerYearScalarFieldEnum[]
 }
 
 /**

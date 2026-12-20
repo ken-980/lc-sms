@@ -157,3 +157,39 @@ export async function cancelSrv(
     data: { reason },
   });
 }
+
+/**
+ * Returns an SRV to the storekeeper with a required note (`POST /api/v1/stores/srvs/:id/return`).
+ */
+export async function returnSrvToStorekeeper(
+  srvId: string,
+  reason: string,
+): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/return`,
+    method: "POST",
+    data: { reason },
+  });
+}
+
+/**
+ * Posts a verified SRV to the ledger using `requestWithReauth` (`POST /api/v1/stores/srvs/:id/post`).
+ */
+export async function postSrvToLedger(srvId: string): Promise<SrvDetail> {
+  return requestWithReauth<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/post`,
+    method: "POST",
+  });
+}
+
+/**
+ * Fetches the printable Store Form 3 payload (`GET /api/v1/stores/srvs/:id/print`).
+ */
+export async function fetchSrvPrintView(
+  srvId: string,
+): Promise<{ printView: SrvDetail; generatedAt: string }> {
+  return unwrapData<{ printView: SrvDetail; generatedAt: string }>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/print`,
+    method: "GET",
+  });
+}

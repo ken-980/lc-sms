@@ -160,16 +160,6 @@ export type Siv = Prisma.SivModel
  */
 export type SivItem = Prisma.SivItemModel
 /**
- * Model StockFolio
- * 
- */
-export type StockFolio = Prisma.StockFolioModel
-/**
- * Model StockLedgerEntry
- * 
- */
-export type StockLedgerEntry = Prisma.StockLedgerEntryModel
-/**
  * Model Notification
  * 
  */
@@ -181,39 +171,61 @@ export type Notification = Prisma.NotificationModel
  */
 export type ItemUnitConversion = Prisma.ItemUnitConversionModel
 /**
- * Model StoreContract
- * The contract (Notification of Award) that a restock delivery is received
- * against. Procurement itself is out of scope: Stores records the contract
- * here, keeps photos of it, and links receipts to it.
- */
-export type StoreContract = Prisma.StoreContractModel
-/**
- * Model StoreContractItem
- * 
- */
-export type StoreContractItem = Prisma.StoreContractItemModel
-/**
- * Model Srv
- * Stores Receipt Voucher (Store Form 3).
- * Flow: DRAFT -> PENDING_VERIFICATION -> POSTED (or CANCELLED).
- * The verifier is always a different person from the recorder (SQL CHECK +
- * role trigger). Posted and cancelled SRVs never change.
- */
-export type Srv = Prisma.SrvModel
-/**
- * Model SrvItem
- * Lines lock when the SRV leaves DRAFT (trigger). Costs are computed BEFORE that.
- */
-export type SrvItem = Prisma.SrvItemModel
-/**
- * Model StoredDocument
- * Photos of contracts, tax invoices and delivery notes. Exactly one parent
- * (contract OR srv, SQL CHECK). Rows are never deleted; a wrong photo is
- * marked removed with a reason (trigger allows only those fields to change).
- */
-export type StoredDocument = Prisma.StoredDocumentModel
-/**
  * Model SrvEvent
  * 
  */
 export type SrvEvent = Prisma.SrvEventModel
+/**
+ * Model LedgerBook
+ * One physical ledger book at a station, e.g. "Stationery Book 1".
+ * At most one OPEN book per station and type (partial unique index): the
+ * "current" book that new articles are written into.
+ */
+export type LedgerBook = Prisma.LedgerBookModel
+/**
+ * Model LedgerPage
+ * One ledger page = one article. Pages are numbered in the order articles
+ * first use the book. A full page is continued on a new page (previousPage).
+ */
+export type LedgerPage = Prisma.LedgerPageModel
+/**
+ * Model LedgerYear
+ * The station's ledger year. Closing writes a "Closing stock" line on every
+ * active page and locks the ledger until the next year is opened (the opening
+ * date is chosen each year, e.g. 4 January). Only one OPEN year per station.
+ */
+export type LedgerYear = Prisma.LedgerYearModel
+/**
+ * Model StockFolio
+ * The item's ledger account at a station: holds the running balance, which is
+ * maintained ONLY by the ledger trigger. Its history is written on LedgerPages.
+ */
+export type StockFolio = Prisma.StockFolioModel
+/**
+ * Model StockLedgerEntry
+ * One ROW of a ledger page. Append-only.
+ * Quantity columns follow the paper book: a single "Quantity" (shown from
+ * quantityIn for intakes or quantityOut for issues) and the running "Balance".
+ * Marker rows (carry-forward and year-end lines) have quantity 0 and show only
+ * the balance. Pen colour on screen: ISSUE is blue, everything else is red.
+ */
+export type StockLedgerEntry = Prisma.StockLedgerEntryModel
+/**
+ * Model Srv
+ * Stores Receipt Voucher (Store Form 3): a stock intake.
+ * Flow: DRAFT -> PENDING_VERIFICATION -> POSTED (or CANCELLED). A junior
+ * Storekeeper records it; a different person verifies and posts.
+ */
+export type Srv = Prisma.SrvModel
+/**
+ * Model SrvItem
+ * Lines lock when the SRV leaves DRAFT (trigger).
+ */
+export type SrvItem = Prisma.SrvItemModel
+/**
+ * Model StoredDocument
+ * Photos attached to a stock intake: contract pages, tax invoice, delivery
+ * note, donation letter, pictures of the items. Never deleted, only marked
+ * removed with a reason (trigger allows only those fields to change).
+ */
+export type StoredDocument = Prisma.StoredDocumentModel

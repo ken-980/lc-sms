@@ -29,14 +29,20 @@ import {
   folioListLoader,
 } from "@/stores/loaders/ledger.loaders";
 
+import { LedgerIndexPage } from "./components/ledger/LedgerIndexPage";
 import { BalanceSummaryPage } from "./components/ledger/BalanceSummaryPage";
 import { FolioDetailPage } from "./components/ledger/FolioDetailPage";
+import { ItemsPage } from "./pages/stock/ItemsPage";
 import { FolioPrintPage } from "./components/ledger/FolioPrintPage";
-import { LedgerIndexPage } from "./components/ledger/LedgerIndexPage";
-import { ItemsPage } from "@/stores/pages/stock/ItemsPage";
 import { ContractsListPage } from "@/stores/pages/contracts/ContractsListPage";
-import { ContractCreatePage } from "./pages/contracts/ContractCreatePage";
-import { ContractDetailPage } from "./pages/contracts/ContractDetailPage";
+import { ContractCreatePage } from "@/stores/pages/contracts/ContractCreatePage";
+import { ContractDetailPage } from "@/stores/pages/contracts/ContractDetailPage";
+import { ReceiptsListPage } from "@/stores/pages/receipts/ReceiptsListPage";
+import { NewReceiptWizardPage } from "@/stores/pages/receipts/NewReceiptWizardPage";
+import { SrvDetailPage } from "@/stores/pages/receipts/SrvDetailPage";
+import { SrvPrintPage } from "@/stores/pages/receipts/SrvPrintPage";
+import { SrvVerificationQueuePage } from "@/stores/pages/verification/SrvVerificationQueuePage";
+import { SrvVerificationReviewPage } from "@/stores/pages/verification/SrvVerificationReviewPage";
 
 export const storeRoutes: RouteObject[] = [
   {
@@ -60,6 +66,12 @@ export const storeRoutes: RouteObject[] = [
         HydrateFallback: RouteLoaderFallback,
         loader: requireStorekeeperLoader,
         Component: FolioPrintPage,
+      },
+      {
+        path: "receipts/:id/print",
+        HydrateFallback: RouteLoaderFallback,
+        loader: requireStorekeeperLoader,
+        Component: SrvPrintPage,
       },
 
       {
@@ -89,20 +101,43 @@ export const storeRoutes: RouteObject[] = [
               },
               {
                 path: "new",
-                // Replace with ContractCreatePage once created
-                element: <ContractCreatePage />,
+                Component: ContractCreatePage,
               },
               {
                 path: ":id",
-                // Replace with ContractDetailPage once created
-                element: <ContractDetailPage />,
+                Component: ContractDetailPage,
               },
             ],
           },
           {
             path: "receipts",
-            // Replace with SRV list/wizard/detail routes in Slice 2
-            element: <ServicesPage />,
+            children: [
+              {
+                index: true,
+                Component: ReceiptsListPage,
+              },
+              {
+                path: "new",
+                Component: NewReceiptWizardPage,
+              },
+              {
+                path: "verification",
+                children: [
+                  {
+                    index: true,
+                    Component: SrvVerificationQueuePage,
+                  },
+                  {
+                    path: ":id",
+                    Component: SrvVerificationReviewPage,
+                  },
+                ],
+              },
+              {
+                path: ":id",
+                Component: SrvDetailPage,
+              },
+            ],
           },
           {
             path: "profile",

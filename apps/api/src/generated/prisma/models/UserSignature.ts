@@ -249,6 +249,7 @@ export type UserSignatureWhereInput = {
   uploadedAt?: Prisma.DateTimeFilter<"UserSignature"> | Date | string
   supersededAt?: Prisma.DateTimeNullableFilter<"UserSignature"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  ledgerEntries?: Prisma.StockLedgerEntryListRelationFilter
   documentSignatures?: Prisma.DocumentSignatureListRelationFilter
 }
 
@@ -263,6 +264,7 @@ export type UserSignatureOrderByWithRelationInput = {
   uploadedAt?: Prisma.SortOrder
   supersededAt?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  ledgerEntries?: Prisma.StockLedgerEntryOrderByRelationAggregateInput
   documentSignatures?: Prisma.DocumentSignatureOrderByRelationAggregateInput
 }
 
@@ -280,6 +282,7 @@ export type UserSignatureWhereUniqueInput = Prisma.AtLeast<{
   uploadedAt?: Prisma.DateTimeFilter<"UserSignature"> | Date | string
   supersededAt?: Prisma.DateTimeNullableFilter<"UserSignature"> | Date | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  ledgerEntries?: Prisma.StockLedgerEntryListRelationFilter
   documentSignatures?: Prisma.DocumentSignatureListRelationFilter
 }, "id">
 
@@ -325,6 +328,7 @@ export type UserSignatureCreateInput = {
   uploadedAt?: Date | string
   supersededAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutSignatureImagesInput
+  ledgerEntries?: Prisma.StockLedgerEntryCreateNestedManyWithoutSignatureImageInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignatureImageInput
 }
 
@@ -338,6 +342,7 @@ export type UserSignatureUncheckedCreateInput = {
   isActive?: boolean
   uploadedAt?: Date | string
   supersededAt?: Date | string | null
+  ledgerEntries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutSignatureImageInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignatureImageInput
 }
 
@@ -351,6 +356,7 @@ export type UserSignatureUpdateInput = {
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutSignatureImagesNestedInput
+  ledgerEntries?: Prisma.StockLedgerEntryUpdateManyWithoutSignatureImageNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignatureImageNestedInput
 }
 
@@ -364,6 +370,7 @@ export type UserSignatureUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ledgerEntries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSignatureImageNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignatureImageNestedInput
 }
 
@@ -519,6 +526,22 @@ export type UserSignatureUpdateOneWithoutDocumentSignaturesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserSignatureUpdateToOneWithWhereWithoutDocumentSignaturesInput, Prisma.UserSignatureUpdateWithoutDocumentSignaturesInput>, Prisma.UserSignatureUncheckedUpdateWithoutDocumentSignaturesInput>
 }
 
+export type UserSignatureCreateNestedOneWithoutLedgerEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserSignatureCreateWithoutLedgerEntriesInput, Prisma.UserSignatureUncheckedCreateWithoutLedgerEntriesInput>
+  connectOrCreate?: Prisma.UserSignatureCreateOrConnectWithoutLedgerEntriesInput
+  connect?: Prisma.UserSignatureWhereUniqueInput
+}
+
+export type UserSignatureUpdateOneWithoutLedgerEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserSignatureCreateWithoutLedgerEntriesInput, Prisma.UserSignatureUncheckedCreateWithoutLedgerEntriesInput>
+  connectOrCreate?: Prisma.UserSignatureCreateOrConnectWithoutLedgerEntriesInput
+  upsert?: Prisma.UserSignatureUpsertWithoutLedgerEntriesInput
+  disconnect?: Prisma.UserSignatureWhereInput | boolean
+  delete?: Prisma.UserSignatureWhereInput | boolean
+  connect?: Prisma.UserSignatureWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserSignatureUpdateToOneWithWhereWithoutLedgerEntriesInput, Prisma.UserSignatureUpdateWithoutLedgerEntriesInput>, Prisma.UserSignatureUncheckedUpdateWithoutLedgerEntriesInput>
+}
+
 export type UserSignatureCreateWithoutUserInput = {
   id?: string
   storageKey: string
@@ -528,6 +551,7 @@ export type UserSignatureCreateWithoutUserInput = {
   isActive?: boolean
   uploadedAt?: Date | string
   supersededAt?: Date | string | null
+  ledgerEntries?: Prisma.StockLedgerEntryCreateNestedManyWithoutSignatureImageInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignatureImageInput
 }
 
@@ -540,6 +564,7 @@ export type UserSignatureUncheckedCreateWithoutUserInput = {
   isActive?: boolean
   uploadedAt?: Date | string
   supersededAt?: Date | string | null
+  ledgerEntries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutSignatureImageInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignatureImageInput
 }
 
@@ -594,6 +619,7 @@ export type UserSignatureCreateWithoutDocumentSignaturesInput = {
   uploadedAt?: Date | string
   supersededAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutSignatureImagesInput
+  ledgerEntries?: Prisma.StockLedgerEntryCreateNestedManyWithoutSignatureImageInput
 }
 
 export type UserSignatureUncheckedCreateWithoutDocumentSignaturesInput = {
@@ -606,6 +632,7 @@ export type UserSignatureUncheckedCreateWithoutDocumentSignaturesInput = {
   isActive?: boolean
   uploadedAt?: Date | string
   supersededAt?: Date | string | null
+  ledgerEntries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutSignatureImageInput
 }
 
 export type UserSignatureCreateOrConnectWithoutDocumentSignaturesInput = {
@@ -634,6 +661,7 @@ export type UserSignatureUpdateWithoutDocumentSignaturesInput = {
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutSignatureImagesNestedInput
+  ledgerEntries?: Prisma.StockLedgerEntryUpdateManyWithoutSignatureImageNestedInput
 }
 
 export type UserSignatureUncheckedUpdateWithoutDocumentSignaturesInput = {
@@ -646,6 +674,75 @@ export type UserSignatureUncheckedUpdateWithoutDocumentSignaturesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ledgerEntries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSignatureImageNestedInput
+}
+
+export type UserSignatureCreateWithoutLedgerEntriesInput = {
+  id?: string
+  storageKey: string
+  mimeType: string
+  sizeBytes: number
+  sha256: string
+  isActive?: boolean
+  uploadedAt?: Date | string
+  supersededAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutSignatureImagesInput
+  documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignatureImageInput
+}
+
+export type UserSignatureUncheckedCreateWithoutLedgerEntriesInput = {
+  id?: string
+  userId: string
+  storageKey: string
+  mimeType: string
+  sizeBytes: number
+  sha256: string
+  isActive?: boolean
+  uploadedAt?: Date | string
+  supersededAt?: Date | string | null
+  documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignatureImageInput
+}
+
+export type UserSignatureCreateOrConnectWithoutLedgerEntriesInput = {
+  where: Prisma.UserSignatureWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserSignatureCreateWithoutLedgerEntriesInput, Prisma.UserSignatureUncheckedCreateWithoutLedgerEntriesInput>
+}
+
+export type UserSignatureUpsertWithoutLedgerEntriesInput = {
+  update: Prisma.XOR<Prisma.UserSignatureUpdateWithoutLedgerEntriesInput, Prisma.UserSignatureUncheckedUpdateWithoutLedgerEntriesInput>
+  create: Prisma.XOR<Prisma.UserSignatureCreateWithoutLedgerEntriesInput, Prisma.UserSignatureUncheckedCreateWithoutLedgerEntriesInput>
+  where?: Prisma.UserSignatureWhereInput
+}
+
+export type UserSignatureUpdateToOneWithWhereWithoutLedgerEntriesInput = {
+  where?: Prisma.UserSignatureWhereInput
+  data: Prisma.XOR<Prisma.UserSignatureUpdateWithoutLedgerEntriesInput, Prisma.UserSignatureUncheckedUpdateWithoutLedgerEntriesInput>
+}
+
+export type UserSignatureUpdateWithoutLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  sha256?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutSignatureImagesNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignatureImageNestedInput
+}
+
+export type UserSignatureUncheckedUpdateWithoutLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  sha256?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignatureImageNestedInput
 }
 
 export type UserSignatureCreateManyUserInput = {
@@ -668,6 +765,7 @@ export type UserSignatureUpdateWithoutUserInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ledgerEntries?: Prisma.StockLedgerEntryUpdateManyWithoutSignatureImageNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignatureImageNestedInput
 }
 
@@ -680,6 +778,7 @@ export type UserSignatureUncheckedUpdateWithoutUserInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   supersededAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ledgerEntries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSignatureImageNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignatureImageNestedInput
 }
 
@@ -700,10 +799,12 @@ export type UserSignatureUncheckedUpdateManyWithoutUserInput = {
  */
 
 export type UserSignatureCountOutputType = {
+  ledgerEntries: number
   documentSignatures: number
 }
 
 export type UserSignatureCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  ledgerEntries?: boolean | UserSignatureCountOutputTypeCountLedgerEntriesArgs
   documentSignatures?: boolean | UserSignatureCountOutputTypeCountDocumentSignaturesArgs
 }
 
@@ -715,6 +816,13 @@ export type UserSignatureCountOutputTypeDefaultArgs<ExtArgs extends runtime.Type
    * Select specific fields to fetch from the UserSignatureCountOutputType
    */
   select?: Prisma.UserSignatureCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserSignatureCountOutputType without action
+ */
+export type UserSignatureCountOutputTypeCountLedgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockLedgerEntryWhereInput
 }
 
 /**
@@ -736,6 +844,7 @@ export type UserSignatureSelect<ExtArgs extends runtime.Types.Extensions.Interna
   uploadedAt?: boolean
   supersededAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  ledgerEntries?: boolean | Prisma.UserSignature$ledgerEntriesArgs<ExtArgs>
   documentSignatures?: boolean | Prisma.UserSignature$documentSignaturesArgs<ExtArgs>
   _count?: boolean | Prisma.UserSignatureCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["userSignature"]>
@@ -781,6 +890,7 @@ export type UserSignatureSelectScalar = {
 export type UserSignatureOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "storageKey" | "mimeType" | "sizeBytes" | "sha256" | "isActive" | "uploadedAt" | "supersededAt", ExtArgs["result"]["userSignature"]>
 export type UserSignatureInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  ledgerEntries?: boolean | Prisma.UserSignature$ledgerEntriesArgs<ExtArgs>
   documentSignatures?: boolean | Prisma.UserSignature$documentSignaturesArgs<ExtArgs>
   _count?: boolean | Prisma.UserSignatureCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -795,6 +905,7 @@ export type $UserSignaturePayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "UserSignature"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    ledgerEntries: Prisma.$StockLedgerEntryPayload<ExtArgs>[]
     documentSignatures: Prisma.$DocumentSignaturePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1208,6 +1319,7 @@ readonly fields: UserSignatureFieldRefs;
 export interface Prisma__UserSignatureClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  ledgerEntries<T extends Prisma.UserSignature$ledgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserSignature$ledgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documentSignatures<T extends Prisma.UserSignature$documentSignaturesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserSignature$documentSignaturesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentSignaturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1645,6 +1757,30 @@ export type UserSignatureDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many UserSignatures to delete.
    */
   limit?: number
+}
+
+/**
+ * UserSignature.ledgerEntries
+ */
+export type UserSignature$ledgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockLedgerEntry
+   */
+  select?: Prisma.StockLedgerEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockLedgerEntry
+   */
+  omit?: Prisma.StockLedgerEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockLedgerEntryInclude<ExtArgs> | null
+  where?: Prisma.StockLedgerEntryWhereInput
+  orderBy?: Prisma.StockLedgerEntryOrderByWithRelationInput | Prisma.StockLedgerEntryOrderByWithRelationInput[]
+  cursor?: Prisma.StockLedgerEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockLedgerEntryScalarFieldEnum | Prisma.StockLedgerEntryScalarFieldEnum[]
 }
 
 /**

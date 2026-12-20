@@ -421,16 +421,17 @@ export const ModelName = {
   RequisitionEvent: 'RequisitionEvent',
   Siv: 'Siv',
   SivItem: 'SivItem',
-  StockFolio: 'StockFolio',
-  StockLedgerEntry: 'StockLedgerEntry',
   Notification: 'Notification',
   ItemUnitConversion: 'ItemUnitConversion',
-  StoreContract: 'StoreContract',
-  StoreContractItem: 'StoreContractItem',
+  SrvEvent: 'SrvEvent',
+  LedgerBook: 'LedgerBook',
+  LedgerPage: 'LedgerPage',
+  LedgerYear: 'LedgerYear',
+  StockFolio: 'StockFolio',
+  StockLedgerEntry: 'StockLedgerEntry',
   Srv: 'Srv',
   SrvItem: 'SrvItem',
-  StoredDocument: 'StoredDocument',
-  SrvEvent: 'SrvEvent'
+  StoredDocument: 'StoredDocument'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -446,7 +447,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "station" | "user" | "department" | "role" | "permission" | "rolePermission" | "userRole" | "session" | "mfaRecoveryCode" | "passwordResetToken" | "passwordHistory" | "systemSetting" | "auditLog" | "itemCategory" | "unitOfMeasure" | "item" | "documentSequence" | "userSignature" | "documentSignature" | "requisition" | "requisitionItem" | "requisitionEvent" | "siv" | "sivItem" | "stockFolio" | "stockLedgerEntry" | "notification" | "itemUnitConversion" | "storeContract" | "storeContractItem" | "srv" | "srvItem" | "storedDocument" | "srvEvent"
+    modelProps: "station" | "user" | "department" | "role" | "permission" | "rolePermission" | "userRole" | "session" | "mfaRecoveryCode" | "passwordResetToken" | "passwordHistory" | "systemSetting" | "auditLog" | "itemCategory" | "unitOfMeasure" | "item" | "documentSequence" | "userSignature" | "documentSignature" | "requisition" | "requisitionItem" | "requisitionEvent" | "siv" | "sivItem" | "notification" | "itemUnitConversion" | "srvEvent" | "ledgerBook" | "ledgerPage" | "ledgerYear" | "stockFolio" | "stockLedgerEntry" | "srv" | "srvItem" | "storedDocument"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2226,154 +2227,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    StockFolio: {
-      payload: Prisma.$StockFolioPayload<ExtArgs>
-      fields: Prisma.StockFolioFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.StockFolioFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.StockFolioFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
-        }
-        findFirst: {
-          args: Prisma.StockFolioFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.StockFolioFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
-        }
-        findMany: {
-          args: Prisma.StockFolioFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>[]
-        }
-        create: {
-          args: Prisma.StockFolioCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
-        }
-        createMany: {
-          args: Prisma.StockFolioCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.StockFolioCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>[]
-        }
-        delete: {
-          args: Prisma.StockFolioDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
-        }
-        update: {
-          args: Prisma.StockFolioUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
-        }
-        deleteMany: {
-          args: Prisma.StockFolioDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.StockFolioUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.StockFolioUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>[]
-        }
-        upsert: {
-          args: Prisma.StockFolioUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
-        }
-        aggregate: {
-          args: Prisma.StockFolioAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateStockFolio>
-        }
-        groupBy: {
-          args: Prisma.StockFolioGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StockFolioGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.StockFolioCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StockFolioCountAggregateOutputType> | number
-        }
-      }
-    }
-    StockLedgerEntry: {
-      payload: Prisma.$StockLedgerEntryPayload<ExtArgs>
-      fields: Prisma.StockLedgerEntryFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.StockLedgerEntryFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.StockLedgerEntryFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
-        }
-        findFirst: {
-          args: Prisma.StockLedgerEntryFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.StockLedgerEntryFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
-        }
-        findMany: {
-          args: Prisma.StockLedgerEntryFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>[]
-        }
-        create: {
-          args: Prisma.StockLedgerEntryCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
-        }
-        createMany: {
-          args: Prisma.StockLedgerEntryCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.StockLedgerEntryCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>[]
-        }
-        delete: {
-          args: Prisma.StockLedgerEntryDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
-        }
-        update: {
-          args: Prisma.StockLedgerEntryUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
-        }
-        deleteMany: {
-          args: Prisma.StockLedgerEntryDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.StockLedgerEntryUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.StockLedgerEntryUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>[]
-        }
-        upsert: {
-          args: Prisma.StockLedgerEntryUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
-        }
-        aggregate: {
-          args: Prisma.StockLedgerEntryAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateStockLedgerEntry>
-        }
-        groupBy: {
-          args: Prisma.StockLedgerEntryGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StockLedgerEntryGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.StockLedgerEntryCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StockLedgerEntryCountAggregateOutputType> | number
-        }
-      }
-    }
     Notification: {
       payload: Prisma.$NotificationPayload<ExtArgs>
       fields: Prisma.NotificationFieldRefs
@@ -2522,151 +2375,447 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    StoreContract: {
-      payload: Prisma.$StoreContractPayload<ExtArgs>
-      fields: Prisma.StoreContractFieldRefs
+    SrvEvent: {
+      payload: Prisma.$SrvEventPayload<ExtArgs>
+      fields: Prisma.SrvEventFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.StoreContractFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload> | null
+          args: Prisma.SrvEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.StoreContractFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload>
+          args: Prisma.SrvEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
         }
         findFirst: {
-          args: Prisma.StoreContractFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload> | null
+          args: Prisma.SrvEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.StoreContractFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload>
+          args: Prisma.SrvEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
         }
         findMany: {
-          args: Prisma.StoreContractFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload>[]
+          args: Prisma.SrvEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>[]
         }
         create: {
-          args: Prisma.StoreContractCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload>
+          args: Prisma.SrvEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
         }
         createMany: {
-          args: Prisma.StoreContractCreateManyArgs<ExtArgs>
+          args: Prisma.SrvEventCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.StoreContractCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload>[]
+          args: Prisma.SrvEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>[]
         }
         delete: {
-          args: Prisma.StoreContractDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload>
+          args: Prisma.SrvEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
         }
         update: {
-          args: Prisma.StoreContractUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload>
+          args: Prisma.SrvEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
         }
         deleteMany: {
-          args: Prisma.StoreContractDeleteManyArgs<ExtArgs>
+          args: Prisma.SrvEventDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.StoreContractUpdateManyArgs<ExtArgs>
+          args: Prisma.SrvEventUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.StoreContractUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload>[]
+          args: Prisma.SrvEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>[]
         }
         upsert: {
-          args: Prisma.StoreContractUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractPayload>
+          args: Prisma.SrvEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
         }
         aggregate: {
-          args: Prisma.StoreContractAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateStoreContract>
+          args: Prisma.SrvEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSrvEvent>
         }
         groupBy: {
-          args: Prisma.StoreContractGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StoreContractGroupByOutputType>[]
+          args: Prisma.SrvEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SrvEventGroupByOutputType>[]
         }
         count: {
-          args: Prisma.StoreContractCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StoreContractCountAggregateOutputType> | number
+          args: Prisma.SrvEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SrvEventCountAggregateOutputType> | number
         }
       }
     }
-    StoreContractItem: {
-      payload: Prisma.$StoreContractItemPayload<ExtArgs>
-      fields: Prisma.StoreContractItemFieldRefs
+    LedgerBook: {
+      payload: Prisma.$LedgerBookPayload<ExtArgs>
+      fields: Prisma.LedgerBookFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.StoreContractItemFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload> | null
+          args: Prisma.LedgerBookFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.StoreContractItemFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload>
+          args: Prisma.LedgerBookFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload>
         }
         findFirst: {
-          args: Prisma.StoreContractItemFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload> | null
+          args: Prisma.LedgerBookFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.StoreContractItemFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload>
+          args: Prisma.LedgerBookFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload>
         }
         findMany: {
-          args: Prisma.StoreContractItemFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload>[]
+          args: Prisma.LedgerBookFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload>[]
         }
         create: {
-          args: Prisma.StoreContractItemCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload>
+          args: Prisma.LedgerBookCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload>
         }
         createMany: {
-          args: Prisma.StoreContractItemCreateManyArgs<ExtArgs>
+          args: Prisma.LedgerBookCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.StoreContractItemCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload>[]
+          args: Prisma.LedgerBookCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload>[]
         }
         delete: {
-          args: Prisma.StoreContractItemDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload>
+          args: Prisma.LedgerBookDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload>
         }
         update: {
-          args: Prisma.StoreContractItemUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload>
+          args: Prisma.LedgerBookUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload>
         }
         deleteMany: {
-          args: Prisma.StoreContractItemDeleteManyArgs<ExtArgs>
+          args: Prisma.LedgerBookDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.StoreContractItemUpdateManyArgs<ExtArgs>
+          args: Prisma.LedgerBookUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.StoreContractItemUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload>[]
+          args: Prisma.LedgerBookUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload>[]
         }
         upsert: {
-          args: Prisma.StoreContractItemUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StoreContractItemPayload>
+          args: Prisma.LedgerBookUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerBookPayload>
         }
         aggregate: {
-          args: Prisma.StoreContractItemAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateStoreContractItem>
+          args: Prisma.LedgerBookAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLedgerBook>
         }
         groupBy: {
-          args: Prisma.StoreContractItemGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StoreContractItemGroupByOutputType>[]
+          args: Prisma.LedgerBookGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerBookGroupByOutputType>[]
         }
         count: {
-          args: Prisma.StoreContractItemCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StoreContractItemCountAggregateOutputType> | number
+          args: Prisma.LedgerBookCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerBookCountAggregateOutputType> | number
+        }
+      }
+    }
+    LedgerPage: {
+      payload: Prisma.$LedgerPagePayload<ExtArgs>
+      fields: Prisma.LedgerPageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LedgerPageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LedgerPageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload>
+        }
+        findFirst: {
+          args: Prisma.LedgerPageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LedgerPageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload>
+        }
+        findMany: {
+          args: Prisma.LedgerPageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload>[]
+        }
+        create: {
+          args: Prisma.LedgerPageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload>
+        }
+        createMany: {
+          args: Prisma.LedgerPageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LedgerPageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload>[]
+        }
+        delete: {
+          args: Prisma.LedgerPageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload>
+        }
+        update: {
+          args: Prisma.LedgerPageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload>
+        }
+        deleteMany: {
+          args: Prisma.LedgerPageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LedgerPageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LedgerPageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload>[]
+        }
+        upsert: {
+          args: Prisma.LedgerPageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerPagePayload>
+        }
+        aggregate: {
+          args: Prisma.LedgerPageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLedgerPage>
+        }
+        groupBy: {
+          args: Prisma.LedgerPageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerPageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LedgerPageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerPageCountAggregateOutputType> | number
+        }
+      }
+    }
+    LedgerYear: {
+      payload: Prisma.$LedgerYearPayload<ExtArgs>
+      fields: Prisma.LedgerYearFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LedgerYearFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LedgerYearFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload>
+        }
+        findFirst: {
+          args: Prisma.LedgerYearFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LedgerYearFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload>
+        }
+        findMany: {
+          args: Prisma.LedgerYearFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload>[]
+        }
+        create: {
+          args: Prisma.LedgerYearCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload>
+        }
+        createMany: {
+          args: Prisma.LedgerYearCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LedgerYearCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload>[]
+        }
+        delete: {
+          args: Prisma.LedgerYearDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload>
+        }
+        update: {
+          args: Prisma.LedgerYearUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload>
+        }
+        deleteMany: {
+          args: Prisma.LedgerYearDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LedgerYearUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LedgerYearUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload>[]
+        }
+        upsert: {
+          args: Prisma.LedgerYearUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LedgerYearPayload>
+        }
+        aggregate: {
+          args: Prisma.LedgerYearAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLedgerYear>
+        }
+        groupBy: {
+          args: Prisma.LedgerYearGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerYearGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LedgerYearCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LedgerYearCountAggregateOutputType> | number
+        }
+      }
+    }
+    StockFolio: {
+      payload: Prisma.$StockFolioPayload<ExtArgs>
+      fields: Prisma.StockFolioFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StockFolioFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StockFolioFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
+        }
+        findFirst: {
+          args: Prisma.StockFolioFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StockFolioFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
+        }
+        findMany: {
+          args: Prisma.StockFolioFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>[]
+        }
+        create: {
+          args: Prisma.StockFolioCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
+        }
+        createMany: {
+          args: Prisma.StockFolioCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StockFolioCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>[]
+        }
+        delete: {
+          args: Prisma.StockFolioDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
+        }
+        update: {
+          args: Prisma.StockFolioUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
+        }
+        deleteMany: {
+          args: Prisma.StockFolioDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StockFolioUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StockFolioUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>[]
+        }
+        upsert: {
+          args: Prisma.StockFolioUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockFolioPayload>
+        }
+        aggregate: {
+          args: Prisma.StockFolioAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStockFolio>
+        }
+        groupBy: {
+          args: Prisma.StockFolioGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockFolioGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StockFolioCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockFolioCountAggregateOutputType> | number
+        }
+      }
+    }
+    StockLedgerEntry: {
+      payload: Prisma.$StockLedgerEntryPayload<ExtArgs>
+      fields: Prisma.StockLedgerEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StockLedgerEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StockLedgerEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.StockLedgerEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StockLedgerEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
+        }
+        findMany: {
+          args: Prisma.StockLedgerEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>[]
+        }
+        create: {
+          args: Prisma.StockLedgerEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
+        }
+        createMany: {
+          args: Prisma.StockLedgerEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StockLedgerEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.StockLedgerEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
+        }
+        update: {
+          args: Prisma.StockLedgerEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.StockLedgerEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StockLedgerEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StockLedgerEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.StockLedgerEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockLedgerEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.StockLedgerEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStockLedgerEntry>
+        }
+        groupBy: {
+          args: Prisma.StockLedgerEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockLedgerEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StockLedgerEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockLedgerEntryCountAggregateOutputType> | number
         }
       }
     }
@@ -2889,80 +3038,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.StoredDocumentCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.StoredDocumentCountAggregateOutputType> | number
-        }
-      }
-    }
-    SrvEvent: {
-      payload: Prisma.$SrvEventPayload<ExtArgs>
-      fields: Prisma.SrvEventFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.SrvEventFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.SrvEventFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
-        }
-        findFirst: {
-          args: Prisma.SrvEventFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.SrvEventFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
-        }
-        findMany: {
-          args: Prisma.SrvEventFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>[]
-        }
-        create: {
-          args: Prisma.SrvEventCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
-        }
-        createMany: {
-          args: Prisma.SrvEventCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.SrvEventCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>[]
-        }
-        delete: {
-          args: Prisma.SrvEventDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
-        }
-        update: {
-          args: Prisma.SrvEventUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
-        }
-        deleteMany: {
-          args: Prisma.SrvEventDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.SrvEventUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.SrvEventUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>[]
-        }
-        upsert: {
-          args: Prisma.SrvEventUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SrvEventPayload>
-        }
-        aggregate: {
-          args: Prisma.SrvEventAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSrvEvent>
-        }
-        groupBy: {
-          args: Prisma.SrvEventGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SrvEventGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.SrvEventCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SrvEventCountAggregateOutputType> | number
         }
       }
     }
@@ -3409,39 +3484,6 @@ export const SivItemScalarFieldEnum = {
 export type SivItemScalarFieldEnum = (typeof SivItemScalarFieldEnum)[keyof typeof SivItemScalarFieldEnum]
 
 
-export const StockFolioScalarFieldEnum = {
-  id: 'id',
-  itemId: 'itemId',
-  stationId: 'stationId',
-  folioNumber: 'folioNumber',
-  balance: 'balance',
-  averageUnitCost: 'averageUnitCost',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type StockFolioScalarFieldEnum = (typeof StockFolioScalarFieldEnum)[keyof typeof StockFolioScalarFieldEnum]
-
-
-export const StockLedgerEntryScalarFieldEnum = {
-  id: 'id',
-  folioId: 'folioId',
-  entryType: 'entryType',
-  quantityIn: 'quantityIn',
-  quantityOut: 'quantityOut',
-  balanceAfter: 'balanceAfter',
-  unitCost: 'unitCost',
-  totalValue: 'totalValue',
-  sivId: 'sivId',
-  remarks: 'remarks',
-  createdById: 'createdById',
-  createdAt: 'createdAt',
-  srvId: 'srvId'
-} as const
-
-export type StockLedgerEntryScalarFieldEnum = (typeof StockLedgerEntryScalarFieldEnum)[keyof typeof StockLedgerEntryScalarFieldEnum]
-
-
 export const NotificationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -3471,40 +3513,106 @@ export const ItemUnitConversionScalarFieldEnum = {
 export type ItemUnitConversionScalarFieldEnum = (typeof ItemUnitConversionScalarFieldEnum)[keyof typeof ItemUnitConversionScalarFieldEnum]
 
 
-export const StoreContractScalarFieldEnum = {
+export const SrvEventScalarFieldEnum = {
+  id: 'id',
+  srvId: 'srvId',
+  action: 'action',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  actorId: 'actorId',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type SrvEventScalarFieldEnum = (typeof SrvEventScalarFieldEnum)[keyof typeof SrvEventScalarFieldEnum]
+
+
+export const LedgerBookScalarFieldEnum = {
   id: 'id',
   stationId: 'stationId',
-  referenceNumber: 'referenceNumber',
-  contractDate: 'contractDate',
-  title: 'title',
-  supplierName: 'supplierName',
-  supplierAddress: 'supplierAddress',
-  supplierTin: 'supplierTin',
-  quotationDate: 'quotationDate',
-  amount: 'amount',
-  amountIncludesTax: 'amountIncludesTax',
-  notes: 'notes',
+  ledgerType: 'ledgerType',
+  bookNumber: 'bookNumber',
+  name: 'name',
+  totalPages: 'totalPages',
+  rowsPerPage: 'rowsPerPage',
   status: 'status',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type StoreContractScalarFieldEnum = (typeof StoreContractScalarFieldEnum)[keyof typeof StoreContractScalarFieldEnum]
+export type LedgerBookScalarFieldEnum = (typeof LedgerBookScalarFieldEnum)[keyof typeof LedgerBookScalarFieldEnum]
 
 
-export const StoreContractItemScalarFieldEnum = {
+export const LedgerPageScalarFieldEnum = {
   id: 'id',
-  contractId: 'contractId',
-  lineNumber: 'lineNumber',
-  itemId: 'itemId',
-  description: 'description',
-  quantity: 'quantity',
-  unitOfMeasureId: 'unitOfMeasureId',
+  bookId: 'bookId',
+  pageNumber: 'pageNumber',
+  folioId: 'folioId',
+  status: 'status',
+  previousPageId: 'previousPageId',
+  articleNameSnapshot: 'articleNameSnapshot',
+  unitNameSnapshot: 'unitNameSnapshot',
   createdAt: 'createdAt'
 } as const
 
-export type StoreContractItemScalarFieldEnum = (typeof StoreContractItemScalarFieldEnum)[keyof typeof StoreContractItemScalarFieldEnum]
+export type LedgerPageScalarFieldEnum = (typeof LedgerPageScalarFieldEnum)[keyof typeof LedgerPageScalarFieldEnum]
+
+
+export const LedgerYearScalarFieldEnum = {
+  id: 'id',
+  stationId: 'stationId',
+  year: 'year',
+  status: 'status',
+  openedOn: 'openedOn',
+  openedAt: 'openedAt',
+  openedById: 'openedById',
+  closedAt: 'closedAt',
+  closedById: 'closedById'
+} as const
+
+export type LedgerYearScalarFieldEnum = (typeof LedgerYearScalarFieldEnum)[keyof typeof LedgerYearScalarFieldEnum]
+
+
+export const StockFolioScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  stationId: 'stationId',
+  folioNumber: 'folioNumber',
+  balance: 'balance',
+  averageUnitCost: 'averageUnitCost',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockFolioScalarFieldEnum = (typeof StockFolioScalarFieldEnum)[keyof typeof StockFolioScalarFieldEnum]
+
+
+export const StockLedgerEntryScalarFieldEnum = {
+  id: 'id',
+  folioId: 'folioId',
+  pageId: 'pageId',
+  rowNumber: 'rowNumber',
+  entryType: 'entryType',
+  entryDate: 'entryDate',
+  quantityIn: 'quantityIn',
+  quantityOut: 'quantityOut',
+  balanceAfter: 'balanceAfter',
+  unitCost: 'unitCost',
+  totalValue: 'totalValue',
+  voucherLabel: 'voucherLabel',
+  partyLabel: 'partyLabel',
+  purpose: 'purpose',
+  sivId: 'sivId',
+  srvId: 'srvId',
+  remarks: 'remarks',
+  createdById: 'createdById',
+  signerNameSnapshot: 'signerNameSnapshot',
+  signatureImageId: 'signatureImageId',
+  createdAt: 'createdAt'
+} as const
+
+export type StockLedgerEntryScalarFieldEnum = (typeof StockLedgerEntryScalarFieldEnum)[keyof typeof StockLedgerEntryScalarFieldEnum]
 
 
 export const SrvScalarFieldEnum = {
@@ -3515,18 +3623,20 @@ export const SrvScalarFieldEnum = {
   status: 'status',
   receiptDate: 'receiptDate',
   receivedFrom: 'receivedFrom',
+  supplierPhone: 'supplierPhone',
+  supplierEmail: 'supplierEmail',
+  supplierTin: 'supplierTin',
   onAccountOf: 'onAccountOf',
-  contractId: 'contractId',
+  receiptVoucherNumber: 'receiptVoucherNumber',
   deliveryNoteNumber: 'deliveryNoteNumber',
   returnVoucherRef: 'returnVoucherRef',
   invoiceNumber: 'invoiceNumber',
   invoiceDate: 'invoiceDate',
-  supplierTin: 'supplierTin',
   invoiceExclusiveTotal: 'invoiceExclusiveTotal',
   vatAmount: 'vatAmount',
   invoiceTotal: 'invoiceTotal',
-  remarks: 'remarks',
   totalValue: 'totalValue',
+  remarks: 'remarks',
   recordedById: 'recordedById',
   verifiedById: 'verifiedById',
   verifiedAt: 'verifiedAt',
@@ -3547,7 +3657,7 @@ export const SrvItemScalarFieldEnum = {
   lineNumber: 'lineNumber',
   itemId: 'itemId',
   folioId: 'folioId',
-  contractItemId: 'contractItemId',
+  targetLedgerType: 'targetLedgerType',
   receiptUnitId: 'receiptUnitId',
   conversionFactor: 'conversionFactor',
   quantityReceived: 'quantityReceived',
@@ -3574,7 +3684,6 @@ export type SrvItemScalarFieldEnum = (typeof SrvItemScalarFieldEnum)[keyof typeo
 export const StoredDocumentScalarFieldEnum = {
   id: 'id',
   kind: 'kind',
-  contractId: 'contractId',
   srvId: 'srvId',
   pageNumber: 'pageNumber',
   storageKey: 'storageKey',
@@ -3591,20 +3700,6 @@ export const StoredDocumentScalarFieldEnum = {
 } as const
 
 export type StoredDocumentScalarFieldEnum = (typeof StoredDocumentScalarFieldEnum)[keyof typeof StoredDocumentScalarFieldEnum]
-
-
-export const SrvEventScalarFieldEnum = {
-  id: 'id',
-  srvId: 'srvId',
-  action: 'action',
-  fromStatus: 'fromStatus',
-  toStatus: 'toStatus',
-  actorId: 'actorId',
-  note: 'note',
-  createdAt: 'createdAt'
-} as const
-
-export type SrvEventScalarFieldEnum = (typeof SrvEventScalarFieldEnum)[keyof typeof SrvEventScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3935,44 +4030,16 @@ export type ListEnumSivStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
- * Reference to a field of type 'LedgerEntryType'
+ * Reference to a field of type 'SrvAction'
  */
-export type EnumLedgerEntryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerEntryType'>
+export type EnumSrvActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SrvAction'>
     
 
 
 /**
- * Reference to a field of type 'LedgerEntryType[]'
+ * Reference to a field of type 'SrvAction[]'
  */
-export type ListEnumLedgerEntryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerEntryType[]'>
-    
-
-
-/**
- * Reference to a field of type 'ContractStatus'
- */
-export type EnumContractStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContractStatus'>
-    
-
-
-/**
- * Reference to a field of type 'ContractStatus[]'
- */
-export type ListEnumContractStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContractStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'StockReceiptSource'
- */
-export type EnumStockReceiptSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockReceiptSource'>
-    
-
-
-/**
- * Reference to a field of type 'StockReceiptSource[]'
- */
-export type ListEnumStockReceiptSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockReceiptSource[]'>
+export type ListEnumSrvActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SrvAction[]'>
     
 
 
@@ -3991,6 +4058,90 @@ export type ListEnumSrvStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
+ * Reference to a field of type 'LedgerType'
+ */
+export type EnumLedgerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerType'>
+    
+
+
+/**
+ * Reference to a field of type 'LedgerType[]'
+ */
+export type ListEnumLedgerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LedgerBookStatus'
+ */
+export type EnumLedgerBookStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerBookStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LedgerBookStatus[]'
+ */
+export type ListEnumLedgerBookStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerBookStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LedgerPageStatus'
+ */
+export type EnumLedgerPageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerPageStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LedgerPageStatus[]'
+ */
+export type ListEnumLedgerPageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerPageStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LedgerYearStatus'
+ */
+export type EnumLedgerYearStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerYearStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LedgerYearStatus[]'
+ */
+export type ListEnumLedgerYearStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerYearStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LedgerEntryType'
+ */
+export type EnumLedgerEntryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerEntryType'>
+    
+
+
+/**
+ * Reference to a field of type 'LedgerEntryType[]'
+ */
+export type ListEnumLedgerEntryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LedgerEntryType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StockReceiptSource'
+ */
+export type EnumStockReceiptSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockReceiptSource'>
+    
+
+
+/**
+ * Reference to a field of type 'StockReceiptSource[]'
+ */
+export type ListEnumStockReceiptSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockReceiptSource[]'>
+    
+
+
+/**
  * Reference to a field of type 'StoredDocumentKind'
  */
 export type EnumStoredDocumentKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StoredDocumentKind'>
@@ -4001,20 +4152,6 @@ export type EnumStoredDocumentKindFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'StoredDocumentKind[]'
  */
 export type ListEnumStoredDocumentKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StoredDocumentKind[]'>
-    
-
-
-/**
- * Reference to a field of type 'SrvAction'
- */
-export type EnumSrvActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SrvAction'>
-    
-
-
-/**
- * Reference to a field of type 'SrvAction[]'
- */
-export type ListEnumSrvActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SrvAction[]'>
     
 
 
@@ -4206,16 +4343,17 @@ export type GlobalOmitConfig = {
   requisitionEvent?: Prisma.RequisitionEventOmit
   siv?: Prisma.SivOmit
   sivItem?: Prisma.SivItemOmit
-  stockFolio?: Prisma.StockFolioOmit
-  stockLedgerEntry?: Prisma.StockLedgerEntryOmit
   notification?: Prisma.NotificationOmit
   itemUnitConversion?: Prisma.ItemUnitConversionOmit
-  storeContract?: Prisma.StoreContractOmit
-  storeContractItem?: Prisma.StoreContractItemOmit
+  srvEvent?: Prisma.SrvEventOmit
+  ledgerBook?: Prisma.LedgerBookOmit
+  ledgerPage?: Prisma.LedgerPageOmit
+  ledgerYear?: Prisma.LedgerYearOmit
+  stockFolio?: Prisma.StockFolioOmit
+  stockLedgerEntry?: Prisma.StockLedgerEntryOmit
   srv?: Prisma.SrvOmit
   srvItem?: Prisma.SrvItemOmit
   storedDocument?: Prisma.StoredDocumentOmit
-  srvEvent?: Prisma.SrvEventOmit
 }
 
 /* Types for Logging */

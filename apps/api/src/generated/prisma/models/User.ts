@@ -398,12 +398,14 @@ export type UserWhereInput = {
   itemsCreated?: Prisma.ItemListRelationFilter
   ledgerEntriesCreated?: Prisma.StockLedgerEntryListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
-  contractsCreated?: Prisma.StoreContractListRelationFilter
   srvsRecorded?: Prisma.SrvListRelationFilter
   srvsVerified?: Prisma.SrvListRelationFilter
   srvsCancelled?: Prisma.SrvListRelationFilter
   documentsUploaded?: Prisma.StoredDocumentListRelationFilter
   documentsRemoved?: Prisma.StoredDocumentListRelationFilter
+  ledgerBooksCreated?: Prisma.LedgerBookListRelationFilter
+  ledgerYearsOpened?: Prisma.LedgerYearListRelationFilter
+  ledgerYearsClosed?: Prisma.LedgerYearListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -461,12 +463,14 @@ export type UserOrderByWithRelationInput = {
   itemsCreated?: Prisma.ItemOrderByRelationAggregateInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
-  contractsCreated?: Prisma.StoreContractOrderByRelationAggregateInput
   srvsRecorded?: Prisma.SrvOrderByRelationAggregateInput
   srvsVerified?: Prisma.SrvOrderByRelationAggregateInput
   srvsCancelled?: Prisma.SrvOrderByRelationAggregateInput
   documentsUploaded?: Prisma.StoredDocumentOrderByRelationAggregateInput
   documentsRemoved?: Prisma.StoredDocumentOrderByRelationAggregateInput
+  ledgerBooksCreated?: Prisma.LedgerBookOrderByRelationAggregateInput
+  ledgerYearsOpened?: Prisma.LedgerYearOrderByRelationAggregateInput
+  ledgerYearsClosed?: Prisma.LedgerYearOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -527,12 +531,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   itemsCreated?: Prisma.ItemListRelationFilter
   ledgerEntriesCreated?: Prisma.StockLedgerEntryListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
-  contractsCreated?: Prisma.StoreContractListRelationFilter
   srvsRecorded?: Prisma.SrvListRelationFilter
   srvsVerified?: Prisma.SrvListRelationFilter
   srvsCancelled?: Prisma.SrvListRelationFilter
   documentsUploaded?: Prisma.StoredDocumentListRelationFilter
   documentsRemoved?: Prisma.StoredDocumentListRelationFilter
+  ledgerBooksCreated?: Prisma.LedgerBookListRelationFilter
+  ledgerYearsOpened?: Prisma.LedgerYearListRelationFilter
+  ledgerYearsClosed?: Prisma.LedgerYearListRelationFilter
 }, "id" | "username" | "email" | "staffId">
 
 export type UserOrderByWithAggregationInput = {
@@ -649,12 +655,14 @@ export type UserCreateInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -709,12 +717,14 @@ export type UserUncheckedCreateInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUpdateInput = {
@@ -769,12 +779,14 @@ export type UserUpdateInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -829,12 +841,14 @@ export type UserUncheckedUpdateInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1530,20 +1544,6 @@ export type UserUpdateOneWithoutSivsCancelledNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSivsCancelledInput, Prisma.UserUpdateWithoutSivsCancelledInput>, Prisma.UserUncheckedUpdateWithoutSivsCancelledInput>
 }
 
-export type UserCreateNestedOneWithoutLedgerEntriesCreatedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerEntriesCreatedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerEntriesCreatedInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerEntriesCreatedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerEntriesCreatedInput
-  upsert?: Prisma.UserUpsertWithoutLedgerEntriesCreatedInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLedgerEntriesCreatedInput, Prisma.UserUpdateWithoutLedgerEntriesCreatedInput>, Prisma.UserUncheckedUpdateWithoutLedgerEntriesCreatedInput>
-}
-
 export type UserCreateNestedOneWithoutNotificationsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
@@ -1558,18 +1558,76 @@ export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
 }
 
-export type UserCreateNestedOneWithoutContractsCreatedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutContractsCreatedInput, Prisma.UserUncheckedCreateWithoutContractsCreatedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutContractsCreatedInput
+export type UserCreateNestedOneWithoutSrvEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSrvEventsInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutContractsCreatedNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutContractsCreatedInput, Prisma.UserUncheckedCreateWithoutContractsCreatedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutContractsCreatedInput
-  upsert?: Prisma.UserUpsertWithoutContractsCreatedInput
+export type UserUpdateOneRequiredWithoutSrvEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSrvEventsInput
+  upsert?: Prisma.UserUpsertWithoutSrvEventsInput
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutContractsCreatedInput, Prisma.UserUpdateWithoutContractsCreatedInput>, Prisma.UserUncheckedUpdateWithoutContractsCreatedInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSrvEventsInput, Prisma.UserUpdateWithoutSrvEventsInput>, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
+}
+
+export type UserCreateNestedOneWithoutLedgerBooksCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerBooksCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerBooksCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerBooksCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLedgerBooksCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerBooksCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerBooksCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerBooksCreatedInput
+  upsert?: Prisma.UserUpsertWithoutLedgerBooksCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLedgerBooksCreatedInput, Prisma.UserUpdateWithoutLedgerBooksCreatedInput>, Prisma.UserUncheckedUpdateWithoutLedgerBooksCreatedInput>
+}
+
+export type UserCreateNestedOneWithoutLedgerYearsOpenedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerYearsOpenedInput, Prisma.UserUncheckedCreateWithoutLedgerYearsOpenedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerYearsOpenedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutLedgerYearsClosedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerYearsClosedInput, Prisma.UserUncheckedCreateWithoutLedgerYearsClosedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerYearsClosedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLedgerYearsOpenedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerYearsOpenedInput, Prisma.UserUncheckedCreateWithoutLedgerYearsOpenedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerYearsOpenedInput
+  upsert?: Prisma.UserUpsertWithoutLedgerYearsOpenedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLedgerYearsOpenedInput, Prisma.UserUpdateWithoutLedgerYearsOpenedInput>, Prisma.UserUncheckedUpdateWithoutLedgerYearsOpenedInput>
+}
+
+export type UserUpdateOneWithoutLedgerYearsClosedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerYearsClosedInput, Prisma.UserUncheckedCreateWithoutLedgerYearsClosedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerYearsClosedInput
+  upsert?: Prisma.UserUpsertWithoutLedgerYearsClosedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLedgerYearsClosedInput, Prisma.UserUpdateWithoutLedgerYearsClosedInput>, Prisma.UserUncheckedUpdateWithoutLedgerYearsClosedInput>
+}
+
+export type UserCreateNestedOneWithoutLedgerEntriesCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerEntriesCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerEntriesCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerEntriesCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerEntriesCreatedInput
+  upsert?: Prisma.UserUpsertWithoutLedgerEntriesCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLedgerEntriesCreatedInput, Prisma.UserUpdateWithoutLedgerEntriesCreatedInput>, Prisma.UserUncheckedUpdateWithoutLedgerEntriesCreatedInput>
 }
 
 export type UserCreateNestedOneWithoutSrvsRecordedInput = {
@@ -1648,20 +1706,6 @@ export type UserUpdateOneWithoutDocumentsRemovedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDocumentsRemovedInput, Prisma.UserUpdateWithoutDocumentsRemovedInput>, Prisma.UserUncheckedUpdateWithoutDocumentsRemovedInput>
 }
 
-export type UserCreateNestedOneWithoutSrvEventsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSrvEventsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutSrvEventsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSrvEventsInput
-  upsert?: Prisma.UserUpsertWithoutSrvEventsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSrvEventsInput, Prisma.UserUpdateWithoutSrvEventsInput>, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
-}
-
 export type UserCreateWithoutStationInput = {
   id?: string
   username: string
@@ -1713,12 +1757,14 @@ export type UserCreateWithoutStationInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutStationInput = {
@@ -1772,12 +1818,14 @@ export type UserUncheckedCreateWithoutStationInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutStationInput = {
@@ -1887,12 +1935,14 @@ export type UserCreateWithoutCreatedUsersInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedUsersInput = {
@@ -1946,12 +1996,14 @@ export type UserUncheckedCreateWithoutCreatedUsersInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedUsersInput = {
@@ -2010,12 +2062,14 @@ export type UserCreateWithoutCreatedByInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedByInput = {
@@ -2069,12 +2123,14 @@ export type UserUncheckedCreateWithoutCreatedByInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedByInput = {
@@ -2149,12 +2205,14 @@ export type UserUpdateWithoutCreatedUsersInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedUsersInput = {
@@ -2208,12 +2266,14 @@ export type UserUncheckedUpdateWithoutCreatedUsersInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutCreatedByInput = {
@@ -2283,12 +2343,14 @@ export type UserCreateWithoutHeadOfDepartmentInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutHeadOfDepartmentInput = {
@@ -2342,12 +2404,14 @@ export type UserUncheckedCreateWithoutHeadOfDepartmentInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutHeadOfDepartmentInput = {
@@ -2406,12 +2470,14 @@ export type UserCreateWithoutDepartmentInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutDepartmentInput = {
@@ -2465,12 +2531,14 @@ export type UserUncheckedCreateWithoutDepartmentInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutDepartmentInput = {
@@ -2534,12 +2602,14 @@ export type UserCreateWithoutDepartmentsCreatedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutDepartmentsCreatedInput = {
@@ -2593,12 +2663,14 @@ export type UserUncheckedCreateWithoutDepartmentsCreatedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutDepartmentsCreatedInput = {
@@ -2668,12 +2740,14 @@ export type UserUpdateWithoutHeadOfDepartmentInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutHeadOfDepartmentInput = {
@@ -2727,12 +2801,14 @@ export type UserUncheckedUpdateWithoutHeadOfDepartmentInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutDepartmentInput = {
@@ -2813,12 +2889,14 @@ export type UserUpdateWithoutDepartmentsCreatedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDepartmentsCreatedInput = {
@@ -2872,12 +2950,14 @@ export type UserUncheckedUpdateWithoutDepartmentsCreatedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutUserRolesInput = {
@@ -2931,12 +3011,14 @@ export type UserCreateWithoutUserRolesInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutUserRolesInput = {
@@ -2990,12 +3072,14 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutUserRolesInput = {
@@ -3054,12 +3138,14 @@ export type UserCreateWithoutRolesAssignedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutRolesAssignedInput = {
@@ -3113,12 +3199,14 @@ export type UserUncheckedCreateWithoutRolesAssignedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutRolesAssignedInput = {
@@ -3177,12 +3265,14 @@ export type UserCreateWithoutRolesRevokedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutRolesRevokedInput = {
@@ -3236,12 +3326,14 @@ export type UserUncheckedCreateWithoutRolesRevokedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutRolesRevokedInput = {
@@ -3311,12 +3403,14 @@ export type UserUpdateWithoutUserRolesInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRolesInput = {
@@ -3370,12 +3464,14 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutRolesAssignedInput = {
@@ -3440,12 +3536,14 @@ export type UserUpdateWithoutRolesAssignedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesAssignedInput = {
@@ -3499,12 +3597,14 @@ export type UserUncheckedUpdateWithoutRolesAssignedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutRolesRevokedInput = {
@@ -3569,12 +3669,14 @@ export type UserUpdateWithoutRolesRevokedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesRevokedInput = {
@@ -3628,12 +3730,14 @@ export type UserUncheckedUpdateWithoutRolesRevokedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -3687,12 +3791,14 @@ export type UserCreateWithoutSessionsInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -3746,12 +3852,14 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -3821,12 +3929,14 @@ export type UserUpdateWithoutSessionsInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -3880,12 +3990,14 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutMfaRecoveryCodesInput = {
@@ -3939,12 +4051,14 @@ export type UserCreateWithoutMfaRecoveryCodesInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutMfaRecoveryCodesInput = {
@@ -3998,12 +4112,14 @@ export type UserUncheckedCreateWithoutMfaRecoveryCodesInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutMfaRecoveryCodesInput = {
@@ -4073,12 +4189,14 @@ export type UserUpdateWithoutMfaRecoveryCodesInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMfaRecoveryCodesInput = {
@@ -4132,12 +4250,14 @@ export type UserUncheckedUpdateWithoutMfaRecoveryCodesInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -4191,12 +4311,14 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -4250,12 +4372,14 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -4314,12 +4438,14 @@ export type UserCreateWithoutPasswordResetsIssuedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetsIssuedInput = {
@@ -4373,12 +4499,14 @@ export type UserUncheckedCreateWithoutPasswordResetsIssuedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetsIssuedInput = {
@@ -4448,12 +4576,14 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -4507,12 +4637,14 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutPasswordResetsIssuedInput = {
@@ -4577,12 +4709,14 @@ export type UserUpdateWithoutPasswordResetsIssuedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetsIssuedInput = {
@@ -4636,12 +4770,14 @@ export type UserUncheckedUpdateWithoutPasswordResetsIssuedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutPasswordHistoryInput = {
@@ -4695,12 +4831,14 @@ export type UserCreateWithoutPasswordHistoryInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordHistoryInput = {
@@ -4754,12 +4892,14 @@ export type UserUncheckedCreateWithoutPasswordHistoryInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordHistoryInput = {
@@ -4829,12 +4969,14 @@ export type UserUpdateWithoutPasswordHistoryInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordHistoryInput = {
@@ -4888,12 +5030,14 @@ export type UserUncheckedUpdateWithoutPasswordHistoryInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutSettingsUpdatedInput = {
@@ -4947,12 +5091,14 @@ export type UserCreateWithoutSettingsUpdatedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSettingsUpdatedInput = {
@@ -5006,12 +5152,14 @@ export type UserUncheckedCreateWithoutSettingsUpdatedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSettingsUpdatedInput = {
@@ -5081,12 +5229,14 @@ export type UserUpdateWithoutSettingsUpdatedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSettingsUpdatedInput = {
@@ -5140,12 +5290,14 @@ export type UserUncheckedUpdateWithoutSettingsUpdatedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -5199,12 +5351,14 @@ export type UserCreateWithoutAuditLogsInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -5258,12 +5412,14 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -5333,12 +5489,14 @@ export type UserUpdateWithoutAuditLogsInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -5392,12 +5550,14 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutItemsCreatedInput = {
@@ -5451,12 +5611,14 @@ export type UserCreateWithoutItemsCreatedInput = {
   sivsCancelled?: Prisma.SivCreateNestedManyWithoutCancelledByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutItemsCreatedInput = {
@@ -5510,12 +5672,14 @@ export type UserUncheckedCreateWithoutItemsCreatedInput = {
   sivsCancelled?: Prisma.SivUncheckedCreateNestedManyWithoutCancelledByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutItemsCreatedInput = {
@@ -5585,12 +5749,14 @@ export type UserUpdateWithoutItemsCreatedInput = {
   sivsCancelled?: Prisma.SivUpdateManyWithoutCancelledByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutItemsCreatedInput = {
@@ -5644,12 +5810,14 @@ export type UserUncheckedUpdateWithoutItemsCreatedInput = {
   sivsCancelled?: Prisma.SivUncheckedUpdateManyWithoutCancelledByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutSignatureImagesInput = {
@@ -5703,12 +5871,14 @@ export type UserCreateWithoutSignatureImagesInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSignatureImagesInput = {
@@ -5762,12 +5932,14 @@ export type UserUncheckedCreateWithoutSignatureImagesInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSignatureImagesInput = {
@@ -5837,12 +6009,14 @@ export type UserUpdateWithoutSignatureImagesInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSignatureImagesInput = {
@@ -5896,12 +6070,14 @@ export type UserUncheckedUpdateWithoutSignatureImagesInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutDocumentSignaturesInput = {
@@ -5955,12 +6131,14 @@ export type UserCreateWithoutDocumentSignaturesInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutDocumentSignaturesInput = {
@@ -6014,12 +6192,14 @@ export type UserUncheckedCreateWithoutDocumentSignaturesInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutDocumentSignaturesInput = {
@@ -6089,12 +6269,14 @@ export type UserUpdateWithoutDocumentSignaturesInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDocumentSignaturesInput = {
@@ -6148,12 +6330,14 @@ export type UserUncheckedUpdateWithoutDocumentSignaturesInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutRequisitionsRequestedInput = {
@@ -6207,12 +6391,14 @@ export type UserCreateWithoutRequisitionsRequestedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionsRequestedInput = {
@@ -6266,12 +6452,14 @@ export type UserUncheckedCreateWithoutRequisitionsRequestedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionsRequestedInput = {
@@ -6330,12 +6518,14 @@ export type UserCreateWithoutRequisitionsApprovedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionsApprovedInput = {
@@ -6389,12 +6579,14 @@ export type UserUncheckedCreateWithoutRequisitionsApprovedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionsApprovedInput = {
@@ -6453,12 +6645,14 @@ export type UserCreateWithoutRequisitionsProcessedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionsProcessedInput = {
@@ -6512,12 +6706,14 @@ export type UserUncheckedCreateWithoutRequisitionsProcessedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionsProcessedInput = {
@@ -6587,12 +6783,14 @@ export type UserUpdateWithoutRequisitionsRequestedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionsRequestedInput = {
@@ -6646,12 +6844,14 @@ export type UserUncheckedUpdateWithoutRequisitionsRequestedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutRequisitionsApprovedInput = {
@@ -6716,12 +6916,14 @@ export type UserUpdateWithoutRequisitionsApprovedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionsApprovedInput = {
@@ -6775,12 +6977,14 @@ export type UserUncheckedUpdateWithoutRequisitionsApprovedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutRequisitionsProcessedInput = {
@@ -6845,12 +7049,14 @@ export type UserUpdateWithoutRequisitionsProcessedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionsProcessedInput = {
@@ -6904,12 +7110,14 @@ export type UserUncheckedUpdateWithoutRequisitionsProcessedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutRequisitionEventsInput = {
@@ -6963,12 +7171,14 @@ export type UserCreateWithoutRequisitionEventsInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutRequisitionEventsInput = {
@@ -7022,12 +7232,14 @@ export type UserUncheckedCreateWithoutRequisitionEventsInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutRequisitionEventsInput = {
@@ -7097,12 +7309,14 @@ export type UserUpdateWithoutRequisitionEventsInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequisitionEventsInput = {
@@ -7156,12 +7370,14 @@ export type UserUncheckedUpdateWithoutRequisitionEventsInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutSivsIssuedInput = {
@@ -7215,12 +7431,14 @@ export type UserCreateWithoutSivsIssuedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSivsIssuedInput = {
@@ -7274,12 +7492,14 @@ export type UserUncheckedCreateWithoutSivsIssuedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSivsIssuedInput = {
@@ -7338,12 +7558,14 @@ export type UserCreateWithoutSivsCountersignedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSivsCountersignedInput = {
@@ -7397,12 +7619,14 @@ export type UserUncheckedCreateWithoutSivsCountersignedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSivsCountersignedInput = {
@@ -7461,12 +7685,14 @@ export type UserCreateWithoutSivsCollectedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSivsCollectedInput = {
@@ -7520,12 +7746,14 @@ export type UserUncheckedCreateWithoutSivsCollectedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSivsCollectedInput = {
@@ -7584,12 +7812,14 @@ export type UserCreateWithoutSivsCancelledInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSivsCancelledInput = {
@@ -7643,12 +7873,14 @@ export type UserUncheckedCreateWithoutSivsCancelledInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSivsCancelledInput = {
@@ -7718,12 +7950,14 @@ export type UserUpdateWithoutSivsIssuedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSivsIssuedInput = {
@@ -7777,12 +8011,14 @@ export type UserUncheckedUpdateWithoutSivsIssuedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutSivsCountersignedInput = {
@@ -7847,12 +8083,14 @@ export type UserUpdateWithoutSivsCountersignedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSivsCountersignedInput = {
@@ -7906,12 +8144,14 @@ export type UserUncheckedUpdateWithoutSivsCountersignedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutSivsCollectedInput = {
@@ -7976,12 +8216,14 @@ export type UserUpdateWithoutSivsCollectedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSivsCollectedInput = {
@@ -8035,12 +8277,14 @@ export type UserUncheckedUpdateWithoutSivsCollectedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutSivsCancelledInput = {
@@ -8105,12 +8349,14 @@ export type UserUpdateWithoutSivsCancelledInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSivsCancelledInput = {
@@ -8164,264 +8410,14 @@ export type UserUncheckedUpdateWithoutSivsCancelledInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
-}
-
-export type UserCreateWithoutLedgerEntriesCreatedInput = {
-  id?: string
-  username: string
-  email: string
-  staffId: string
-  fullName: string
-  phone?: string | null
-  profileImageUrl?: string | null
-  rank?: string | null
-  passwordHash: string
-  passwordChangedAt?: Date | string
-  mustChangePassword?: boolean
-  mfaEnabled?: boolean
-  mfaSecretEncrypted?: string | null
-  mfaEnrolledAt?: Date | string | null
-  status?: $Enums.UserStatus
-  failedLoginAttempts?: number
-  lockedUntil?: Date | string | null
-  lastLoginAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput
-  station?: Prisma.StationCreateNestedOneWithoutUsersInput
-  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
-  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput
-  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput
-  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
-  rolesAssigned?: Prisma.UserRoleCreateNestedManyWithoutAssignedByInput
-  rolesRevoked?: Prisma.UserRoleCreateNestedManyWithoutRevokedByInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeCreateNestedManyWithoutUserInput
-  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
-  passwordResetsIssued?: Prisma.PasswordResetTokenCreateNestedManyWithoutRequestedByInput
-  passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
-  departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
-  settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
-  signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
-  documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
-  requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
-  requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
-  requisitionsProcessed?: Prisma.RequisitionCreateNestedManyWithoutProcessingStartedByInput
-  requisitionEvents?: Prisma.RequisitionEventCreateNestedManyWithoutActorInput
-  sivsIssued?: Prisma.SivCreateNestedManyWithoutIssuedByInput
-  sivsCountersigned?: Prisma.SivCreateNestedManyWithoutCountersignedByInput
-  sivsCollected?: Prisma.SivCreateNestedManyWithoutCollectedByInput
-  sivsCancelled?: Prisma.SivCreateNestedManyWithoutCancelledByInput
-  itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
-  srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
-  srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
-  srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
-  documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
-  documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
-}
-
-export type UserUncheckedCreateWithoutLedgerEntriesCreatedInput = {
-  id?: string
-  username: string
-  email: string
-  staffId: string
-  fullName: string
-  phone?: string | null
-  profileImageUrl?: string | null
-  rank?: string | null
-  passwordHash: string
-  passwordChangedAt?: Date | string
-  mustChangePassword?: boolean
-  mfaEnabled?: boolean
-  mfaSecretEncrypted?: string | null
-  mfaEnrolledAt?: Date | string | null
-  status?: $Enums.UserStatus
-  failedLoginAttempts?: number
-  lockedUntil?: Date | string | null
-  lastLoginAt?: Date | string | null
-  departmentId?: string | null
-  stationId?: string | null
-  createdById?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
-  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput
-  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
-  rolesAssigned?: Prisma.UserRoleUncheckedCreateNestedManyWithoutAssignedByInput
-  rolesRevoked?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRevokedByInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
-  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
-  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutRequestedByInput
-  passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
-  departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
-  settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
-  signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
-  documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
-  requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
-  requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
-  requisitionsProcessed?: Prisma.RequisitionUncheckedCreateNestedManyWithoutProcessingStartedByInput
-  requisitionEvents?: Prisma.RequisitionEventUncheckedCreateNestedManyWithoutActorInput
-  sivsIssued?: Prisma.SivUncheckedCreateNestedManyWithoutIssuedByInput
-  sivsCountersigned?: Prisma.SivUncheckedCreateNestedManyWithoutCountersignedByInput
-  sivsCollected?: Prisma.SivUncheckedCreateNestedManyWithoutCollectedByInput
-  sivsCancelled?: Prisma.SivUncheckedCreateNestedManyWithoutCancelledByInput
-  itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
-  srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
-  srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
-  srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
-  documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
-  documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
-}
-
-export type UserCreateOrConnectWithoutLedgerEntriesCreatedInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerEntriesCreatedInput>
-}
-
-export type UserUpsertWithoutLedgerEntriesCreatedInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedUpdateWithoutLedgerEntriesCreatedInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerEntriesCreatedInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutLedgerEntriesCreatedInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedUpdateWithoutLedgerEntriesCreatedInput>
-}
-
-export type UserUpdateWithoutLedgerEntriesCreatedInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  staffId?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
-  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput
-  station?: Prisma.StationUpdateOneWithoutUsersNestedInput
-  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
-  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput
-  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput
-  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
-  rolesAssigned?: Prisma.UserRoleUpdateManyWithoutAssignedByNestedInput
-  rolesRevoked?: Prisma.UserRoleUpdateManyWithoutRevokedByNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUpdateManyWithoutUserNestedInput
-  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
-  passwordResetsIssued?: Prisma.PasswordResetTokenUpdateManyWithoutRequestedByNestedInput
-  passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
-  departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
-  settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
-  signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
-  documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
-  requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
-  requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
-  requisitionsProcessed?: Prisma.RequisitionUpdateManyWithoutProcessingStartedByNestedInput
-  requisitionEvents?: Prisma.RequisitionEventUpdateManyWithoutActorNestedInput
-  sivsIssued?: Prisma.SivUpdateManyWithoutIssuedByNestedInput
-  sivsCountersigned?: Prisma.SivUpdateManyWithoutCountersignedByNestedInput
-  sivsCollected?: Prisma.SivUpdateManyWithoutCollectedByNestedInput
-  sivsCancelled?: Prisma.SivUpdateManyWithoutCancelledByNestedInput
-  itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
-  srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
-  srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
-  srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
-  documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
-  documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
-}
-
-export type UserUncheckedUpdateWithoutLedgerEntriesCreatedInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  staffId?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
-  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
-  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput
-  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
-  rolesAssigned?: Prisma.UserRoleUncheckedUpdateManyWithoutAssignedByNestedInput
-  rolesRevoked?: Prisma.UserRoleUncheckedUpdateManyWithoutRevokedByNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
-  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
-  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutRequestedByNestedInput
-  passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
-  departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
-  settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
-  signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
-  documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
-  requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
-  requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
-  requisitionsProcessed?: Prisma.RequisitionUncheckedUpdateManyWithoutProcessingStartedByNestedInput
-  requisitionEvents?: Prisma.RequisitionEventUncheckedUpdateManyWithoutActorNestedInput
-  sivsIssued?: Prisma.SivUncheckedUpdateManyWithoutIssuedByNestedInput
-  sivsCountersigned?: Prisma.SivUncheckedUpdateManyWithoutCountersignedByNestedInput
-  sivsCollected?: Prisma.SivUncheckedUpdateManyWithoutCollectedByNestedInput
-  sivsCancelled?: Prisma.SivUncheckedUpdateManyWithoutCancelledByNestedInput
-  itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
-  srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
-  srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
-  srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
-  documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
-  documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -8475,12 +8471,14 @@ export type UserCreateWithoutNotificationsInput = {
   sivsCancelled?: Prisma.SivCreateNestedManyWithoutCancelledByInput
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -8534,12 +8532,14 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   sivsCancelled?: Prisma.SivUncheckedCreateNestedManyWithoutCancelledByInput
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -8609,12 +8609,14 @@ export type UserUpdateWithoutNotificationsInput = {
   sivsCancelled?: Prisma.SivUpdateManyWithoutCancelledByNestedInput
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -8668,15 +8670,277 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   sivsCancelled?: Prisma.SivUncheckedUpdateManyWithoutCancelledByNestedInput
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
-export type UserCreateWithoutContractsCreatedInput = {
+export type UserCreateWithoutSrvEventsInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput
+  station?: Prisma.StationCreateNestedOneWithoutUsersInput
+  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
+}
+
+export type UserUncheckedCreateWithoutSrvEventsInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  departmentId?: string | null
+  stationId?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleUncheckedCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivUncheckedCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivUncheckedCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivUncheckedCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivUncheckedCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
+}
+
+export type UserCreateOrConnectWithoutSrvEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
+}
+
+export type UserUpsertWithoutSrvEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSrvEventsInput, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSrvEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSrvEventsInput, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
+}
+
+export type UserUpdateWithoutSrvEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput
+  station?: Prisma.StationUpdateOneWithoutUsersNestedInput
+  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSrvEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUncheckedUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUncheckedUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUncheckedUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUncheckedUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUncheckedUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUncheckedUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserCreateWithoutLedgerBooksCreatedInput = {
   id?: string
   username: string
   email: string
@@ -8733,9 +8997,11 @@ export type UserCreateWithoutContractsCreatedInput = {
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
-export type UserUncheckedCreateWithoutContractsCreatedInput = {
+export type UserUncheckedCreateWithoutLedgerBooksCreatedInput = {
   id?: string
   username: string
   email: string
@@ -8792,25 +9058,27 @@ export type UserUncheckedCreateWithoutContractsCreatedInput = {
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
-export type UserCreateOrConnectWithoutContractsCreatedInput = {
+export type UserCreateOrConnectWithoutLedgerBooksCreatedInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutContractsCreatedInput, Prisma.UserUncheckedCreateWithoutContractsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerBooksCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerBooksCreatedInput>
 }
 
-export type UserUpsertWithoutContractsCreatedInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutContractsCreatedInput, Prisma.UserUncheckedUpdateWithoutContractsCreatedInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutContractsCreatedInput, Prisma.UserUncheckedCreateWithoutContractsCreatedInput>
+export type UserUpsertWithoutLedgerBooksCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLedgerBooksCreatedInput, Prisma.UserUncheckedUpdateWithoutLedgerBooksCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerBooksCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerBooksCreatedInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutContractsCreatedInput = {
+export type UserUpdateToOneWithWhereWithoutLedgerBooksCreatedInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutContractsCreatedInput, Prisma.UserUncheckedUpdateWithoutContractsCreatedInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLedgerBooksCreatedInput, Prisma.UserUncheckedUpdateWithoutLedgerBooksCreatedInput>
 }
 
-export type UserUpdateWithoutContractsCreatedInput = {
+export type UserUpdateWithoutLedgerBooksCreatedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -8867,9 +9135,11 @@ export type UserUpdateWithoutContractsCreatedInput = {
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
-export type UserUncheckedUpdateWithoutContractsCreatedInput = {
+export type UserUncheckedUpdateWithoutLedgerBooksCreatedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -8926,6 +9196,788 @@ export type UserUncheckedUpdateWithoutContractsCreatedInput = {
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserCreateWithoutLedgerYearsOpenedInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput
+  station?: Prisma.StationCreateNestedOneWithoutUsersInput
+  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
+}
+
+export type UserUncheckedCreateWithoutLedgerYearsOpenedInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  departmentId?: string | null
+  stationId?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleUncheckedCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivUncheckedCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivUncheckedCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivUncheckedCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivUncheckedCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
+}
+
+export type UserCreateOrConnectWithoutLedgerYearsOpenedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerYearsOpenedInput, Prisma.UserUncheckedCreateWithoutLedgerYearsOpenedInput>
+}
+
+export type UserCreateWithoutLedgerYearsClosedInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput
+  station?: Prisma.StationCreateNestedOneWithoutUsersInput
+  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+}
+
+export type UserUncheckedCreateWithoutLedgerYearsClosedInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  departmentId?: string | null
+  stationId?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleUncheckedCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivUncheckedCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivUncheckedCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivUncheckedCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivUncheckedCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+}
+
+export type UserCreateOrConnectWithoutLedgerYearsClosedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerYearsClosedInput, Prisma.UserUncheckedCreateWithoutLedgerYearsClosedInput>
+}
+
+export type UserUpsertWithoutLedgerYearsOpenedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLedgerYearsOpenedInput, Prisma.UserUncheckedUpdateWithoutLedgerYearsOpenedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerYearsOpenedInput, Prisma.UserUncheckedCreateWithoutLedgerYearsOpenedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLedgerYearsOpenedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLedgerYearsOpenedInput, Prisma.UserUncheckedUpdateWithoutLedgerYearsOpenedInput>
+}
+
+export type UserUpdateWithoutLedgerYearsOpenedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput
+  station?: Prisma.StationUpdateOneWithoutUsersNestedInput
+  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLedgerYearsOpenedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUncheckedUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUncheckedUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUncheckedUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUncheckedUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUncheckedUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUncheckedUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserUpsertWithoutLedgerYearsClosedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLedgerYearsClosedInput, Prisma.UserUncheckedUpdateWithoutLedgerYearsClosedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerYearsClosedInput, Prisma.UserUncheckedCreateWithoutLedgerYearsClosedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLedgerYearsClosedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLedgerYearsClosedInput, Prisma.UserUncheckedUpdateWithoutLedgerYearsClosedInput>
+}
+
+export type UserUpdateWithoutLedgerYearsClosedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput
+  station?: Prisma.StationUpdateOneWithoutUsersNestedInput
+  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLedgerYearsClosedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUncheckedUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUncheckedUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUncheckedUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUncheckedUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUncheckedUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUncheckedUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+}
+
+export type UserCreateWithoutLedgerEntriesCreatedInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput
+  station?: Prisma.StationCreateNestedOneWithoutUsersInput
+  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput
+  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
+}
+
+export type UserUncheckedCreateWithoutLedgerEntriesCreatedInput = {
+  id?: string
+  username: string
+  email: string
+  staffId: string
+  fullName: string
+  phone?: string | null
+  profileImageUrl?: string | null
+  rank?: string | null
+  passwordHash: string
+  passwordChangedAt?: Date | string
+  mustChangePassword?: boolean
+  mfaEnabled?: boolean
+  mfaSecretEncrypted?: string | null
+  mfaEnrolledAt?: Date | string | null
+  status?: $Enums.UserStatus
+  failedLoginAttempts?: number
+  lockedUntil?: Date | string | null
+  lastLoginAt?: Date | string | null
+  departmentId?: string | null
+  stationId?: string | null
+  createdById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
+  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  rolesAssigned?: Prisma.UserRoleUncheckedCreateNestedManyWithoutAssignedByInput
+  rolesRevoked?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRevokedByInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutRequestedByInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
+  departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
+  signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedCreateNestedManyWithoutProcessingStartedByInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedCreateNestedManyWithoutActorInput
+  sivsIssued?: Prisma.SivUncheckedCreateNestedManyWithoutIssuedByInput
+  sivsCountersigned?: Prisma.SivUncheckedCreateNestedManyWithoutCountersignedByInput
+  sivsCollected?: Prisma.SivUncheckedCreateNestedManyWithoutCollectedByInput
+  sivsCancelled?: Prisma.SivUncheckedCreateNestedManyWithoutCancelledByInput
+  itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
+  srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
+  srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
+}
+
+export type UserCreateOrConnectWithoutLedgerEntriesCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerEntriesCreatedInput>
+}
+
+export type UserUpsertWithoutLedgerEntriesCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedUpdateWithoutLedgerEntriesCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedCreateWithoutLedgerEntriesCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLedgerEntriesCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLedgerEntriesCreatedInput, Prisma.UserUncheckedUpdateWithoutLedgerEntriesCreatedInput>
+}
+
+export type UserUpdateWithoutLedgerEntriesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput
+  station?: Prisma.StationUpdateOneWithoutUsersNestedInput
+  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput
+  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLedgerEntriesCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  staffId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
+  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  rolesAssigned?: Prisma.UserRoleUncheckedUpdateManyWithoutAssignedByNestedInput
+  rolesRevoked?: Prisma.UserRoleUncheckedUpdateManyWithoutRevokedByNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutRequestedByNestedInput
+  passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
+  departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
+  signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
+  documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
+  requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
+  requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
+  requisitionsProcessed?: Prisma.RequisitionUncheckedUpdateManyWithoutProcessingStartedByNestedInput
+  requisitionEvents?: Prisma.RequisitionEventUncheckedUpdateManyWithoutActorNestedInput
+  sivsIssued?: Prisma.SivUncheckedUpdateManyWithoutIssuedByNestedInput
+  sivsCountersigned?: Prisma.SivUncheckedUpdateManyWithoutCountersignedByNestedInput
+  sivsCollected?: Prisma.SivUncheckedUpdateManyWithoutCollectedByNestedInput
+  sivsCancelled?: Prisma.SivUncheckedUpdateManyWithoutCancelledByNestedInput
+  itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
+  srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
+  srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
+  documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutSrvsRecordedInput = {
@@ -8980,11 +10032,13 @@ export type UserCreateWithoutSrvsRecordedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSrvsRecordedInput = {
@@ -9039,11 +10093,13 @@ export type UserUncheckedCreateWithoutSrvsRecordedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSrvsRecordedInput = {
@@ -9103,11 +10159,13 @@ export type UserCreateWithoutSrvsVerifiedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSrvsVerifiedInput = {
@@ -9162,11 +10220,13 @@ export type UserUncheckedCreateWithoutSrvsVerifiedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSrvsVerifiedInput = {
@@ -9226,11 +10286,13 @@ export type UserCreateWithoutSrvsCancelledInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutSrvsCancelledInput = {
@@ -9285,11 +10347,13 @@ export type UserUncheckedCreateWithoutSrvsCancelledInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutSrvsCancelledInput = {
@@ -9360,11 +10424,13 @@ export type UserUpdateWithoutSrvsRecordedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSrvsRecordedInput = {
@@ -9419,11 +10485,13 @@ export type UserUncheckedUpdateWithoutSrvsRecordedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutSrvsVerifiedInput = {
@@ -9489,11 +10557,13 @@ export type UserUpdateWithoutSrvsVerifiedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSrvsVerifiedInput = {
@@ -9548,11 +10618,13 @@ export type UserUncheckedUpdateWithoutSrvsVerifiedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutSrvsCancelledInput = {
@@ -9618,11 +10690,13 @@ export type UserUpdateWithoutSrvsCancelledInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSrvsCancelledInput = {
@@ -9677,11 +10751,13 @@ export type UserUncheckedUpdateWithoutSrvsCancelledInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateWithoutDocumentsUploadedInput = {
@@ -9736,11 +10812,13 @@ export type UserCreateWithoutDocumentsUploadedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutDocumentsUploadedInput = {
@@ -9795,11 +10873,13 @@ export type UserUncheckedCreateWithoutDocumentsUploadedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutDocumentsUploadedInput = {
@@ -9859,11 +10939,13 @@ export type UserCreateWithoutDocumentsRemovedInput = {
   itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearCreateNestedManyWithoutClosedByInput
 }
 
 export type UserUncheckedCreateWithoutDocumentsRemovedInput = {
@@ -9918,11 +11000,13 @@ export type UserUncheckedCreateWithoutDocumentsRemovedInput = {
   itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
   srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
   srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
   srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutCreatedByInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutOpenedByInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutClosedByInput
 }
 
 export type UserCreateOrConnectWithoutDocumentsRemovedInput = {
@@ -9993,11 +11077,13 @@ export type UserUpdateWithoutDocumentsUploadedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDocumentsUploadedInput = {
@@ -10052,11 +11138,13 @@ export type UserUncheckedUpdateWithoutDocumentsUploadedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUpsertWithoutDocumentsRemovedInput = {
@@ -10122,11 +11210,13 @@ export type UserUpdateWithoutDocumentsRemovedInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDocumentsRemovedInput = {
@@ -10181,263 +11271,13 @@ export type UserUncheckedUpdateWithoutDocumentsRemovedInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
-}
-
-export type UserCreateWithoutSrvEventsInput = {
-  id?: string
-  username: string
-  email: string
-  staffId: string
-  fullName: string
-  phone?: string | null
-  profileImageUrl?: string | null
-  rank?: string | null
-  passwordHash: string
-  passwordChangedAt?: Date | string
-  mustChangePassword?: boolean
-  mfaEnabled?: boolean
-  mfaSecretEncrypted?: string | null
-  mfaEnrolledAt?: Date | string | null
-  status?: $Enums.UserStatus
-  failedLoginAttempts?: number
-  lockedUntil?: Date | string | null
-  lastLoginAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  department?: Prisma.DepartmentCreateNestedOneWithoutMembersInput
-  station?: Prisma.StationCreateNestedOneWithoutUsersInput
-  headOfDepartment?: Prisma.DepartmentCreateNestedOneWithoutHeadInput
-  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedUsersInput
-  createdUsers?: Prisma.UserCreateNestedManyWithoutCreatedByInput
-  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
-  rolesAssigned?: Prisma.UserRoleCreateNestedManyWithoutAssignedByInput
-  rolesRevoked?: Prisma.UserRoleCreateNestedManyWithoutRevokedByInput
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
-  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeCreateNestedManyWithoutUserInput
-  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
-  passwordResetsIssued?: Prisma.PasswordResetTokenCreateNestedManyWithoutRequestedByInput
-  passwordHistory?: Prisma.PasswordHistoryCreateNestedManyWithoutUserInput
-  departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
-  settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
-  documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
-  requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
-  requisitionsApproved?: Prisma.RequisitionCreateNestedManyWithoutApprovedByInput
-  requisitionsProcessed?: Prisma.RequisitionCreateNestedManyWithoutProcessingStartedByInput
-  requisitionEvents?: Prisma.RequisitionEventCreateNestedManyWithoutActorInput
-  sivsIssued?: Prisma.SivCreateNestedManyWithoutIssuedByInput
-  sivsCountersigned?: Prisma.SivCreateNestedManyWithoutCountersignedByInput
-  sivsCollected?: Prisma.SivCreateNestedManyWithoutCollectedByInput
-  sivsCancelled?: Prisma.SivCreateNestedManyWithoutCancelledByInput
-  itemsCreated?: Prisma.ItemCreateNestedManyWithoutCreatedByInput
-  ledgerEntriesCreated?: Prisma.StockLedgerEntryCreateNestedManyWithoutCreatedByInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractCreateNestedManyWithoutCreatedByInput
-  srvsRecorded?: Prisma.SrvCreateNestedManyWithoutRecordedByInput
-  srvsVerified?: Prisma.SrvCreateNestedManyWithoutVerifiedByInput
-  srvsCancelled?: Prisma.SrvCreateNestedManyWithoutCancelledByInput
-  documentsUploaded?: Prisma.StoredDocumentCreateNestedManyWithoutUploadedByInput
-  documentsRemoved?: Prisma.StoredDocumentCreateNestedManyWithoutRemovedByInput
-}
-
-export type UserUncheckedCreateWithoutSrvEventsInput = {
-  id?: string
-  username: string
-  email: string
-  staffId: string
-  fullName: string
-  phone?: string | null
-  profileImageUrl?: string | null
-  rank?: string | null
-  passwordHash: string
-  passwordChangedAt?: Date | string
-  mustChangePassword?: boolean
-  mfaEnabled?: boolean
-  mfaSecretEncrypted?: string | null
-  mfaEnrolledAt?: Date | string | null
-  status?: $Enums.UserStatus
-  failedLoginAttempts?: number
-  lockedUntil?: Date | string | null
-  lastLoginAt?: Date | string | null
-  departmentId?: string | null
-  stationId?: string | null
-  createdById?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  deletedAt?: Date | string | null
-  headOfDepartment?: Prisma.DepartmentUncheckedCreateNestedOneWithoutHeadInput
-  createdUsers?: Prisma.UserUncheckedCreateNestedManyWithoutCreatedByInput
-  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
-  rolesAssigned?: Prisma.UserRoleUncheckedCreateNestedManyWithoutAssignedByInput
-  rolesRevoked?: Prisma.UserRoleUncheckedCreateNestedManyWithoutRevokedByInput
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
-  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
-  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutRequestedByInput
-  passwordHistory?: Prisma.PasswordHistoryUncheckedCreateNestedManyWithoutUserInput
-  departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
-  settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
-  documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
-  requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
-  requisitionsApproved?: Prisma.RequisitionUncheckedCreateNestedManyWithoutApprovedByInput
-  requisitionsProcessed?: Prisma.RequisitionUncheckedCreateNestedManyWithoutProcessingStartedByInput
-  requisitionEvents?: Prisma.RequisitionEventUncheckedCreateNestedManyWithoutActorInput
-  sivsIssued?: Prisma.SivUncheckedCreateNestedManyWithoutIssuedByInput
-  sivsCountersigned?: Prisma.SivUncheckedCreateNestedManyWithoutCountersignedByInput
-  sivsCollected?: Prisma.SivUncheckedCreateNestedManyWithoutCollectedByInput
-  sivsCancelled?: Prisma.SivUncheckedCreateNestedManyWithoutCancelledByInput
-  itemsCreated?: Prisma.ItemUncheckedCreateNestedManyWithoutCreatedByInput
-  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  contractsCreated?: Prisma.StoreContractUncheckedCreateNestedManyWithoutCreatedByInput
-  srvsRecorded?: Prisma.SrvUncheckedCreateNestedManyWithoutRecordedByInput
-  srvsVerified?: Prisma.SrvUncheckedCreateNestedManyWithoutVerifiedByInput
-  srvsCancelled?: Prisma.SrvUncheckedCreateNestedManyWithoutCancelledByInput
-  documentsUploaded?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutUploadedByInput
-  documentsRemoved?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutRemovedByInput
-}
-
-export type UserCreateOrConnectWithoutSrvEventsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
-}
-
-export type UserUpsertWithoutSrvEventsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutSrvEventsInput, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutSrvEventsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutSrvEventsInput, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
-}
-
-export type UserUpdateWithoutSrvEventsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  staffId?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
-  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  department?: Prisma.DepartmentUpdateOneWithoutMembersNestedInput
-  station?: Prisma.StationUpdateOneWithoutUsersNestedInput
-  headOfDepartment?: Prisma.DepartmentUpdateOneWithoutHeadNestedInput
-  createdBy?: Prisma.UserUpdateOneWithoutCreatedUsersNestedInput
-  createdUsers?: Prisma.UserUpdateManyWithoutCreatedByNestedInput
-  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
-  rolesAssigned?: Prisma.UserRoleUpdateManyWithoutAssignedByNestedInput
-  rolesRevoked?: Prisma.UserRoleUpdateManyWithoutRevokedByNestedInput
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUpdateManyWithoutUserNestedInput
-  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
-  passwordResetsIssued?: Prisma.PasswordResetTokenUpdateManyWithoutRequestedByNestedInput
-  passwordHistory?: Prisma.PasswordHistoryUpdateManyWithoutUserNestedInput
-  departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
-  settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
-  documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
-  requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
-  requisitionsApproved?: Prisma.RequisitionUpdateManyWithoutApprovedByNestedInput
-  requisitionsProcessed?: Prisma.RequisitionUpdateManyWithoutProcessingStartedByNestedInput
-  requisitionEvents?: Prisma.RequisitionEventUpdateManyWithoutActorNestedInput
-  sivsIssued?: Prisma.SivUpdateManyWithoutIssuedByNestedInput
-  sivsCountersigned?: Prisma.SivUpdateManyWithoutCountersignedByNestedInput
-  sivsCollected?: Prisma.SivUpdateManyWithoutCollectedByNestedInput
-  sivsCancelled?: Prisma.SivUpdateManyWithoutCancelledByNestedInput
-  itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
-  ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
-  srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
-  srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
-  srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
-  documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
-  documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
-}
-
-export type UserUncheckedUpdateWithoutSrvEventsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  staffId?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rank?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mfaEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  mfaSecretEncrypted?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mfaEnrolledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  failedLoginAttempts?: Prisma.IntFieldUpdateOperationsInput | number
-  lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  headOfDepartment?: Prisma.DepartmentUncheckedUpdateOneWithoutHeadNestedInput
-  createdUsers?: Prisma.UserUncheckedUpdateManyWithoutCreatedByNestedInput
-  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
-  rolesAssigned?: Prisma.UserRoleUncheckedUpdateManyWithoutAssignedByNestedInput
-  rolesRevoked?: Prisma.UserRoleUncheckedUpdateManyWithoutRevokedByNestedInput
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  mfaRecoveryCodes?: Prisma.MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
-  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
-  passwordResetsIssued?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutRequestedByNestedInput
-  passwordHistory?: Prisma.PasswordHistoryUncheckedUpdateManyWithoutUserNestedInput
-  departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
-  settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
-  documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
-  requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
-  requisitionsApproved?: Prisma.RequisitionUncheckedUpdateManyWithoutApprovedByNestedInput
-  requisitionsProcessed?: Prisma.RequisitionUncheckedUpdateManyWithoutProcessingStartedByNestedInput
-  requisitionEvents?: Prisma.RequisitionEventUncheckedUpdateManyWithoutActorNestedInput
-  sivsIssued?: Prisma.SivUncheckedUpdateManyWithoutIssuedByNestedInput
-  sivsCountersigned?: Prisma.SivUncheckedUpdateManyWithoutCountersignedByNestedInput
-  sivsCollected?: Prisma.SivUncheckedUpdateManyWithoutCollectedByNestedInput
-  sivsCancelled?: Prisma.SivUncheckedUpdateManyWithoutCancelledByNestedInput
-  itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
-  ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
-  srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
-  srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
-  srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
-  documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
-  documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateManyStationInput = {
@@ -10517,12 +11357,14 @@ export type UserUpdateWithoutStationInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStationInput = {
@@ -10576,12 +11418,14 @@ export type UserUncheckedUpdateWithoutStationInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutStationInput = {
@@ -10687,12 +11531,14 @@ export type UserUpdateWithoutCreatedByInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedByInput = {
@@ -10746,12 +11592,14 @@ export type UserUncheckedUpdateWithoutCreatedByInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutCreatedByInput = {
@@ -10857,12 +11705,14 @@ export type UserUpdateWithoutDepartmentInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDepartmentInput = {
@@ -10916,12 +11766,14 @@ export type UserUncheckedUpdateWithoutDepartmentInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
   documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutDepartmentInput = {
@@ -10982,12 +11834,14 @@ export type UserCountOutputType = {
   itemsCreated: number
   ledgerEntriesCreated: number
   notifications: number
-  contractsCreated: number
   srvsRecorded: number
   srvsVerified: number
   srvsCancelled: number
   documentsUploaded: number
   documentsRemoved: number
+  ledgerBooksCreated: number
+  ledgerYearsOpened: number
+  ledgerYearsClosed: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11017,12 +11871,14 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   itemsCreated?: boolean | UserCountOutputTypeCountItemsCreatedArgs
   ledgerEntriesCreated?: boolean | UserCountOutputTypeCountLedgerEntriesCreatedArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
-  contractsCreated?: boolean | UserCountOutputTypeCountContractsCreatedArgs
   srvsRecorded?: boolean | UserCountOutputTypeCountSrvsRecordedArgs
   srvsVerified?: boolean | UserCountOutputTypeCountSrvsVerifiedArgs
   srvsCancelled?: boolean | UserCountOutputTypeCountSrvsCancelledArgs
   documentsUploaded?: boolean | UserCountOutputTypeCountDocumentsUploadedArgs
   documentsRemoved?: boolean | UserCountOutputTypeCountDocumentsRemovedArgs
+  ledgerBooksCreated?: boolean | UserCountOutputTypeCountLedgerBooksCreatedArgs
+  ledgerYearsOpened?: boolean | UserCountOutputTypeCountLedgerYearsOpenedArgs
+  ledgerYearsClosed?: boolean | UserCountOutputTypeCountLedgerYearsClosedArgs
 }
 
 /**
@@ -11220,13 +12076,6 @@ export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountContractsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.StoreContractWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
 export type UserCountOutputTypeCountSrvsRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SrvWhereInput
 }
@@ -11257,6 +12106,27 @@ export type UserCountOutputTypeCountDocumentsUploadedArgs<ExtArgs extends runtim
  */
 export type UserCountOutputTypeCountDocumentsRemovedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.StoredDocumentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLedgerBooksCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LedgerBookWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLedgerYearsOpenedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LedgerYearWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLedgerYearsClosedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LedgerYearWhereInput
 }
 
 
@@ -11315,12 +12185,14 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   itemsCreated?: boolean | Prisma.User$itemsCreatedArgs<ExtArgs>
   ledgerEntriesCreated?: boolean | Prisma.User$ledgerEntriesCreatedArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
-  contractsCreated?: boolean | Prisma.User$contractsCreatedArgs<ExtArgs>
   srvsRecorded?: boolean | Prisma.User$srvsRecordedArgs<ExtArgs>
   srvsVerified?: boolean | Prisma.User$srvsVerifiedArgs<ExtArgs>
   srvsCancelled?: boolean | Prisma.User$srvsCancelledArgs<ExtArgs>
   documentsUploaded?: boolean | Prisma.User$documentsUploadedArgs<ExtArgs>
   documentsRemoved?: boolean | Prisma.User$documentsRemovedArgs<ExtArgs>
+  ledgerBooksCreated?: boolean | Prisma.User$ledgerBooksCreatedArgs<ExtArgs>
+  ledgerYearsOpened?: boolean | Prisma.User$ledgerYearsOpenedArgs<ExtArgs>
+  ledgerYearsClosed?: boolean | Prisma.User$ledgerYearsClosedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -11443,12 +12315,14 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   itemsCreated?: boolean | Prisma.User$itemsCreatedArgs<ExtArgs>
   ledgerEntriesCreated?: boolean | Prisma.User$ledgerEntriesCreatedArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
-  contractsCreated?: boolean | Prisma.User$contractsCreatedArgs<ExtArgs>
   srvsRecorded?: boolean | Prisma.User$srvsRecordedArgs<ExtArgs>
   srvsVerified?: boolean | Prisma.User$srvsVerifiedArgs<ExtArgs>
   srvsCancelled?: boolean | Prisma.User$srvsCancelledArgs<ExtArgs>
   documentsUploaded?: boolean | Prisma.User$documentsUploadedArgs<ExtArgs>
   documentsRemoved?: boolean | Prisma.User$documentsRemovedArgs<ExtArgs>
+  ledgerBooksCreated?: boolean | Prisma.User$ledgerBooksCreatedArgs<ExtArgs>
+  ledgerYearsOpened?: boolean | Prisma.User$ledgerYearsOpenedArgs<ExtArgs>
+  ledgerYearsClosed?: boolean | Prisma.User$ledgerYearsClosedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -11498,12 +12372,14 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     itemsCreated: Prisma.$ItemPayload<ExtArgs>[]
     ledgerEntriesCreated: Prisma.$StockLedgerEntryPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
-    contractsCreated: Prisma.$StoreContractPayload<ExtArgs>[]
     srvsRecorded: Prisma.$SrvPayload<ExtArgs>[]
     srvsVerified: Prisma.$SrvPayload<ExtArgs>[]
     srvsCancelled: Prisma.$SrvPayload<ExtArgs>[]
     documentsUploaded: Prisma.$StoredDocumentPayload<ExtArgs>[]
     documentsRemoved: Prisma.$StoredDocumentPayload<ExtArgs>[]
+    ledgerBooksCreated: Prisma.$LedgerBookPayload<ExtArgs>[]
+    ledgerYearsOpened: Prisma.$LedgerYearPayload<ExtArgs>[]
+    ledgerYearsClosed: Prisma.$LedgerYearPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -11987,12 +12863,14 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   itemsCreated<T extends Prisma.User$itemsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$itemsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ledgerEntriesCreated<T extends Prisma.User$ledgerEntriesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ledgerEntriesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  contractsCreated<T extends Prisma.User$contractsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$contractsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreContractPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   srvsRecorded<T extends Prisma.User$srvsRecordedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$srvsRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   srvsVerified<T extends Prisma.User$srvsVerifiedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$srvsVerifiedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   srvsCancelled<T extends Prisma.User$srvsCancelledArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$srvsCancelledArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documentsUploaded<T extends Prisma.User$documentsUploadedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$documentsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoredDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documentsRemoved<T extends Prisma.User$documentsRemovedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$documentsRemovedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoredDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledgerBooksCreated<T extends Prisma.User$ledgerBooksCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ledgerBooksCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LedgerBookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledgerYearsOpened<T extends Prisma.User$ledgerYearsOpenedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ledgerYearsOpenedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LedgerYearPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledgerYearsClosed<T extends Prisma.User$ledgerYearsClosedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ledgerYearsClosedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LedgerYearPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13147,30 +14025,6 @@ export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * User.contractsCreated
- */
-export type User$contractsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StoreContract
-   */
-  select?: Prisma.StoreContractSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the StoreContract
-   */
-  omit?: Prisma.StoreContractOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StoreContractInclude<ExtArgs> | null
-  where?: Prisma.StoreContractWhereInput
-  orderBy?: Prisma.StoreContractOrderByWithRelationInput | Prisma.StoreContractOrderByWithRelationInput[]
-  cursor?: Prisma.StoreContractWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.StoreContractScalarFieldEnum | Prisma.StoreContractScalarFieldEnum[]
-}
-
-/**
  * User.srvsRecorded
  */
 export type User$srvsRecordedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -13288,6 +14142,78 @@ export type User$documentsRemovedArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.StoredDocumentScalarFieldEnum | Prisma.StoredDocumentScalarFieldEnum[]
+}
+
+/**
+ * User.ledgerBooksCreated
+ */
+export type User$ledgerBooksCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LedgerBook
+   */
+  select?: Prisma.LedgerBookSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LedgerBook
+   */
+  omit?: Prisma.LedgerBookOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LedgerBookInclude<ExtArgs> | null
+  where?: Prisma.LedgerBookWhereInput
+  orderBy?: Prisma.LedgerBookOrderByWithRelationInput | Prisma.LedgerBookOrderByWithRelationInput[]
+  cursor?: Prisma.LedgerBookWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LedgerBookScalarFieldEnum | Prisma.LedgerBookScalarFieldEnum[]
+}
+
+/**
+ * User.ledgerYearsOpened
+ */
+export type User$ledgerYearsOpenedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LedgerYear
+   */
+  select?: Prisma.LedgerYearSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LedgerYear
+   */
+  omit?: Prisma.LedgerYearOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LedgerYearInclude<ExtArgs> | null
+  where?: Prisma.LedgerYearWhereInput
+  orderBy?: Prisma.LedgerYearOrderByWithRelationInput | Prisma.LedgerYearOrderByWithRelationInput[]
+  cursor?: Prisma.LedgerYearWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LedgerYearScalarFieldEnum | Prisma.LedgerYearScalarFieldEnum[]
+}
+
+/**
+ * User.ledgerYearsClosed
+ */
+export type User$ledgerYearsClosedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LedgerYear
+   */
+  select?: Prisma.LedgerYearSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LedgerYear
+   */
+  omit?: Prisma.LedgerYearOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LedgerYearInclude<ExtArgs> | null
+  where?: Prisma.LedgerYearWhereInput
+  orderBy?: Prisma.LedgerYearOrderByWithRelationInput | Prisma.LedgerYearOrderByWithRelationInput[]
+  cursor?: Prisma.LedgerYearWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LedgerYearScalarFieldEnum | Prisma.LedgerYearScalarFieldEnum[]
 }
 
 /**

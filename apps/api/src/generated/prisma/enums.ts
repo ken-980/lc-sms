@@ -145,17 +145,6 @@ export const SignatureCapacity = {
 export type SignatureCapacity = (typeof SignatureCapacity)[keyof typeof SignatureCapacity]
 
 
-export const LedgerEntryType = {
-  OPENING_BALANCE: 'OPENING_BALANCE',
-  RECEIPT: 'RECEIPT',
-  ISSUE: 'ISSUE',
-  RETURN: 'RETURN',
-  ADJUSTMENT: 'ADJUSTMENT'
-} as const
-
-export type LedgerEntryType = (typeof LedgerEntryType)[keyof typeof LedgerEntryType]
-
-
 export const DocumentType = {
   REQUISITION: 'REQUISITION',
   SIV: 'SIV',
@@ -187,25 +176,6 @@ export const SrvStatus = {
 export type SrvStatus = (typeof SrvStatus)[keyof typeof SrvStatus]
 
 
-export const StoredDocumentKind = {
-  CONTRACT: 'CONTRACT',
-  TAX_INVOICE: 'TAX_INVOICE',
-  DELIVERY_NOTE: 'DELIVERY_NOTE',
-  OTHER: 'OTHER'
-} as const
-
-export type StoredDocumentKind = (typeof StoredDocumentKind)[keyof typeof StoredDocumentKind]
-
-
-export const ContractStatus = {
-  ACTIVE: 'ACTIVE',
-  CLOSED: 'CLOSED',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type ContractStatus = (typeof ContractStatus)[keyof typeof ContractStatus]
-
-
 export const SrvAction = {
   CREATED: 'CREATED',
   SUBMITTED: 'SUBMITTED',
@@ -217,3 +187,67 @@ export const SrvAction = {
 } as const
 
 export type SrvAction = (typeof SrvAction)[keyof typeof SrvAction]
+
+
+export const LedgerType = {
+  IT: 'IT',
+  PRINTING: 'PRINTING',
+  STATIONERY: 'STATIONERY',
+  GENERAL: 'GENERAL'
+} as const
+
+export type LedgerType = (typeof LedgerType)[keyof typeof LedgerType]
+
+
+export const LedgerBookStatus = {
+  OPEN: 'OPEN',
+  FULL: 'FULL',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type LedgerBookStatus = (typeof LedgerBookStatus)[keyof typeof LedgerBookStatus]
+
+
+export const LedgerPageStatus = {
+  ACTIVE: 'ACTIVE',
+  CARRIED: 'CARRIED'
+} as const
+
+export type LedgerPageStatus = (typeof LedgerPageStatus)[keyof typeof LedgerPageStatus]
+
+
+export const LedgerYearStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED'
+} as const
+
+export type LedgerYearStatus = (typeof LedgerYearStatus)[keyof typeof LedgerYearStatus]
+
+
+export const LedgerEntryType = {
+  OPENING_BALANCE: 'OPENING_BALANCE',
+  RECEIPT: 'RECEIPT',
+  DONATION: 'DONATION',
+  RETURN: 'RETURN',
+  TRANSFER_IN: 'TRANSFER_IN',
+  ISSUE: 'ISSUE',
+  ADJUSTMENT: 'ADJUSTMENT',
+  BALANCE_BROUGHT_DOWN: 'BALANCE_BROUGHT_DOWN',
+  BALANCE_CARRIED_DOWN: 'BALANCE_CARRIED_DOWN',
+  YEAR_CLOSING: 'YEAR_CLOSING',
+  YEAR_OPENING: 'YEAR_OPENING'
+} as const
+
+export type LedgerEntryType = (typeof LedgerEntryType)[keyof typeof LedgerEntryType]
+
+
+export const StoredDocumentKind = {
+  CONTRACT: 'CONTRACT',
+  TAX_INVOICE: 'TAX_INVOICE',
+  DELIVERY_NOTE: 'DELIVERY_NOTE',
+  DONATION_LETTER: 'DONATION_LETTER',
+  ITEM_PHOTO: 'ITEM_PHOTO',
+  OTHER: 'OTHER'
+} as const
+
+export type StoredDocumentKind = (typeof StoredDocumentKind)[keyof typeof StoredDocumentKind]

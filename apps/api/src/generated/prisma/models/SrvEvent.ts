@@ -427,6 +427,18 @@ export type SrvEventUncheckedUpdateManyWithoutActorNestedInput = {
   deleteMany?: Prisma.SrvEventScalarWhereInput | Prisma.SrvEventScalarWhereInput[]
 }
 
+export type EnumSrvActionFieldUpdateOperationsInput = {
+  set?: $Enums.SrvAction
+}
+
+export type NullableEnumSrvStatusFieldUpdateOperationsInput = {
+  set?: $Enums.SrvStatus | null
+}
+
+export type EnumSrvStatusFieldUpdateOperationsInput = {
+  set?: $Enums.SrvStatus
+}
+
 export type SrvEventCreateNestedManyWithoutSrvInput = {
   create?: Prisma.XOR<Prisma.SrvEventCreateWithoutSrvInput, Prisma.SrvEventUncheckedCreateWithoutSrvInput> | Prisma.SrvEventCreateWithoutSrvInput[] | Prisma.SrvEventUncheckedCreateWithoutSrvInput[]
   connectOrCreate?: Prisma.SrvEventCreateOrConnectWithoutSrvInput | Prisma.SrvEventCreateOrConnectWithoutSrvInput[]
@@ -467,14 +479,6 @@ export type SrvEventUncheckedUpdateManyWithoutSrvNestedInput = {
   update?: Prisma.SrvEventUpdateWithWhereUniqueWithoutSrvInput | Prisma.SrvEventUpdateWithWhereUniqueWithoutSrvInput[]
   updateMany?: Prisma.SrvEventUpdateManyWithWhereWithoutSrvInput | Prisma.SrvEventUpdateManyWithWhereWithoutSrvInput[]
   deleteMany?: Prisma.SrvEventScalarWhereInput | Prisma.SrvEventScalarWhereInput[]
-}
-
-export type EnumSrvActionFieldUpdateOperationsInput = {
-  set?: $Enums.SrvAction
-}
-
-export type NullableEnumSrvStatusFieldUpdateOperationsInput = {
-  set?: $Enums.SrvStatus | null
 }
 
 export type SrvEventCreateWithoutActorInput = {
