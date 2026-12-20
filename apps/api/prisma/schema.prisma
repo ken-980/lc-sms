@@ -138,14 +138,6 @@ enum SignatureCapacity {
   RECIPIENT
 }
 
-enum LedgerEntryType {
-  OPENING_BALANCE
-  RECEIPT
-  ISSUE
-  RETURN
-  ADJUSTMENT
-}
-
 enum DocumentType {
   REQUISITION
   SIV
@@ -170,11 +162,10 @@ model Station {
   departments  Department[]       @relation("StationDepartments")
   requisitions Requisition[]
   sivs         Siv[]
-  folios       StockFolio[]
   sequences    DocumentSequence[]
-
-  contracts StoreContract[]
-  srvs      Srv[]
+  ledgerBooks LedgerBook[]
+  ledgerYears LedgerYear[]
+  srvs       Srv[]
 
   @@map("stations")
 }
@@ -272,13 +263,16 @@ model User {
   itemsCreated          Item[]              @relation("ItemCreator")
   ledgerEntriesCreated  StockLedgerEntry[]  @relation("LedgerEntryCreator")
   notifications         Notification[]
+  srvsRecorded          Srv[]              @relation("SrvRecorder")
+  srvsVerified          Srv[]              @relation("SrvVerifier")
+  srvsCancelled         Srv[]              @relation("SrvCanceller")
 
-  contractsCreated  StoreContract[]  @relation("ContractCreator")
-  srvsRecorded      Srv[]            @relation("SrvRecorder")
-  srvsVerified      Srv[]            @relation("SrvVerifier")
-  srvsCancelled     Srv[]            @relation("SrvCanceller")
   documentsUploaded StoredDocument[] @relation("DocumentUploader")
   documentsRemoved  StoredDocument[] @relation("DocumentRemover")
+  ledgerBooksCreated LedgerBook[] @relation("LedgerBookCreator")
+ledgerYearsOpened  LedgerYear[] @relation("LedgerYearOpener")
+ledgerYearsClosed  LedgerYear[] @relation("LedgerYearCloser")
+
 
 
   @@index([departmentId, status])
@@ -600,7 +594,6 @@ model UnitOfMeasure {
 
   itemConversions ItemUnitConversion[]
   srvItems        SrvItem[]
-  contractItems   StoreContractItem[]
 
   @@map("units_of_measure")
 }
@@ -638,7 +631,6 @@ model Item {
   sivItems         SivItem[]
   itemConversions  ItemUnitConversion[]
   srvItems         SrvItem[]
-  contractItems    StoreContractItem[]
 
   @@index([categoryId])
   @@index([status])
@@ -697,6 +689,7 @@ model UserSignature {
 
   uploadedAt   DateTime  @default(now()) @map("uploaded_at")
   supersededAt DateTime? @map("superseded_at")
+  ledgerEntries StockLedgerEntry[]
 
   documentSignatures DocumentSignature[]
 
@@ -1007,69 +1000,6 @@ model SivItem {
 // The application never writes StockFolio.balance directly.
 // -----------------------------------------------------------------------------
 
-model StockFolio {
-  id String @id @default(uuid()) @db.Uuid
-
-  itemId String @map("item_id") @db.Uuid
-  item   Item   @relation(fields: [itemId], references: [id], onDelete: Restrict)
-
-  stationId String  @map("station_id") @db.Uuid
-  station   Station @relation(fields: [stationId], references: [id], onDelete: Restrict)
-
-  /// As written in the paper ledger, e.g. "F/4". Entered by Stock Control.
-  folioNumber String @map("folio_number") @db.VarChar(32)
-
-  /// Maintained by the ledger trigger. CHECK balance >= 0.
-  balance         Decimal @default(0) @db.Decimal(18, 4)
-  averageUnitCost Decimal @default(0) @map("average_unit_cost") @db.Decimal(18, 4)
-
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  entries  StockLedgerEntry[]
-  sivItems SivItem[]
-  srvItems SrvItem[]
-
-  @@unique([itemId, stationId])
-  @@unique([stationId, folioNumber])
-  @@map("stock_folios")
-}
-
-model StockLedgerEntry {
-  id String @id @default(uuid()) @db.Uuid
-
-  folioId String     @map("folio_id") @db.Uuid
-  folio   StockFolio @relation(fields: [folioId], references: [id], onDelete: Restrict)
-
-  entryType LedgerEntryType @map("entry_type")
-
-  quantityIn   Decimal @default(0) @map("quantity_in") @db.Decimal(18, 4)
-  quantityOut  Decimal @default(0) @map("quantity_out") @db.Decimal(18, 4)
-  /// Verified by the trigger against the folio's current balance.
-  balanceAfter Decimal @map("balance_after") @db.Decimal(18, 4)
-  unitCost     Decimal @default(0) @map("unit_cost") @db.Decimal(18, 4)
-  totalValue   Decimal @default(0) @map("total_value") @db.Decimal(18, 2)
-
-  /// Explicit FK per source document (no polymorphic ids). An ISSUE entry must
-  /// carry sivId. srvId / adjustmentId / disposalId are added in later phases.
-  sivId String? @map("siv_id") @db.Uuid
-  siv   Siv?    @relation(fields: [sivId], references: [id], onDelete: Restrict)
-
-  remarks String? @db.VarChar(500)
-
-  createdById String   @map("created_by_id") @db.Uuid
-  createdBy   User     @relation("LedgerEntryCreator", fields: [createdById], references: [id], onDelete: Restrict)
-  createdAt   DateTime @default(now()) @map("created_at")
-  srvId       String?  @map("srv_id") @db.Uuid
-  srv         Srv?     @relation(fields: [srvId], references: [id], onDelete: Restrict)
-
-  @@index([folioId, createdAt])
-  @@index([srvId])
-  @@index([sivId])
-  @@index([entryType])
-  @@map("stock_ledger_entries")
-}
-
 // -----------------------------------------------------------------------------
 // NOTIFICATIONS (in-app). Not an audit record; readAt may be updated.
 // -----------------------------------------------------------------------------
@@ -1137,19 +1067,6 @@ enum SrvStatus {
   CANCELLED
 }
 
-enum StoredDocumentKind {
-  CONTRACT
-  TAX_INVOICE
-  DELIVERY_NOTE
-  OTHER
-}
-
-enum ContractStatus {
-  ACTIVE
-  CLOSED
-  CANCELLED
-}
-
 /// How many ledger (base) units one unit of another measure contains.
 /// Example: item "A4 Paper", base unit REAM, conversion BOX -> factorToBase 5.
 model ItemUnitConversion {
@@ -1171,262 +1088,6 @@ model ItemUnitConversion {
   @@unique([itemId, unitOfMeasureId])
   @@map("item_unit_conversions")
 }
-
-/// The contract (Notification of Award) that a restock delivery is received
-/// against. Procurement itself is out of scope: Stores records the contract
-/// here, keeps photos of it, and links receipts to it.
-model StoreContract {
-  id String @id @default(uuid()) @db.Uuid
-
-  stationId String  @map("station_id") @db.Uuid
-  station   Station @relation(fields: [stationId], references: [id], onDelete: Restrict)
-
-  /// Reference number on the award letter ("My Ref No"). Unique per station.
-  referenceNumber String   @map("reference_number") @db.VarChar(80)
-  contractDate    DateTime @map("contract_date") @db.Date
-  title           String   @db.VarChar(300)
-
-  supplierName    String  @map("supplier_name") @db.VarChar(200)
-  supplierAddress String? @map("supplier_address") @db.VarChar(300)
-  supplierTin     String? @map("supplier_tin") @db.VarChar(40)
-
-  quotationDate     DateTime? @map("quotation_date") @db.Date
-  /// Contract amount as written on the letter.
-  amount            Decimal?  @db.Decimal(18, 2)
-  amountIncludesTax Boolean   @default(true) @map("amount_includes_tax")
-  notes             String?   @db.VarChar(1000)
-
-  status ContractStatus @default(ACTIVE)
-
-  createdById String @map("created_by_id") @db.Uuid
-  createdBy   User   @relation("ContractCreator", fields: [createdById], references: [id], onDelete: Restrict)
-
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  items     StoreContractItem[]
-  srvs      Srv[]
-  documents StoredDocument[]
-
-  @@unique([stationId, referenceNumber])
-  @@index([supplierName])
-  @@index([status])
-  @@map("store_contracts")
-}
-
-model StoreContractItem {
-  id String @id @default(uuid()) @db.Uuid
-
-  contractId String        @map("contract_id") @db.Uuid
-  contract   StoreContract @relation(fields: [contractId], references: [id], onDelete: Restrict)
-
-  lineNumber Int @map("line_number")
-
-  /// Link to the item master when the contract line matches a stocked item.
-  itemId String? @map("item_id") @db.Uuid
-  item   Item?   @relation(fields: [itemId], references: [id], onDelete: Restrict)
-
-  /// Description exactly as written in the contract.
-  description String  @db.VarChar(300)
-  quantity    Decimal @db.Decimal(18, 4)
-
-  /// Unit as written in the contract (e.g. BOX).
-  unitOfMeasureId String?        @map("unit_of_measure_id") @db.Uuid
-  unitOfMeasure   UnitOfMeasure? @relation(fields: [unitOfMeasureId], references: [id], onDelete: Restrict)
-
-  createdAt DateTime @default(now()) @map("created_at")
-
-  srvItems SrvItem[]
-
-  @@unique([contractId, lineNumber])
-  @@index([itemId])
-  @@map("store_contract_items")
-}
-
-/// Stores Receipt Voucher (Store Form 3).
-/// Flow: DRAFT -> PENDING_VERIFICATION -> POSTED (or CANCELLED).
-/// The verifier is always a different person from the recorder (SQL CHECK +
-/// role trigger). Posted and cancelled SRVs never change.
-model Srv {
-  id String @id @default(uuid()) @db.Uuid
-
-  /// NULL while DRAFT and for opening balances. Allocated when the SRV leaves DRAFT.
-  srvNumber String? @map("srv_number") @db.VarChar(40)
-
-  stationId String  @map("station_id") @db.Uuid
-  station   Station @relation(fields: [stationId], references: [id], onDelete: Restrict)
-
-  entrySource StockReceiptSource @map("entry_source")
-  status      SrvStatus          @default(DRAFT)
-
-  receiptDate DateTime @map("receipt_date") @db.Date
-
-  // --- Paper form header ---
-  /// "From ..." on the form: supplier name typed in, or the returning party.
-  receivedFrom String? @map("received_from") @db.VarChar(200)
-  /// "on account of ..." on the form.
-  onAccountOf  String? @map("on_account_of") @db.VarChar(300)
-
-  /// Required when entrySource = CONTRACT_DELIVERY (SQL CHECK).
-  contractId String?        @map("contract_id") @db.Uuid
-  contract   StoreContract? @relation(fields: [contractId], references: [id], onDelete: Restrict)
-
-  deliveryNoteNumber String? @map("delivery_note_number") @db.VarChar(60)
-  /// For returns: the C.R.I.V. / SIV / TIV number the goods were issued on.
-  returnVoucherRef   String? @map("return_voucher_ref") @db.VarChar(60)
-
-  // --- Tax invoice (GRA) details ---
-  invoiceNumber         String?   @map("invoice_number") @db.VarChar(60)
-  invoiceDate           DateTime? @map("invoice_date") @db.Date
-  supplierTin           String?   @map("supplier_tin") @db.VarChar(40)
-  invoiceExclusiveTotal Decimal?  @map("invoice_exclusive_total") @db.Decimal(18, 2)
-  vatAmount             Decimal?  @map("vat_amount") @db.Decimal(18, 2)
-  invoiceTotal          Decimal?  @map("invoice_total") @db.Decimal(18, 2)
-
-  remarks String? @db.VarChar(1000)
-
-  /// Total ledger value of the accepted goods (set before leaving DRAFT).
-  totalValue Decimal @default(0) @map("total_value") @db.Decimal(18, 2)
-
-  // --- People and timeline ---
-  recordedById String @map("recorded_by_id") @db.Uuid
-  recordedBy   User   @relation("SrvRecorder", fields: [recordedById], references: [id], onDelete: Restrict)
-
-  verifiedById String?   @map("verified_by_id") @db.Uuid
-  verifiedBy   User?     @relation("SrvVerifier", fields: [verifiedById], references: [id], onDelete: Restrict)
-  verifiedAt   DateTime? @map("verified_at")
-
-  /// Goods entered the ledger.
-  postedAt DateTime? @map("posted_at")
-
-  cancelledById String?   @map("cancelled_by_id") @db.Uuid
-  cancelledBy   User?     @relation("SrvCanceller", fields: [cancelledById], references: [id], onDelete: Restrict)
-  cancelledAt   DateTime? @map("cancelled_at")
-  cancelReason  String?   @map("cancel_reason") @db.VarChar(255)
-
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-
-  items         SrvItem[]
-  events        SrvEvent[]                      // add this line
-
-  documents     StoredDocument[]
-  signatures    DocumentSignature[]
-  ledgerEntries StockLedgerEntry[]
-
-
-  @@unique([stationId, srvNumber])
-  @@index([stationId, status])
-  @@index([contractId])
-  @@index([receiptDate])
-  @@index([supplierTin, invoiceNumber])
-  @@index([recordedById])
-  @@map("srvs")
-}
-
-/// Lines lock when the SRV leaves DRAFT (trigger). Costs are computed BEFORE that.
-model SrvItem {
-  id String @id @default(uuid()) @db.Uuid
-
-  srvId String @map("srv_id") @db.Uuid
-  srv   Srv    @relation(fields: [srvId], references: [id], onDelete: Restrict)
-
-  lineNumber Int @map("line_number")
-
-  itemId String @map("item_id") @db.Uuid
-  item   Item   @relation(fields: [itemId], references: [id], onDelete: Restrict)
-
-  /// The paper form's "Ledger Folio". Must belong to this item and this station (trigger).
-  folioId String     @map("folio_id") @db.Uuid
-  folio   StockFolio @relation(fields: [folioId], references: [id], onDelete: Restrict)
-
-  /// Optional link to the contract line this delivery satisfies.
-  contractItemId String?            @map("contract_item_id") @db.Uuid
-  contractItem   StoreContractItem? @relation(fields: [contractItemId], references: [id], onDelete: Restrict)
-
-  // --- Unit handling ---
-  /// Unit the goods were counted in (e.g. BOX).
-  receiptUnitId    String        @map("receipt_unit_id") @db.Uuid
-  receiptUnit      UnitOfMeasure @relation(fields: [receiptUnitId], references: [id], onDelete: Restrict)
-  /// Ledger units per receipt unit, copied at entry time (1 when receipt unit = base unit).
-  conversionFactor Decimal       @default(1) @map("conversion_factor") @db.Decimal(18, 4)
-
-  // --- Quantities in the RECEIPT unit ---
-  quantityReceived Decimal @map("quantity_received") @db.Decimal(18, 4)
-  quantityAccepted Decimal @map("quantity_accepted") @db.Decimal(18, 4)
-  quantityRejected Decimal @default(0) @map("quantity_rejected") @db.Decimal(18, 4)
-  /// Required when anything is rejected (SQL CHECK).
-  rejectionReason  String? @map("rejection_reason") @db.VarChar(255)
-
-  /// Accepted quantity in LEDGER units = quantityAccepted x conversionFactor.
-  baseQuantityAccepted Decimal @map("base_quantity_accepted") @db.Decimal(18, 4)
-
-  // --- Money (price per receipt unit, as on the invoice) ---
-  unitPrice      Decimal @default(0) @map("unit_price") @db.Decimal(18, 4)
-  /// quantityAccepted x unitPrice, before tax.
-  amount         Decimal @default(0) @db.Decimal(18, 2)
-  /// Share of invoice taxes allocated to this line (pro rata), per the cost-basis setting.
-  taxAllocated   Decimal @default(0) @map("tax_allocated") @db.Decimal(18, 2)
-  /// Cost per LEDGER unit used for the ledger entry and average cost.
-  ledgerUnitCost Decimal @default(0) @map("ledger_unit_cost") @db.Decimal(18, 4)
-  ledgerValue    Decimal @default(0) @map("ledger_value") @db.Decimal(18, 2)
-
-  batchNumber String?   @map("batch_number") @db.VarChar(60)
-  expiryDate  DateTime? @map("expiry_date") @db.Date
-
-  /// "Credit to" boxes on the paper form (meaning to be confirmed with Accounts).
-  creditToGroup String? @map("credit_to_group") @db.VarChar(20)
-  creditToHead  String? @map("credit_to_head") @db.VarChar(20)
-  creditToItem  String? @map("credit_to_item") @db.VarChar(20)
-
-  notes String? @db.VarChar(255)
-
-  @@unique([srvId, lineNumber])
-  @@index([itemId])
-  @@index([folioId])
-  @@index([contractItemId])
-  @@map("srv_items")
-}
-
-/// Photos of contracts, tax invoices and delivery notes. Exactly one parent
-/// (contract OR srv, SQL CHECK). Rows are never deleted; a wrong photo is
-/// marked removed with a reason (trigger allows only those fields to change).
-model StoredDocument {
-  id String @id @default(uuid()) @db.Uuid
-
-  kind StoredDocumentKind
-
-  contractId String?        @map("contract_id") @db.Uuid
-  contract   StoreContract? @relation(fields: [contractId], references: [id], onDelete: Restrict)
-  srvId      String?        @map("srv_id") @db.Uuid
-  srv        Srv?           @relation(fields: [srvId], references: [id], onDelete: Restrict)
-
-  /// Page order within the same document set.
-  pageNumber Int @default(1) @map("page_number")
-
-  /// PRIVATE storage key (never a public URL), e.g. documents/contracts/<id>/<sha256>.jpg
-  storageKey       String  @map("storage_key") @db.VarChar(512)
-  mimeType         String  @map("mime_type") @db.VarChar(100)
-  sizeBytes        Int     @map("size_bytes")
-  sha256           String  @db.VarChar(64)
-  originalFileName String? @map("original_file_name") @db.VarChar(255)
-  description      String? @db.VarChar(200)
-
-  uploadedById String   @map("uploaded_by_id") @db.Uuid
-  uploadedBy   User     @relation("DocumentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
-  uploadedAt   DateTime @default(now()) @map("uploaded_at")
-
-  removedAt    DateTime? @map("removed_at")
-  removedById  String?   @map("removed_by_id") @db.Uuid
-  removedBy    User?     @relation("DocumentRemover", fields: [removedById], references: [id], onDelete: Restrict)
-  removeReason String?   @map("remove_reason") @db.VarChar(255)
-
-  @@index([contractId, kind])
-  @@index([srvId, kind])
-  @@map("stored_documents")
-}
-
-
 
 // =============================================================================
 // SRV history. Append this to the END of schema.prisma, then make the small
@@ -1469,4 +1130,422 @@ model SrvEvent {
   @@index([actorId, createdAt])
   @@index([action])
   @@map("srv_events")
+}
+
+
+
+// =============================================================================
+// LEDGER BOOKS, PAGES AND YEAR CLOSURE (replaces the earlier contract-based
+// design). Stock Control and the Storekeepers now work from paper-style ledger
+// books: IT, Printing, Stationery, General.
+//
+// HOW TO APPLY (details in the chat message)
+//   A. DELETE these blocks from schema.prisma:
+//        enum ContractStatus, enum LedgerEntryType, enum StoredDocumentKind,
+//        model StoreContract, model StoreContractItem, model StockFolio,
+//        model StockLedgerEntry, model Srv, model SrvItem, model StoredDocument
+//   B. Paste this ENTIRE file at the END of schema.prisma.
+//   C. Make the small relation-line edits listed in the chat message.
+//
+// KEY RULES (enforced again in ledger_books_rules.sql)
+//   - A page has 24 rows. Rows 1..23 are ordinary lines; row 24 is reserved for
+//     the "Bal c/d" (carried down) line. When the next entry would land on row
+//     24, the system writes the c/d line, opens the next page, writes "Bal b/d"
+//     as its first row, then the entry.
+//   - Ledger rows are append-only. A mistake is corrected by an adjustment row.
+//   - No stock movement is accepted unless the station has an OPEN ledger year;
+//     entries are dated today and cannot be backdated.
+//   - Money columns that already exist (unit price, cost, totals) are kept but
+//     UNUSED: the ledger is quantities only.
+// =============================================================================
+
+enum LedgerType {
+  IT
+  PRINTING
+  STATIONERY
+  GENERAL
+}
+
+enum LedgerBookStatus {
+  OPEN
+  FULL
+  ARCHIVED
+}
+
+enum LedgerPageStatus {
+  ACTIVE
+  CARRIED
+}
+
+enum LedgerYearStatus {
+  OPEN
+  CLOSED
+}
+
+enum LedgerEntryType {
+  OPENING_BALANCE
+  RECEIPT
+  DONATION
+  RETURN
+  TRANSFER_IN
+  ISSUE
+  ADJUSTMENT
+  BALANCE_BROUGHT_DOWN
+  BALANCE_CARRIED_DOWN
+  YEAR_CLOSING
+  YEAR_OPENING
+}
+
+enum StoredDocumentKind {
+  CONTRACT
+  TAX_INVOICE
+  DELIVERY_NOTE
+  DONATION_LETTER
+  ITEM_PHOTO
+  OTHER
+}
+
+/// One physical ledger book at a station, e.g. "Stationery Book 1".
+/// At most one OPEN book per station and type (partial unique index): the
+/// "current" book that new articles are written into.
+model LedgerBook {
+  id String @id @default(uuid()) @db.Uuid
+
+  stationId String  @map("station_id") @db.Uuid
+  station   Station @relation(fields: [stationId], references: [id], onDelete: Restrict)
+
+  ledgerType LedgerType @map("ledger_type")
+  bookNumber Int        @map("book_number")
+  name       String     @db.VarChar(100)
+
+  /// Layout copied from settings at creation and frozen once pages exist (trigger).
+  totalPages  Int @default(200) @map("total_pages")
+  rowsPerPage Int @default(24) @map("rows_per_page")
+
+  status LedgerBookStatus @default(OPEN)
+
+  createdById String @map("created_by_id") @db.Uuid
+  createdBy   User   @relation("LedgerBookCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  pages LedgerPage[]
+
+  @@unique([stationId, ledgerType, bookNumber])
+  @@index([stationId, ledgerType, status])
+  @@map("ledger_books")
+}
+
+/// One ledger page = one article. Pages are numbered in the order articles
+/// first use the book. A full page is continued on a new page (previousPage).
+model LedgerPage {
+  id String @id @default(uuid()) @db.Uuid
+
+  bookId String     @map("book_id") @db.Uuid
+  book   LedgerBook @relation(fields: [bookId], references: [id], onDelete: Restrict)
+
+  /// The number printed at the top right of the page. Allocated sequentially (trigger).
+  pageNumber Int @map("page_number")
+
+  /// The article this page records (the item's ledger account at the station).
+  folioId String     @map("folio_id") @db.Uuid
+  folio   StockFolio @relation(fields: [folioId], references: [id], onDelete: Restrict)
+
+  /// ACTIVE = being written. CARRIED = full / moved on (set automatically by the
+  /// database when a "Bal c/d" row is written). One ACTIVE page per article.
+  status LedgerPageStatus @default(ACTIVE)
+
+  /// Set on a continuation page: the page the balance was brought down from
+  /// (this may be in another book, e.g. when an article moves to another ledger).
+  previousPageId String?     @unique @map("previous_page_id") @db.Uuid
+  previousPage   LedgerPage? @relation("PageContinuation", fields: [previousPageId], references: [id], onDelete: Restrict)
+  nextPage       LedgerPage? @relation("PageContinuation")
+
+  /// Header of the paper page, copied when the page is opened.
+  articleNameSnapshot String @map("article_name_snapshot") @db.VarChar(200)
+  unitNameSnapshot    String @map("unit_name_snapshot") @db.VarChar(50)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  entries StockLedgerEntry[]
+
+  @@unique([bookId, pageNumber])
+  @@index([folioId, status])
+  @@map("ledger_pages")
+}
+
+/// The station's ledger year. Closing writes a "Closing stock" line on every
+/// active page and locks the ledger until the next year is opened (the opening
+/// date is chosen each year, e.g. 4 January). Only one OPEN year per station.
+model LedgerYear {
+  id String @id @default(uuid()) @db.Uuid
+
+  stationId String  @map("station_id") @db.Uuid
+  station   Station @relation(fields: [stationId], references: [id], onDelete: Restrict)
+
+  year   Int
+  status LedgerYearStatus @default(OPEN)
+
+  /// First day stock movement is allowed in this year (and the date printed on the
+  /// "Opening stock" lines). Cannot be in the future.
+  openedOn   DateTime @map("opened_on") @db.Date
+  openedAt   DateTime @default(now()) @map("opened_at")
+  openedById String   @map("opened_by_id") @db.Uuid
+  openedBy   User     @relation("LedgerYearOpener", fields: [openedById], references: [id], onDelete: Restrict)
+
+  closedAt   DateTime? @map("closed_at")
+  closedById String?   @map("closed_by_id") @db.Uuid
+  closedBy   User?     @relation("LedgerYearCloser", fields: [closedById], references: [id], onDelete: Restrict)
+
+  @@unique([stationId, year])
+  @@map("ledger_years")
+}
+
+/// The item's ledger account at a station: holds the running balance, which is
+/// maintained ONLY by the ledger trigger. Its history is written on LedgerPages.
+model StockFolio {
+  id String @id @default(uuid()) @db.Uuid
+
+  itemId String @map("item_id") @db.Uuid
+  item   Item   @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  stationId String  @map("station_id") @db.Uuid
+
+  /// LEGACY paper folio label. Replaced by ledger pages; optional and unused.
+  folioNumber String? @map("folio_number") @db.VarChar(32)
+
+  /// Maintained by the ledger trigger. CHECK balance >= 0.
+  balance         Decimal @default(0) @db.Decimal(18, 4)
+  /// UNUSED (ledger is quantities only).
+  averageUnitCost Decimal @default(0) @map("average_unit_cost") @db.Decimal(18, 4)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  entries  StockLedgerEntry[]
+  sivItems SivItem[]
+  srvItems SrvItem[]
+  pages    LedgerPage[]
+
+  @@unique([itemId, stationId])
+  @@unique([stationId, folioNumber])
+  @@map("stock_folios")
+}
+
+/// One ROW of a ledger page. Append-only.
+/// Quantity columns follow the paper book: a single "Quantity" (shown from
+/// quantityIn for intakes or quantityOut for issues) and the running "Balance".
+/// Marker rows (carry-forward and year-end lines) have quantity 0 and show only
+/// the balance. Pen colour on screen: ISSUE is blue, everything else is red.
+model StockLedgerEntry {
+  id String @id @default(uuid()) @db.Uuid
+
+  folioId String     @map("folio_id") @db.Uuid
+  folio   StockFolio @relation(fields: [folioId], references: [id], onDelete: Restrict)
+
+  /// Where the row is written. rowNumber is contiguous per page (trigger).
+  pageId    String     @map("page_id") @db.Uuid
+  page      LedgerPage @relation(fields: [pageId], references: [id], onDelete: Restrict)
+  rowNumber Int        @map("row_no")
+
+  entryType LedgerEntryType @map("entry_type")
+  /// The "Date" column. Today's date for movements (no backdating); fixed dates
+  /// for year-end lines.
+  entryDate DateTime        @map("entry_date") @db.Date
+
+  quantityIn   Decimal @default(0) @map("quantity_in") @db.Decimal(18, 4)
+  quantityOut  Decimal @default(0) @map("quantity_out") @db.Decimal(18, 4)
+  /// Verified by the trigger against the folio's current balance.
+  balanceAfter Decimal @map("balance_after") @db.Decimal(18, 4)
+
+  /// UNUSED money columns (ledger is quantities only).
+  unitCost   Decimal @default(0) @map("unit_cost") @db.Decimal(18, 4)
+  totalValue Decimal @default(0) @map("total_value") @db.Decimal(18, 2)
+
+  /// "R.V. / I.V." column: the supplier's receipt voucher number (e.g. 0997173)
+  /// for intakes, or the SIV booklet reference (e.g. 118/22) for issues.
+  voucherLabel String? @map("voucher_label") @db.VarChar(60)
+  /// "From whom received / To whom issued": supplier or donor name, or the
+  /// requesting department. For marker rows: "Bal b/d from page 139",
+  /// "Closing Stock as @ 31/12/2022", etc.
+  partyLabel   String? @map("party_label") @db.VarChar(200)
+  /// "Purpose of Issue" (optional).
+  purpose      String? @db.VarChar(200)
+
+  /// Source documents (explicit FKs, no polymorphic ids). Details pages follow these.
+  sivId String? @map("siv_id") @db.Uuid
+  siv   Siv?    @relation(fields: [sivId], references: [id], onDelete: Restrict)
+  srvId String? @map("srv_id") @db.Uuid
+  srv   Srv?    @relation(fields: [srvId], references: [id], onDelete: Restrict)
+
+  remarks String? @db.VarChar(500)
+
+  /// The "Signature" column: whoever performed this ledger update.
+  createdById        String         @map("created_by_id") @db.Uuid
+  createdBy          User           @relation("LedgerEntryCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  signerNameSnapshot String         @map("signer_name_snapshot") @db.VarChar(150)
+  signatureImageId   String?        @map("signature_image_id") @db.Uuid
+  signatureImage     UserSignature? @relation(fields: [signatureImageId], references: [id], onDelete: Restrict)
+  createdAt          DateTime       @default(now()) @map("created_at")
+
+  @@unique([pageId, rowNumber])
+  @@index([folioId, createdAt])
+  @@index([sivId])
+  @@index([srvId])
+  @@index([entryType])
+  @@index([entryDate])
+  @@map("stock_ledger_entries")
+}
+
+/// Stores Receipt Voucher (Store Form 3): a stock intake.
+/// Flow: DRAFT -> PENDING_VERIFICATION -> POSTED (or CANCELLED). A junior
+/// Storekeeper records it; a different person verifies and posts.
+model Srv {
+  id String @id @default(uuid()) @db.Uuid
+
+  srvNumber String? @map("srv_number") @db.VarChar(40)
+
+  stationId String  @map("station_id") @db.Uuid
+  station   Station @relation(fields: [stationId], references: [id], onDelete: Restrict)
+
+  entrySource StockReceiptSource @map("entry_source")
+  status      SrvStatus          @default(DRAFT)
+  receiptDate DateTime @map("receipt_date") @db.Date
+
+  receivedFrom  String? @map("received_from") @db.VarChar(200)
+  supplierPhone String? @map("supplier_phone") @db.VarChar(32)
+  supplierEmail String? @map("supplier_email") @db.VarChar(254)
+  supplierTin   String? @map("supplier_tin") @db.VarChar(40)
+  onAccountOf   String? @map("on_account_of") @db.VarChar(300)
+
+  receiptVoucherNumber String? @map("receipt_voucher_number") @db.VarChar(60)
+  deliveryNoteNumber   String? @map("delivery_note_number") @db.VarChar(60)
+  returnVoucherRef     String? @map("return_voucher_ref") @db.VarChar(60)
+
+  invoiceNumber String?   @map("invoice_number") @db.VarChar(60)
+  invoiceDate   DateTime? @map("invoice_date") @db.Date
+  invoiceExclusiveTotal Decimal? @map("invoice_exclusive_total") @db.Decimal(18, 2)
+  vatAmount             Decimal? @map("vat_amount") @db.Decimal(18, 2)
+  invoiceTotal          Decimal? @map("invoice_total") @db.Decimal(18, 2)
+  totalValue            Decimal  @default(0) @map("total_value") @db.Decimal(18, 2)
+
+  remarks String? @db.VarChar(1000)
+
+  recordedById String @map("recorded_by_id") @db.Uuid
+  recordedBy   User   @relation("SrvRecorder", fields: [recordedById], references: [id], onDelete: Restrict)
+
+  verifiedById String?   @map("verified_by_id") @db.Uuid
+  verifiedBy   User?     @relation("SrvVerifier", fields: [verifiedById], references: [id], onDelete: Restrict)
+  verifiedAt   DateTime? @map("verified_at")
+
+  postedAt DateTime? @map("posted_at")
+
+  cancelledById String?   @map("cancelled_by_id") @db.Uuid
+  cancelledBy   User?     @relation("SrvCanceller", fields: [cancelledById], references: [id], onDelete: Restrict)
+  cancelledAt   DateTime? @map("cancelled_at")
+  cancelReason  String?   @map("cancel_reason") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  items         SrvItem[]
+  events        SrvEvent[]                      // add this line
+
+  documents     StoredDocument[]
+  signatures    DocumentSignature[]
+  ledgerEntries StockLedgerEntry[]
+  events        SrvEvent[]
+
+
+  @@unique([stationId, srvNumber])
+  @@index([stationId, status])
+  @@index([receiptDate])
+  @@index([supplierTin, invoiceNumber])
+  @@index([recordedById])
+  @@index([supplierTin, invoiceNumber])
+  @@index([receiptVoucherNumber])
+  @@map("srvs")
+}
+
+/// Lines lock when the SRV leaves DRAFT (trigger).
+model SrvItem {
+  id String @id @default(uuid()) @db.Uuid
+
+  srvId String @map("srv_id") @db.Uuid
+  srv   Srv    @relation(fields: [srvId], references: [id], onDelete: Restrict)
+
+  lineNumber Int @map("line_number")
+
+  itemId String @map("item_id") @db.Uuid
+  item   Item   @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  folioId String     @map("folio_id") @db.Uuid
+  folio   StockFolio @relation(fields: [folioId], references: [id], onDelete: Restrict)
+
+  targetLedgerType LedgerType? @map("target_ledger_type")
+
+  receiptUnitId    String        @map("receipt_unit_id") @db.Uuid
+  receiptUnit      UnitOfMeasure @relation(fields: [receiptUnitId], references: [id], onDelete: Restrict)
+  conversionFactor Decimal       @default(1) @map("conversion_factor") @db.Decimal(18, 4)
+
+  quantityReceived Decimal @map("quantity_received") @db.Decimal(18, 4)
+  quantityAccepted Decimal @map("quantity_accepted") @db.Decimal(18, 4)
+  quantityRejected Decimal @default(0) @map("quantity_rejected") @db.Decimal(18, 4)
+  rejectionReason  String? @map("rejection_reason") @db.VarChar(255)
+  baseQuantityAccepted Decimal @map("base_quantity_accepted") @db.Decimal(18, 4)
+
+  unitPrice      Decimal @default(0) @map("unit_price") @db.Decimal(18, 4)
+  amount         Decimal @default(0) @map("amount") @db.Decimal(18, 2)
+  taxAllocated   Decimal @default(0) @map("tax_allocated") @db.Decimal(18, 2)
+  ledgerUnitCost Decimal @default(0) @map("ledger_unit_cost") @db.Decimal(18, 4)
+  ledgerValue    Decimal @default(0) @map("ledger_value") @db.Decimal(18, 2)
+
+  batchNumber String?   @map("batch_number") @db.VarChar(60)
+  expiryDate  DateTime? @map("expiry_date") @db.Date
+
+  creditToGroup String? @map("credit_to_group") @db.VarChar(20)
+  creditToHead  String? @map("credit_to_head") @db.VarChar(20)
+  creditToItem  String? @map("credit_to_item") @db.VarChar(20)
+  notes String? @db.VarChar(255)
+
+  @@unique([srvId, lineNumber])
+  @@index([itemId])
+  @@index([folioId])
+  @@map("srv_items")
+}
+
+/// Photos attached to a stock intake: contract pages, tax invoice, delivery
+/// note, donation letter, pictures of the items. Never deleted, only marked
+/// removed with a reason (trigger allows only those fields to change).
+model StoredDocument {
+  id String @id @default(uuid()) @db.Uuid
+
+  kind StoredDocumentKind
+
+  srvId String @map("srv_id") @db.Uuid
+  srv   Srv    @relation(fields: [srvId], references: [id], onDelete: Restrict)
+
+  /// Page order within the same kind.
+  pageNumber Int @default(1) @map("page_number")
+
+  /// PRIVATE storage key (never a public URL).
+  storageKey       String  @map("storage_key") @db.VarChar(512)
+  mimeType         String  @map("mime_type") @db.VarChar(100)
+  sizeBytes        Int     @map("size_bytes")
+  sha256           String  @db.VarChar(64)
+  originalFileName String? @map("original_file_name") @db.VarChar(255)
+  description      String? @db.VarChar(200)
+
+  uploadedById String   @map("uploaded_by_id") @db.Uuid
+  uploadedBy   User     @relation("DocumentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+  uploadedAt   DateTime @default(now()) @map("uploaded_at")
+
+  removedAt    DateTime? @map("removed_at")
+  removedById  String?   @map("removed_by_id") @db.Uuid
+  removedBy    User?     @relation("DocumentRemover", fields: [removedById], references: [id], onDelete: Restrict)
+  removeReason String?   @map("remove_reason") @db.VarChar(255)
+
+  @@index([srvId, kind])
+  @@map("stored_documents")
 }

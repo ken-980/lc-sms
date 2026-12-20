@@ -14,9 +14,9 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model StoredDocument
- * Photos of contracts, tax invoices and delivery notes. Exactly one parent
- * (contract OR srv, SQL CHECK). Rows are never deleted; a wrong photo is
- * marked removed with a reason (trigger allows only those fields to change).
+ * Photos attached to a stock intake: contract pages, tax invoice, delivery
+ * note, donation letter, pictures of the items. Never deleted, only marked
+ * removed with a reason (trigger allows only those fields to change).
  */
 export type StoredDocumentModel = runtime.Types.Result.DefaultSelection<Prisma.$StoredDocumentPayload>
 
@@ -41,7 +41,6 @@ export type StoredDocumentSumAggregateOutputType = {
 export type StoredDocumentMinAggregateOutputType = {
   id: string | null
   kind: $Enums.StoredDocumentKind | null
-  contractId: string | null
   srvId: string | null
   pageNumber: number | null
   storageKey: string | null
@@ -60,7 +59,6 @@ export type StoredDocumentMinAggregateOutputType = {
 export type StoredDocumentMaxAggregateOutputType = {
   id: string | null
   kind: $Enums.StoredDocumentKind | null
-  contractId: string | null
   srvId: string | null
   pageNumber: number | null
   storageKey: string | null
@@ -79,7 +77,6 @@ export type StoredDocumentMaxAggregateOutputType = {
 export type StoredDocumentCountAggregateOutputType = {
   id: number
   kind: number
-  contractId: number
   srvId: number
   pageNumber: number
   storageKey: number
@@ -110,7 +107,6 @@ export type StoredDocumentSumAggregateInputType = {
 export type StoredDocumentMinAggregateInputType = {
   id?: true
   kind?: true
-  contractId?: true
   srvId?: true
   pageNumber?: true
   storageKey?: true
@@ -129,7 +125,6 @@ export type StoredDocumentMinAggregateInputType = {
 export type StoredDocumentMaxAggregateInputType = {
   id?: true
   kind?: true
-  contractId?: true
   srvId?: true
   pageNumber?: true
   storageKey?: true
@@ -148,7 +143,6 @@ export type StoredDocumentMaxAggregateInputType = {
 export type StoredDocumentCountAggregateInputType = {
   id?: true
   kind?: true
-  contractId?: true
   srvId?: true
   pageNumber?: true
   storageKey?: true
@@ -254,8 +248,7 @@ export type StoredDocumentGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type StoredDocumentGroupByOutputType = {
   id: string
   kind: $Enums.StoredDocumentKind
-  contractId: string | null
-  srvId: string | null
+  srvId: string
   pageNumber: number
   storageKey: string
   mimeType: string
@@ -296,8 +289,7 @@ export type StoredDocumentWhereInput = {
   NOT?: Prisma.StoredDocumentWhereInput | Prisma.StoredDocumentWhereInput[]
   id?: Prisma.UuidFilter<"StoredDocument"> | string
   kind?: Prisma.EnumStoredDocumentKindFilter<"StoredDocument"> | $Enums.StoredDocumentKind
-  contractId?: Prisma.UuidNullableFilter<"StoredDocument"> | string | null
-  srvId?: Prisma.UuidNullableFilter<"StoredDocument"> | string | null
+  srvId?: Prisma.UuidFilter<"StoredDocument"> | string
   pageNumber?: Prisma.IntFilter<"StoredDocument"> | number
   storageKey?: Prisma.StringFilter<"StoredDocument"> | string
   mimeType?: Prisma.StringFilter<"StoredDocument"> | string
@@ -310,8 +302,7 @@ export type StoredDocumentWhereInput = {
   removedAt?: Prisma.DateTimeNullableFilter<"StoredDocument"> | Date | string | null
   removedById?: Prisma.UuidNullableFilter<"StoredDocument"> | string | null
   removeReason?: Prisma.StringNullableFilter<"StoredDocument"> | string | null
-  contract?: Prisma.XOR<Prisma.StoreContractNullableScalarRelationFilter, Prisma.StoreContractWhereInput> | null
-  srv?: Prisma.XOR<Prisma.SrvNullableScalarRelationFilter, Prisma.SrvWhereInput> | null
+  srv?: Prisma.XOR<Prisma.SrvScalarRelationFilter, Prisma.SrvWhereInput>
   uploadedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   removedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
@@ -319,8 +310,7 @@ export type StoredDocumentWhereInput = {
 export type StoredDocumentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  contractId?: Prisma.SortOrderInput | Prisma.SortOrder
-  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
+  srvId?: Prisma.SortOrder
   pageNumber?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
@@ -333,7 +323,6 @@ export type StoredDocumentOrderByWithRelationInput = {
   removedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   removedById?: Prisma.SortOrderInput | Prisma.SortOrder
   removeReason?: Prisma.SortOrderInput | Prisma.SortOrder
-  contract?: Prisma.StoreContractOrderByWithRelationInput
   srv?: Prisma.SrvOrderByWithRelationInput
   uploadedBy?: Prisma.UserOrderByWithRelationInput
   removedBy?: Prisma.UserOrderByWithRelationInput
@@ -345,8 +334,7 @@ export type StoredDocumentWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.StoredDocumentWhereInput[]
   NOT?: Prisma.StoredDocumentWhereInput | Prisma.StoredDocumentWhereInput[]
   kind?: Prisma.EnumStoredDocumentKindFilter<"StoredDocument"> | $Enums.StoredDocumentKind
-  contractId?: Prisma.UuidNullableFilter<"StoredDocument"> | string | null
-  srvId?: Prisma.UuidNullableFilter<"StoredDocument"> | string | null
+  srvId?: Prisma.UuidFilter<"StoredDocument"> | string
   pageNumber?: Prisma.IntFilter<"StoredDocument"> | number
   storageKey?: Prisma.StringFilter<"StoredDocument"> | string
   mimeType?: Prisma.StringFilter<"StoredDocument"> | string
@@ -359,8 +347,7 @@ export type StoredDocumentWhereUniqueInput = Prisma.AtLeast<{
   removedAt?: Prisma.DateTimeNullableFilter<"StoredDocument"> | Date | string | null
   removedById?: Prisma.UuidNullableFilter<"StoredDocument"> | string | null
   removeReason?: Prisma.StringNullableFilter<"StoredDocument"> | string | null
-  contract?: Prisma.XOR<Prisma.StoreContractNullableScalarRelationFilter, Prisma.StoreContractWhereInput> | null
-  srv?: Prisma.XOR<Prisma.SrvNullableScalarRelationFilter, Prisma.SrvWhereInput> | null
+  srv?: Prisma.XOR<Prisma.SrvScalarRelationFilter, Prisma.SrvWhereInput>
   uploadedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   removedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
@@ -368,8 +355,7 @@ export type StoredDocumentWhereUniqueInput = Prisma.AtLeast<{
 export type StoredDocumentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  contractId?: Prisma.SortOrderInput | Prisma.SortOrder
-  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
+  srvId?: Prisma.SortOrder
   pageNumber?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   mimeType?: Prisma.SortOrder
@@ -395,8 +381,7 @@ export type StoredDocumentScalarWhereWithAggregatesInput = {
   NOT?: Prisma.StoredDocumentScalarWhereWithAggregatesInput | Prisma.StoredDocumentScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"StoredDocument"> | string
   kind?: Prisma.EnumStoredDocumentKindWithAggregatesFilter<"StoredDocument"> | $Enums.StoredDocumentKind
-  contractId?: Prisma.UuidNullableWithAggregatesFilter<"StoredDocument"> | string | null
-  srvId?: Prisma.UuidNullableWithAggregatesFilter<"StoredDocument"> | string | null
+  srvId?: Prisma.UuidWithAggregatesFilter<"StoredDocument"> | string
   pageNumber?: Prisma.IntWithAggregatesFilter<"StoredDocument"> | number
   storageKey?: Prisma.StringWithAggregatesFilter<"StoredDocument"> | string
   mimeType?: Prisma.StringWithAggregatesFilter<"StoredDocument"> | string
@@ -424,8 +409,7 @@ export type StoredDocumentCreateInput = {
   uploadedAt?: Date | string
   removedAt?: Date | string | null
   removeReason?: string | null
-  contract?: Prisma.StoreContractCreateNestedOneWithoutDocumentsInput
-  srv?: Prisma.SrvCreateNestedOneWithoutDocumentsInput
+  srv: Prisma.SrvCreateNestedOneWithoutDocumentsInput
   uploadedBy: Prisma.UserCreateNestedOneWithoutDocumentsUploadedInput
   removedBy?: Prisma.UserCreateNestedOneWithoutDocumentsRemovedInput
 }
@@ -433,8 +417,7 @@ export type StoredDocumentCreateInput = {
 export type StoredDocumentUncheckedCreateInput = {
   id?: string
   kind: $Enums.StoredDocumentKind
-  contractId?: string | null
-  srvId?: string | null
+  srvId: string
   pageNumber?: number
   storageKey: string
   mimeType: string
@@ -462,8 +445,7 @@ export type StoredDocumentUpdateInput = {
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   removedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   removeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contract?: Prisma.StoreContractUpdateOneWithoutDocumentsNestedInput
-  srv?: Prisma.SrvUpdateOneWithoutDocumentsNestedInput
+  srv?: Prisma.SrvUpdateOneRequiredWithoutDocumentsNestedInput
   uploadedBy?: Prisma.UserUpdateOneRequiredWithoutDocumentsUploadedNestedInput
   removedBy?: Prisma.UserUpdateOneWithoutDocumentsRemovedNestedInput
 }
@@ -471,8 +453,7 @@ export type StoredDocumentUpdateInput = {
 export type StoredDocumentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  contractId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.StringFieldUpdateOperationsInput | string
   pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -490,8 +471,7 @@ export type StoredDocumentUncheckedUpdateInput = {
 export type StoredDocumentCreateManyInput = {
   id?: string
   kind: $Enums.StoredDocumentKind
-  contractId?: string | null
-  srvId?: string | null
+  srvId: string
   pageNumber?: number
   storageKey: string
   mimeType: string
@@ -524,8 +504,7 @@ export type StoredDocumentUpdateManyMutationInput = {
 export type StoredDocumentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  contractId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.StringFieldUpdateOperationsInput | string
   pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -553,7 +532,6 @@ export type StoredDocumentOrderByRelationAggregateInput = {
 export type StoredDocumentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  contractId?: Prisma.SortOrder
   srvId?: Prisma.SortOrder
   pageNumber?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
@@ -577,7 +555,6 @@ export type StoredDocumentAvgOrderByAggregateInput = {
 export type StoredDocumentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  contractId?: Prisma.SortOrder
   srvId?: Prisma.SortOrder
   pageNumber?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
@@ -596,7 +573,6 @@ export type StoredDocumentMaxOrderByAggregateInput = {
 export type StoredDocumentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   kind?: Prisma.SortOrder
-  contractId?: Prisma.SortOrder
   srvId?: Prisma.SortOrder
   pageNumber?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
@@ -701,48 +677,6 @@ export type StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput = {
   deleteMany?: Prisma.StoredDocumentScalarWhereInput | Prisma.StoredDocumentScalarWhereInput[]
 }
 
-export type StoredDocumentCreateNestedManyWithoutContractInput = {
-  create?: Prisma.XOR<Prisma.StoredDocumentCreateWithoutContractInput, Prisma.StoredDocumentUncheckedCreateWithoutContractInput> | Prisma.StoredDocumentCreateWithoutContractInput[] | Prisma.StoredDocumentUncheckedCreateWithoutContractInput[]
-  connectOrCreate?: Prisma.StoredDocumentCreateOrConnectWithoutContractInput | Prisma.StoredDocumentCreateOrConnectWithoutContractInput[]
-  createMany?: Prisma.StoredDocumentCreateManyContractInputEnvelope
-  connect?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-}
-
-export type StoredDocumentUncheckedCreateNestedManyWithoutContractInput = {
-  create?: Prisma.XOR<Prisma.StoredDocumentCreateWithoutContractInput, Prisma.StoredDocumentUncheckedCreateWithoutContractInput> | Prisma.StoredDocumentCreateWithoutContractInput[] | Prisma.StoredDocumentUncheckedCreateWithoutContractInput[]
-  connectOrCreate?: Prisma.StoredDocumentCreateOrConnectWithoutContractInput | Prisma.StoredDocumentCreateOrConnectWithoutContractInput[]
-  createMany?: Prisma.StoredDocumentCreateManyContractInputEnvelope
-  connect?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-}
-
-export type StoredDocumentUpdateManyWithoutContractNestedInput = {
-  create?: Prisma.XOR<Prisma.StoredDocumentCreateWithoutContractInput, Prisma.StoredDocumentUncheckedCreateWithoutContractInput> | Prisma.StoredDocumentCreateWithoutContractInput[] | Prisma.StoredDocumentUncheckedCreateWithoutContractInput[]
-  connectOrCreate?: Prisma.StoredDocumentCreateOrConnectWithoutContractInput | Prisma.StoredDocumentCreateOrConnectWithoutContractInput[]
-  upsert?: Prisma.StoredDocumentUpsertWithWhereUniqueWithoutContractInput | Prisma.StoredDocumentUpsertWithWhereUniqueWithoutContractInput[]
-  createMany?: Prisma.StoredDocumentCreateManyContractInputEnvelope
-  set?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-  disconnect?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-  delete?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-  connect?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-  update?: Prisma.StoredDocumentUpdateWithWhereUniqueWithoutContractInput | Prisma.StoredDocumentUpdateWithWhereUniqueWithoutContractInput[]
-  updateMany?: Prisma.StoredDocumentUpdateManyWithWhereWithoutContractInput | Prisma.StoredDocumentUpdateManyWithWhereWithoutContractInput[]
-  deleteMany?: Prisma.StoredDocumentScalarWhereInput | Prisma.StoredDocumentScalarWhereInput[]
-}
-
-export type StoredDocumentUncheckedUpdateManyWithoutContractNestedInput = {
-  create?: Prisma.XOR<Prisma.StoredDocumentCreateWithoutContractInput, Prisma.StoredDocumentUncheckedCreateWithoutContractInput> | Prisma.StoredDocumentCreateWithoutContractInput[] | Prisma.StoredDocumentUncheckedCreateWithoutContractInput[]
-  connectOrCreate?: Prisma.StoredDocumentCreateOrConnectWithoutContractInput | Prisma.StoredDocumentCreateOrConnectWithoutContractInput[]
-  upsert?: Prisma.StoredDocumentUpsertWithWhereUniqueWithoutContractInput | Prisma.StoredDocumentUpsertWithWhereUniqueWithoutContractInput[]
-  createMany?: Prisma.StoredDocumentCreateManyContractInputEnvelope
-  set?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-  disconnect?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-  delete?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-  connect?: Prisma.StoredDocumentWhereUniqueInput | Prisma.StoredDocumentWhereUniqueInput[]
-  update?: Prisma.StoredDocumentUpdateWithWhereUniqueWithoutContractInput | Prisma.StoredDocumentUpdateWithWhereUniqueWithoutContractInput[]
-  updateMany?: Prisma.StoredDocumentUpdateManyWithWhereWithoutContractInput | Prisma.StoredDocumentUpdateManyWithWhereWithoutContractInput[]
-  deleteMany?: Prisma.StoredDocumentScalarWhereInput | Prisma.StoredDocumentScalarWhereInput[]
-}
-
 export type StoredDocumentCreateNestedManyWithoutSrvInput = {
   create?: Prisma.XOR<Prisma.StoredDocumentCreateWithoutSrvInput, Prisma.StoredDocumentUncheckedCreateWithoutSrvInput> | Prisma.StoredDocumentCreateWithoutSrvInput[] | Prisma.StoredDocumentUncheckedCreateWithoutSrvInput[]
   connectOrCreate?: Prisma.StoredDocumentCreateOrConnectWithoutSrvInput | Prisma.StoredDocumentCreateOrConnectWithoutSrvInput[]
@@ -802,16 +736,14 @@ export type StoredDocumentCreateWithoutUploadedByInput = {
   uploadedAt?: Date | string
   removedAt?: Date | string | null
   removeReason?: string | null
-  contract?: Prisma.StoreContractCreateNestedOneWithoutDocumentsInput
-  srv?: Prisma.SrvCreateNestedOneWithoutDocumentsInput
+  srv: Prisma.SrvCreateNestedOneWithoutDocumentsInput
   removedBy?: Prisma.UserCreateNestedOneWithoutDocumentsRemovedInput
 }
 
 export type StoredDocumentUncheckedCreateWithoutUploadedByInput = {
   id?: string
   kind: $Enums.StoredDocumentKind
-  contractId?: string | null
-  srvId?: string | null
+  srvId: string
   pageNumber?: number
   storageKey: string
   mimeType: string
@@ -848,16 +780,14 @@ export type StoredDocumentCreateWithoutRemovedByInput = {
   uploadedAt?: Date | string
   removedAt?: Date | string | null
   removeReason?: string | null
-  contract?: Prisma.StoreContractCreateNestedOneWithoutDocumentsInput
-  srv?: Prisma.SrvCreateNestedOneWithoutDocumentsInput
+  srv: Prisma.SrvCreateNestedOneWithoutDocumentsInput
   uploadedBy: Prisma.UserCreateNestedOneWithoutDocumentsUploadedInput
 }
 
 export type StoredDocumentUncheckedCreateWithoutRemovedByInput = {
   id?: string
   kind: $Enums.StoredDocumentKind
-  contractId?: string | null
-  srvId?: string | null
+  srvId: string
   pageNumber?: number
   storageKey: string
   mimeType: string
@@ -903,8 +833,7 @@ export type StoredDocumentScalarWhereInput = {
   NOT?: Prisma.StoredDocumentScalarWhereInput | Prisma.StoredDocumentScalarWhereInput[]
   id?: Prisma.UuidFilter<"StoredDocument"> | string
   kind?: Prisma.EnumStoredDocumentKindFilter<"StoredDocument"> | $Enums.StoredDocumentKind
-  contractId?: Prisma.UuidNullableFilter<"StoredDocument"> | string | null
-  srvId?: Prisma.UuidNullableFilter<"StoredDocument"> | string | null
+  srvId?: Prisma.UuidFilter<"StoredDocument"> | string
   pageNumber?: Prisma.IntFilter<"StoredDocument"> | number
   storageKey?: Prisma.StringFilter<"StoredDocument"> | string
   mimeType?: Prisma.StringFilter<"StoredDocument"> | string
@@ -935,68 +864,6 @@ export type StoredDocumentUpdateManyWithWhereWithoutRemovedByInput = {
   data: Prisma.XOR<Prisma.StoredDocumentUpdateManyMutationInput, Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByInput>
 }
 
-export type StoredDocumentCreateWithoutContractInput = {
-  id?: string
-  kind: $Enums.StoredDocumentKind
-  pageNumber?: number
-  storageKey: string
-  mimeType: string
-  sizeBytes: number
-  sha256: string
-  originalFileName?: string | null
-  description?: string | null
-  uploadedAt?: Date | string
-  removedAt?: Date | string | null
-  removeReason?: string | null
-  srv?: Prisma.SrvCreateNestedOneWithoutDocumentsInput
-  uploadedBy: Prisma.UserCreateNestedOneWithoutDocumentsUploadedInput
-  removedBy?: Prisma.UserCreateNestedOneWithoutDocumentsRemovedInput
-}
-
-export type StoredDocumentUncheckedCreateWithoutContractInput = {
-  id?: string
-  kind: $Enums.StoredDocumentKind
-  srvId?: string | null
-  pageNumber?: number
-  storageKey: string
-  mimeType: string
-  sizeBytes: number
-  sha256: string
-  originalFileName?: string | null
-  description?: string | null
-  uploadedById: string
-  uploadedAt?: Date | string
-  removedAt?: Date | string | null
-  removedById?: string | null
-  removeReason?: string | null
-}
-
-export type StoredDocumentCreateOrConnectWithoutContractInput = {
-  where: Prisma.StoredDocumentWhereUniqueInput
-  create: Prisma.XOR<Prisma.StoredDocumentCreateWithoutContractInput, Prisma.StoredDocumentUncheckedCreateWithoutContractInput>
-}
-
-export type StoredDocumentCreateManyContractInputEnvelope = {
-  data: Prisma.StoredDocumentCreateManyContractInput | Prisma.StoredDocumentCreateManyContractInput[]
-  skipDuplicates?: boolean
-}
-
-export type StoredDocumentUpsertWithWhereUniqueWithoutContractInput = {
-  where: Prisma.StoredDocumentWhereUniqueInput
-  update: Prisma.XOR<Prisma.StoredDocumentUpdateWithoutContractInput, Prisma.StoredDocumentUncheckedUpdateWithoutContractInput>
-  create: Prisma.XOR<Prisma.StoredDocumentCreateWithoutContractInput, Prisma.StoredDocumentUncheckedCreateWithoutContractInput>
-}
-
-export type StoredDocumentUpdateWithWhereUniqueWithoutContractInput = {
-  where: Prisma.StoredDocumentWhereUniqueInput
-  data: Prisma.XOR<Prisma.StoredDocumentUpdateWithoutContractInput, Prisma.StoredDocumentUncheckedUpdateWithoutContractInput>
-}
-
-export type StoredDocumentUpdateManyWithWhereWithoutContractInput = {
-  where: Prisma.StoredDocumentScalarWhereInput
-  data: Prisma.XOR<Prisma.StoredDocumentUpdateManyMutationInput, Prisma.StoredDocumentUncheckedUpdateManyWithoutContractInput>
-}
-
 export type StoredDocumentCreateWithoutSrvInput = {
   id?: string
   kind: $Enums.StoredDocumentKind
@@ -1010,7 +877,6 @@ export type StoredDocumentCreateWithoutSrvInput = {
   uploadedAt?: Date | string
   removedAt?: Date | string | null
   removeReason?: string | null
-  contract?: Prisma.StoreContractCreateNestedOneWithoutDocumentsInput
   uploadedBy: Prisma.UserCreateNestedOneWithoutDocumentsUploadedInput
   removedBy?: Prisma.UserCreateNestedOneWithoutDocumentsRemovedInput
 }
@@ -1018,7 +884,6 @@ export type StoredDocumentCreateWithoutSrvInput = {
 export type StoredDocumentUncheckedCreateWithoutSrvInput = {
   id?: string
   kind: $Enums.StoredDocumentKind
-  contractId?: string | null
   pageNumber?: number
   storageKey: string
   mimeType: string
@@ -1062,8 +927,7 @@ export type StoredDocumentUpdateManyWithWhereWithoutSrvInput = {
 export type StoredDocumentCreateManyUploadedByInput = {
   id?: string
   kind: $Enums.StoredDocumentKind
-  contractId?: string | null
-  srvId?: string | null
+  srvId: string
   pageNumber?: number
   storageKey: string
   mimeType: string
@@ -1080,8 +944,7 @@ export type StoredDocumentCreateManyUploadedByInput = {
 export type StoredDocumentCreateManyRemovedByInput = {
   id?: string
   kind: $Enums.StoredDocumentKind
-  contractId?: string | null
-  srvId?: string | null
+  srvId: string
   pageNumber?: number
   storageKey: string
   mimeType: string
@@ -1108,16 +971,14 @@ export type StoredDocumentUpdateWithoutUploadedByInput = {
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   removedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   removeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contract?: Prisma.StoreContractUpdateOneWithoutDocumentsNestedInput
-  srv?: Prisma.SrvUpdateOneWithoutDocumentsNestedInput
+  srv?: Prisma.SrvUpdateOneRequiredWithoutDocumentsNestedInput
   removedBy?: Prisma.UserUpdateOneWithoutDocumentsRemovedNestedInput
 }
 
 export type StoredDocumentUncheckedUpdateWithoutUploadedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  contractId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.StringFieldUpdateOperationsInput | string
   pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1134,8 +995,7 @@ export type StoredDocumentUncheckedUpdateWithoutUploadedByInput = {
 export type StoredDocumentUncheckedUpdateManyWithoutUploadedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  contractId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.StringFieldUpdateOperationsInput | string
   pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1162,16 +1022,14 @@ export type StoredDocumentUpdateWithoutRemovedByInput = {
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   removedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   removeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contract?: Prisma.StoreContractUpdateOneWithoutDocumentsNestedInput
-  srv?: Prisma.SrvUpdateOneWithoutDocumentsNestedInput
+  srv?: Prisma.SrvUpdateOneRequiredWithoutDocumentsNestedInput
   uploadedBy?: Prisma.UserUpdateOneRequiredWithoutDocumentsUploadedNestedInput
 }
 
 export type StoredDocumentUncheckedUpdateWithoutRemovedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  contractId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.StringFieldUpdateOperationsInput | string
   pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1188,8 +1046,7 @@ export type StoredDocumentUncheckedUpdateWithoutRemovedByInput = {
 export type StoredDocumentUncheckedUpdateManyWithoutRemovedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  contractId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.StringFieldUpdateOperationsInput | string
   pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1200,85 +1057,12 @@ export type StoredDocumentUncheckedUpdateManyWithoutRemovedByInput = {
   uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   removedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  removeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type StoredDocumentCreateManyContractInput = {
-  id?: string
-  kind: $Enums.StoredDocumentKind
-  srvId?: string | null
-  pageNumber?: number
-  storageKey: string
-  mimeType: string
-  sizeBytes: number
-  sha256: string
-  originalFileName?: string | null
-  description?: string | null
-  uploadedById: string
-  uploadedAt?: Date | string
-  removedAt?: Date | string | null
-  removedById?: string | null
-  removeReason?: string | null
-}
-
-export type StoredDocumentUpdateWithoutContractInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  sha256?: Prisma.StringFieldUpdateOperationsInput | string
-  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  removedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  removeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  srv?: Prisma.SrvUpdateOneWithoutDocumentsNestedInput
-  uploadedBy?: Prisma.UserUpdateOneRequiredWithoutDocumentsUploadedNestedInput
-  removedBy?: Prisma.UserUpdateOneWithoutDocumentsRemovedNestedInput
-}
-
-export type StoredDocumentUncheckedUpdateWithoutContractInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  sha256?: Prisma.StringFieldUpdateOperationsInput | string
-  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
-  uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  removedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  removeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type StoredDocumentUncheckedUpdateManyWithoutContractInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
-  sha256?: Prisma.StringFieldUpdateOperationsInput | string
-  originalFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  uploadedById?: Prisma.StringFieldUpdateOperationsInput | string
-  uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  removedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  removedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   removeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StoredDocumentCreateManySrvInput = {
   id?: string
   kind: $Enums.StoredDocumentKind
-  contractId?: string | null
   pageNumber?: number
   storageKey: string
   mimeType: string
@@ -1306,7 +1090,6 @@ export type StoredDocumentUpdateWithoutSrvInput = {
   uploadedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   removedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   removeReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contract?: Prisma.StoreContractUpdateOneWithoutDocumentsNestedInput
   uploadedBy?: Prisma.UserUpdateOneRequiredWithoutDocumentsUploadedNestedInput
   removedBy?: Prisma.UserUpdateOneWithoutDocumentsRemovedNestedInput
 }
@@ -1314,7 +1097,6 @@ export type StoredDocumentUpdateWithoutSrvInput = {
 export type StoredDocumentUncheckedUpdateWithoutSrvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  contractId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1332,7 +1114,6 @@ export type StoredDocumentUncheckedUpdateWithoutSrvInput = {
 export type StoredDocumentUncheckedUpdateManyWithoutSrvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kind?: Prisma.EnumStoredDocumentKindFieldUpdateOperationsInput | $Enums.StoredDocumentKind
-  contractId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pageNumber?: Prisma.IntFieldUpdateOperationsInput | number
   storageKey?: Prisma.StringFieldUpdateOperationsInput | string
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1352,7 +1133,6 @@ export type StoredDocumentUncheckedUpdateManyWithoutSrvInput = {
 export type StoredDocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   kind?: boolean
-  contractId?: boolean
   srvId?: boolean
   pageNumber?: boolean
   storageKey?: boolean
@@ -1366,8 +1146,7 @@ export type StoredDocumentSelect<ExtArgs extends runtime.Types.Extensions.Intern
   removedAt?: boolean
   removedById?: boolean
   removeReason?: boolean
-  contract?: boolean | Prisma.StoredDocument$contractArgs<ExtArgs>
-  srv?: boolean | Prisma.StoredDocument$srvArgs<ExtArgs>
+  srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   removedBy?: boolean | Prisma.StoredDocument$removedByArgs<ExtArgs>
 }, ExtArgs["result"]["storedDocument"]>
@@ -1375,7 +1154,6 @@ export type StoredDocumentSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type StoredDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   kind?: boolean
-  contractId?: boolean
   srvId?: boolean
   pageNumber?: boolean
   storageKey?: boolean
@@ -1389,8 +1167,7 @@ export type StoredDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   removedAt?: boolean
   removedById?: boolean
   removeReason?: boolean
-  contract?: boolean | Prisma.StoredDocument$contractArgs<ExtArgs>
-  srv?: boolean | Prisma.StoredDocument$srvArgs<ExtArgs>
+  srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   removedBy?: boolean | Prisma.StoredDocument$removedByArgs<ExtArgs>
 }, ExtArgs["result"]["storedDocument"]>
@@ -1398,7 +1175,6 @@ export type StoredDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 export type StoredDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   kind?: boolean
-  contractId?: boolean
   srvId?: boolean
   pageNumber?: boolean
   storageKey?: boolean
@@ -1412,8 +1188,7 @@ export type StoredDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   removedAt?: boolean
   removedById?: boolean
   removeReason?: boolean
-  contract?: boolean | Prisma.StoredDocument$contractArgs<ExtArgs>
-  srv?: boolean | Prisma.StoredDocument$srvArgs<ExtArgs>
+  srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   removedBy?: boolean | Prisma.StoredDocument$removedByArgs<ExtArgs>
 }, ExtArgs["result"]["storedDocument"]>
@@ -1421,7 +1196,6 @@ export type StoredDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type StoredDocumentSelectScalar = {
   id?: boolean
   kind?: boolean
-  contractId?: boolean
   srvId?: boolean
   pageNumber?: boolean
   storageKey?: boolean
@@ -1437,22 +1211,19 @@ export type StoredDocumentSelectScalar = {
   removeReason?: boolean
 }
 
-export type StoredDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kind" | "contractId" | "srvId" | "pageNumber" | "storageKey" | "mimeType" | "sizeBytes" | "sha256" | "originalFileName" | "description" | "uploadedById" | "uploadedAt" | "removedAt" | "removedById" | "removeReason", ExtArgs["result"]["storedDocument"]>
+export type StoredDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "kind" | "srvId" | "pageNumber" | "storageKey" | "mimeType" | "sizeBytes" | "sha256" | "originalFileName" | "description" | "uploadedById" | "uploadedAt" | "removedAt" | "removedById" | "removeReason", ExtArgs["result"]["storedDocument"]>
 export type StoredDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  contract?: boolean | Prisma.StoredDocument$contractArgs<ExtArgs>
-  srv?: boolean | Prisma.StoredDocument$srvArgs<ExtArgs>
+  srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   removedBy?: boolean | Prisma.StoredDocument$removedByArgs<ExtArgs>
 }
 export type StoredDocumentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  contract?: boolean | Prisma.StoredDocument$contractArgs<ExtArgs>
-  srv?: boolean | Prisma.StoredDocument$srvArgs<ExtArgs>
+  srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   removedBy?: boolean | Prisma.StoredDocument$removedByArgs<ExtArgs>
 }
 export type StoredDocumentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  contract?: boolean | Prisma.StoredDocument$contractArgs<ExtArgs>
-  srv?: boolean | Prisma.StoredDocument$srvArgs<ExtArgs>
+  srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   uploadedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   removedBy?: boolean | Prisma.StoredDocument$removedByArgs<ExtArgs>
 }
@@ -1460,22 +1231,20 @@ export type StoredDocumentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type $StoredDocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "StoredDocument"
   objects: {
-    contract: Prisma.$StoreContractPayload<ExtArgs> | null
-    srv: Prisma.$SrvPayload<ExtArgs> | null
+    srv: Prisma.$SrvPayload<ExtArgs>
     uploadedBy: Prisma.$UserPayload<ExtArgs>
     removedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     kind: $Enums.StoredDocumentKind
-    contractId: string | null
-    srvId: string | null
+    srvId: string
     /**
-     * Page order within the same document set.
+     * Page order within the same kind.
      */
     pageNumber: number
     /**
-     * PRIVATE storage key (never a public URL), e.g. documents/contracts/<id>/<sha256>.jpg
+     * PRIVATE storage key (never a public URL).
      */
     storageKey: string
     mimeType: string
@@ -1882,8 +1651,7 @@ readonly fields: StoredDocumentFieldRefs;
  */
 export interface Prisma__StoredDocumentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  contract<T extends Prisma.StoredDocument$contractArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoredDocument$contractArgs<ExtArgs>>): Prisma.Prisma__StoreContractClient<runtime.Types.Result.GetResult<Prisma.$StoreContractPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  srv<T extends Prisma.StoredDocument$srvArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoredDocument$srvArgs<ExtArgs>>): Prisma.Prisma__SrvClient<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  srv<T extends Prisma.SrvDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SrvDefaultArgs<ExtArgs>>): Prisma.Prisma__SrvClient<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   uploadedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   removedBy<T extends Prisma.StoredDocument$removedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StoredDocument$removedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1917,7 +1685,6 @@ export interface Prisma__StoredDocumentClient<T, Null = never, ExtArgs extends r
 export interface StoredDocumentFieldRefs {
   readonly id: Prisma.FieldRef<"StoredDocument", 'String'>
   readonly kind: Prisma.FieldRef<"StoredDocument", 'StoredDocumentKind'>
-  readonly contractId: Prisma.FieldRef<"StoredDocument", 'String'>
   readonly srvId: Prisma.FieldRef<"StoredDocument", 'String'>
   readonly pageNumber: Prisma.FieldRef<"StoredDocument", 'Int'>
   readonly storageKey: Prisma.FieldRef<"StoredDocument", 'String'>
@@ -2329,44 +2096,6 @@ export type StoredDocumentDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many StoredDocuments to delete.
    */
   limit?: number
-}
-
-/**
- * StoredDocument.contract
- */
-export type StoredDocument$contractArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StoreContract
-   */
-  select?: Prisma.StoreContractSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the StoreContract
-   */
-  omit?: Prisma.StoreContractOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StoreContractInclude<ExtArgs> | null
-  where?: Prisma.StoreContractWhereInput
-}
-
-/**
- * StoredDocument.srv
- */
-export type StoredDocument$srvArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Srv
-   */
-  select?: Prisma.SrvSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Srv
-   */
-  omit?: Prisma.SrvOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SrvInclude<ExtArgs> | null
-  where?: Prisma.SrvWhereInput
 }
 
 /**

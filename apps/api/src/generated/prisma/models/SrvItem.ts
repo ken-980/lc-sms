@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model SrvItem
- * Lines lock when the SRV leaves DRAFT (trigger). Costs are computed BEFORE that.
+ * Lines lock when the SRV leaves DRAFT (trigger).
  */
 export type SrvItemModel = runtime.Types.Result.DefaultSelection<Prisma.$SrvItemPayload>
 
@@ -60,7 +60,7 @@ export type SrvItemMinAggregateOutputType = {
   lineNumber: number | null
   itemId: string | null
   folioId: string | null
-  contractItemId: string | null
+  targetLedgerType: $Enums.LedgerType | null
   receiptUnitId: string | null
   conversionFactor: runtime.Decimal | null
   quantityReceived: runtime.Decimal | null
@@ -87,7 +87,7 @@ export type SrvItemMaxAggregateOutputType = {
   lineNumber: number | null
   itemId: string | null
   folioId: string | null
-  contractItemId: string | null
+  targetLedgerType: $Enums.LedgerType | null
   receiptUnitId: string | null
   conversionFactor: runtime.Decimal | null
   quantityReceived: runtime.Decimal | null
@@ -114,7 +114,7 @@ export type SrvItemCountAggregateOutputType = {
   lineNumber: number
   itemId: number
   folioId: number
-  contractItemId: number
+  targetLedgerType: number
   receiptUnitId: number
   conversionFactor: number
   quantityReceived: number
@@ -171,7 +171,7 @@ export type SrvItemMinAggregateInputType = {
   lineNumber?: true
   itemId?: true
   folioId?: true
-  contractItemId?: true
+  targetLedgerType?: true
   receiptUnitId?: true
   conversionFactor?: true
   quantityReceived?: true
@@ -198,7 +198,7 @@ export type SrvItemMaxAggregateInputType = {
   lineNumber?: true
   itemId?: true
   folioId?: true
-  contractItemId?: true
+  targetLedgerType?: true
   receiptUnitId?: true
   conversionFactor?: true
   quantityReceived?: true
@@ -225,7 +225,7 @@ export type SrvItemCountAggregateInputType = {
   lineNumber?: true
   itemId?: true
   folioId?: true
-  contractItemId?: true
+  targetLedgerType?: true
   receiptUnitId?: true
   conversionFactor?: true
   quantityReceived?: true
@@ -339,7 +339,7 @@ export type SrvItemGroupByOutputType = {
   lineNumber: number
   itemId: string
   folioId: string
-  contractItemId: string | null
+  targetLedgerType: $Enums.LedgerType | null
   receiptUnitId: string
   conversionFactor: runtime.Decimal
   quantityReceived: runtime.Decimal
@@ -389,7 +389,7 @@ export type SrvItemWhereInput = {
   lineNumber?: Prisma.IntFilter<"SrvItem"> | number
   itemId?: Prisma.UuidFilter<"SrvItem"> | string
   folioId?: Prisma.UuidFilter<"SrvItem"> | string
-  contractItemId?: Prisma.UuidNullableFilter<"SrvItem"> | string | null
+  targetLedgerType?: Prisma.EnumLedgerTypeNullableFilter<"SrvItem"> | $Enums.LedgerType | null
   receiptUnitId?: Prisma.UuidFilter<"SrvItem"> | string
   conversionFactor?: Prisma.DecimalFilter<"SrvItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFilter<"SrvItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -411,7 +411,6 @@ export type SrvItemWhereInput = {
   srv?: Prisma.XOR<Prisma.SrvScalarRelationFilter, Prisma.SrvWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   folio?: Prisma.XOR<Prisma.StockFolioScalarRelationFilter, Prisma.StockFolioWhereInput>
-  contractItem?: Prisma.XOR<Prisma.StoreContractItemNullableScalarRelationFilter, Prisma.StoreContractItemWhereInput> | null
   receiptUnit?: Prisma.XOR<Prisma.UnitOfMeasureScalarRelationFilter, Prisma.UnitOfMeasureWhereInput>
 }
 
@@ -421,7 +420,7 @@ export type SrvItemOrderByWithRelationInput = {
   lineNumber?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
-  contractItemId?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetLedgerType?: Prisma.SortOrderInput | Prisma.SortOrder
   receiptUnitId?: Prisma.SortOrder
   conversionFactor?: Prisma.SortOrder
   quantityReceived?: Prisma.SortOrder
@@ -443,7 +442,6 @@ export type SrvItemOrderByWithRelationInput = {
   srv?: Prisma.SrvOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
   folio?: Prisma.StockFolioOrderByWithRelationInput
-  contractItem?: Prisma.StoreContractItemOrderByWithRelationInput
   receiptUnit?: Prisma.UnitOfMeasureOrderByWithRelationInput
 }
 
@@ -457,7 +455,7 @@ export type SrvItemWhereUniqueInput = Prisma.AtLeast<{
   lineNumber?: Prisma.IntFilter<"SrvItem"> | number
   itemId?: Prisma.UuidFilter<"SrvItem"> | string
   folioId?: Prisma.UuidFilter<"SrvItem"> | string
-  contractItemId?: Prisma.UuidNullableFilter<"SrvItem"> | string | null
+  targetLedgerType?: Prisma.EnumLedgerTypeNullableFilter<"SrvItem"> | $Enums.LedgerType | null
   receiptUnitId?: Prisma.UuidFilter<"SrvItem"> | string
   conversionFactor?: Prisma.DecimalFilter<"SrvItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFilter<"SrvItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -479,7 +477,6 @@ export type SrvItemWhereUniqueInput = Prisma.AtLeast<{
   srv?: Prisma.XOR<Prisma.SrvScalarRelationFilter, Prisma.SrvWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   folio?: Prisma.XOR<Prisma.StockFolioScalarRelationFilter, Prisma.StockFolioWhereInput>
-  contractItem?: Prisma.XOR<Prisma.StoreContractItemNullableScalarRelationFilter, Prisma.StoreContractItemWhereInput> | null
   receiptUnit?: Prisma.XOR<Prisma.UnitOfMeasureScalarRelationFilter, Prisma.UnitOfMeasureWhereInput>
 }, "id" | "srvId_lineNumber">
 
@@ -489,7 +486,7 @@ export type SrvItemOrderByWithAggregationInput = {
   lineNumber?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
-  contractItemId?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetLedgerType?: Prisma.SortOrderInput | Prisma.SortOrder
   receiptUnitId?: Prisma.SortOrder
   conversionFactor?: Prisma.SortOrder
   quantityReceived?: Prisma.SortOrder
@@ -524,7 +521,7 @@ export type SrvItemScalarWhereWithAggregatesInput = {
   lineNumber?: Prisma.IntWithAggregatesFilter<"SrvItem"> | number
   itemId?: Prisma.UuidWithAggregatesFilter<"SrvItem"> | string
   folioId?: Prisma.UuidWithAggregatesFilter<"SrvItem"> | string
-  contractItemId?: Prisma.UuidNullableWithAggregatesFilter<"SrvItem"> | string | null
+  targetLedgerType?: Prisma.EnumLedgerTypeNullableWithAggregatesFilter<"SrvItem"> | $Enums.LedgerType | null
   receiptUnitId?: Prisma.UuidWithAggregatesFilter<"SrvItem"> | string
   conversionFactor?: Prisma.DecimalWithAggregatesFilter<"SrvItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalWithAggregatesFilter<"SrvItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -548,6 +545,7 @@ export type SrvItemScalarWhereWithAggregatesInput = {
 export type SrvItemCreateInput = {
   id?: string
   lineNumber: number
+  targetLedgerType?: $Enums.LedgerType | null
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -568,7 +566,6 @@ export type SrvItemCreateInput = {
   srv: Prisma.SrvCreateNestedOneWithoutItemsInput
   item: Prisma.ItemCreateNestedOneWithoutSrvItemsInput
   folio: Prisma.StockFolioCreateNestedOneWithoutSrvItemsInput
-  contractItem?: Prisma.StoreContractItemCreateNestedOneWithoutSrvItemsInput
   receiptUnit: Prisma.UnitOfMeasureCreateNestedOneWithoutSrvItemsInput
 }
 
@@ -578,7 +575,7 @@ export type SrvItemUncheckedCreateInput = {
   lineNumber: number
   itemId: string
   folioId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   receiptUnitId: string
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -602,6 +599,7 @@ export type SrvItemUncheckedCreateInput = {
 export type SrvItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -622,7 +620,6 @@ export type SrvItemUpdateInput = {
   srv?: Prisma.SrvUpdateOneRequiredWithoutItemsNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSrvItemsNestedInput
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutSrvItemsNestedInput
-  contractItem?: Prisma.StoreContractItemUpdateOneWithoutSrvItemsNestedInput
   receiptUnit?: Prisma.UnitOfMeasureUpdateOneRequiredWithoutSrvItemsNestedInput
 }
 
@@ -632,7 +629,7 @@ export type SrvItemUncheckedUpdateInput = {
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -659,7 +656,7 @@ export type SrvItemCreateManyInput = {
   lineNumber: number
   itemId: string
   folioId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   receiptUnitId: string
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -683,6 +680,7 @@ export type SrvItemCreateManyInput = {
 export type SrvItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -708,7 +706,7 @@ export type SrvItemUncheckedUpdateManyInput = {
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -750,7 +748,7 @@ export type SrvItemCountOrderByAggregateInput = {
   lineNumber?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
-  contractItemId?: Prisma.SortOrder
+  targetLedgerType?: Prisma.SortOrder
   receiptUnitId?: Prisma.SortOrder
   conversionFactor?: Prisma.SortOrder
   quantityReceived?: Prisma.SortOrder
@@ -791,7 +789,7 @@ export type SrvItemMaxOrderByAggregateInput = {
   lineNumber?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
-  contractItemId?: Prisma.SortOrder
+  targetLedgerType?: Prisma.SortOrder
   receiptUnitId?: Prisma.SortOrder
   conversionFactor?: Prisma.SortOrder
   quantityReceived?: Prisma.SortOrder
@@ -818,7 +816,7 @@ export type SrvItemMinOrderByAggregateInput = {
   lineNumber?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
-  contractItemId?: Prisma.SortOrder
+  targetLedgerType?: Prisma.SortOrder
   receiptUnitId?: Prisma.SortOrder
   conversionFactor?: Prisma.SortOrder
   quantityReceived?: Prisma.SortOrder
@@ -979,48 +977,6 @@ export type SrvItemUncheckedUpdateManyWithoutFolioNestedInput = {
   deleteMany?: Prisma.SrvItemScalarWhereInput | Prisma.SrvItemScalarWhereInput[]
 }
 
-export type SrvItemCreateNestedManyWithoutContractItemInput = {
-  create?: Prisma.XOR<Prisma.SrvItemCreateWithoutContractItemInput, Prisma.SrvItemUncheckedCreateWithoutContractItemInput> | Prisma.SrvItemCreateWithoutContractItemInput[] | Prisma.SrvItemUncheckedCreateWithoutContractItemInput[]
-  connectOrCreate?: Prisma.SrvItemCreateOrConnectWithoutContractItemInput | Prisma.SrvItemCreateOrConnectWithoutContractItemInput[]
-  createMany?: Prisma.SrvItemCreateManyContractItemInputEnvelope
-  connect?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-}
-
-export type SrvItemUncheckedCreateNestedManyWithoutContractItemInput = {
-  create?: Prisma.XOR<Prisma.SrvItemCreateWithoutContractItemInput, Prisma.SrvItemUncheckedCreateWithoutContractItemInput> | Prisma.SrvItemCreateWithoutContractItemInput[] | Prisma.SrvItemUncheckedCreateWithoutContractItemInput[]
-  connectOrCreate?: Prisma.SrvItemCreateOrConnectWithoutContractItemInput | Prisma.SrvItemCreateOrConnectWithoutContractItemInput[]
-  createMany?: Prisma.SrvItemCreateManyContractItemInputEnvelope
-  connect?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-}
-
-export type SrvItemUpdateManyWithoutContractItemNestedInput = {
-  create?: Prisma.XOR<Prisma.SrvItemCreateWithoutContractItemInput, Prisma.SrvItemUncheckedCreateWithoutContractItemInput> | Prisma.SrvItemCreateWithoutContractItemInput[] | Prisma.SrvItemUncheckedCreateWithoutContractItemInput[]
-  connectOrCreate?: Prisma.SrvItemCreateOrConnectWithoutContractItemInput | Prisma.SrvItemCreateOrConnectWithoutContractItemInput[]
-  upsert?: Prisma.SrvItemUpsertWithWhereUniqueWithoutContractItemInput | Prisma.SrvItemUpsertWithWhereUniqueWithoutContractItemInput[]
-  createMany?: Prisma.SrvItemCreateManyContractItemInputEnvelope
-  set?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-  disconnect?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-  delete?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-  connect?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-  update?: Prisma.SrvItemUpdateWithWhereUniqueWithoutContractItemInput | Prisma.SrvItemUpdateWithWhereUniqueWithoutContractItemInput[]
-  updateMany?: Prisma.SrvItemUpdateManyWithWhereWithoutContractItemInput | Prisma.SrvItemUpdateManyWithWhereWithoutContractItemInput[]
-  deleteMany?: Prisma.SrvItemScalarWhereInput | Prisma.SrvItemScalarWhereInput[]
-}
-
-export type SrvItemUncheckedUpdateManyWithoutContractItemNestedInput = {
-  create?: Prisma.XOR<Prisma.SrvItemCreateWithoutContractItemInput, Prisma.SrvItemUncheckedCreateWithoutContractItemInput> | Prisma.SrvItemCreateWithoutContractItemInput[] | Prisma.SrvItemUncheckedCreateWithoutContractItemInput[]
-  connectOrCreate?: Prisma.SrvItemCreateOrConnectWithoutContractItemInput | Prisma.SrvItemCreateOrConnectWithoutContractItemInput[]
-  upsert?: Prisma.SrvItemUpsertWithWhereUniqueWithoutContractItemInput | Prisma.SrvItemUpsertWithWhereUniqueWithoutContractItemInput[]
-  createMany?: Prisma.SrvItemCreateManyContractItemInputEnvelope
-  set?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-  disconnect?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-  delete?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-  connect?: Prisma.SrvItemWhereUniqueInput | Prisma.SrvItemWhereUniqueInput[]
-  update?: Prisma.SrvItemUpdateWithWhereUniqueWithoutContractItemInput | Prisma.SrvItemUpdateWithWhereUniqueWithoutContractItemInput[]
-  updateMany?: Prisma.SrvItemUpdateManyWithWhereWithoutContractItemInput | Prisma.SrvItemUpdateManyWithWhereWithoutContractItemInput[]
-  deleteMany?: Prisma.SrvItemScalarWhereInput | Prisma.SrvItemScalarWhereInput[]
-}
-
 export type SrvItemCreateNestedManyWithoutSrvInput = {
   create?: Prisma.XOR<Prisma.SrvItemCreateWithoutSrvInput, Prisma.SrvItemUncheckedCreateWithoutSrvInput> | Prisma.SrvItemCreateWithoutSrvInput[] | Prisma.SrvItemUncheckedCreateWithoutSrvInput[]
   connectOrCreate?: Prisma.SrvItemCreateOrConnectWithoutSrvInput | Prisma.SrvItemCreateOrConnectWithoutSrvInput[]
@@ -1063,9 +1019,14 @@ export type SrvItemUncheckedUpdateManyWithoutSrvNestedInput = {
   deleteMany?: Prisma.SrvItemScalarWhereInput | Prisma.SrvItemScalarWhereInput[]
 }
 
+export type NullableEnumLedgerTypeFieldUpdateOperationsInput = {
+  set?: $Enums.LedgerType | null
+}
+
 export type SrvItemCreateWithoutReceiptUnitInput = {
   id?: string
   lineNumber: number
+  targetLedgerType?: $Enums.LedgerType | null
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1086,7 +1047,6 @@ export type SrvItemCreateWithoutReceiptUnitInput = {
   srv: Prisma.SrvCreateNestedOneWithoutItemsInput
   item: Prisma.ItemCreateNestedOneWithoutSrvItemsInput
   folio: Prisma.StockFolioCreateNestedOneWithoutSrvItemsInput
-  contractItem?: Prisma.StoreContractItemCreateNestedOneWithoutSrvItemsInput
 }
 
 export type SrvItemUncheckedCreateWithoutReceiptUnitInput = {
@@ -1095,7 +1055,7 @@ export type SrvItemUncheckedCreateWithoutReceiptUnitInput = {
   lineNumber: number
   itemId: string
   folioId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1150,7 +1110,7 @@ export type SrvItemScalarWhereInput = {
   lineNumber?: Prisma.IntFilter<"SrvItem"> | number
   itemId?: Prisma.UuidFilter<"SrvItem"> | string
   folioId?: Prisma.UuidFilter<"SrvItem"> | string
-  contractItemId?: Prisma.UuidNullableFilter<"SrvItem"> | string | null
+  targetLedgerType?: Prisma.EnumLedgerTypeNullableFilter<"SrvItem"> | $Enums.LedgerType | null
   receiptUnitId?: Prisma.UuidFilter<"SrvItem"> | string
   conversionFactor?: Prisma.DecimalFilter<"SrvItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFilter<"SrvItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1174,6 +1134,7 @@ export type SrvItemScalarWhereInput = {
 export type SrvItemCreateWithoutItemInput = {
   id?: string
   lineNumber: number
+  targetLedgerType?: $Enums.LedgerType | null
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1193,7 +1154,6 @@ export type SrvItemCreateWithoutItemInput = {
   notes?: string | null
   srv: Prisma.SrvCreateNestedOneWithoutItemsInput
   folio: Prisma.StockFolioCreateNestedOneWithoutSrvItemsInput
-  contractItem?: Prisma.StoreContractItemCreateNestedOneWithoutSrvItemsInput
   receiptUnit: Prisma.UnitOfMeasureCreateNestedOneWithoutSrvItemsInput
 }
 
@@ -1202,7 +1162,7 @@ export type SrvItemUncheckedCreateWithoutItemInput = {
   srvId: string
   lineNumber: number
   folioId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   receiptUnitId: string
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1252,6 +1212,7 @@ export type SrvItemUpdateManyWithWhereWithoutItemInput = {
 export type SrvItemCreateWithoutFolioInput = {
   id?: string
   lineNumber: number
+  targetLedgerType?: $Enums.LedgerType | null
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1271,7 +1232,6 @@ export type SrvItemCreateWithoutFolioInput = {
   notes?: string | null
   srv: Prisma.SrvCreateNestedOneWithoutItemsInput
   item: Prisma.ItemCreateNestedOneWithoutSrvItemsInput
-  contractItem?: Prisma.StoreContractItemCreateNestedOneWithoutSrvItemsInput
   receiptUnit: Prisma.UnitOfMeasureCreateNestedOneWithoutSrvItemsInput
 }
 
@@ -1280,7 +1240,7 @@ export type SrvItemUncheckedCreateWithoutFolioInput = {
   srvId: string
   lineNumber: number
   itemId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   receiptUnitId: string
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1327,87 +1287,10 @@ export type SrvItemUpdateManyWithWhereWithoutFolioInput = {
   data: Prisma.XOR<Prisma.SrvItemUpdateManyMutationInput, Prisma.SrvItemUncheckedUpdateManyWithoutFolioInput>
 }
 
-export type SrvItemCreateWithoutContractItemInput = {
-  id?: string
-  lineNumber: number
-  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityRejected?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  rejectionReason?: string | null
-  baseQuantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAllocated?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  batchNumber?: string | null
-  expiryDate?: Date | string | null
-  creditToGroup?: string | null
-  creditToHead?: string | null
-  creditToItem?: string | null
-  notes?: string | null
-  srv: Prisma.SrvCreateNestedOneWithoutItemsInput
-  item: Prisma.ItemCreateNestedOneWithoutSrvItemsInput
-  folio: Prisma.StockFolioCreateNestedOneWithoutSrvItemsInput
-  receiptUnit: Prisma.UnitOfMeasureCreateNestedOneWithoutSrvItemsInput
-}
-
-export type SrvItemUncheckedCreateWithoutContractItemInput = {
-  id?: string
-  srvId: string
-  lineNumber: number
-  itemId: string
-  folioId: string
-  receiptUnitId: string
-  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityRejected?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  rejectionReason?: string | null
-  baseQuantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAllocated?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  batchNumber?: string | null
-  expiryDate?: Date | string | null
-  creditToGroup?: string | null
-  creditToHead?: string | null
-  creditToItem?: string | null
-  notes?: string | null
-}
-
-export type SrvItemCreateOrConnectWithoutContractItemInput = {
-  where: Prisma.SrvItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.SrvItemCreateWithoutContractItemInput, Prisma.SrvItemUncheckedCreateWithoutContractItemInput>
-}
-
-export type SrvItemCreateManyContractItemInputEnvelope = {
-  data: Prisma.SrvItemCreateManyContractItemInput | Prisma.SrvItemCreateManyContractItemInput[]
-  skipDuplicates?: boolean
-}
-
-export type SrvItemUpsertWithWhereUniqueWithoutContractItemInput = {
-  where: Prisma.SrvItemWhereUniqueInput
-  update: Prisma.XOR<Prisma.SrvItemUpdateWithoutContractItemInput, Prisma.SrvItemUncheckedUpdateWithoutContractItemInput>
-  create: Prisma.XOR<Prisma.SrvItemCreateWithoutContractItemInput, Prisma.SrvItemUncheckedCreateWithoutContractItemInput>
-}
-
-export type SrvItemUpdateWithWhereUniqueWithoutContractItemInput = {
-  where: Prisma.SrvItemWhereUniqueInput
-  data: Prisma.XOR<Prisma.SrvItemUpdateWithoutContractItemInput, Prisma.SrvItemUncheckedUpdateWithoutContractItemInput>
-}
-
-export type SrvItemUpdateManyWithWhereWithoutContractItemInput = {
-  where: Prisma.SrvItemScalarWhereInput
-  data: Prisma.XOR<Prisma.SrvItemUpdateManyMutationInput, Prisma.SrvItemUncheckedUpdateManyWithoutContractItemInput>
-}
-
 export type SrvItemCreateWithoutSrvInput = {
   id?: string
   lineNumber: number
+  targetLedgerType?: $Enums.LedgerType | null
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1427,7 +1310,6 @@ export type SrvItemCreateWithoutSrvInput = {
   notes?: string | null
   item: Prisma.ItemCreateNestedOneWithoutSrvItemsInput
   folio: Prisma.StockFolioCreateNestedOneWithoutSrvItemsInput
-  contractItem?: Prisma.StoreContractItemCreateNestedOneWithoutSrvItemsInput
   receiptUnit: Prisma.UnitOfMeasureCreateNestedOneWithoutSrvItemsInput
 }
 
@@ -1436,7 +1318,7 @@ export type SrvItemUncheckedCreateWithoutSrvInput = {
   lineNumber: number
   itemId: string
   folioId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   receiptUnitId: string
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1489,7 +1371,7 @@ export type SrvItemCreateManyReceiptUnitInput = {
   lineNumber: number
   itemId: string
   folioId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1512,6 +1394,7 @@ export type SrvItemCreateManyReceiptUnitInput = {
 export type SrvItemUpdateWithoutReceiptUnitInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1532,7 +1415,6 @@ export type SrvItemUpdateWithoutReceiptUnitInput = {
   srv?: Prisma.SrvUpdateOneRequiredWithoutItemsNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSrvItemsNestedInput
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutSrvItemsNestedInput
-  contractItem?: Prisma.StoreContractItemUpdateOneWithoutSrvItemsNestedInput
 }
 
 export type SrvItemUncheckedUpdateWithoutReceiptUnitInput = {
@@ -1541,7 +1423,7 @@ export type SrvItemUncheckedUpdateWithoutReceiptUnitInput = {
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1567,7 +1449,7 @@ export type SrvItemUncheckedUpdateManyWithoutReceiptUnitInput = {
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1592,7 +1474,7 @@ export type SrvItemCreateManyItemInput = {
   srvId: string
   lineNumber: number
   folioId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   receiptUnitId: string
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1616,6 +1498,7 @@ export type SrvItemCreateManyItemInput = {
 export type SrvItemUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1635,7 +1518,6 @@ export type SrvItemUpdateWithoutItemInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   srv?: Prisma.SrvUpdateOneRequiredWithoutItemsNestedInput
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutSrvItemsNestedInput
-  contractItem?: Prisma.StoreContractItemUpdateOneWithoutSrvItemsNestedInput
   receiptUnit?: Prisma.UnitOfMeasureUpdateOneRequiredWithoutSrvItemsNestedInput
 }
 
@@ -1644,7 +1526,7 @@ export type SrvItemUncheckedUpdateWithoutItemInput = {
   srvId?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1670,7 +1552,7 @@ export type SrvItemUncheckedUpdateManyWithoutItemInput = {
   srvId?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1696,7 +1578,7 @@ export type SrvItemCreateManyFolioInput = {
   srvId: string
   lineNumber: number
   itemId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   receiptUnitId: string
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1720,6 +1602,7 @@ export type SrvItemCreateManyFolioInput = {
 export type SrvItemUpdateWithoutFolioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1739,7 +1622,6 @@ export type SrvItemUpdateWithoutFolioInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   srv?: Prisma.SrvUpdateOneRequiredWithoutItemsNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSrvItemsNestedInput
-  contractItem?: Prisma.StoreContractItemUpdateOneWithoutSrvItemsNestedInput
   receiptUnit?: Prisma.UnitOfMeasureUpdateOneRequiredWithoutSrvItemsNestedInput
 }
 
@@ -1748,7 +1630,7 @@ export type SrvItemUncheckedUpdateWithoutFolioInput = {
   srvId?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1774,111 +1656,7 @@ export type SrvItemUncheckedUpdateManyWithoutFolioInput = {
   srvId?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
-  conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityRejected?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseQuantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAllocated?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creditToGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditToHead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditToItem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type SrvItemCreateManyContractItemInput = {
-  id?: string
-  srvId: string
-  lineNumber: number
-  itemId: string
-  folioId: string
-  receiptUnitId: string
-  conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityRejected?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  rejectionReason?: string | null
-  baseQuantityAccepted: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  amount?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAllocated?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  batchNumber?: string | null
-  expiryDate?: Date | string | null
-  creditToGroup?: string | null
-  creditToHead?: string | null
-  creditToItem?: string | null
-  notes?: string | null
-}
-
-export type SrvItemUpdateWithoutContractItemInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
-  conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityRejected?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseQuantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAllocated?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creditToGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditToHead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditToItem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  srv?: Prisma.SrvUpdateOneRequiredWithoutItemsNestedInput
-  item?: Prisma.ItemUpdateOneRequiredWithoutSrvItemsNestedInput
-  folio?: Prisma.StockFolioUpdateOneRequiredWithoutSrvItemsNestedInput
-  receiptUnit?: Prisma.UnitOfMeasureUpdateOneRequiredWithoutSrvItemsNestedInput
-}
-
-export type SrvItemUncheckedUpdateWithoutContractItemInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  srvId?: Prisma.StringFieldUpdateOperationsInput | string
-  lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
-  itemId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioId?: Prisma.StringFieldUpdateOperationsInput | string
-  receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
-  conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantityRejected?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  baseQuantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  taxAllocated?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ledgerValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  batchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creditToGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditToHead?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditToItem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type SrvItemUncheckedUpdateManyWithoutContractItemInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  srvId?: Prisma.StringFieldUpdateOperationsInput | string
-  lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
-  itemId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1904,7 +1682,7 @@ export type SrvItemCreateManySrvInput = {
   lineNumber: number
   itemId: string
   folioId: string
-  contractItemId?: string | null
+  targetLedgerType?: $Enums.LedgerType | null
   receiptUnitId: string
   conversionFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1928,6 +1706,7 @@ export type SrvItemCreateManySrvInput = {
 export type SrvItemUpdateWithoutSrvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityAccepted?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1947,7 +1726,6 @@ export type SrvItemUpdateWithoutSrvInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   item?: Prisma.ItemUpdateOneRequiredWithoutSrvItemsNestedInput
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutSrvItemsNestedInput
-  contractItem?: Prisma.StoreContractItemUpdateOneWithoutSrvItemsNestedInput
   receiptUnit?: Prisma.UnitOfMeasureUpdateOneRequiredWithoutSrvItemsNestedInput
 }
 
@@ -1956,7 +1734,7 @@ export type SrvItemUncheckedUpdateWithoutSrvInput = {
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1982,7 +1760,7 @@ export type SrvItemUncheckedUpdateManyWithoutSrvInput = {
   lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
-  contractItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetLedgerType?: Prisma.NullableEnumLedgerTypeFieldUpdateOperationsInput | $Enums.LedgerType | null
   receiptUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   conversionFactor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityReceived?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2011,7 +1789,7 @@ export type SrvItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   lineNumber?: boolean
   itemId?: boolean
   folioId?: boolean
-  contractItemId?: boolean
+  targetLedgerType?: boolean
   receiptUnitId?: boolean
   conversionFactor?: boolean
   quantityReceived?: boolean
@@ -2033,7 +1811,6 @@ export type SrvItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
-  contractItem?: boolean | Prisma.SrvItem$contractItemArgs<ExtArgs>
   receiptUnit?: boolean | Prisma.UnitOfMeasureDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["srvItem"]>
 
@@ -2043,7 +1820,7 @@ export type SrvItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   lineNumber?: boolean
   itemId?: boolean
   folioId?: boolean
-  contractItemId?: boolean
+  targetLedgerType?: boolean
   receiptUnitId?: boolean
   conversionFactor?: boolean
   quantityReceived?: boolean
@@ -2065,7 +1842,6 @@ export type SrvItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
-  contractItem?: boolean | Prisma.SrvItem$contractItemArgs<ExtArgs>
   receiptUnit?: boolean | Prisma.UnitOfMeasureDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["srvItem"]>
 
@@ -2075,7 +1851,7 @@ export type SrvItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   lineNumber?: boolean
   itemId?: boolean
   folioId?: boolean
-  contractItemId?: boolean
+  targetLedgerType?: boolean
   receiptUnitId?: boolean
   conversionFactor?: boolean
   quantityReceived?: boolean
@@ -2097,7 +1873,6 @@ export type SrvItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
-  contractItem?: boolean | Prisma.SrvItem$contractItemArgs<ExtArgs>
   receiptUnit?: boolean | Prisma.UnitOfMeasureDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["srvItem"]>
 
@@ -2107,7 +1882,7 @@ export type SrvItemSelectScalar = {
   lineNumber?: boolean
   itemId?: boolean
   folioId?: boolean
-  contractItemId?: boolean
+  targetLedgerType?: boolean
   receiptUnitId?: boolean
   conversionFactor?: boolean
   quantityReceived?: boolean
@@ -2128,26 +1903,23 @@ export type SrvItemSelectScalar = {
   notes?: boolean
 }
 
-export type SrvItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "srvId" | "lineNumber" | "itemId" | "folioId" | "contractItemId" | "receiptUnitId" | "conversionFactor" | "quantityReceived" | "quantityAccepted" | "quantityRejected" | "rejectionReason" | "baseQuantityAccepted" | "unitPrice" | "amount" | "taxAllocated" | "ledgerUnitCost" | "ledgerValue" | "batchNumber" | "expiryDate" | "creditToGroup" | "creditToHead" | "creditToItem" | "notes", ExtArgs["result"]["srvItem"]>
+export type SrvItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "srvId" | "lineNumber" | "itemId" | "folioId" | "targetLedgerType" | "receiptUnitId" | "conversionFactor" | "quantityReceived" | "quantityAccepted" | "quantityRejected" | "rejectionReason" | "baseQuantityAccepted" | "unitPrice" | "amount" | "taxAllocated" | "ledgerUnitCost" | "ledgerValue" | "batchNumber" | "expiryDate" | "creditToGroup" | "creditToHead" | "creditToItem" | "notes", ExtArgs["result"]["srvItem"]>
 export type SrvItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
-  contractItem?: boolean | Prisma.SrvItem$contractItemArgs<ExtArgs>
   receiptUnit?: boolean | Prisma.UnitOfMeasureDefaultArgs<ExtArgs>
 }
 export type SrvItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
-  contractItem?: boolean | Prisma.SrvItem$contractItemArgs<ExtArgs>
   receiptUnit?: boolean | Prisma.UnitOfMeasureDefaultArgs<ExtArgs>
 }
 export type SrvItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   srv?: boolean | Prisma.SrvDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
-  contractItem?: boolean | Prisma.SrvItem$contractItemArgs<ExtArgs>
   receiptUnit?: boolean | Prisma.UnitOfMeasureDefaultArgs<ExtArgs>
 }
 
@@ -2157,7 +1929,6 @@ export type $SrvItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     srv: Prisma.$SrvPayload<ExtArgs>
     item: Prisma.$ItemPayload<ExtArgs>
     folio: Prisma.$StockFolioPayload<ExtArgs>
-    contractItem: Prisma.$StoreContractItemPayload<ExtArgs> | null
     receiptUnit: Prisma.$UnitOfMeasurePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2165,52 +1936,22 @@ export type $SrvItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     srvId: string
     lineNumber: number
     itemId: string
-    /**
-     * The paper form's "Ledger Folio". Must belong to this item and this station (trigger).
-     */
     folioId: string
-    /**
-     * Optional link to the contract line this delivery satisfies.
-     */
-    contractItemId: string | null
-    /**
-     * Unit the goods were counted in (e.g. BOX).
-     */
+    targetLedgerType: $Enums.LedgerType | null
     receiptUnitId: string
-    /**
-     * Ledger units per receipt unit, copied at entry time (1 when receipt unit = base unit).
-     */
     conversionFactor: runtime.Decimal
     quantityReceived: runtime.Decimal
     quantityAccepted: runtime.Decimal
     quantityRejected: runtime.Decimal
-    /**
-     * Required when anything is rejected (SQL CHECK).
-     */
     rejectionReason: string | null
-    /**
-     * Accepted quantity in LEDGER units = quantityAccepted x conversionFactor.
-     */
     baseQuantityAccepted: runtime.Decimal
     unitPrice: runtime.Decimal
-    /**
-     * quantityAccepted x unitPrice, before tax.
-     */
     amount: runtime.Decimal
-    /**
-     * Share of invoice taxes allocated to this line (pro rata), per the cost-basis setting.
-     */
     taxAllocated: runtime.Decimal
-    /**
-     * Cost per LEDGER unit used for the ledger entry and average cost.
-     */
     ledgerUnitCost: runtime.Decimal
     ledgerValue: runtime.Decimal
     batchNumber: string | null
     expiryDate: Date | null
-    /**
-     * "Credit to" boxes on the paper form (meaning to be confirmed with Accounts).
-     */
     creditToGroup: string | null
     creditToHead: string | null
     creditToItem: string | null
@@ -2612,7 +2353,6 @@ export interface Prisma__SrvItemClient<T, Null = never, ExtArgs extends runtime.
   srv<T extends Prisma.SrvDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SrvDefaultArgs<ExtArgs>>): Prisma.Prisma__SrvClient<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   item<T extends Prisma.ItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ItemDefaultArgs<ExtArgs>>): Prisma.Prisma__ItemClient<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   folio<T extends Prisma.StockFolioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockFolioDefaultArgs<ExtArgs>>): Prisma.Prisma__StockFolioClient<runtime.Types.Result.GetResult<Prisma.$StockFolioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  contractItem<T extends Prisma.SrvItem$contractItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SrvItem$contractItemArgs<ExtArgs>>): Prisma.Prisma__StoreContractItemClient<runtime.Types.Result.GetResult<Prisma.$StoreContractItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   receiptUnit<T extends Prisma.UnitOfMeasureDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UnitOfMeasureDefaultArgs<ExtArgs>>): Prisma.Prisma__UnitOfMeasureClient<runtime.Types.Result.GetResult<Prisma.$UnitOfMeasurePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2648,7 +2388,7 @@ export interface SrvItemFieldRefs {
   readonly lineNumber: Prisma.FieldRef<"SrvItem", 'Int'>
   readonly itemId: Prisma.FieldRef<"SrvItem", 'String'>
   readonly folioId: Prisma.FieldRef<"SrvItem", 'String'>
-  readonly contractItemId: Prisma.FieldRef<"SrvItem", 'String'>
+  readonly targetLedgerType: Prisma.FieldRef<"SrvItem", 'LedgerType'>
   readonly receiptUnitId: Prisma.FieldRef<"SrvItem", 'String'>
   readonly conversionFactor: Prisma.FieldRef<"SrvItem", 'Decimal'>
   readonly quantityReceived: Prisma.FieldRef<"SrvItem", 'Decimal'>
@@ -3065,25 +2805,6 @@ export type SrvItemDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many SrvItems to delete.
    */
   limit?: number
-}
-
-/**
- * SrvItem.contractItem
- */
-export type SrvItem$contractItemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the StoreContractItem
-   */
-  select?: Prisma.StoreContractItemSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the StoreContractItem
-   */
-  omit?: Prisma.StoreContractItemOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.StoreContractItemInclude<ExtArgs> | null
-  where?: Prisma.StoreContractItemWhereInput
 }
 
 /**

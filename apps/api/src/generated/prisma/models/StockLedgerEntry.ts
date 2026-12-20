@@ -14,7 +14,11 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model StockLedgerEntry
- * 
+ * One ROW of a ledger page. Append-only.
+ * Quantity columns follow the paper book: a single "Quantity" (shown from
+ * quantityIn for intakes or quantityOut for issues) and the running "Balance".
+ * Marker rows (carry-forward and year-end lines) have quantity 0 and show only
+ * the balance. Pen colour on screen: ISSUE is blue, everything else is red.
  */
 export type StockLedgerEntryModel = runtime.Types.Result.DefaultSelection<Prisma.$StockLedgerEntryPayload>
 
@@ -27,6 +31,7 @@ export type AggregateStockLedgerEntry = {
 }
 
 export type StockLedgerEntryAvgAggregateOutputType = {
+  rowNumber: number | null
   quantityIn: runtime.Decimal | null
   quantityOut: runtime.Decimal | null
   balanceAfter: runtime.Decimal | null
@@ -35,6 +40,7 @@ export type StockLedgerEntryAvgAggregateOutputType = {
 }
 
 export type StockLedgerEntrySumAggregateOutputType = {
+  rowNumber: number | null
   quantityIn: runtime.Decimal | null
   quantityOut: runtime.Decimal | null
   balanceAfter: runtime.Decimal | null
@@ -45,54 +51,79 @@ export type StockLedgerEntrySumAggregateOutputType = {
 export type StockLedgerEntryMinAggregateOutputType = {
   id: string | null
   folioId: string | null
+  pageId: string | null
+  rowNumber: number | null
   entryType: $Enums.LedgerEntryType | null
+  entryDate: Date | null
   quantityIn: runtime.Decimal | null
   quantityOut: runtime.Decimal | null
   balanceAfter: runtime.Decimal | null
   unitCost: runtime.Decimal | null
   totalValue: runtime.Decimal | null
+  voucherLabel: string | null
+  partyLabel: string | null
+  purpose: string | null
   sivId: string | null
+  srvId: string | null
   remarks: string | null
   createdById: string | null
+  signerNameSnapshot: string | null
+  signatureImageId: string | null
   createdAt: Date | null
-  srvId: string | null
 }
 
 export type StockLedgerEntryMaxAggregateOutputType = {
   id: string | null
   folioId: string | null
+  pageId: string | null
+  rowNumber: number | null
   entryType: $Enums.LedgerEntryType | null
+  entryDate: Date | null
   quantityIn: runtime.Decimal | null
   quantityOut: runtime.Decimal | null
   balanceAfter: runtime.Decimal | null
   unitCost: runtime.Decimal | null
   totalValue: runtime.Decimal | null
+  voucherLabel: string | null
+  partyLabel: string | null
+  purpose: string | null
   sivId: string | null
+  srvId: string | null
   remarks: string | null
   createdById: string | null
+  signerNameSnapshot: string | null
+  signatureImageId: string | null
   createdAt: Date | null
-  srvId: string | null
 }
 
 export type StockLedgerEntryCountAggregateOutputType = {
   id: number
   folioId: number
+  pageId: number
+  rowNumber: number
   entryType: number
+  entryDate: number
   quantityIn: number
   quantityOut: number
   balanceAfter: number
   unitCost: number
   totalValue: number
+  voucherLabel: number
+  partyLabel: number
+  purpose: number
   sivId: number
+  srvId: number
   remarks: number
   createdById: number
+  signerNameSnapshot: number
+  signatureImageId: number
   createdAt: number
-  srvId: number
   _all: number
 }
 
 
 export type StockLedgerEntryAvgAggregateInputType = {
+  rowNumber?: true
   quantityIn?: true
   quantityOut?: true
   balanceAfter?: true
@@ -101,6 +132,7 @@ export type StockLedgerEntryAvgAggregateInputType = {
 }
 
 export type StockLedgerEntrySumAggregateInputType = {
+  rowNumber?: true
   quantityIn?: true
   quantityOut?: true
   balanceAfter?: true
@@ -111,49 +143,73 @@ export type StockLedgerEntrySumAggregateInputType = {
 export type StockLedgerEntryMinAggregateInputType = {
   id?: true
   folioId?: true
+  pageId?: true
+  rowNumber?: true
   entryType?: true
+  entryDate?: true
   quantityIn?: true
   quantityOut?: true
   balanceAfter?: true
   unitCost?: true
   totalValue?: true
+  voucherLabel?: true
+  partyLabel?: true
+  purpose?: true
   sivId?: true
+  srvId?: true
   remarks?: true
   createdById?: true
+  signerNameSnapshot?: true
+  signatureImageId?: true
   createdAt?: true
-  srvId?: true
 }
 
 export type StockLedgerEntryMaxAggregateInputType = {
   id?: true
   folioId?: true
+  pageId?: true
+  rowNumber?: true
   entryType?: true
+  entryDate?: true
   quantityIn?: true
   quantityOut?: true
   balanceAfter?: true
   unitCost?: true
   totalValue?: true
+  voucherLabel?: true
+  partyLabel?: true
+  purpose?: true
   sivId?: true
+  srvId?: true
   remarks?: true
   createdById?: true
+  signerNameSnapshot?: true
+  signatureImageId?: true
   createdAt?: true
-  srvId?: true
 }
 
 export type StockLedgerEntryCountAggregateInputType = {
   id?: true
   folioId?: true
+  pageId?: true
+  rowNumber?: true
   entryType?: true
+  entryDate?: true
   quantityIn?: true
   quantityOut?: true
   balanceAfter?: true
   unitCost?: true
   totalValue?: true
+  voucherLabel?: true
+  partyLabel?: true
+  purpose?: true
   sivId?: true
+  srvId?: true
   remarks?: true
   createdById?: true
+  signerNameSnapshot?: true
+  signatureImageId?: true
   createdAt?: true
-  srvId?: true
   _all?: true
 }
 
@@ -246,17 +302,25 @@ export type StockLedgerEntryGroupByArgs<ExtArgs extends runtime.Types.Extensions
 export type StockLedgerEntryGroupByOutputType = {
   id: string
   folioId: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date
   quantityIn: runtime.Decimal
   quantityOut: runtime.Decimal
   balanceAfter: runtime.Decimal
   unitCost: runtime.Decimal
   totalValue: runtime.Decimal
+  voucherLabel: string | null
+  partyLabel: string | null
+  purpose: string | null
   sivId: string | null
+  srvId: string | null
   remarks: string | null
   createdById: string
+  signerNameSnapshot: string
+  signatureImageId: string | null
   createdAt: Date
-  srvId: string | null
   _count: StockLedgerEntryCountAggregateOutputType | null
   _avg: StockLedgerEntryAvgAggregateOutputType | null
   _sum: StockLedgerEntrySumAggregateOutputType | null
@@ -285,80 +349,119 @@ export type StockLedgerEntryWhereInput = {
   NOT?: Prisma.StockLedgerEntryWhereInput | Prisma.StockLedgerEntryWhereInput[]
   id?: Prisma.UuidFilter<"StockLedgerEntry"> | string
   folioId?: Prisma.UuidFilter<"StockLedgerEntry"> | string
+  pageId?: Prisma.UuidFilter<"StockLedgerEntry"> | string
+  rowNumber?: Prisma.IntFilter<"StockLedgerEntry"> | number
   entryType?: Prisma.EnumLedgerEntryTypeFilter<"StockLedgerEntry"> | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFilter<"StockLedgerEntry"> | Date | string
   quantityIn?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
+  partyLabel?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
+  purpose?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
   sivId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
+  srvId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   remarks?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
   createdById?: Prisma.UuidFilter<"StockLedgerEntry"> | string
+  signerNameSnapshot?: Prisma.StringFilter<"StockLedgerEntry"> | string
+  signatureImageId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockLedgerEntry"> | Date | string
-  srvId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   folio?: Prisma.XOR<Prisma.StockFolioScalarRelationFilter, Prisma.StockFolioWhereInput>
+  page?: Prisma.XOR<Prisma.LedgerPageScalarRelationFilter, Prisma.LedgerPageWhereInput>
   siv?: Prisma.XOR<Prisma.SivNullableScalarRelationFilter, Prisma.SivWhereInput> | null
-  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   srv?: Prisma.XOR<Prisma.SrvNullableScalarRelationFilter, Prisma.SrvWhereInput> | null
+  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  signatureImage?: Prisma.XOR<Prisma.UserSignatureNullableScalarRelationFilter, Prisma.UserSignatureWhereInput> | null
 }
 
 export type StockLedgerEntryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
+  pageId?: Prisma.SortOrder
+  rowNumber?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
+  entryDate?: Prisma.SortOrder
   quantityIn?: Prisma.SortOrder
   quantityOut?: Prisma.SortOrder
   balanceAfter?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
+  voucherLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  partyLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  purpose?: Prisma.SortOrderInput | Prisma.SortOrder
   sivId?: Prisma.SortOrderInput | Prisma.SortOrder
+  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  signerNameSnapshot?: Prisma.SortOrder
+  signatureImageId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
   folio?: Prisma.StockFolioOrderByWithRelationInput
+  page?: Prisma.LedgerPageOrderByWithRelationInput
   siv?: Prisma.SivOrderByWithRelationInput
-  createdBy?: Prisma.UserOrderByWithRelationInput
   srv?: Prisma.SrvOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
+  signatureImage?: Prisma.UserSignatureOrderByWithRelationInput
 }
 
 export type StockLedgerEntryWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  pageId_rowNumber?: Prisma.StockLedgerEntryPageIdRowNumberCompoundUniqueInput
   AND?: Prisma.StockLedgerEntryWhereInput | Prisma.StockLedgerEntryWhereInput[]
   OR?: Prisma.StockLedgerEntryWhereInput[]
   NOT?: Prisma.StockLedgerEntryWhereInput | Prisma.StockLedgerEntryWhereInput[]
   folioId?: Prisma.UuidFilter<"StockLedgerEntry"> | string
+  pageId?: Prisma.UuidFilter<"StockLedgerEntry"> | string
+  rowNumber?: Prisma.IntFilter<"StockLedgerEntry"> | number
   entryType?: Prisma.EnumLedgerEntryTypeFilter<"StockLedgerEntry"> | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFilter<"StockLedgerEntry"> | Date | string
   quantityIn?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
+  partyLabel?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
+  purpose?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
   sivId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
+  srvId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   remarks?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
   createdById?: Prisma.UuidFilter<"StockLedgerEntry"> | string
+  signerNameSnapshot?: Prisma.StringFilter<"StockLedgerEntry"> | string
+  signatureImageId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockLedgerEntry"> | Date | string
-  srvId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   folio?: Prisma.XOR<Prisma.StockFolioScalarRelationFilter, Prisma.StockFolioWhereInput>
+  page?: Prisma.XOR<Prisma.LedgerPageScalarRelationFilter, Prisma.LedgerPageWhereInput>
   siv?: Prisma.XOR<Prisma.SivNullableScalarRelationFilter, Prisma.SivWhereInput> | null
-  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   srv?: Prisma.XOR<Prisma.SrvNullableScalarRelationFilter, Prisma.SrvWhereInput> | null
-}, "id">
+  createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  signatureImage?: Prisma.XOR<Prisma.UserSignatureNullableScalarRelationFilter, Prisma.UserSignatureWhereInput> | null
+}, "id" | "pageId_rowNumber">
 
 export type StockLedgerEntryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
+  pageId?: Prisma.SortOrder
+  rowNumber?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
+  entryDate?: Prisma.SortOrder
   quantityIn?: Prisma.SortOrder
   quantityOut?: Prisma.SortOrder
   balanceAfter?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
+  voucherLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  partyLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  purpose?: Prisma.SortOrderInput | Prisma.SortOrder
   sivId?: Prisma.SortOrderInput | Prisma.SortOrder
+  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  signerNameSnapshot?: Prisma.SortOrder
+  signatureImageId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  srvId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.StockLedgerEntryCountOrderByAggregateInput
   _avg?: Prisma.StockLedgerEntryAvgOrderByAggregateInput
   _max?: Prisma.StockLedgerEntryMaxOrderByAggregateInput
@@ -372,125 +475,187 @@ export type StockLedgerEntryScalarWhereWithAggregatesInput = {
   NOT?: Prisma.StockLedgerEntryScalarWhereWithAggregatesInput | Prisma.StockLedgerEntryScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"StockLedgerEntry"> | string
   folioId?: Prisma.UuidWithAggregatesFilter<"StockLedgerEntry"> | string
+  pageId?: Prisma.UuidWithAggregatesFilter<"StockLedgerEntry"> | string
+  rowNumber?: Prisma.IntWithAggregatesFilter<"StockLedgerEntry"> | number
   entryType?: Prisma.EnumLedgerEntryTypeWithAggregatesFilter<"StockLedgerEntry"> | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeWithAggregatesFilter<"StockLedgerEntry"> | Date | string
   quantityIn?: Prisma.DecimalWithAggregatesFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalWithAggregatesFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalWithAggregatesFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalWithAggregatesFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalWithAggregatesFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.StringNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
+  partyLabel?: Prisma.StringNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
+  purpose?: Prisma.StringNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
   sivId?: Prisma.UuidNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
+  srvId?: Prisma.UuidNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
   remarks?: Prisma.StringNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
   createdById?: Prisma.UuidWithAggregatesFilter<"StockLedgerEntry"> | string
+  signerNameSnapshot?: Prisma.StringWithAggregatesFilter<"StockLedgerEntry"> | string
+  signatureImageId?: Prisma.UuidNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StockLedgerEntry"> | Date | string
-  srvId?: Prisma.UuidNullableWithAggregatesFilter<"StockLedgerEntry"> | string | null
 }
 
 export type StockLedgerEntryCreateInput = {
   id?: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   remarks?: string | null
+  signerNameSnapshot: string
   createdAt?: Date | string
   folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
+  page: Prisma.LedgerPageCreateNestedOneWithoutEntriesInput
   siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
-  createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
   srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+  signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type StockLedgerEntryUncheckedCreateInput = {
   id?: string
   folioId: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   sivId?: string | null
+  srvId?: string | null
   remarks?: string | null
   createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
   createdAt?: Date | string
-  srvId?: string | null
 }
 
 export type StockLedgerEntryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
+  page?: Prisma.LedgerPageUpdateOneRequiredWithoutEntriesNestedInput
   siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
-  createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
   srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+  signatureImage?: Prisma.UserSignatureUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type StockLedgerEntryUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryCreateManyInput = {
   id?: string
   folioId: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   sivId?: string | null
+  srvId?: string | null
   remarks?: string | null
   createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
   createdAt?: Date | string
-  srvId?: string | null
 }
 
 export type StockLedgerEntryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type StockLedgerEntryUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryListRelationFilter = {
@@ -503,23 +668,37 @@ export type StockLedgerEntryOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StockLedgerEntryPageIdRowNumberCompoundUniqueInput = {
+  pageId: string
+  rowNumber: number
+}
+
 export type StockLedgerEntryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
+  pageId?: Prisma.SortOrder
+  rowNumber?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
+  entryDate?: Prisma.SortOrder
   quantityIn?: Prisma.SortOrder
   quantityOut?: Prisma.SortOrder
   balanceAfter?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
+  voucherLabel?: Prisma.SortOrder
+  partyLabel?: Prisma.SortOrder
+  purpose?: Prisma.SortOrder
   sivId?: Prisma.SortOrder
+  srvId?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  signerNameSnapshot?: Prisma.SortOrder
+  signatureImageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  srvId?: Prisma.SortOrder
 }
 
 export type StockLedgerEntryAvgOrderByAggregateInput = {
+  rowNumber?: Prisma.SortOrder
   quantityIn?: Prisma.SortOrder
   quantityOut?: Prisma.SortOrder
   balanceAfter?: Prisma.SortOrder
@@ -530,36 +709,53 @@ export type StockLedgerEntryAvgOrderByAggregateInput = {
 export type StockLedgerEntryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
+  pageId?: Prisma.SortOrder
+  rowNumber?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
+  entryDate?: Prisma.SortOrder
   quantityIn?: Prisma.SortOrder
   quantityOut?: Prisma.SortOrder
   balanceAfter?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
+  voucherLabel?: Prisma.SortOrder
+  partyLabel?: Prisma.SortOrder
+  purpose?: Prisma.SortOrder
   sivId?: Prisma.SortOrder
+  srvId?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  signerNameSnapshot?: Prisma.SortOrder
+  signatureImageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  srvId?: Prisma.SortOrder
 }
 
 export type StockLedgerEntryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   folioId?: Prisma.SortOrder
+  pageId?: Prisma.SortOrder
+  rowNumber?: Prisma.SortOrder
   entryType?: Prisma.SortOrder
+  entryDate?: Prisma.SortOrder
   quantityIn?: Prisma.SortOrder
   quantityOut?: Prisma.SortOrder
   balanceAfter?: Prisma.SortOrder
   unitCost?: Prisma.SortOrder
   totalValue?: Prisma.SortOrder
+  voucherLabel?: Prisma.SortOrder
+  partyLabel?: Prisma.SortOrder
+  purpose?: Prisma.SortOrder
   sivId?: Prisma.SortOrder
+  srvId?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
+  signerNameSnapshot?: Prisma.SortOrder
+  signatureImageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  srvId?: Prisma.SortOrder
 }
 
 export type StockLedgerEntrySumOrderByAggregateInput = {
+  rowNumber?: Prisma.SortOrder
   quantityIn?: Prisma.SortOrder
   quantityOut?: Prisma.SortOrder
   balanceAfter?: Prisma.SortOrder
@@ -609,6 +805,48 @@ export type StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput = {
   deleteMany?: Prisma.StockLedgerEntryScalarWhereInput | Prisma.StockLedgerEntryScalarWhereInput[]
 }
 
+export type StockLedgerEntryCreateNestedManyWithoutSignatureImageInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSignatureImageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput> | Prisma.StockLedgerEntryCreateWithoutSignatureImageInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutSignatureImageInput | Prisma.StockLedgerEntryCreateOrConnectWithoutSignatureImageInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManySignatureImageInputEnvelope
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+}
+
+export type StockLedgerEntryUncheckedCreateNestedManyWithoutSignatureImageInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSignatureImageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput> | Prisma.StockLedgerEntryCreateWithoutSignatureImageInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutSignatureImageInput | Prisma.StockLedgerEntryCreateOrConnectWithoutSignatureImageInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManySignatureImageInputEnvelope
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+}
+
+export type StockLedgerEntryUpdateManyWithoutSignatureImageNestedInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSignatureImageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput> | Prisma.StockLedgerEntryCreateWithoutSignatureImageInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutSignatureImageInput | Prisma.StockLedgerEntryCreateOrConnectWithoutSignatureImageInput[]
+  upsert?: Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutSignatureImageInput | Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutSignatureImageInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManySignatureImageInputEnvelope
+  set?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  update?: Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSignatureImageInput | Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSignatureImageInput[]
+  updateMany?: Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSignatureImageInput | Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSignatureImageInput[]
+  deleteMany?: Prisma.StockLedgerEntryScalarWhereInput | Prisma.StockLedgerEntryScalarWhereInput[]
+}
+
+export type StockLedgerEntryUncheckedUpdateManyWithoutSignatureImageNestedInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSignatureImageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput> | Prisma.StockLedgerEntryCreateWithoutSignatureImageInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutSignatureImageInput | Prisma.StockLedgerEntryCreateOrConnectWithoutSignatureImageInput[]
+  upsert?: Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutSignatureImageInput | Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutSignatureImageInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManySignatureImageInputEnvelope
+  set?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  update?: Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSignatureImageInput | Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSignatureImageInput[]
+  updateMany?: Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSignatureImageInput | Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSignatureImageInput[]
+  deleteMany?: Prisma.StockLedgerEntryScalarWhereInput | Prisma.StockLedgerEntryScalarWhereInput[]
+}
+
 export type StockLedgerEntryCreateNestedManyWithoutSivInput = {
   create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSivInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSivInput> | Prisma.StockLedgerEntryCreateWithoutSivInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutSivInput[]
   connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutSivInput | Prisma.StockLedgerEntryCreateOrConnectWithoutSivInput[]
@@ -648,6 +886,48 @@ export type StockLedgerEntryUncheckedUpdateManyWithoutSivNestedInput = {
   connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
   update?: Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSivInput | Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutSivInput[]
   updateMany?: Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSivInput | Prisma.StockLedgerEntryUpdateManyWithWhereWithoutSivInput[]
+  deleteMany?: Prisma.StockLedgerEntryScalarWhereInput | Prisma.StockLedgerEntryScalarWhereInput[]
+}
+
+export type StockLedgerEntryCreateNestedManyWithoutPageInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutPageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput> | Prisma.StockLedgerEntryCreateWithoutPageInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutPageInput | Prisma.StockLedgerEntryCreateOrConnectWithoutPageInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManyPageInputEnvelope
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+}
+
+export type StockLedgerEntryUncheckedCreateNestedManyWithoutPageInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutPageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput> | Prisma.StockLedgerEntryCreateWithoutPageInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutPageInput | Prisma.StockLedgerEntryCreateOrConnectWithoutPageInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManyPageInputEnvelope
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+}
+
+export type StockLedgerEntryUpdateManyWithoutPageNestedInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutPageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput> | Prisma.StockLedgerEntryCreateWithoutPageInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutPageInput | Prisma.StockLedgerEntryCreateOrConnectWithoutPageInput[]
+  upsert?: Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutPageInput | Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutPageInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManyPageInputEnvelope
+  set?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  update?: Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutPageInput | Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutPageInput[]
+  updateMany?: Prisma.StockLedgerEntryUpdateManyWithWhereWithoutPageInput | Prisma.StockLedgerEntryUpdateManyWithWhereWithoutPageInput[]
+  deleteMany?: Prisma.StockLedgerEntryScalarWhereInput | Prisma.StockLedgerEntryScalarWhereInput[]
+}
+
+export type StockLedgerEntryUncheckedUpdateManyWithoutPageNestedInput = {
+  create?: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutPageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput> | Prisma.StockLedgerEntryCreateWithoutPageInput[] | Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput[]
+  connectOrCreate?: Prisma.StockLedgerEntryCreateOrConnectWithoutPageInput | Prisma.StockLedgerEntryCreateOrConnectWithoutPageInput[]
+  upsert?: Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutPageInput | Prisma.StockLedgerEntryUpsertWithWhereUniqueWithoutPageInput[]
+  createMany?: Prisma.StockLedgerEntryCreateManyPageInputEnvelope
+  set?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.StockLedgerEntryWhereUniqueInput | Prisma.StockLedgerEntryWhereUniqueInput[]
+  update?: Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutPageInput | Prisma.StockLedgerEntryUpdateWithWhereUniqueWithoutPageInput[]
+  updateMany?: Prisma.StockLedgerEntryUpdateManyWithWhereWithoutPageInput | Prisma.StockLedgerEntryUpdateManyWithWhereWithoutPageInput[]
   deleteMany?: Prisma.StockLedgerEntryScalarWhereInput | Prisma.StockLedgerEntryScalarWhereInput[]
 }
 
@@ -741,32 +1021,48 @@ export type StockLedgerEntryUncheckedUpdateManyWithoutSrvNestedInput = {
 
 export type StockLedgerEntryCreateWithoutCreatedByInput = {
   id?: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   remarks?: string | null
+  signerNameSnapshot: string
   createdAt?: Date | string
   folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
+  page: Prisma.LedgerPageCreateNestedOneWithoutEntriesInput
   siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
   srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
+  signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type StockLedgerEntryUncheckedCreateWithoutCreatedByInput = {
   id?: string
   folioId: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   sivId?: string | null
-  remarks?: string | null
-  createdAt?: Date | string
   srvId?: string | null
+  remarks?: string | null
+  signerNameSnapshot: string
+  signatureImageId?: string | null
+  createdAt?: Date | string
 }
 
 export type StockLedgerEntryCreateOrConnectWithoutCreatedByInput = {
@@ -801,47 +1097,143 @@ export type StockLedgerEntryScalarWhereInput = {
   NOT?: Prisma.StockLedgerEntryScalarWhereInput | Prisma.StockLedgerEntryScalarWhereInput[]
   id?: Prisma.UuidFilter<"StockLedgerEntry"> | string
   folioId?: Prisma.UuidFilter<"StockLedgerEntry"> | string
+  pageId?: Prisma.UuidFilter<"StockLedgerEntry"> | string
+  rowNumber?: Prisma.IntFilter<"StockLedgerEntry"> | number
   entryType?: Prisma.EnumLedgerEntryTypeFilter<"StockLedgerEntry"> | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFilter<"StockLedgerEntry"> | Date | string
   quantityIn?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFilter<"StockLedgerEntry"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
+  partyLabel?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
+  purpose?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
   sivId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
+  srvId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   remarks?: Prisma.StringNullableFilter<"StockLedgerEntry"> | string | null
   createdById?: Prisma.UuidFilter<"StockLedgerEntry"> | string
+  signerNameSnapshot?: Prisma.StringFilter<"StockLedgerEntry"> | string
+  signatureImageId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StockLedgerEntry"> | Date | string
-  srvId?: Prisma.UuidNullableFilter<"StockLedgerEntry"> | string | null
 }
 
-export type StockLedgerEntryCreateWithoutSivInput = {
+export type StockLedgerEntryCreateWithoutSignatureImageInput = {
   id?: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   remarks?: string | null
+  signerNameSnapshot: string
   createdAt?: Date | string
   folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
-  createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+  page: Prisma.LedgerPageCreateNestedOneWithoutEntriesInput
+  siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
   srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+}
+
+export type StockLedgerEntryUncheckedCreateWithoutSignatureImageInput = {
+  id?: string
+  folioId: string
+  pageId: string
+  rowNumber: number
+  entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
+  quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
+  sivId?: string | null
+  srvId?: string | null
+  remarks?: string | null
+  createdById: string
+  signerNameSnapshot: string
+  createdAt?: Date | string
+}
+
+export type StockLedgerEntryCreateOrConnectWithoutSignatureImageInput = {
+  where: Prisma.StockLedgerEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSignatureImageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput>
+}
+
+export type StockLedgerEntryCreateManySignatureImageInputEnvelope = {
+  data: Prisma.StockLedgerEntryCreateManySignatureImageInput | Prisma.StockLedgerEntryCreateManySignatureImageInput[]
+  skipDuplicates?: boolean
+}
+
+export type StockLedgerEntryUpsertWithWhereUniqueWithoutSignatureImageInput = {
+  where: Prisma.StockLedgerEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.StockLedgerEntryUpdateWithoutSignatureImageInput, Prisma.StockLedgerEntryUncheckedUpdateWithoutSignatureImageInput>
+  create: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutSignatureImageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutSignatureImageInput>
+}
+
+export type StockLedgerEntryUpdateWithWhereUniqueWithoutSignatureImageInput = {
+  where: Prisma.StockLedgerEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.StockLedgerEntryUpdateWithoutSignatureImageInput, Prisma.StockLedgerEntryUncheckedUpdateWithoutSignatureImageInput>
+}
+
+export type StockLedgerEntryUpdateManyWithWhereWithoutSignatureImageInput = {
+  where: Prisma.StockLedgerEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.StockLedgerEntryUpdateManyMutationInput, Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSignatureImageInput>
+}
+
+export type StockLedgerEntryCreateWithoutSivInput = {
+  id?: string
+  rowNumber: number
+  entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
+  quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
+  remarks?: string | null
+  signerNameSnapshot: string
+  createdAt?: Date | string
+  folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
+  page: Prisma.LedgerPageCreateNestedOneWithoutEntriesInput
+  srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+  signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type StockLedgerEntryUncheckedCreateWithoutSivInput = {
   id?: string
   folioId: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
+  srvId?: string | null
   remarks?: string | null
   createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
   createdAt?: Date | string
-  srvId?: string | null
 }
 
 export type StockLedgerEntryCreateOrConnectWithoutSivInput = {
@@ -870,34 +1262,122 @@ export type StockLedgerEntryUpdateManyWithWhereWithoutSivInput = {
   data: Prisma.XOR<Prisma.StockLedgerEntryUpdateManyMutationInput, Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSivInput>
 }
 
-export type StockLedgerEntryCreateWithoutFolioInput = {
+export type StockLedgerEntryCreateWithoutPageInput = {
   id?: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   remarks?: string | null
+  signerNameSnapshot: string
   createdAt?: Date | string
+  folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
   siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
-  createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
   srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+  signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutLedgerEntriesInput
+}
+
+export type StockLedgerEntryUncheckedCreateWithoutPageInput = {
+  id?: string
+  folioId: string
+  rowNumber: number
+  entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
+  quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
+  sivId?: string | null
+  srvId?: string | null
+  remarks?: string | null
+  createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
+  createdAt?: Date | string
+}
+
+export type StockLedgerEntryCreateOrConnectWithoutPageInput = {
+  where: Prisma.StockLedgerEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutPageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput>
+}
+
+export type StockLedgerEntryCreateManyPageInputEnvelope = {
+  data: Prisma.StockLedgerEntryCreateManyPageInput | Prisma.StockLedgerEntryCreateManyPageInput[]
+  skipDuplicates?: boolean
+}
+
+export type StockLedgerEntryUpsertWithWhereUniqueWithoutPageInput = {
+  where: Prisma.StockLedgerEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.StockLedgerEntryUpdateWithoutPageInput, Prisma.StockLedgerEntryUncheckedUpdateWithoutPageInput>
+  create: Prisma.XOR<Prisma.StockLedgerEntryCreateWithoutPageInput, Prisma.StockLedgerEntryUncheckedCreateWithoutPageInput>
+}
+
+export type StockLedgerEntryUpdateWithWhereUniqueWithoutPageInput = {
+  where: Prisma.StockLedgerEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.StockLedgerEntryUpdateWithoutPageInput, Prisma.StockLedgerEntryUncheckedUpdateWithoutPageInput>
+}
+
+export type StockLedgerEntryUpdateManyWithWhereWithoutPageInput = {
+  where: Prisma.StockLedgerEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.StockLedgerEntryUpdateManyMutationInput, Prisma.StockLedgerEntryUncheckedUpdateManyWithoutPageInput>
+}
+
+export type StockLedgerEntryCreateWithoutFolioInput = {
+  id?: string
+  rowNumber: number
+  entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
+  quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
+  remarks?: string | null
+  signerNameSnapshot: string
+  createdAt?: Date | string
+  page: Prisma.LedgerPageCreateNestedOneWithoutEntriesInput
+  siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
+  srv?: Prisma.SrvCreateNestedOneWithoutLedgerEntriesInput
+  createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+  signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type StockLedgerEntryUncheckedCreateWithoutFolioInput = {
   id?: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   sivId?: string | null
+  srvId?: string | null
   remarks?: string | null
   createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
   createdAt?: Date | string
-  srvId?: string | null
 }
 
 export type StockLedgerEntryCreateOrConnectWithoutFolioInput = {
@@ -928,31 +1408,47 @@ export type StockLedgerEntryUpdateManyWithWhereWithoutFolioInput = {
 
 export type StockLedgerEntryCreateWithoutSrvInput = {
   id?: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   remarks?: string | null
+  signerNameSnapshot: string
   createdAt?: Date | string
   folio: Prisma.StockFolioCreateNestedOneWithoutEntriesInput
+  page: Prisma.LedgerPageCreateNestedOneWithoutEntriesInput
   siv?: Prisma.SivCreateNestedOneWithoutLedgerEntriesInput
   createdBy: Prisma.UserCreateNestedOneWithoutLedgerEntriesCreatedInput
+  signatureImage?: Prisma.UserSignatureCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type StockLedgerEntryUncheckedCreateWithoutSrvInput = {
   id?: string
   folioId: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   sivId?: string | null
   remarks?: string | null
   createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
   createdAt?: Date | string
 }
 
@@ -985,240 +1481,552 @@ export type StockLedgerEntryUpdateManyWithWhereWithoutSrvInput = {
 export type StockLedgerEntryCreateManyCreatedByInput = {
   id?: string
   folioId: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   sivId?: string | null
-  remarks?: string | null
-  createdAt?: Date | string
   srvId?: string | null
+  remarks?: string | null
+  signerNameSnapshot: string
+  signatureImageId?: string | null
+  createdAt?: Date | string
 }
 
 export type StockLedgerEntryUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
+  page?: Prisma.LedgerPageUpdateOneRequiredWithoutEntriesNestedInput
   siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
   srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
+  signatureImage?: Prisma.UserSignatureUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type StockLedgerEntryUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type StockLedgerEntryUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StockLedgerEntryCreateManySignatureImageInput = {
+  id?: string
+  folioId: string
+  pageId: string
+  rowNumber: number
+  entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
+  quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
+  sivId?: string | null
+  srvId?: string | null
+  remarks?: string | null
+  createdById: string
+  signerNameSnapshot: string
+  createdAt?: Date | string
+}
+
+export type StockLedgerEntryUpdateWithoutSignatureImageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
+  page?: Prisma.LedgerPageUpdateOneRequiredWithoutEntriesNestedInput
+  siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+}
+
+export type StockLedgerEntryUncheckedUpdateWithoutSignatureImageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StockLedgerEntryUncheckedUpdateManyWithoutSignatureImageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type StockLedgerEntryCreateManySivInput = {
   id?: string
   folioId: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
+  srvId?: string | null
   remarks?: string | null
   createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
   createdAt?: Date | string
-  srvId?: string | null
 }
 
 export type StockLedgerEntryUpdateWithoutSivInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
-  createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+  page?: Prisma.LedgerPageUpdateOneRequiredWithoutEntriesNestedInput
   srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+  signatureImage?: Prisma.UserSignatureUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type StockLedgerEntryUncheckedUpdateWithoutSivInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryUncheckedUpdateManyWithoutSivInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
-export type StockLedgerEntryCreateManyFolioInput = {
+export type StockLedgerEntryCreateManyPageInput = {
   id?: string
+  folioId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   sivId?: string | null
+  srvId?: string | null
   remarks?: string | null
   createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
   createdAt?: Date | string
+}
+
+export type StockLedgerEntryUpdateWithoutPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
+  siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
+  srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+  signatureImage?: Prisma.UserSignatureUpdateOneWithoutLedgerEntriesNestedInput
+}
+
+export type StockLedgerEntryUncheckedUpdateWithoutPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StockLedgerEntryUncheckedUpdateManyWithoutPageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StockLedgerEntryCreateManyFolioInput = {
+  id?: string
+  pageId: string
+  rowNumber: number
+  entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
+  quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
+  sivId?: string | null
   srvId?: string | null
+  remarks?: string | null
+  createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
+  createdAt?: Date | string
 }
 
 export type StockLedgerEntryUpdateWithoutFolioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  page?: Prisma.LedgerPageUpdateOneRequiredWithoutEntriesNestedInput
   siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
-  createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
   srv?: Prisma.SrvUpdateOneWithoutLedgerEntriesNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+  signatureImage?: Prisma.UserSignatureUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type StockLedgerEntryUncheckedUpdateWithoutFolioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryUncheckedUpdateManyWithoutFolioInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  srvId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StockLedgerEntryCreateManySrvInput = {
   id?: string
   folioId: string
+  pageId: string
+  rowNumber: number
   entryType: $Enums.LedgerEntryType
+  entryDate: Date | string
   quantityIn?: runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: string | null
+  partyLabel?: string | null
+  purpose?: string | null
   sivId?: string | null
   remarks?: string | null
   createdById: string
+  signerNameSnapshot: string
+  signatureImageId?: string | null
   createdAt?: Date | string
 }
 
 export type StockLedgerEntryUpdateWithoutSrvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folio?: Prisma.StockFolioUpdateOneRequiredWithoutEntriesNestedInput
+  page?: Prisma.LedgerPageUpdateOneRequiredWithoutEntriesNestedInput
   siv?: Prisma.SivUpdateOneWithoutLedgerEntriesNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutLedgerEntriesCreatedNestedInput
+  signatureImage?: Prisma.UserSignatureUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type StockLedgerEntryUncheckedUpdateWithoutSrvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type StockLedgerEntryUncheckedUpdateManyWithoutSrvInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   folioId?: Prisma.StringFieldUpdateOperationsInput | string
+  pageId?: Prisma.StringFieldUpdateOperationsInput | string
+  rowNumber?: Prisma.IntFieldUpdateOperationsInput | number
   entryType?: Prisma.EnumLedgerEntryTypeFieldUpdateOperationsInput | $Enums.LedgerEntryType
+  entryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quantityIn?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   quantityOut?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   balanceAfter?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  voucherLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purpose?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sivId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  signerNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
+  signatureImageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1227,128 +2035,206 @@ export type StockLedgerEntryUncheckedUpdateManyWithoutSrvInput = {
 export type StockLedgerEntrySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   folioId?: boolean
+  pageId?: boolean
+  rowNumber?: boolean
   entryType?: boolean
+  entryDate?: boolean
   quantityIn?: boolean
   quantityOut?: boolean
   balanceAfter?: boolean
   unitCost?: boolean
   totalValue?: boolean
+  voucherLabel?: boolean
+  partyLabel?: boolean
+  purpose?: boolean
   sivId?: boolean
+  srvId?: boolean
   remarks?: boolean
   createdById?: boolean
+  signerNameSnapshot?: boolean
+  signatureImageId?: boolean
   createdAt?: boolean
-  srvId?: boolean
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
+  page?: boolean | Prisma.LedgerPageDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
-  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  signatureImage?: boolean | Prisma.StockLedgerEntry$signatureImageArgs<ExtArgs>
 }, ExtArgs["result"]["stockLedgerEntry"]>
 
 export type StockLedgerEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   folioId?: boolean
+  pageId?: boolean
+  rowNumber?: boolean
   entryType?: boolean
+  entryDate?: boolean
   quantityIn?: boolean
   quantityOut?: boolean
   balanceAfter?: boolean
   unitCost?: boolean
   totalValue?: boolean
+  voucherLabel?: boolean
+  partyLabel?: boolean
+  purpose?: boolean
   sivId?: boolean
+  srvId?: boolean
   remarks?: boolean
   createdById?: boolean
+  signerNameSnapshot?: boolean
+  signatureImageId?: boolean
   createdAt?: boolean
-  srvId?: boolean
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
+  page?: boolean | Prisma.LedgerPageDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
-  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  signatureImage?: boolean | Prisma.StockLedgerEntry$signatureImageArgs<ExtArgs>
 }, ExtArgs["result"]["stockLedgerEntry"]>
 
 export type StockLedgerEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   folioId?: boolean
+  pageId?: boolean
+  rowNumber?: boolean
   entryType?: boolean
+  entryDate?: boolean
   quantityIn?: boolean
   quantityOut?: boolean
   balanceAfter?: boolean
   unitCost?: boolean
   totalValue?: boolean
+  voucherLabel?: boolean
+  partyLabel?: boolean
+  purpose?: boolean
   sivId?: boolean
+  srvId?: boolean
   remarks?: boolean
   createdById?: boolean
+  signerNameSnapshot?: boolean
+  signatureImageId?: boolean
   createdAt?: boolean
-  srvId?: boolean
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
+  page?: boolean | Prisma.LedgerPageDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
-  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  signatureImage?: boolean | Prisma.StockLedgerEntry$signatureImageArgs<ExtArgs>
 }, ExtArgs["result"]["stockLedgerEntry"]>
 
 export type StockLedgerEntrySelectScalar = {
   id?: boolean
   folioId?: boolean
+  pageId?: boolean
+  rowNumber?: boolean
   entryType?: boolean
+  entryDate?: boolean
   quantityIn?: boolean
   quantityOut?: boolean
   balanceAfter?: boolean
   unitCost?: boolean
   totalValue?: boolean
+  voucherLabel?: boolean
+  partyLabel?: boolean
+  purpose?: boolean
   sivId?: boolean
+  srvId?: boolean
   remarks?: boolean
   createdById?: boolean
+  signerNameSnapshot?: boolean
+  signatureImageId?: boolean
   createdAt?: boolean
-  srvId?: boolean
 }
 
-export type StockLedgerEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "folioId" | "entryType" | "quantityIn" | "quantityOut" | "balanceAfter" | "unitCost" | "totalValue" | "sivId" | "remarks" | "createdById" | "createdAt" | "srvId", ExtArgs["result"]["stockLedgerEntry"]>
+export type StockLedgerEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "folioId" | "pageId" | "rowNumber" | "entryType" | "entryDate" | "quantityIn" | "quantityOut" | "balanceAfter" | "unitCost" | "totalValue" | "voucherLabel" | "partyLabel" | "purpose" | "sivId" | "srvId" | "remarks" | "createdById" | "signerNameSnapshot" | "signatureImageId" | "createdAt", ExtArgs["result"]["stockLedgerEntry"]>
 export type StockLedgerEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
+  page?: boolean | Prisma.LedgerPageDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
-  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  signatureImage?: boolean | Prisma.StockLedgerEntry$signatureImageArgs<ExtArgs>
 }
 export type StockLedgerEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
+  page?: boolean | Prisma.LedgerPageDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
-  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  signatureImage?: boolean | Prisma.StockLedgerEntry$signatureImageArgs<ExtArgs>
 }
 export type StockLedgerEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   folio?: boolean | Prisma.StockFolioDefaultArgs<ExtArgs>
+  page?: boolean | Prisma.LedgerPageDefaultArgs<ExtArgs>
   siv?: boolean | Prisma.StockLedgerEntry$sivArgs<ExtArgs>
-  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   srv?: boolean | Prisma.StockLedgerEntry$srvArgs<ExtArgs>
+  createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  signatureImage?: boolean | Prisma.StockLedgerEntry$signatureImageArgs<ExtArgs>
 }
 
 export type $StockLedgerEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "StockLedgerEntry"
   objects: {
     folio: Prisma.$StockFolioPayload<ExtArgs>
+    page: Prisma.$LedgerPagePayload<ExtArgs>
     siv: Prisma.$SivPayload<ExtArgs> | null
-    createdBy: Prisma.$UserPayload<ExtArgs>
     srv: Prisma.$SrvPayload<ExtArgs> | null
+    createdBy: Prisma.$UserPayload<ExtArgs>
+    signatureImage: Prisma.$UserSignaturePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     folioId: string
+    /**
+     * Where the row is written. rowNumber is contiguous per page (trigger).
+     */
+    pageId: string
+    rowNumber: number
     entryType: $Enums.LedgerEntryType
+    /**
+     * The "Date" column. Today's date for movements (no backdating); fixed dates
+     * for year-end lines.
+     */
+    entryDate: Date
     quantityIn: runtime.Decimal
     quantityOut: runtime.Decimal
     /**
      * Verified by the trigger against the folio's current balance.
      */
     balanceAfter: runtime.Decimal
+    /**
+     * UNUSED money columns (ledger is quantities only).
+     */
     unitCost: runtime.Decimal
     totalValue: runtime.Decimal
     /**
-     * Explicit FK per source document (no polymorphic ids). An ISSUE entry must
-     * carry sivId. srvId / adjustmentId / disposalId are added in later phases.
+     * "R.V. / I.V." column: the supplier's receipt voucher number (e.g. 0997173)
+     * for intakes, or the SIV booklet reference (e.g. 118/22) for issues.
+     */
+    voucherLabel: string | null
+    /**
+     * "From whom received / To whom issued": supplier or donor name, or the
+     * requesting department. For marker rows: "Bal b/d from page 139",
+     * "Closing Stock as @ 31/12/2022", etc.
+     */
+    partyLabel: string | null
+    /**
+     * "Purpose of Issue" (optional).
+     */
+    purpose: string | null
+    /**
+     * Source documents (explicit FKs, no polymorphic ids). Details pages follow these.
      */
     sivId: string | null
-    remarks: string | null
-    createdById: string
-    createdAt: Date
     srvId: string | null
+    remarks: string | null
+    /**
+     * The "Signature" column: whoever performed this ledger update.
+     */
+    createdById: string
+    signerNameSnapshot: string
+    signatureImageId: string | null
+    createdAt: Date
   }, ExtArgs["result"]["stockLedgerEntry"]>
   composites: {}
 }
@@ -1744,9 +2630,11 @@ readonly fields: StockLedgerEntryFieldRefs;
 export interface Prisma__StockLedgerEntryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   folio<T extends Prisma.StockFolioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockFolioDefaultArgs<ExtArgs>>): Prisma.Prisma__StockFolioClient<runtime.Types.Result.GetResult<Prisma.$StockFolioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  page<T extends Prisma.LedgerPageDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LedgerPageDefaultArgs<ExtArgs>>): Prisma.Prisma__LedgerPageClient<runtime.Types.Result.GetResult<Prisma.$LedgerPagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   siv<T extends Prisma.StockLedgerEntry$sivArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLedgerEntry$sivArgs<ExtArgs>>): Prisma.Prisma__SivClient<runtime.Types.Result.GetResult<Prisma.$SivPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   srv<T extends Prisma.StockLedgerEntry$srvArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLedgerEntry$srvArgs<ExtArgs>>): Prisma.Prisma__SrvClient<runtime.Types.Result.GetResult<Prisma.$SrvPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  signatureImage<T extends Prisma.StockLedgerEntry$signatureImageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLedgerEntry$signatureImageArgs<ExtArgs>>): Prisma.Prisma__UserSignatureClient<runtime.Types.Result.GetResult<Prisma.$UserSignaturePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1778,17 +2666,25 @@ export interface Prisma__StockLedgerEntryClient<T, Null = never, ExtArgs extends
 export interface StockLedgerEntryFieldRefs {
   readonly id: Prisma.FieldRef<"StockLedgerEntry", 'String'>
   readonly folioId: Prisma.FieldRef<"StockLedgerEntry", 'String'>
+  readonly pageId: Prisma.FieldRef<"StockLedgerEntry", 'String'>
+  readonly rowNumber: Prisma.FieldRef<"StockLedgerEntry", 'Int'>
   readonly entryType: Prisma.FieldRef<"StockLedgerEntry", 'LedgerEntryType'>
+  readonly entryDate: Prisma.FieldRef<"StockLedgerEntry", 'DateTime'>
   readonly quantityIn: Prisma.FieldRef<"StockLedgerEntry", 'Decimal'>
   readonly quantityOut: Prisma.FieldRef<"StockLedgerEntry", 'Decimal'>
   readonly balanceAfter: Prisma.FieldRef<"StockLedgerEntry", 'Decimal'>
   readonly unitCost: Prisma.FieldRef<"StockLedgerEntry", 'Decimal'>
   readonly totalValue: Prisma.FieldRef<"StockLedgerEntry", 'Decimal'>
+  readonly voucherLabel: Prisma.FieldRef<"StockLedgerEntry", 'String'>
+  readonly partyLabel: Prisma.FieldRef<"StockLedgerEntry", 'String'>
+  readonly purpose: Prisma.FieldRef<"StockLedgerEntry", 'String'>
   readonly sivId: Prisma.FieldRef<"StockLedgerEntry", 'String'>
+  readonly srvId: Prisma.FieldRef<"StockLedgerEntry", 'String'>
   readonly remarks: Prisma.FieldRef<"StockLedgerEntry", 'String'>
   readonly createdById: Prisma.FieldRef<"StockLedgerEntry", 'String'>
+  readonly signerNameSnapshot: Prisma.FieldRef<"StockLedgerEntry", 'String'>
+  readonly signatureImageId: Prisma.FieldRef<"StockLedgerEntry", 'String'>
   readonly createdAt: Prisma.FieldRef<"StockLedgerEntry", 'DateTime'>
-  readonly srvId: Prisma.FieldRef<"StockLedgerEntry", 'String'>
 }
     
 
@@ -2225,6 +3121,25 @@ export type StockLedgerEntry$srvArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.SrvInclude<ExtArgs> | null
   where?: Prisma.SrvWhereInput
+}
+
+/**
+ * StockLedgerEntry.signatureImage
+ */
+export type StockLedgerEntry$signatureImageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserSignature
+   */
+  select?: Prisma.UserSignatureSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserSignature
+   */
+  omit?: Prisma.UserSignatureOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserSignatureInclude<ExtArgs> | null
+  where?: Prisma.UserSignatureWhereInput
 }
 
 /**

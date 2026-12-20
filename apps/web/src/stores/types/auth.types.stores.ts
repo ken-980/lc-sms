@@ -21,6 +21,7 @@ export interface StoresSessionUser {
   stationId?: string | null;
   stationName?: string | null;
   profileImageUrl?: string | null;
+  signatureImageUrl?: string | null;
   roles: string[];
   mfaEnabled?: boolean;
 }

@@ -75,12 +75,14 @@ export const ModelName = {
   RequisitionEvent: 'RequisitionEvent',
   Siv: 'Siv',
   SivItem: 'SivItem',
-  StockFolio: 'StockFolio',
-  StockLedgerEntry: 'StockLedgerEntry',
   Notification: 'Notification',
   ItemUnitConversion: 'ItemUnitConversion',
-  StoreContract: 'StoreContract',
-  StoreContractItem: 'StoreContractItem',
+  SrvEvent: 'SrvEvent',
+  LedgerBook: 'LedgerBook',
+  LedgerPage: 'LedgerPage',
+  LedgerYear: 'LedgerYear',
+  StockFolio: 'StockFolio',
+  StockLedgerEntry: 'StockLedgerEntry',
   Srv: 'Srv',
   SrvItem: 'SrvItem',
   StoredDocument: 'StoredDocument',
@@ -507,39 +509,6 @@ export const SivItemScalarFieldEnum = {
 export type SivItemScalarFieldEnum = (typeof SivItemScalarFieldEnum)[keyof typeof SivItemScalarFieldEnum]
 
 
-export const StockFolioScalarFieldEnum = {
-  id: 'id',
-  itemId: 'itemId',
-  stationId: 'stationId',
-  folioNumber: 'folioNumber',
-  balance: 'balance',
-  averageUnitCost: 'averageUnitCost',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type StockFolioScalarFieldEnum = (typeof StockFolioScalarFieldEnum)[keyof typeof StockFolioScalarFieldEnum]
-
-
-export const StockLedgerEntryScalarFieldEnum = {
-  id: 'id',
-  folioId: 'folioId',
-  entryType: 'entryType',
-  quantityIn: 'quantityIn',
-  quantityOut: 'quantityOut',
-  balanceAfter: 'balanceAfter',
-  unitCost: 'unitCost',
-  totalValue: 'totalValue',
-  sivId: 'sivId',
-  remarks: 'remarks',
-  createdById: 'createdById',
-  createdAt: 'createdAt',
-  srvId: 'srvId'
-} as const
-
-export type StockLedgerEntryScalarFieldEnum = (typeof StockLedgerEntryScalarFieldEnum)[keyof typeof StockLedgerEntryScalarFieldEnum]
-
-
 export const NotificationScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -569,40 +538,106 @@ export const ItemUnitConversionScalarFieldEnum = {
 export type ItemUnitConversionScalarFieldEnum = (typeof ItemUnitConversionScalarFieldEnum)[keyof typeof ItemUnitConversionScalarFieldEnum]
 
 
-export const StoreContractScalarFieldEnum = {
+export const SrvEventScalarFieldEnum = {
+  id: 'id',
+  srvId: 'srvId',
+  action: 'action',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  actorId: 'actorId',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type SrvEventScalarFieldEnum = (typeof SrvEventScalarFieldEnum)[keyof typeof SrvEventScalarFieldEnum]
+
+
+export const LedgerBookScalarFieldEnum = {
   id: 'id',
   stationId: 'stationId',
-  referenceNumber: 'referenceNumber',
-  contractDate: 'contractDate',
-  title: 'title',
-  supplierName: 'supplierName',
-  supplierAddress: 'supplierAddress',
-  supplierTin: 'supplierTin',
-  quotationDate: 'quotationDate',
-  amount: 'amount',
-  amountIncludesTax: 'amountIncludesTax',
-  notes: 'notes',
+  ledgerType: 'ledgerType',
+  bookNumber: 'bookNumber',
+  name: 'name',
+  totalPages: 'totalPages',
+  rowsPerPage: 'rowsPerPage',
   status: 'status',
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type StoreContractScalarFieldEnum = (typeof StoreContractScalarFieldEnum)[keyof typeof StoreContractScalarFieldEnum]
+export type LedgerBookScalarFieldEnum = (typeof LedgerBookScalarFieldEnum)[keyof typeof LedgerBookScalarFieldEnum]
 
 
-export const StoreContractItemScalarFieldEnum = {
+export const LedgerPageScalarFieldEnum = {
   id: 'id',
-  contractId: 'contractId',
-  lineNumber: 'lineNumber',
-  itemId: 'itemId',
-  description: 'description',
-  quantity: 'quantity',
-  unitOfMeasureId: 'unitOfMeasureId',
+  bookId: 'bookId',
+  pageNumber: 'pageNumber',
+  folioId: 'folioId',
+  status: 'status',
+  previousPageId: 'previousPageId',
+  articleNameSnapshot: 'articleNameSnapshot',
+  unitNameSnapshot: 'unitNameSnapshot',
   createdAt: 'createdAt'
 } as const
 
-export type StoreContractItemScalarFieldEnum = (typeof StoreContractItemScalarFieldEnum)[keyof typeof StoreContractItemScalarFieldEnum]
+export type LedgerPageScalarFieldEnum = (typeof LedgerPageScalarFieldEnum)[keyof typeof LedgerPageScalarFieldEnum]
+
+
+export const LedgerYearScalarFieldEnum = {
+  id: 'id',
+  stationId: 'stationId',
+  year: 'year',
+  status: 'status',
+  openedOn: 'openedOn',
+  openedAt: 'openedAt',
+  openedById: 'openedById',
+  closedAt: 'closedAt',
+  closedById: 'closedById'
+} as const
+
+export type LedgerYearScalarFieldEnum = (typeof LedgerYearScalarFieldEnum)[keyof typeof LedgerYearScalarFieldEnum]
+
+
+export const StockFolioScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  stationId: 'stationId',
+  folioNumber: 'folioNumber',
+  balance: 'balance',
+  averageUnitCost: 'averageUnitCost',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockFolioScalarFieldEnum = (typeof StockFolioScalarFieldEnum)[keyof typeof StockFolioScalarFieldEnum]
+
+
+export const StockLedgerEntryScalarFieldEnum = {
+  id: 'id',
+  folioId: 'folioId',
+  pageId: 'pageId',
+  rowNumber: 'rowNumber',
+  entryType: 'entryType',
+  entryDate: 'entryDate',
+  quantityIn: 'quantityIn',
+  quantityOut: 'quantityOut',
+  balanceAfter: 'balanceAfter',
+  unitCost: 'unitCost',
+  totalValue: 'totalValue',
+  voucherLabel: 'voucherLabel',
+  partyLabel: 'partyLabel',
+  purpose: 'purpose',
+  sivId: 'sivId',
+  srvId: 'srvId',
+  remarks: 'remarks',
+  createdById: 'createdById',
+  signerNameSnapshot: 'signerNameSnapshot',
+  signatureImageId: 'signatureImageId',
+  createdAt: 'createdAt'
+} as const
+
+export type StockLedgerEntryScalarFieldEnum = (typeof StockLedgerEntryScalarFieldEnum)[keyof typeof StockLedgerEntryScalarFieldEnum]
 
 
 export const SrvScalarFieldEnum = {
@@ -613,18 +648,20 @@ export const SrvScalarFieldEnum = {
   status: 'status',
   receiptDate: 'receiptDate',
   receivedFrom: 'receivedFrom',
+  supplierPhone: 'supplierPhone',
+  supplierEmail: 'supplierEmail',
+  supplierTin: 'supplierTin',
   onAccountOf: 'onAccountOf',
-  contractId: 'contractId',
+  receiptVoucherNumber: 'receiptVoucherNumber',
   deliveryNoteNumber: 'deliveryNoteNumber',
   returnVoucherRef: 'returnVoucherRef',
   invoiceNumber: 'invoiceNumber',
   invoiceDate: 'invoiceDate',
-  supplierTin: 'supplierTin',
   invoiceExclusiveTotal: 'invoiceExclusiveTotal',
   vatAmount: 'vatAmount',
   invoiceTotal: 'invoiceTotal',
-  remarks: 'remarks',
   totalValue: 'totalValue',
+  remarks: 'remarks',
   recordedById: 'recordedById',
   verifiedById: 'verifiedById',
   verifiedAt: 'verifiedAt',
@@ -645,7 +682,7 @@ export const SrvItemScalarFieldEnum = {
   lineNumber: 'lineNumber',
   itemId: 'itemId',
   folioId: 'folioId',
-  contractItemId: 'contractItemId',
+  targetLedgerType: 'targetLedgerType',
   receiptUnitId: 'receiptUnitId',
   conversionFactor: 'conversionFactor',
   quantityReceived: 'quantityReceived',
@@ -672,7 +709,6 @@ export type SrvItemScalarFieldEnum = (typeof SrvItemScalarFieldEnum)[keyof typeo
 export const StoredDocumentScalarFieldEnum = {
   id: 'id',
   kind: 'kind',
-  contractId: 'contractId',
   srvId: 'srvId',
   pageNumber: 'pageNumber',
   storageKey: 'storageKey',

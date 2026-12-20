@@ -14,7 +14,8 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model StockFolio
- * 
+ * The item's ledger account at a station: holds the running balance, which is
+ * maintained ONLY by the ledger trigger. Its history is written on LedgerPages.
  */
 export type StockFolioModel = runtime.Types.Result.DefaultSelection<Prisma.$StockFolioPayload>
 
@@ -205,7 +206,7 @@ export type StockFolioGroupByOutputType = {
   id: string
   itemId: string
   stationId: string
-  folioNumber: string
+  folioNumber: string | null
   balance: runtime.Decimal
   averageUnitCost: runtime.Decimal
   createdAt: Date
@@ -239,32 +240,32 @@ export type StockFolioWhereInput = {
   id?: Prisma.UuidFilter<"StockFolio"> | string
   itemId?: Prisma.UuidFilter<"StockFolio"> | string
   stationId?: Prisma.UuidFilter<"StockFolio"> | string
-  folioNumber?: Prisma.StringFilter<"StockFolio"> | string
+  folioNumber?: Prisma.StringNullableFilter<"StockFolio"> | string | null
   balance?: Prisma.DecimalFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"StockFolio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockFolio"> | Date | string
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
-  station?: Prisma.XOR<Prisma.StationScalarRelationFilter, Prisma.StationWhereInput>
   entries?: Prisma.StockLedgerEntryListRelationFilter
   sivItems?: Prisma.SivItemListRelationFilter
   srvItems?: Prisma.SrvItemListRelationFilter
+  pages?: Prisma.LedgerPageListRelationFilter
 }
 
 export type StockFolioOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   stationId?: Prisma.SortOrder
-  folioNumber?: Prisma.SortOrder
+  folioNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   balance?: Prisma.SortOrder
   averageUnitCost?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   item?: Prisma.ItemOrderByWithRelationInput
-  station?: Prisma.StationOrderByWithRelationInput
   entries?: Prisma.StockLedgerEntryOrderByRelationAggregateInput
   sivItems?: Prisma.SivItemOrderByRelationAggregateInput
   srvItems?: Prisma.SrvItemOrderByRelationAggregateInput
+  pages?: Prisma.LedgerPageOrderByRelationAggregateInput
 }
 
 export type StockFolioWhereUniqueInput = Prisma.AtLeast<{
@@ -276,23 +277,23 @@ export type StockFolioWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.StockFolioWhereInput | Prisma.StockFolioWhereInput[]
   itemId?: Prisma.UuidFilter<"StockFolio"> | string
   stationId?: Prisma.UuidFilter<"StockFolio"> | string
-  folioNumber?: Prisma.StringFilter<"StockFolio"> | string
+  folioNumber?: Prisma.StringNullableFilter<"StockFolio"> | string | null
   balance?: Prisma.DecimalFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"StockFolio"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockFolio"> | Date | string
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
-  station?: Prisma.XOR<Prisma.StationScalarRelationFilter, Prisma.StationWhereInput>
   entries?: Prisma.StockLedgerEntryListRelationFilter
   sivItems?: Prisma.SivItemListRelationFilter
   srvItems?: Prisma.SrvItemListRelationFilter
+  pages?: Prisma.LedgerPageListRelationFilter
 }, "id" | "itemId_stationId" | "stationId_folioNumber">
 
 export type StockFolioOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   stationId?: Prisma.SortOrder
-  folioNumber?: Prisma.SortOrder
+  folioNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   balance?: Prisma.SortOrder
   averageUnitCost?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -311,7 +312,7 @@ export type StockFolioScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"StockFolio"> | string
   itemId?: Prisma.UuidWithAggregatesFilter<"StockFolio"> | string
   stationId?: Prisma.UuidWithAggregatesFilter<"StockFolio"> | string
-  folioNumber?: Prisma.StringWithAggregatesFilter<"StockFolio"> | string
+  folioNumber?: Prisma.StringNullableWithAggregatesFilter<"StockFolio"> | string | null
   balance?: Prisma.DecimalWithAggregatesFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalWithAggregatesFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StockFolio"> | Date | string
@@ -320,23 +321,24 @@ export type StockFolioScalarWhereWithAggregatesInput = {
 
 export type StockFolioCreateInput = {
   id?: string
-  folioNumber: string
+  stationId: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   item: Prisma.ItemCreateNestedOneWithoutFoliosInput
-  station: Prisma.StationCreateNestedOneWithoutFoliosInput
   entries?: Prisma.StockLedgerEntryCreateNestedManyWithoutFolioInput
   sivItems?: Prisma.SivItemCreateNestedManyWithoutFolioInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioUncheckedCreateInput = {
   id?: string
   itemId: string
   stationId: string
-  folioNumber: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -344,27 +346,29 @@ export type StockFolioUncheckedCreateInput = {
   entries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutFolioInput
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutFolioInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageUncheckedCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  stationId?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   item?: Prisma.ItemUpdateOneRequiredWithoutFoliosNestedInput
-  station?: Prisma.StationUpdateOneRequiredWithoutFoliosNestedInput
   entries?: Prisma.StockLedgerEntryUpdateManyWithoutFolioNestedInput
   sivItems?: Prisma.SivItemUpdateManyWithoutFolioNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutFolioNestedInput
+  pages?: Prisma.LedgerPageUpdateManyWithoutFolioNestedInput
 }
 
 export type StockFolioUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   stationId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -372,13 +376,14 @@ export type StockFolioUncheckedUpdateInput = {
   entries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutFolioNestedInput
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutFolioNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutFolioNestedInput
+  pages?: Prisma.LedgerPageUncheckedUpdateManyWithoutFolioNestedInput
 }
 
 export type StockFolioCreateManyInput = {
   id?: string
   itemId: string
   stationId: string
-  folioNumber: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -387,7 +392,8 @@ export type StockFolioCreateManyInput = {
 
 export type StockFolioUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  stationId?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -398,7 +404,7 @@ export type StockFolioUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   stationId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -418,6 +424,11 @@ export type StockFolioOrderByRelationAggregateInput = {
 export type StockFolioNullableScalarRelationFilter = {
   is?: Prisma.StockFolioWhereInput | null
   isNot?: Prisma.StockFolioWhereInput | null
+}
+
+export type StockFolioScalarRelationFilter = {
+  is?: Prisma.StockFolioWhereInput
+  isNot?: Prisma.StockFolioWhereInput
 }
 
 export type StockFolioItemIdStationIdCompoundUniqueInput = {
@@ -471,53 +482,6 @@ export type StockFolioMinOrderByAggregateInput = {
 export type StockFolioSumOrderByAggregateInput = {
   balance?: Prisma.SortOrder
   averageUnitCost?: Prisma.SortOrder
-}
-
-export type StockFolioScalarRelationFilter = {
-  is?: Prisma.StockFolioWhereInput
-  isNot?: Prisma.StockFolioWhereInput
-}
-
-export type StockFolioCreateNestedManyWithoutStationInput = {
-  create?: Prisma.XOR<Prisma.StockFolioCreateWithoutStationInput, Prisma.StockFolioUncheckedCreateWithoutStationInput> | Prisma.StockFolioCreateWithoutStationInput[] | Prisma.StockFolioUncheckedCreateWithoutStationInput[]
-  connectOrCreate?: Prisma.StockFolioCreateOrConnectWithoutStationInput | Prisma.StockFolioCreateOrConnectWithoutStationInput[]
-  createMany?: Prisma.StockFolioCreateManyStationInputEnvelope
-  connect?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-}
-
-export type StockFolioUncheckedCreateNestedManyWithoutStationInput = {
-  create?: Prisma.XOR<Prisma.StockFolioCreateWithoutStationInput, Prisma.StockFolioUncheckedCreateWithoutStationInput> | Prisma.StockFolioCreateWithoutStationInput[] | Prisma.StockFolioUncheckedCreateWithoutStationInput[]
-  connectOrCreate?: Prisma.StockFolioCreateOrConnectWithoutStationInput | Prisma.StockFolioCreateOrConnectWithoutStationInput[]
-  createMany?: Prisma.StockFolioCreateManyStationInputEnvelope
-  connect?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-}
-
-export type StockFolioUpdateManyWithoutStationNestedInput = {
-  create?: Prisma.XOR<Prisma.StockFolioCreateWithoutStationInput, Prisma.StockFolioUncheckedCreateWithoutStationInput> | Prisma.StockFolioCreateWithoutStationInput[] | Prisma.StockFolioUncheckedCreateWithoutStationInput[]
-  connectOrCreate?: Prisma.StockFolioCreateOrConnectWithoutStationInput | Prisma.StockFolioCreateOrConnectWithoutStationInput[]
-  upsert?: Prisma.StockFolioUpsertWithWhereUniqueWithoutStationInput | Prisma.StockFolioUpsertWithWhereUniqueWithoutStationInput[]
-  createMany?: Prisma.StockFolioCreateManyStationInputEnvelope
-  set?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-  disconnect?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-  delete?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-  connect?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-  update?: Prisma.StockFolioUpdateWithWhereUniqueWithoutStationInput | Prisma.StockFolioUpdateWithWhereUniqueWithoutStationInput[]
-  updateMany?: Prisma.StockFolioUpdateManyWithWhereWithoutStationInput | Prisma.StockFolioUpdateManyWithWhereWithoutStationInput[]
-  deleteMany?: Prisma.StockFolioScalarWhereInput | Prisma.StockFolioScalarWhereInput[]
-}
-
-export type StockFolioUncheckedUpdateManyWithoutStationNestedInput = {
-  create?: Prisma.XOR<Prisma.StockFolioCreateWithoutStationInput, Prisma.StockFolioUncheckedCreateWithoutStationInput> | Prisma.StockFolioCreateWithoutStationInput[] | Prisma.StockFolioUncheckedCreateWithoutStationInput[]
-  connectOrCreate?: Prisma.StockFolioCreateOrConnectWithoutStationInput | Prisma.StockFolioCreateOrConnectWithoutStationInput[]
-  upsert?: Prisma.StockFolioUpsertWithWhereUniqueWithoutStationInput | Prisma.StockFolioUpsertWithWhereUniqueWithoutStationInput[]
-  createMany?: Prisma.StockFolioCreateManyStationInputEnvelope
-  set?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-  disconnect?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-  delete?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-  connect?: Prisma.StockFolioWhereUniqueInput | Prisma.StockFolioWhereUniqueInput[]
-  update?: Prisma.StockFolioUpdateWithWhereUniqueWithoutStationInput | Prisma.StockFolioUpdateWithWhereUniqueWithoutStationInput[]
-  updateMany?: Prisma.StockFolioUpdateManyWithWhereWithoutStationInput | Prisma.StockFolioUpdateManyWithWhereWithoutStationInput[]
-  deleteMany?: Prisma.StockFolioScalarWhereInput | Prisma.StockFolioScalarWhereInput[]
 }
 
 export type StockFolioCreateNestedManyWithoutItemInput = {
@@ -578,6 +542,20 @@ export type StockFolioUpdateOneWithoutSivItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StockFolioUpdateToOneWithWhereWithoutSivItemsInput, Prisma.StockFolioUpdateWithoutSivItemsInput>, Prisma.StockFolioUncheckedUpdateWithoutSivItemsInput>
 }
 
+export type StockFolioCreateNestedOneWithoutPagesInput = {
+  create?: Prisma.XOR<Prisma.StockFolioCreateWithoutPagesInput, Prisma.StockFolioUncheckedCreateWithoutPagesInput>
+  connectOrCreate?: Prisma.StockFolioCreateOrConnectWithoutPagesInput
+  connect?: Prisma.StockFolioWhereUniqueInput
+}
+
+export type StockFolioUpdateOneRequiredWithoutPagesNestedInput = {
+  create?: Prisma.XOR<Prisma.StockFolioCreateWithoutPagesInput, Prisma.StockFolioUncheckedCreateWithoutPagesInput>
+  connectOrCreate?: Prisma.StockFolioCreateOrConnectWithoutPagesInput
+  upsert?: Prisma.StockFolioUpsertWithoutPagesInput
+  connect?: Prisma.StockFolioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockFolioUpdateToOneWithWhereWithoutPagesInput, Prisma.StockFolioUpdateWithoutPagesInput>, Prisma.StockFolioUncheckedUpdateWithoutPagesInput>
+}
+
 export type StockFolioCreateNestedOneWithoutEntriesInput = {
   create?: Prisma.XOR<Prisma.StockFolioCreateWithoutEntriesInput, Prisma.StockFolioUncheckedCreateWithoutEntriesInput>
   connectOrCreate?: Prisma.StockFolioCreateOrConnectWithoutEntriesInput
@@ -606,89 +584,24 @@ export type StockFolioUpdateOneRequiredWithoutSrvItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StockFolioUpdateToOneWithWhereWithoutSrvItemsInput, Prisma.StockFolioUpdateWithoutSrvItemsInput>, Prisma.StockFolioUncheckedUpdateWithoutSrvItemsInput>
 }
 
-export type StockFolioCreateWithoutStationInput = {
-  id?: string
-  folioNumber: string
-  balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  item: Prisma.ItemCreateNestedOneWithoutFoliosInput
-  entries?: Prisma.StockLedgerEntryCreateNestedManyWithoutFolioInput
-  sivItems?: Prisma.SivItemCreateNestedManyWithoutFolioInput
-  srvItems?: Prisma.SrvItemCreateNestedManyWithoutFolioInput
-}
-
-export type StockFolioUncheckedCreateWithoutStationInput = {
-  id?: string
-  itemId: string
-  folioNumber: string
-  balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  entries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutFolioInput
-  sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutFolioInput
-  srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutFolioInput
-}
-
-export type StockFolioCreateOrConnectWithoutStationInput = {
-  where: Prisma.StockFolioWhereUniqueInput
-  create: Prisma.XOR<Prisma.StockFolioCreateWithoutStationInput, Prisma.StockFolioUncheckedCreateWithoutStationInput>
-}
-
-export type StockFolioCreateManyStationInputEnvelope = {
-  data: Prisma.StockFolioCreateManyStationInput | Prisma.StockFolioCreateManyStationInput[]
-  skipDuplicates?: boolean
-}
-
-export type StockFolioUpsertWithWhereUniqueWithoutStationInput = {
-  where: Prisma.StockFolioWhereUniqueInput
-  update: Prisma.XOR<Prisma.StockFolioUpdateWithoutStationInput, Prisma.StockFolioUncheckedUpdateWithoutStationInput>
-  create: Prisma.XOR<Prisma.StockFolioCreateWithoutStationInput, Prisma.StockFolioUncheckedCreateWithoutStationInput>
-}
-
-export type StockFolioUpdateWithWhereUniqueWithoutStationInput = {
-  where: Prisma.StockFolioWhereUniqueInput
-  data: Prisma.XOR<Prisma.StockFolioUpdateWithoutStationInput, Prisma.StockFolioUncheckedUpdateWithoutStationInput>
-}
-
-export type StockFolioUpdateManyWithWhereWithoutStationInput = {
-  where: Prisma.StockFolioScalarWhereInput
-  data: Prisma.XOR<Prisma.StockFolioUpdateManyMutationInput, Prisma.StockFolioUncheckedUpdateManyWithoutStationInput>
-}
-
-export type StockFolioScalarWhereInput = {
-  AND?: Prisma.StockFolioScalarWhereInput | Prisma.StockFolioScalarWhereInput[]
-  OR?: Prisma.StockFolioScalarWhereInput[]
-  NOT?: Prisma.StockFolioScalarWhereInput | Prisma.StockFolioScalarWhereInput[]
-  id?: Prisma.UuidFilter<"StockFolio"> | string
-  itemId?: Prisma.UuidFilter<"StockFolio"> | string
-  stationId?: Prisma.UuidFilter<"StockFolio"> | string
-  folioNumber?: Prisma.StringFilter<"StockFolio"> | string
-  balance?: Prisma.DecimalFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  averageUnitCost?: Prisma.DecimalFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  createdAt?: Prisma.DateTimeFilter<"StockFolio"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"StockFolio"> | Date | string
-}
-
 export type StockFolioCreateWithoutItemInput = {
   id?: string
-  folioNumber: string
+  stationId: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  station: Prisma.StationCreateNestedOneWithoutFoliosInput
   entries?: Prisma.StockLedgerEntryCreateNestedManyWithoutFolioInput
   sivItems?: Prisma.SivItemCreateNestedManyWithoutFolioInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioUncheckedCreateWithoutItemInput = {
   id?: string
   stationId: string
-  folioNumber: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -696,6 +609,7 @@ export type StockFolioUncheckedCreateWithoutItemInput = {
   entries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutFolioInput
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutFolioInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageUncheckedCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioCreateOrConnectWithoutItemInput = {
@@ -724,30 +638,46 @@ export type StockFolioUpdateManyWithWhereWithoutItemInput = {
   data: Prisma.XOR<Prisma.StockFolioUpdateManyMutationInput, Prisma.StockFolioUncheckedUpdateManyWithoutItemInput>
 }
 
+export type StockFolioScalarWhereInput = {
+  AND?: Prisma.StockFolioScalarWhereInput | Prisma.StockFolioScalarWhereInput[]
+  OR?: Prisma.StockFolioScalarWhereInput[]
+  NOT?: Prisma.StockFolioScalarWhereInput | Prisma.StockFolioScalarWhereInput[]
+  id?: Prisma.UuidFilter<"StockFolio"> | string
+  itemId?: Prisma.UuidFilter<"StockFolio"> | string
+  stationId?: Prisma.UuidFilter<"StockFolio"> | string
+  folioNumber?: Prisma.StringNullableFilter<"StockFolio"> | string | null
+  balance?: Prisma.DecimalFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageUnitCost?: Prisma.DecimalFilter<"StockFolio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFilter<"StockFolio"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"StockFolio"> | Date | string
+}
+
 export type StockFolioCreateWithoutSivItemsInput = {
   id?: string
-  folioNumber: string
+  stationId: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   item: Prisma.ItemCreateNestedOneWithoutFoliosInput
-  station: Prisma.StationCreateNestedOneWithoutFoliosInput
   entries?: Prisma.StockLedgerEntryCreateNestedManyWithoutFolioInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioUncheckedCreateWithoutSivItemsInput = {
   id?: string
   itemId: string
   stationId: string
-  folioNumber: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   entries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutFolioInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageUncheckedCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioCreateOrConnectWithoutSivItemsInput = {
@@ -768,54 +698,130 @@ export type StockFolioUpdateToOneWithWhereWithoutSivItemsInput = {
 
 export type StockFolioUpdateWithoutSivItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  stationId?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   item?: Prisma.ItemUpdateOneRequiredWithoutFoliosNestedInput
-  station?: Prisma.StationUpdateOneRequiredWithoutFoliosNestedInput
   entries?: Prisma.StockLedgerEntryUpdateManyWithoutFolioNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutFolioNestedInput
+  pages?: Prisma.LedgerPageUpdateManyWithoutFolioNestedInput
 }
 
 export type StockFolioUncheckedUpdateWithoutSivItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   stationId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutFolioNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutFolioNestedInput
+  pages?: Prisma.LedgerPageUncheckedUpdateManyWithoutFolioNestedInput
 }
 
-export type StockFolioCreateWithoutEntriesInput = {
+export type StockFolioCreateWithoutPagesInput = {
   id?: string
-  folioNumber: string
+  stationId: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   item: Prisma.ItemCreateNestedOneWithoutFoliosInput
-  station: Prisma.StationCreateNestedOneWithoutFoliosInput
+  entries?: Prisma.StockLedgerEntryCreateNestedManyWithoutFolioInput
   sivItems?: Prisma.SivItemCreateNestedManyWithoutFolioInput
   srvItems?: Prisma.SrvItemCreateNestedManyWithoutFolioInput
+}
+
+export type StockFolioUncheckedCreateWithoutPagesInput = {
+  id?: string
+  itemId: string
+  stationId: string
+  folioNumber?: string | null
+  balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  entries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutFolioInput
+  sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutFolioInput
+  srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutFolioInput
+}
+
+export type StockFolioCreateOrConnectWithoutPagesInput = {
+  where: Prisma.StockFolioWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockFolioCreateWithoutPagesInput, Prisma.StockFolioUncheckedCreateWithoutPagesInput>
+}
+
+export type StockFolioUpsertWithoutPagesInput = {
+  update: Prisma.XOR<Prisma.StockFolioUpdateWithoutPagesInput, Prisma.StockFolioUncheckedUpdateWithoutPagesInput>
+  create: Prisma.XOR<Prisma.StockFolioCreateWithoutPagesInput, Prisma.StockFolioUncheckedCreateWithoutPagesInput>
+  where?: Prisma.StockFolioWhereInput
+}
+
+export type StockFolioUpdateToOneWithWhereWithoutPagesInput = {
+  where?: Prisma.StockFolioWhereInput
+  data: Prisma.XOR<Prisma.StockFolioUpdateWithoutPagesInput, Prisma.StockFolioUncheckedUpdateWithoutPagesInput>
+}
+
+export type StockFolioUpdateWithoutPagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  stationId?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  item?: Prisma.ItemUpdateOneRequiredWithoutFoliosNestedInput
+  entries?: Prisma.StockLedgerEntryUpdateManyWithoutFolioNestedInput
+  sivItems?: Prisma.SivItemUpdateManyWithoutFolioNestedInput
+  srvItems?: Prisma.SrvItemUpdateManyWithoutFolioNestedInput
+}
+
+export type StockFolioUncheckedUpdateWithoutPagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  stationId?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  entries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutFolioNestedInput
+  sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutFolioNestedInput
+  srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutFolioNestedInput
+}
+
+export type StockFolioCreateWithoutEntriesInput = {
+  id?: string
+  stationId: string
+  folioNumber?: string | null
+  balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  item: Prisma.ItemCreateNestedOneWithoutFoliosInput
+  sivItems?: Prisma.SivItemCreateNestedManyWithoutFolioInput
+  srvItems?: Prisma.SrvItemCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioUncheckedCreateWithoutEntriesInput = {
   id?: string
   itemId: string
   stationId: string
-  folioNumber: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutFolioInput
   srvItems?: Prisma.SrvItemUncheckedCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageUncheckedCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioCreateOrConnectWithoutEntriesInput = {
@@ -836,54 +842,58 @@ export type StockFolioUpdateToOneWithWhereWithoutEntriesInput = {
 
 export type StockFolioUpdateWithoutEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  stationId?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   item?: Prisma.ItemUpdateOneRequiredWithoutFoliosNestedInput
-  station?: Prisma.StationUpdateOneRequiredWithoutFoliosNestedInput
   sivItems?: Prisma.SivItemUpdateManyWithoutFolioNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutFolioNestedInput
+  pages?: Prisma.LedgerPageUpdateManyWithoutFolioNestedInput
 }
 
 export type StockFolioUncheckedUpdateWithoutEntriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   stationId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutFolioNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutFolioNestedInput
+  pages?: Prisma.LedgerPageUncheckedUpdateManyWithoutFolioNestedInput
 }
 
 export type StockFolioCreateWithoutSrvItemsInput = {
   id?: string
-  folioNumber: string
+  stationId: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   item: Prisma.ItemCreateNestedOneWithoutFoliosInput
-  station: Prisma.StationCreateNestedOneWithoutFoliosInput
   entries?: Prisma.StockLedgerEntryCreateNestedManyWithoutFolioInput
   sivItems?: Prisma.SivItemCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioUncheckedCreateWithoutSrvItemsInput = {
   id?: string
   itemId: string
   stationId: string
-  folioNumber: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   entries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutFolioInput
   sivItems?: Prisma.SivItemUncheckedCreateNestedManyWithoutFolioInput
+  pages?: Prisma.LedgerPageUncheckedCreateNestedManyWithoutFolioInput
 }
 
 export type StockFolioCreateOrConnectWithoutSrvItemsInput = {
@@ -904,80 +914,36 @@ export type StockFolioUpdateToOneWithWhereWithoutSrvItemsInput = {
 
 export type StockFolioUpdateWithoutSrvItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  stationId?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   item?: Prisma.ItemUpdateOneRequiredWithoutFoliosNestedInput
-  station?: Prisma.StationUpdateOneRequiredWithoutFoliosNestedInput
   entries?: Prisma.StockLedgerEntryUpdateManyWithoutFolioNestedInput
   sivItems?: Prisma.SivItemUpdateManyWithoutFolioNestedInput
+  pages?: Prisma.LedgerPageUpdateManyWithoutFolioNestedInput
 }
 
 export type StockFolioUncheckedUpdateWithoutSrvItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   stationId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   entries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutFolioNestedInput
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutFolioNestedInput
-}
-
-export type StockFolioCreateManyStationInput = {
-  id?: string
-  itemId: string
-  folioNumber: string
-  balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type StockFolioUpdateWithoutStationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  item?: Prisma.ItemUpdateOneRequiredWithoutFoliosNestedInput
-  entries?: Prisma.StockLedgerEntryUpdateManyWithoutFolioNestedInput
-  sivItems?: Prisma.SivItemUpdateManyWithoutFolioNestedInput
-  srvItems?: Prisma.SrvItemUpdateManyWithoutFolioNestedInput
-}
-
-export type StockFolioUncheckedUpdateWithoutStationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  itemId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  entries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutFolioNestedInput
-  sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutFolioNestedInput
-  srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutFolioNestedInput
-}
-
-export type StockFolioUncheckedUpdateManyWithoutStationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  itemId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
-  balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pages?: Prisma.LedgerPageUncheckedUpdateManyWithoutFolioNestedInput
 }
 
 export type StockFolioCreateManyItemInput = {
   id?: string
   stationId: string
-  folioNumber: string
+  folioNumber?: string | null
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
@@ -986,21 +952,22 @@ export type StockFolioCreateManyItemInput = {
 
 export type StockFolioUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  stationId?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  station?: Prisma.StationUpdateOneRequiredWithoutFoliosNestedInput
   entries?: Prisma.StockLedgerEntryUpdateManyWithoutFolioNestedInput
   sivItems?: Prisma.SivItemUpdateManyWithoutFolioNestedInput
   srvItems?: Prisma.SrvItemUpdateManyWithoutFolioNestedInput
+  pages?: Prisma.LedgerPageUpdateManyWithoutFolioNestedInput
 }
 
 export type StockFolioUncheckedUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stationId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1008,12 +975,13 @@ export type StockFolioUncheckedUpdateWithoutItemInput = {
   entries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutFolioNestedInput
   sivItems?: Prisma.SivItemUncheckedUpdateManyWithoutFolioNestedInput
   srvItems?: Prisma.SrvItemUncheckedUpdateManyWithoutFolioNestedInput
+  pages?: Prisma.LedgerPageUncheckedUpdateManyWithoutFolioNestedInput
 }
 
 export type StockFolioUncheckedUpdateManyWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   stationId?: Prisma.StringFieldUpdateOperationsInput | string
-  folioNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  folioNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   averageUnitCost?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1029,12 +997,14 @@ export type StockFolioCountOutputType = {
   entries: number
   sivItems: number
   srvItems: number
+  pages: number
 }
 
 export type StockFolioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   entries?: boolean | StockFolioCountOutputTypeCountEntriesArgs
   sivItems?: boolean | StockFolioCountOutputTypeCountSivItemsArgs
   srvItems?: boolean | StockFolioCountOutputTypeCountSrvItemsArgs
+  pages?: boolean | StockFolioCountOutputTypeCountPagesArgs
 }
 
 /**
@@ -1068,6 +1038,13 @@ export type StockFolioCountOutputTypeCountSrvItemsArgs<ExtArgs extends runtime.T
   where?: Prisma.SrvItemWhereInput
 }
 
+/**
+ * StockFolioCountOutputType without action
+ */
+export type StockFolioCountOutputTypeCountPagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LedgerPageWhereInput
+}
+
 
 export type StockFolioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1079,10 +1056,10 @@ export type StockFolioSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
-  station?: boolean | Prisma.StationDefaultArgs<ExtArgs>
   entries?: boolean | Prisma.StockFolio$entriesArgs<ExtArgs>
   sivItems?: boolean | Prisma.StockFolio$sivItemsArgs<ExtArgs>
   srvItems?: boolean | Prisma.StockFolio$srvItemsArgs<ExtArgs>
+  pages?: boolean | Prisma.StockFolio$pagesArgs<ExtArgs>
   _count?: boolean | Prisma.StockFolioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockFolio"]>
 
@@ -1096,7 +1073,6 @@ export type StockFolioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
-  station?: boolean | Prisma.StationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockFolio"]>
 
 export type StockFolioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1109,7 +1085,6 @@ export type StockFolioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
-  station?: boolean | Prisma.StationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockFolio"]>
 
 export type StockFolioSelectScalar = {
@@ -1126,42 +1101,43 @@ export type StockFolioSelectScalar = {
 export type StockFolioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "itemId" | "stationId" | "folioNumber" | "balance" | "averageUnitCost" | "createdAt" | "updatedAt", ExtArgs["result"]["stockFolio"]>
 export type StockFolioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
-  station?: boolean | Prisma.StationDefaultArgs<ExtArgs>
   entries?: boolean | Prisma.StockFolio$entriesArgs<ExtArgs>
   sivItems?: boolean | Prisma.StockFolio$sivItemsArgs<ExtArgs>
   srvItems?: boolean | Prisma.StockFolio$srvItemsArgs<ExtArgs>
+  pages?: boolean | Prisma.StockFolio$pagesArgs<ExtArgs>
   _count?: boolean | Prisma.StockFolioCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StockFolioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
-  station?: boolean | Prisma.StationDefaultArgs<ExtArgs>
 }
 export type StockFolioIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
-  station?: boolean | Prisma.StationDefaultArgs<ExtArgs>
 }
 
 export type $StockFolioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "StockFolio"
   objects: {
     item: Prisma.$ItemPayload<ExtArgs>
-    station: Prisma.$StationPayload<ExtArgs>
     entries: Prisma.$StockLedgerEntryPayload<ExtArgs>[]
     sivItems: Prisma.$SivItemPayload<ExtArgs>[]
     srvItems: Prisma.$SrvItemPayload<ExtArgs>[]
+    pages: Prisma.$LedgerPagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     itemId: string
     stationId: string
     /**
-     * As written in the paper ledger, e.g. "F/4". Entered by Stock Control.
+     * LEGACY paper folio label. Replaced by ledger pages; optional and unused.
      */
-    folioNumber: string
+    folioNumber: string | null
     /**
      * Maintained by the ledger trigger. CHECK balance >= 0.
      */
     balance: runtime.Decimal
+    /**
+     * UNUSED (ledger is quantities only).
+     */
     averageUnitCost: runtime.Decimal
     createdAt: Date
     updatedAt: Date
@@ -1560,10 +1536,10 @@ readonly fields: StockFolioFieldRefs;
 export interface Prisma__StockFolioClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   item<T extends Prisma.ItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ItemDefaultArgs<ExtArgs>>): Prisma.Prisma__ItemClient<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  station<T extends Prisma.StationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StationDefaultArgs<ExtArgs>>): Prisma.Prisma__StationClient<runtime.Types.Result.GetResult<Prisma.$StationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   entries<T extends Prisma.StockFolio$entriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockFolio$entriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sivItems<T extends Prisma.StockFolio$sivItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockFolio$sivItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SivItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   srvItems<T extends Prisma.StockFolio$srvItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockFolio$srvItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SrvItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pages<T extends Prisma.StockFolio$pagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockFolio$pagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LedgerPagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2071,6 +2047,30 @@ export type StockFolio$srvItemsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.SrvItemScalarFieldEnum | Prisma.SrvItemScalarFieldEnum[]
+}
+
+/**
+ * StockFolio.pages
+ */
+export type StockFolio$pagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LedgerPage
+   */
+  select?: Prisma.LedgerPageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LedgerPage
+   */
+  omit?: Prisma.LedgerPageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LedgerPageInclude<ExtArgs> | null
+  where?: Prisma.LedgerPageWhereInput
+  orderBy?: Prisma.LedgerPageOrderByWithRelationInput | Prisma.LedgerPageOrderByWithRelationInput[]
+  cursor?: Prisma.LedgerPageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LedgerPageScalarFieldEnum | Prisma.LedgerPageScalarFieldEnum[]
 }
 
 /**
