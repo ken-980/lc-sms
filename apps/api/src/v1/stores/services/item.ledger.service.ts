@@ -90,9 +90,8 @@ export async function createFolio(
         stationId,
         folioNumber: input.folioNumber.trim().toUpperCase(),
         balance: new Prisma.Decimal(0),
-        averageUnitCost: new Prisma.Decimal(0),
       },
-      include: { item: { include: { unitOfMeasure: true } }, station: true },
+      include: { item: { include: { unitOfMeasure: true } } },
     });
 
     await tx.auditLog.create({
@@ -123,7 +122,6 @@ export async function recordOpeningBalance(
   folioId: string,
   input: {
     quantity: number;
-    unitCost: number;
     remarks?: string;
   },
 ) {
@@ -135,8 +133,6 @@ export async function recordOpeningBalance(
   if (!folio) throw HttpError.notFound("Stock folio not found.");
 
   const qty = new Prisma.Decimal(input.quantity);
-  const cost = new Prisma.Decimal(input.unitCost);
-  const totalVal = qty.mul(cost).toDecimalPlaces(2);
 
   return prisma.$transaction(async (tx) => {
     // Check if opening balance already exists
@@ -154,24 +150,36 @@ export async function recordOpeningBalance(
       );
     }
 
-    // Update folio average cost
-    await tx.stockFolio.update({
-      where: { id: folioId },
-      data: { averageUnitCost: cost },
+    const page = await tx.ledgerPage.findFirst({
+      where: { folioId, status: "ACTIVE" },
+      orderBy: { pageNumber: "desc" },
+      select: { id: true },
+    });
+    if (!page) throw HttpError.unprocessable("No active ledger page found for this folio.");
+    const lastRow = await tx.stockLedgerEntry.aggregate({
+      where: { pageId: page.id },
+      _max: { rowNumber: true },
+    });
+    const signer = await tx.user.findUnique({
+      where: { id: userId },
+      select: { fullName: true },
     });
 
     // Create ledger entry (trigger will automatically update folio balance securely)
     const entry = await tx.stockLedgerEntry.create({
       data: {
         folioId,
+        pageId: page.id,
+        rowNumber: (lastRow._max.rowNumber ?? 0) + 1,
+        entryDate: new Date(),
         entryType: "OPENING_BALANCE",
         quantityIn: qty,
         quantityOut: new Prisma.Decimal(0),
         balanceAfter: folio.balance.add(qty),
-        unitCost: cost,
-        totalValue: totalVal,
+        partyLabel: "Opening balance",
         remarks: input.remarks?.trim() ?? "Opening balance record",
         createdById: userId,
+        signerNameSnapshot: signer?.fullName ?? "",
       },
     });
 
@@ -185,7 +193,6 @@ export async function recordOpeningBalance(
         newValues: {
           folioId,
           quantityIn: input.quantity,
-          unitCost: input.unitCost,
         },
         result: AuditResult.SUCCESS,
       },

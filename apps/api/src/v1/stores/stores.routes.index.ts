@@ -3,7 +3,6 @@
  */
 import { Router } from "express";
 import itemLedgerRouter from "./routes/item.ledger.routes";
-import contractsDocumentsRouter from "./routes/contracts.documents.routes";
 import srvRouter from "./routes/srv.routes";
 import srvWorkflowRouter from "./routes/srv.workflow.routes";
 import storesAuthRoute from "./routes/auth.route";
@@ -17,7 +16,6 @@ storesRoutesIndex.use("/auth", storesAuthRoute);
 storesRoutesIndex.use(itemLedgerRouter);
 
 // Store contracts and sharp-backed document photo routes
-storesRoutesIndex.use(contractsDocumentsRouter);
 
 storesRoutesIndex.use(sivRouter);
 

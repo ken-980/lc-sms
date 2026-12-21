@@ -12,11 +12,7 @@ import type {
   ListSrvsQuery,
   PutSrvLinesBody,
 } from "../schemas/srv.schema";
-import {
-  computeSrvCosting,
-  type SrvWarning,
-  type StockCostBasis,
-} from "./srv.costing";
+import type { SrvWarning } from "./srv.costing";
 
 function isWholeNumber(value: number): boolean {
   return Math.abs(value - Math.round(value)) < 1e-9;
@@ -25,17 +21,13 @@ function isWholeNumber(value: number): boolean {
 /**
  * Reads `stock_cost_basis` and photo requirement settings with safe defaults.
  *
- * @returns {Promise<{ costBasis: StockCostBasis; invoicePhotoRequired: boolean; contractPhotoRequired: boolean }>}
+ * @returns {Promise<{ invoicePhotoRequired: boolean; contractPhotoRequired: boolean }>}
  */
 export async function getSrvSettings() {
   const rows = await prisma.systemSetting.findMany({
     where: {
       key: {
-        in: [
-          "stock_cost_basis",
-          "srv_invoice_photo_required",
-          "contract_photo_required",
-        ],
+        in: ["srv_invoice_photo_required", "contract_photo_required"],
       },
     },
   });
@@ -43,12 +35,7 @@ export async function getSrvSettings() {
   const map = new Map<string, unknown>();
   for (const r of rows) map.set(r.key, r.value);
 
-  const rawBasis = map.get("stock_cost_basis");
-  const costBasis: StockCostBasis =
-    rawBasis === "TAX_EXCLUSIVE" ? "TAX_EXCLUSIVE" : "TAX_INCLUSIVE";
-
   return {
-    costBasis,
     invoicePhotoRequired: map.get("srv_invoice_photo_required") !== false,
     contractPhotoRequired: map.get("contract_photo_required") !== false,
   };
@@ -74,21 +61,6 @@ export async function createSrvDraft(
     }
   }
 
-  if (input.contractId) {
-    const contract = await prisma.storeContract.findFirst({
-      where: { id: input.contractId, stationId: actor.stationId },
-      select: { id: true, status: true },
-    });
-    if (!contract) {
-      throw HttpError.notFound("Contract not found at this station.");
-    }
-    if (contract.status !== "ACTIVE") {
-      throw HttpError.conflict("Contract is not ACTIVE.", {
-        code: ErrorCode.INVALID_STATUS_TRANSITION,
-      });
-    }
-  }
-
   return prisma.$transaction(async (tx) => {
     const srv = await tx.srv.create({
       data: {
@@ -98,24 +70,11 @@ export async function createSrvDraft(
         receiptDate: new Date(input.receiptDate),
         receivedFrom: input.receivedFrom ?? null,
         onAccountOf: input.onAccountOf ?? null,
-        contractId: input.contractId ?? null,
         deliveryNoteNumber: input.deliveryNoteNumber ?? null,
         returnVoucherRef: input.returnVoucherRef ?? null,
         invoiceNumber: input.invoiceNumber ?? null,
         invoiceDate: input.invoiceDate ? new Date(input.invoiceDate) : null,
         supplierTin: input.supplierTin ?? null,
-        invoiceExclusiveTotal:
-          input.invoiceExclusiveTotal !== undefined
-            ? new Prisma.Decimal(input.invoiceExclusiveTotal)
-            : null,
-        vatAmount:
-          input.vatAmount !== undefined
-            ? new Prisma.Decimal(input.vatAmount)
-            : null,
-        invoiceTotal:
-          input.invoiceTotal !== undefined
-            ? new Prisma.Decimal(input.invoiceTotal)
-            : null,
         remarks: input.remarks ?? null,
         recordedById: actor.actorId,
       },
@@ -186,7 +145,6 @@ export async function replaceSrvLines(
     lineNumber: number;
     itemId: string;
     folioId: string;
-    contractItemId: string | null;
     receiptUnitId: string;
     conversionFactor: number;
     quantityReceived: number;
@@ -194,7 +152,6 @@ export async function replaceSrvLines(
     quantityRejected: number;
     rejectionReason: string | null;
     baseQuantityAccepted: number;
-    unitPrice: number;
     batchNumber: string | null;
     expiryDate: Date | null;
     creditToGroup: string | null;
@@ -276,7 +233,6 @@ export async function replaceSrvLines(
       lineNumber,
       itemId: line.itemId,
       folioId: folio.id,
-      contractItemId: line.contractItemId ?? null,
       receiptUnitId: line.receiptUnitId,
       conversionFactor,
       quantityReceived: line.quantityReceived,
@@ -285,7 +241,6 @@ export async function replaceSrvLines(
       rejectionReason:
         quantityRejected > 0 ? (line.rejectionReason ?? null) : null,
       baseQuantityAccepted,
-      unitPrice: line.unitPrice,
       batchNumber: line.batchNumber ?? null,
       expiryDate: line.expiryDate ? new Date(line.expiryDate) : null,
       creditToGroup: line.creditToGroup ?? null,
@@ -320,47 +275,20 @@ export async function replaceSrvLines(
 
     throw HttpError.unprocessable(
       `Missing StockFolio at station for item(s): ${missingFolioItems.join(", ")}`,
-      "FOLIO_MISSING",
+      ErrorCode.FOLIO_MISSING,
     );
   }
-
-  const settings = await getSrvSettings();
-  const srvHeader = await prisma.srv.findUnique({
-    where: { id: srvId },
-    select: { invoiceExclusiveTotal: true, invoiceTotal: true },
-  });
-
-  const costing = computeSrvCosting(
-    preparedLines.map((l) => ({
-      lineNumber: l.lineNumber,
-      baseQuantityAccepted: l.baseQuantityAccepted,
-      unitPrice: l.unitPrice,
-    })),
-    {
-      costBasis: settings.costBasis,
-      invoiceExclusiveTotal:
-        srvHeader?.invoiceExclusiveTotal != null
-          ? Number(srvHeader.invoiceExclusiveTotal)
-          : null,
-      invoiceTotal:
-        srvHeader?.invoiceTotal != null ? Number(srvHeader.invoiceTotal) : null,
-    },
-  );
-
-  const costByLineNumber = new Map(costing.lines.map((c) => [c.lineNumber, c]));
 
   return prisma.$transaction(async (tx) => {
     await tx.srvItem.deleteMany({ where: { srvId } });
 
     await tx.srvItem.createMany({
       data: preparedLines.map((l) => {
-        const c = costByLineNumber.get(l.lineNumber)!;
         return {
           srvId,
           lineNumber: l.lineNumber,
           itemId: l.itemId,
           folioId: l.folioId,
-          contractItemId: l.contractItemId,
           receiptUnitId: l.receiptUnitId,
           conversionFactor: new Prisma.Decimal(l.conversionFactor),
           quantityReceived: new Prisma.Decimal(l.quantityReceived),
@@ -368,11 +296,6 @@ export async function replaceSrvLines(
           quantityRejected: new Prisma.Decimal(l.quantityRejected),
           rejectionReason: l.rejectionReason,
           baseQuantityAccepted: new Prisma.Decimal(l.baseQuantityAccepted),
-          unitPrice: new Prisma.Decimal(l.unitPrice),
-          amount: new Prisma.Decimal(c.amount),
-          taxAllocated: new Prisma.Decimal(c.taxAllocated),
-          ledgerUnitCost: new Prisma.Decimal(c.ledgerUnitCost),
-          ledgerValue: new Prisma.Decimal(c.ledgerValue),
           batchNumber: l.batchNumber,
           expiryDate: l.expiryDate,
           creditToGroup: l.creditToGroup,
@@ -385,7 +308,7 @@ export async function replaceSrvLines(
 
     const updated = await tx.srv.update({
       where: { id: srvId },
-      data: { totalValue: new Prisma.Decimal(costing.totalValue) },
+      data: {},
       include: { items: { orderBy: { lineNumber: "asc" } } },
     });
 
@@ -398,7 +321,6 @@ export async function replaceSrvLines(
         recordId: srvId,
         newValues: {
           lineCount: preparedLines.length,
-          totalValue: costing.totalValue,
         },
         result: AuditResult.SUCCESS,
       },
@@ -421,15 +343,6 @@ export async function computeSrvWarnings(srvId: string): Promise<SrvWarning[]> {
     include: {
       items: true,
       documents: { where: { removedAt: null } },
-      contract: {
-        include: {
-          items: {
-            include: {
-              srvItems: { where: { srv: { status: "POSTED" } } },
-            },
-          },
-        },
-      },
     },
   });
 
@@ -437,26 +350,7 @@ export async function computeSrvWarnings(srvId: string): Promise<SrvWarning[]> {
   const warnings: SrvWarning[] = [];
   const settings = await getSrvSettings();
 
-  // 1. Invoice exclusive + VAT vs invoiceTotal
-  if (
-    srv.invoiceExclusiveTotal != null &&
-    srv.vatAmount != null &&
-    srv.invoiceTotal != null
-  ) {
-    const sum = Number(srv.invoiceExclusiveTotal) + Number(srv.vatAmount);
-    if (Math.abs(sum - Number(srv.invoiceTotal)) > 0.01) {
-      warnings.push({
-        code: "INVOICE_TOTAL_MISMATCH",
-        message: "Invoice exclusive + VAT differs from invoiceTotal.",
-        meta: {
-          expectedTotal: sum,
-          invoiceTotal: Number(srv.invoiceTotal),
-        },
-      });
-    }
-  }
-
-  // 2. Duplicate supplier TIN + invoice number on another non-cancelled SRV
+  // 1. Duplicate supplier TIN + invoice number on another non-cancelled SRV
   if (srv.supplierTin && srv.invoiceNumber) {
     const dup = await prisma.srv.findFirst({
       where: {
@@ -476,7 +370,7 @@ export async function computeSrvWarnings(srvId: string): Promise<SrvWarning[]> {
     }
   }
 
-  // 3. Missing required photos
+  // 2. Missing required photos
   if (settings.invoicePhotoRequired) {
     const hasInvoicePhoto = srv.documents.some((d) => d.kind === "TAX_INVOICE");
     if (!hasInvoicePhoto) {
@@ -486,48 +380,6 @@ export async function computeSrvWarnings(srvId: string): Promise<SrvWarning[]> {
       });
     }
   }
-  if (
-    srv.entrySource === "CONTRACT_DELIVERY" &&
-    settings.contractPhotoRequired &&
-    srv.contractId
-  ) {
-    const contractDocs = await prisma.storedDocument.count({
-      where: { contractId: srv.contractId, removedAt: null },
-    });
-    if (contractDocs === 0) {
-      warnings.push({
-        code: "MISSING_REQUIRED_PHOTO",
-        message: "Missing required contract photo.",
-      });
-    }
-  }
-
-  // 4. Quantity above contract remaining
-  if (srv.contract) {
-    const remainingByContractItem = new Map<string, number>();
-    for (const ci of srv.contract.items) {
-      const received = ci.srvItems.reduce(
-        (s, x) => s + Number(x.baseQuantityAccepted),
-        0,
-      );
-      remainingByContractItem.set(
-        ci.id,
-        Math.max(0, Number(ci.quantity) - received),
-      );
-    }
-    for (const line of srv.items) {
-      if (!line.contractItemId) continue;
-      const rem = remainingByContractItem.get(line.contractItemId);
-      if (rem !== undefined && Number(line.baseQuantityAccepted) > rem) {
-        warnings.push({
-          code: "EXCEEDS_CONTRACT_REMAINING",
-          message: `Line ${line.lineNumber} exceeds remaining contract quantity (${rem}).`,
-          meta: { lineNumber: line.lineNumber, remaining: rem },
-        });
-      }
-    }
-  }
-
   return warnings;
 }
 
@@ -614,14 +466,6 @@ export async function getSrvDetail(stationId: string, srvId: string) {
       },
       signatures: {
         orderBy: { signedAt: "asc" },
-      },
-      contract: {
-        select: {
-          id: true,
-          referenceNumber: true,
-          title: true,
-          supplierName: true,
-        },
       },
       recordedBy: { select: { id: true, fullName: true } },
       verifiedBy: { select: { id: true, fullName: true } },

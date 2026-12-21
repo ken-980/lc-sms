@@ -6,11 +6,15 @@
  * Refuses to run when `NODE_ENV === "production"`. Idempotent.
  */
 import "dotenv/config";
+import { createHash, randomUUID } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
+import sharp from "sharp";
 import { Prisma, PrismaClient } from "../src/generated/prisma/client";
 import { AuditModule } from "../src/shared/audit/audit.types";
 import { hashPassword } from "../src/shared/security/password.hash";
+import { getStorageProvider } from "../src/shared/storage/local.storage.provider";
 import { bootstrapSuperAdmin, syncReferenceData } from "./seed";
+import { seedLedgerBooksAndDevData } from "../src/v1/stores/seed/ledger-books.seed";
 
 if (process.env.NODE_ENV === "production") {
   throw new Error("seed-dev must never run in production.");
@@ -126,7 +130,6 @@ const DEV_ITEMS = [
     uomCode: "RM",
     folioNumber: "F/4",
     openingQty: "250.0000",
-    unitCost: "65.0000",
     reorderLevel: "50.0000",
   },
   {
@@ -135,7 +138,6 @@ const DEV_ITEMS = [
     uomCode: "PKT",
     folioNumber: "F/133",
     openingQty: "120.0000",
-    unitCost: "18.5000",
     reorderLevel: "25.0000",
   },
   {
@@ -144,7 +146,6 @@ const DEV_ITEMS = [
     uomCode: "PKT",
     folioNumber: "F/3",
     openingQty: "100.0000",
-    unitCost: "28.0000",
     reorderLevel: "20.0000",
   },
   {
@@ -153,7 +154,6 @@ const DEV_ITEMS = [
     uomCode: "PKT",
     folioNumber: "F/166",
     openingQty: "80.0000",
-    unitCost: "42.0000",
     reorderLevel: "15.0000",
   },
   {
@@ -162,7 +162,6 @@ const DEV_ITEMS = [
     uomCode: "PKT",
     folioNumber: "F/151",
     openingQty: "150.0000",
-    unitCost: "8.0000",
     reorderLevel: "30.0000",
   },
   {
@@ -171,10 +170,123 @@ const DEV_ITEMS = [
     uomCode: "PC",
     folioNumber: "F/200",
     openingQty: "500.0000",
-    unitCost: "4.5000",
     reorderLevel: "100.0000",
   },
 ] as const;
+
+async function ensureSeedLedgerPage(
+  prisma: PrismaClient,
+  stationId: string,
+  actorId: string,
+  folio: { id: string },
+  ledgerType: "IT" | "PRINTING" | "STATIONERY" | "GENERAL",
+  articleName: string,
+  unitName: string,
+) {
+  const currentYear = new Date().getFullYear();
+  const openedOn = new Date(Date.UTC(currentYear, 0, 4));
+  await prisma.ledgerYear.upsert({
+    where: { stationId_year: { stationId, year: currentYear } },
+    update: {
+      status: "OPEN",
+      openedOn,
+      openedById: actorId,
+      closedAt: null,
+      closedById: null,
+    },
+    create: {
+      stationId,
+      year: currentYear,
+      status: "OPEN",
+      openedOn,
+      openedById: actorId,
+    },
+  });
+  await prisma.ledgerYear.updateMany({
+    where: { stationId, status: "OPEN", year: { not: currentYear } },
+    data: {
+      status: "CLOSED",
+      closedAt: new Date(),
+      closedById: actorId,
+    },
+  });
+
+  let book = await prisma.ledgerBook.findFirst({
+    where: { stationId, ledgerType, status: "OPEN" },
+  });
+  if (!book) {
+    const maxBook = await prisma.ledgerBook.aggregate({
+      where: { stationId, ledgerType },
+      _max: { bookNumber: true },
+    });
+    const bookNumber = (maxBook._max.bookNumber ?? 0) + 1;
+    book = await prisma.ledgerBook.create({
+      data: {
+        stationId,
+        ledgerType,
+        bookNumber,
+        name: `${ledgerType.charAt(0)}${ledgerType.slice(1).toLowerCase()} Book ${bookNumber}`,
+        status: "OPEN",
+        createdById: actorId,
+      },
+    });
+  }
+
+  const activePage = await prisma.ledgerPage.findFirst({
+    where: { folioId: folio.id, status: "ACTIVE" },
+  });
+  if (activePage) return activePage;
+
+  const maxPage = await prisma.ledgerPage.aggregate({
+    where: { bookId: book.id },
+    _max: { pageNumber: true },
+  });
+  return prisma.ledgerPage.create({
+    data: {
+      bookId: book.id,
+      folioId: folio.id,
+      pageNumber: (maxPage._max.pageNumber ?? 0) + 1,
+      articleNameSnapshot: articleName,
+      unitNameSnapshot: unitName,
+      status: "ACTIVE",
+    },
+  });
+}
+
+async function ensureDevUserSignature(userId: string): Promise<void> {
+  const activeSignature = await prisma.userSignature.findFirst({
+    where: { userId, isActive: true },
+    select: { storageKey: true },
+  });
+  if (activeSignature) {
+    const storedImage = await getStorageProvider().get(
+      activeSignature.storageKey,
+    );
+    if (storedImage) return;
+  }
+
+  const svg = Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"><path d="M12 72 C28 22 38 22 47 70 C55 105 74 25 86 55 C95 77 103 62 113 48 C122 36 129 36 135 62 C143 86 153 38 166 48 C179 58 186 70 200 47 C210 31 216 37 220 58 C228 86 239 70 250 42 C260 18 270 45 284 52" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  );
+  const image = await sharp(svg).png().toBuffer();
+  const storageKey = `dev-signatures/${userId}/seed-signature.png`;
+  await getStorageProvider().put(storageKey, image, "image/png");
+
+  await prisma.userSignature.updateMany({
+    where: { userId, isActive: true },
+    data: { isActive: false, supersededAt: new Date() },
+  });
+  await prisma.userSignature.create({
+    data: {
+      userId,
+      storageKey,
+      mimeType: "image/png",
+      sizeBytes: image.byteLength,
+      sha256: createHash("sha256").update(image).digest("hex"),
+      isActive: true,
+    },
+  });
+}
 
 /**
  * Seeds demonstration ledger data for the Stores Ledger UI.
@@ -192,8 +304,8 @@ export async function seedDemoLedger(
   stationId: string,
 ): Promise<void> {
   const storekeeper = await prisma.user.findFirst({
-    where: { userRoles: { some: { role: { code: "STOREKEEPER" } } } },
-    select: { id: true },
+    where: { userRoles: { some: { role: { code: "STORE_KEEPER" } } } },
+    select: { id: true, fullName: true },
   });
 
   if (!storekeeper) {
@@ -204,12 +316,12 @@ export async function seedDemoLedger(
     select: { id: true, name: true },
   });
   const units = await prisma.unitOfMeasure.findMany({
-    select: { id: true, symbol: true },
+    select: { id: true, name: true, code: true },
   });
   const stationery = categories.find((c) => /station/i.test(c.name))?.id;
   const itCategory = categories.find((c) => /\bit\b|ict/i.test(c.name))?.id;
-  const ream = units.find((u) => /ream/i.test(u.symbol))?.id;
-  const piece = units.find((u) => /pc|piece|unit/i.test(u.symbol))?.id;
+  const ream = units.find((u) => /ream/i.test(u.name))?.id;
+  const piece = units.find((u) => /pc|piece|unit/i.test(u.name))?.id;
 
   if (!stationery || !itCategory || !ream || !piece) {
     throw new Error(
@@ -223,7 +335,6 @@ export async function seedDemoLedger(
     categoryId: string;
     unitOfMeasureId: string;
     reorderLevel: string;
-    averageUnitCost: string;
     entries: Array<{
       date: string;
       entryType: "OPENING_BALANCE" | "RECEIPT" | "ISSUE" | "RETURN";
@@ -240,7 +351,6 @@ export async function seedDemoLedger(
       categoryId: stationery,
       unitOfMeasureId: ream,
       reorderLevel: "20.0000",
-      averageUnitCost: "25.4000",
       entries: [
         {
           date: "2026-01-04",
@@ -292,7 +402,6 @@ export async function seedDemoLedger(
       categoryId: stationery,
       unitOfMeasureId: piece,
       reorderLevel: "50.0000",
-      averageUnitCost: "2.1500",
       entries: [
         {
           date: "2026-01-04",
@@ -332,7 +441,6 @@ export async function seedDemoLedger(
       categoryId: stationery,
       unitOfMeasureId: piece,
       reorderLevel: "15.0000",
-      averageUnitCost: "18.7500",
       entries: [
         {
           date: "2026-01-04",
@@ -372,7 +480,6 @@ export async function seedDemoLedger(
       categoryId: itCategory,
       unitOfMeasureId: piece,
       reorderLevel: "6.0000",
-      averageUnitCost: "480.0000",
       entries: [
         {
           date: "2026-01-04",
@@ -418,7 +525,6 @@ export async function seedDemoLedger(
       categoryId: itCategory,
       unitOfMeasureId: piece,
       reorderLevel: "10.0000",
-      averageUnitCost: "95.0000",
       entries: [
         {
           date: "2026-01-04",
@@ -477,7 +583,6 @@ export async function seedDemoLedger(
         stationId,
         folioNumber: String(index + 1),
         balance: "0.0000",
-        averageUnitCost: article.averageUnitCost,
       },
     });
 
@@ -485,6 +590,18 @@ export async function seedDemoLedger(
       where: { folioId: folio.id },
     });
     if (existing > 0) continue;
+
+    const unit = units.find((u) => u.id === article.unitOfMeasureId);
+    const ledgerType = article.categoryId === itCategory ? "IT" : "STATIONERY";
+    const page = await ensureSeedLedgerPage(
+      prisma,
+      stationId,
+      storekeeper.id,
+      folio,
+      ledgerType,
+      article.name,
+      unit?.name ?? unit?.code ?? "",
+    );
 
     let balance = 0;
 
@@ -494,16 +611,16 @@ export async function seedDemoLedger(
       await prisma.stockLedgerEntry.create({
         data: {
           folioId: folio.id,
+          pageId: page.id,
+          rowNumber: article.entries.indexOf(entry) + 1,
           entryType: entry.entryType,
+          entryDate: new Date(`${entry.date}T00:00:00.000Z`),
           quantityIn: (entry.in ?? 0).toFixed(4),
           quantityOut: (entry.out ?? 0).toFixed(4),
           balanceAfter: balance.toFixed(4),
-          unitCost: article.averageUnitCost,
-          totalValue: (
-            (entry.in ?? 0) * Number(article.averageUnitCost)
-          ).toFixed(2),
           remarks: entry.remarks,
           createdById: storekeeper.id,
+          signerNameSnapshot: storekeeper.fullName,
           createdAt: new Date(`${entry.date}T09:00:00.000Z`),
         },
       });
@@ -517,13 +634,12 @@ export async function seedDemoLedger(
 }
 
 /**
- * Seeds development departments, users, stationery items, opening ledger
- * balances, and document sequences.
+ * Seeds development departments, users, stationery items, and document sequences.
  *
  * @param {string} password Plaintext dev seed password (hashed once before DB writes).
- * @returns {Promise<void>}
+ * @returns Seeded actor, station, and item identifiers.
  */
-async function seedDevFixtures(password: string): Promise<void> {
+async function seedDevFixtures(password: string) {
   const superAdmin = await prisma.user.findFirst({
     where: {
       deletedAt: null,
@@ -572,6 +688,7 @@ async function seedDevFixtures(password: string): Promise<void> {
 
   // 2. Users + role assignments + department head link
   let stockControlUserId = superAdmin.id;
+  let seniorStoreKeeperId = superAdmin.id;
 
   for (const u of USERS) {
     const user = await prisma.user.upsert({
@@ -607,6 +724,9 @@ async function seedDevFixtures(password: string): Promise<void> {
     if (u.role === "STOCK_CONTROL_OFFICER") {
       stockControlUserId = user.id;
     }
+    if (u.role === "SENIOR_STORE_KEEPER") {
+      seniorStoreKeeperId = user.id;
+    }
 
     const hasRole = await prisma.userRole.findFirst({
       where: { userId: user.id, roleId: roleId(u.role), status: "ACTIVE" },
@@ -641,7 +761,7 @@ async function seedDevFixtures(password: string): Promise<void> {
   });
 
   const uoms = await prisma.unitOfMeasure.findMany({
-    select: { id: true, code: true },
+    select: { id: true, code: true, name: true },
   });
   const uomId = (code: string) => {
     const u = uoms.find((x) => x.code === code);
@@ -649,7 +769,15 @@ async function seedDevFixtures(password: string): Promise<void> {
     return u.id;
   };
 
-  // 4. Items, StockFolios (balance 0), and OPENING_BALANCE ledger entries
+  // 4. Items and StockFolios (balance 0)
+  const itemIdsByCode: Record<string, string> = {};
+  const openingBalanceItems: Array<{
+    itemId: string;
+    unitId: string;
+    quantity: number;
+    targetLedgerType: "STATIONERY";
+  }> = [];
+
   for (const itemSpec of DEV_ITEMS) {
     const item = await prisma.item.upsert({
       where: { code: itemSpec.code },
@@ -677,43 +805,21 @@ async function seedDevFixtures(password: string): Promise<void> {
           stationId: garoStation.id,
         },
       },
-      update: {
-        averageUnitCost: new Prisma.Decimal(itemSpec.unitCost),
-      },
+      update: {},
       create: {
         itemId: item.id,
         stationId: garoStation.id,
         folioNumber: itemSpec.folioNumber,
         balance: new Prisma.Decimal(0),
-        averageUnitCost: new Prisma.Decimal(itemSpec.unitCost),
       },
     });
-
-    // Skip if opening balance entry already exists (partial unique index protection)
-    const existingOpening = await prisma.stockLedgerEntry.findFirst({
-      where: { folioId: folio.id, entryType: "OPENING_BALANCE" },
-      select: { id: true },
+    itemIdsByCode[itemSpec.code] = item.id;
+    openingBalanceItems.push({
+      itemId: item.id,
+      unitId: uomId(itemSpec.uomCode),
+      quantity: Number(itemSpec.openingQty),
+      targetLedgerType: "STATIONERY",
     });
-
-    if (!existingOpening) {
-      const qty = new Prisma.Decimal(itemSpec.openingQty);
-      const cost = new Prisma.Decimal(itemSpec.unitCost);
-      const totalVal = qty.mul(cost).toDecimalPlaces(2);
-
-      await prisma.stockLedgerEntry.create({
-        data: {
-          folioId: folio.id,
-          entryType: "OPENING_BALANCE",
-          quantityIn: qty,
-          quantityOut: new Prisma.Decimal(0),
-          balanceAfter: qty,
-          unitCost: cost,
-          totalValue: totalVal,
-          remarks: "Initial development seed opening balance",
-          createdById: stockControlUserId,
-        },
-      });
-    }
   }
 
   // 5. Document Sequences for GARO / Current Year (update: {} preserves counters)
@@ -753,10 +859,60 @@ async function seedDevFixtures(password: string): Promise<void> {
     },
   });
 
-  // 6. Summary Audit Log
+  const a4ItemId = itemIdsByCode["DEV-STN-0001"];
+  if (!a4ItemId) throw new Error("A4 Paper dev item was not seeded.");
+
+  return {
+    stationId: garoStation.id,
+    superAdminId: superAdmin.id,
+    stockControlUserId,
+    seniorStoreKeeperId,
+    a4ItemId,
+    boxUnitId: uoms.find((u) => u.code === "BOX")?.id,
+    reamUnitId: uoms.find((u) => u.code === "RM")?.id,
+    openingBalanceItems,
+  };
+}
+
+/**
+ * Dev seed entry point.
+ * @returns {Promise<void>}
+ */
+async function main(): Promise<void> {
+  const superAdminRoleId = await syncReferenceData();
+  await bootstrapSuperAdmin(superAdminRoleId);
+
+  const {
+    stationId,
+    superAdminId,
+    seniorStoreKeeperId,
+    stockControlUserId,
+    a4ItemId,
+    boxUnitId,
+    reamUnitId,
+    openingBalanceItems,
+  } = await seedDevFixtures(devSeedPassword);
+
+  await ensureDevUserSignature(stockControlUserId);
+  await ensureDevUserSignature(seniorStoreKeeperId);
+
+  const seniorStoreKeeperSessionId = randomUUID();
+  const stockControlSessionId = randomUUID();
+  await seedLedgerBooksAndDevData(prisma, {
+    stationId,
+    seniorStoreKeeperId,
+    seniorStoreKeeperSessionId,
+    stockControlUserId,
+    stockControlSessionId,
+    a4ItemId,
+    boxUnitId,
+    reamUnitId,
+    openingBalanceItems,
+  });
+
   await prisma.auditLog.create({
     data: {
-      actorId: superAdmin.id,
+      actorId: superAdminId,
       action: "dev.seed",
       module: AuditModule.SYSTEM,
       recordType: "DevSeed",
@@ -772,16 +928,6 @@ async function seedDevFixtures(password: string): Promise<void> {
 
   console.log("\nDev accounts & stationery stock ready:");
   for (const u of USERS) console.log(`  ${u.username.padEnd(24)} ${u.role}`);
-}
-
-/**
- * Dev seed entry point.
- * @returns {Promise<void>}
- */
-async function main(): Promise<void> {
-  const superAdminRoleId = await syncReferenceData();
-  await bootstrapSuperAdmin(superAdminRoleId);
-  await seedDevFixtures(devSeedPassword);
 }
 
 main()

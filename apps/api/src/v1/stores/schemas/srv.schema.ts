@@ -42,25 +42,14 @@ export const createSrvBodySchema = z
     receiptDate: isoDateSchema,
     receivedFrom: z.string().trim().max(200).optional(),
     onAccountOf: z.string().trim().max(300).optional(),
-    contractId: z.string().uuid().optional(),
     deliveryNoteNumber: z.string().trim().max(60).optional(),
     returnVoucherRef: z.string().trim().max(60).optional(),
     invoiceNumber: z.string().trim().max(60).optional(),
     invoiceDate: isoDateSchema.optional(),
     supplierTin: z.string().trim().max(40).optional(),
-    invoiceExclusiveTotal: z.coerce.number().nonnegative().optional(),
-    vatAmount: z.coerce.number().nonnegative().optional(),
-    invoiceTotal: z.coerce.number().nonnegative().optional(),
     remarks: z.string().trim().max(1000).optional(),
   })
   .superRefine((val, ctx) => {
-    if (val.entrySource === "CONTRACT_DELIVERY" && !val.contractId) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["contractId"],
-        message: "contractId is required for CONTRACT_DELIVERY.",
-      });
-    }
     if (val.entrySource === "RETURN" && !val.returnVoucherRef) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -77,8 +66,6 @@ export const srvLineInputSchema = z
     quantityReceived: z.coerce.number().min(0),
     quantityAccepted: z.coerce.number().min(0),
     rejectionReason: z.string().trim().max(255).optional(),
-    unitPrice: z.coerce.number().min(0),
-    contractItemId: z.string().uuid().optional(),
     batchNumber: z.string().trim().max(60).optional(),
     expiryDate: isoDateSchema.optional(),
     creditToGroup: z.string().trim().max(20).optional(),

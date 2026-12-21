@@ -80,12 +80,7 @@ export async function uploadDocumentPhoto(params: {
   let srvStatus: string | null = null;
 
   if (params.parentType === "contract") {
-    const contract = await prisma.storeContract.findFirst({
-      where: { id: params.parentId, stationId: params.stationId },
-      select: { id: true },
-    });
-    if (!contract)
-      throw HttpError.notFound("Contract not found at this station.");
+    throw HttpError.notFound("Contract documents are no longer supported.");
   } else {
     const srv = await prisma.srv.findFirst({
       where: { id: params.parentId, stationId: params.stationId },
@@ -96,14 +91,12 @@ export async function uploadDocumentPhoto(params: {
   }
 
   const normalized = await normalizeDocumentImage(params.rawBuffer);
-  const folder = params.parentType === "contract" ? "contracts" : "srvs";
+  const folder = "srvs";
   const storageKey = `documents/${folder}/${params.parentId}/${normalized.sha256}.jpg`;
 
   const duplicate = await prisma.storedDocument.findFirst({
     where: {
-      ...(params.parentType === "contract"
-        ? { contractId: params.parentId }
-        : { srvId: params.parentId }),
+      srvId: params.parentId,
       sha256: normalized.sha256,
       removedAt: null,
     },
@@ -124,15 +117,14 @@ export async function uploadDocumentPhoto(params: {
     const doc = await tx.storedDocument.create({
       data: {
         kind: params.kind,
-        contractId: params.parentType === "contract" ? params.parentId : null,
-        srvId: params.parentType === "srv" ? params.parentId : null,
+        srvId: params.parentId,
         pageNumber: params.pageNumber,
         storageKey,
         mimeType: normalized.mimeType,
         sizeBytes: normalized.buffer.byteLength,
         sha256: normalized.sha256,
-        originalFileName: params.originalFileName ?? null,
-        description: params.description ?? null,
+        originalFileName: params.originalFileName,
+        description: params.description,
         uploadedById: params.actorId,
       },
     });
@@ -186,14 +178,13 @@ export async function getDocumentFile(params: {
   const doc = await prisma.storedDocument.findUnique({
     where: { id: params.documentId },
     include: {
-      contract: { select: { stationId: true } },
       srv: { select: { stationId: true } },
     },
   });
 
   if (!doc) throw HttpError.notFound("Document not found.");
 
-  const ownerStationId = doc.contract?.stationId ?? doc.srv?.stationId ?? null;
+  const ownerStationId = doc.srv?.stationId ?? null;
   const canReadAll =
     params.roles.includes("SUPER_ADMIN") ||
     params.roles.includes("SYSTEM_ADMIN") ||

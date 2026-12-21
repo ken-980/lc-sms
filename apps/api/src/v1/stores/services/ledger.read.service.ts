@@ -33,8 +33,6 @@ export interface LedgerFolioRow {
   categoryName: string | null;
   unitSymbol: string | null;
   balance: number;
-  averageUnitCost: number;
-  stockValue: number;
   lastMovementAt: string | null;
   reorderLevel: number;
   status: FolioStatus;
@@ -56,8 +54,6 @@ export interface LedgerFolioDetail {
     name: string;
   };
   balance: number;
-  averageUnitCost: number;
-  stockValue: number;
   maximumStock?: number;
   minimumStock?: number;
   reorderLevel?: number;
@@ -75,8 +71,6 @@ export interface LedgerEntryRow {
   quantity: number;
   direction: "receipt" | "issue";
   balanceAfter: number;
-  unitCost: number;
-  totalValue: number;
   signatureInitials: string;
   sivId: string | null;
   srvId: string | null;
@@ -93,8 +87,6 @@ export interface LedgerBalanceRow {
   balance: number;
   reorderLevel: number;
   status: BalanceStatus;
-  averageUnitCost: number;
-  stockValue: number;
 }
 
 /**
@@ -229,7 +221,7 @@ function decodeEntryCursor(
  *
  * @param {string} stationId Station ID resolved from the user's session/account.
  * @param {ListFoliosQuery} query Validated query parameters.
- * @returns {Promise<{ data: LedgerFolioRow[]; meta: { page: number; pageSize: number; total: number; totalPages: number; totalStockValue: number } }>} Paginated folios and summary stock value.
+ * @returns {Promise<{ data: LedgerFolioRow[]; meta: { page: number; pageSize: number; total: number; totalPages: number } }>} Paginated folios.
  */
 export async function listStationFolios(
   stationId: string,
@@ -282,7 +274,6 @@ export async function listStationFolios(
   const mapped: LedgerFolioRow[] = folios
     .map((f) => {
       const balance = Number(f.balance);
-      const averageUnitCost = Number(f.averageUnitCost);
       const reorderLevel = Number(f.item.reorderLevel ?? 0);
       const status = computeFolioStatus(balance, reorderLevel);
       const lastMovementAt = f.entries[0]?.createdAt
@@ -291,14 +282,12 @@ export async function listStationFolios(
 
       return {
         folioId: f.id,
-        folioNumber: f.folioNumber,
+        folioNumber: f.folioNumber ?? "",
         itemCode: f.item.code,
         itemName: f.item.name,
         categoryName: f.item.category?.name ?? null,
         unitSymbol: f.item.unitOfMeasure?.code ?? null,
         balance,
-        averageUnitCost,
-        stockValue: roundTwo(balance * averageUnitCost),
         lastMovementAt,
         reorderLevel,
         status,
@@ -324,9 +313,6 @@ export async function listStationFolios(
     }
   });
 
-  const totalStockValue = roundTwo(
-    mapped.reduce((acc, row) => acc + row.stockValue, 0),
-  );
   const total = mapped.length;
   const totalPages = Math.max(1, Math.ceil(total / query.pageSize));
   const safePage = Math.min(query.page, totalPages);
@@ -340,7 +326,6 @@ export async function listStationFolios(
       pageSize: query.pageSize,
       total,
       totalPages,
-      totalStockValue,
     },
   };
 }
@@ -362,7 +347,6 @@ export async function getStationFolioById(
   const folio = await prisma.stockFolio.findFirst({
     where: { id: folioId, stationId },
     include: {
-      station: { select: { id: true, code: true, name: true } },
       item: {
         include: {
           category: { select: { name: true } },
@@ -375,16 +359,20 @@ export async function getStationFolioById(
   if (!folio) {
     throw HttpError.notFound("Stock folio not found at this station.");
   }
+  const station = await prisma.station.findUnique({
+    where: { id: stationId },
+    select: { id: true, code: true, name: true },
+  });
+  if (!station) throw HttpError.notFound("Station not found.");
 
   const balance = Number(folio.balance);
-  const averageUnitCost = Number(folio.averageUnitCost);
   const canSeeThresholds = roles.some((role) =>
     RESTRICTED_STOCK_LEVEL_ROLES.has(role),
   );
 
   const baseDetail: LedgerFolioDetail = {
     folioId: folio.id,
-    folioNumber: folio.folioNumber,
+    folioNumber: folio.folioNumber ?? "",
     item: {
       id: folio.item.id,
       code: folio.item.code,
@@ -392,10 +380,8 @@ export async function getStationFolioById(
       categoryName: folio.item.category?.name ?? null,
     },
     unitSymbol: folio.item.unitOfMeasure?.code ?? null,
-    station: folio.station,
+    station,
     balance,
-    averageUnitCost,
-    stockValue: roundTwo(balance * averageUnitCost),
   };
 
   if (canSeeThresholds) {
@@ -581,8 +567,6 @@ export async function listFolioEntries(
       quantity,
       direction,
       balanceAfter: Number(entry.balanceAfter),
-      unitCost: Number(entry.unitCost),
-      totalValue: Number(entry.totalValue),
       signatureInitials: formatInitials(entry.createdBy?.fullName),
       sivId: entry.sivId ?? null,
       srvId: entry.srvId ?? null,
@@ -617,7 +601,7 @@ export async function listFolioEntries(
  *
  * @param {string} stationId Station ID resolved from the user's session/account.
  * @param {ListLedgerBalancesQuery} query Validated query parameters.
- * @returns {Promise<{ data: LedgerBalanceRow[]; meta: { total: number; totalStockValue: number; belowReorder: number; atZero: number } }>} Balance rows and summary counts.
+ * @returns {Promise<{ data: LedgerBalanceRow[]; meta: { total: number; belowReorder: number; atZero: number } }>} Balance rows and summary counts.
  */
 export async function listStationBalances(
   stationId: string,
@@ -651,7 +635,6 @@ export async function listStationBalances(
   const allRows: LedgerBalanceRow[] = folios.map((f) => {
     const balance = Number(f.balance);
     const reorderLevel = Number(f.item.reorderLevel ?? 0);
-    const averageUnitCost = Number(f.averageUnitCost);
     const status = computeBalanceStatus(balance, reorderLevel);
 
     return {
@@ -662,8 +645,6 @@ export async function listStationBalances(
       balance,
       reorderLevel,
       status,
-      averageUnitCost,
-      stockValue: roundTwo(balance * averageUnitCost),
     };
   });
 
@@ -671,9 +652,6 @@ export async function listStationBalances(
     ? allRows.filter((r) => r.status === query.status)
     : allRows;
 
-  const totalStockValue = roundTwo(
-    filtered.reduce((sum, r) => sum + r.stockValue, 0),
-  );
   const belowReorder = filtered.filter((r) => r.status === "reorder").length;
   const atZero = filtered.filter((r) => r.status === "zero").length;
 
@@ -684,7 +662,6 @@ export async function listStationBalances(
     data,
     meta: {
       total: filtered.length,
-      totalStockValue,
       belowReorder,
       atZero,
     },
