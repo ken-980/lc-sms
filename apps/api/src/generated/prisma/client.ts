@@ -229,8 +229,3 @@ export type SrvItem = Prisma.SrvItemModel
  * removed with a reason (trigger allows only those fields to change).
  */
 export type StoredDocument = Prisma.StoredDocumentModel
-/**
- * Model SrvEvent
- * 
- */
-export type SrvEvent = Prisma.SrvEventModel

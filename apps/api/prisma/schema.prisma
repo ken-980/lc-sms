@@ -1453,8 +1453,7 @@ model Srv {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   items         SrvItem[]
-  events        SrvEvent[]                      // add this line
-
+  events        SrvEvent[]
   documents     StoredDocument[]
   signatures    DocumentSignature[]
   ledgerEntries StockLedgerEntry[]
@@ -1464,7 +1463,6 @@ model Srv {
   @@unique([stationId, srvNumber])
   @@index([stationId, status])
   @@index([receiptDate])
-  @@index([supplierTin, invoiceNumber])
   @@index([recordedById])
   @@index([supplierTin, invoiceNumber])
   @@index([receiptVoucherNumber])

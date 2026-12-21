@@ -1241,20 +1241,6 @@ export type SrvUpdateOneRequiredWithoutDocumentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SrvUpdateToOneWithWhereWithoutDocumentsInput, Prisma.SrvUpdateWithoutDocumentsInput>, Prisma.SrvUncheckedUpdateWithoutDocumentsInput>
 }
 
-export type SrvCreateNestedOneWithoutEventsInput = {
-  create?: Prisma.XOR<Prisma.SrvCreateWithoutEventsInput, Prisma.SrvUncheckedCreateWithoutEventsInput>
-  connectOrCreate?: Prisma.SrvCreateOrConnectWithoutEventsInput
-  connect?: Prisma.SrvWhereUniqueInput
-}
-
-export type SrvUpdateOneRequiredWithoutEventsNestedInput = {
-  create?: Prisma.XOR<Prisma.SrvCreateWithoutEventsInput, Prisma.SrvUncheckedCreateWithoutEventsInput>
-  connectOrCreate?: Prisma.SrvCreateOrConnectWithoutEventsInput
-  upsert?: Prisma.SrvUpsertWithoutEventsInput
-  connect?: Prisma.SrvWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.SrvUpdateToOneWithWhereWithoutEventsInput, Prisma.SrvUpdateWithoutEventsInput>, Prisma.SrvUncheckedUpdateWithoutEventsInput>
-}
-
 export type SrvCreateWithoutStationInput = {
   id?: string
   srvNumber?: string | null
@@ -1899,7 +1885,6 @@ export type SrvCreateWithoutEventsInput = {
   verifiedBy?: Prisma.UserCreateNestedOneWithoutSrvsVerifiedInput
   cancelledBy?: Prisma.UserCreateNestedOneWithoutSrvsCancelledInput
   items?: Prisma.SrvItemCreateNestedManyWithoutSrvInput
-  events?: Prisma.SrvEventCreateNestedManyWithoutSrvInput
   documents?: Prisma.StoredDocumentCreateNestedManyWithoutSrvInput
   signatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSrvInput
   ledgerEntries?: Prisma.StockLedgerEntryCreateNestedManyWithoutSrvInput
@@ -1937,7 +1922,6 @@ export type SrvUncheckedCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.SrvItemUncheckedCreateNestedManyWithoutSrvInput
-  events?: Prisma.SrvEventUncheckedCreateNestedManyWithoutSrvInput
   documents?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutSrvInput
   signatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSrvInput
   ledgerEntries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutSrvInput
@@ -1991,7 +1975,6 @@ export type SrvUpdateWithoutEventsInput = {
   verifiedBy?: Prisma.UserUpdateOneWithoutSrvsVerifiedNestedInput
   cancelledBy?: Prisma.UserUpdateOneWithoutSrvsCancelledNestedInput
   items?: Prisma.SrvItemUpdateManyWithoutSrvNestedInput
-  events?: Prisma.SrvEventUpdateManyWithoutSrvNestedInput
   documents?: Prisma.StoredDocumentUpdateManyWithoutSrvNestedInput
   signatures?: Prisma.DocumentSignatureUpdateManyWithoutSrvNestedInput
   ledgerEntries?: Prisma.StockLedgerEntryUpdateManyWithoutSrvNestedInput
@@ -2029,7 +2012,6 @@ export type SrvUncheckedUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SrvItemUncheckedUpdateManyWithoutSrvNestedInput
-  events?: Prisma.SrvEventUncheckedUpdateManyWithoutSrvNestedInput
   documents?: Prisma.StoredDocumentUncheckedUpdateManyWithoutSrvNestedInput
   signatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSrvNestedInput
   ledgerEntries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSrvNestedInput
@@ -2270,6 +2252,177 @@ export type SrvUncheckedCreateWithoutItemsInput = {
   cancelReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  items?: Prisma.SrvItemUncheckedCreateNestedManyWithoutSrvInput
+  events?: Prisma.SrvEventUncheckedCreateNestedManyWithoutSrvInput
+  documents?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutSrvInput
+  signatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSrvInput
+  ledgerEntries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutSrvInput
+  events?: Prisma.SrvEventUncheckedCreateNestedManyWithoutSrvInput
+}
+
+export type SrvCreateOrConnectWithoutLedgerEntriesInput = {
+  where: Prisma.SrvWhereUniqueInput
+  create: Prisma.XOR<Prisma.SrvCreateWithoutLedgerEntriesInput, Prisma.SrvUncheckedCreateWithoutLedgerEntriesInput>
+}
+
+export type SrvUpsertWithoutLedgerEntriesInput = {
+  update: Prisma.XOR<Prisma.SrvUpdateWithoutLedgerEntriesInput, Prisma.SrvUncheckedUpdateWithoutLedgerEntriesInput>
+  create: Prisma.XOR<Prisma.SrvCreateWithoutLedgerEntriesInput, Prisma.SrvUncheckedCreateWithoutLedgerEntriesInput>
+  where?: Prisma.SrvWhereInput
+}
+
+export type SrvUpdateToOneWithWhereWithoutLedgerEntriesInput = {
+  where?: Prisma.SrvWhereInput
+  data: Prisma.XOR<Prisma.SrvUpdateWithoutLedgerEntriesInput, Prisma.SrvUncheckedUpdateWithoutLedgerEntriesInput>
+}
+
+export type SrvUpdateWithoutLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  srvNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  entrySource?: Prisma.EnumStockReceiptSourceFieldUpdateOperationsInput | $Enums.StockReceiptSource
+  status?: Prisma.EnumSrvStatusFieldUpdateOperationsInput | $Enums.SrvStatus
+  receiptDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supplierPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supplierEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supplierTin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onAccountOf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptVoucherNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryNoteNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnVoucherRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invoiceExclusiveTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  vatAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  invoiceTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  station?: Prisma.StationUpdateOneRequiredWithoutSrvsNestedInput
+  recordedBy?: Prisma.UserUpdateOneRequiredWithoutSrvsRecordedNestedInput
+  verifiedBy?: Prisma.UserUpdateOneWithoutSrvsVerifiedNestedInput
+  cancelledBy?: Prisma.UserUpdateOneWithoutSrvsCancelledNestedInput
+  items?: Prisma.SrvItemUpdateManyWithoutSrvNestedInput
+  events?: Prisma.SrvEventUpdateManyWithoutSrvNestedInput
+  documents?: Prisma.StoredDocumentUpdateManyWithoutSrvNestedInput
+  signatures?: Prisma.DocumentSignatureUpdateManyWithoutSrvNestedInput
+  ledgerEntries?: Prisma.StockLedgerEntryUpdateManyWithoutSrvNestedInput
+  events?: Prisma.SrvEventUpdateManyWithoutSrvNestedInput
+}
+
+export type SrvUncheckedUpdateWithoutLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  srvNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stationId?: Prisma.StringFieldUpdateOperationsInput | string
+  entrySource?: Prisma.EnumStockReceiptSourceFieldUpdateOperationsInput | $Enums.StockReceiptSource
+  status?: Prisma.EnumSrvStatusFieldUpdateOperationsInput | $Enums.SrvStatus
+  receiptDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supplierPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supplierEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supplierTin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onAccountOf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptVoucherNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryNoteNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  returnVoucherRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invoiceExclusiveTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  vatAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  invoiceTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.SrvItemUncheckedUpdateManyWithoutSrvNestedInput
+  events?: Prisma.SrvEventUncheckedUpdateManyWithoutSrvNestedInput
+  documents?: Prisma.StoredDocumentUncheckedUpdateManyWithoutSrvNestedInput
+  signatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSrvNestedInput
+  ledgerEntries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSrvNestedInput
+  events?: Prisma.SrvEventUncheckedUpdateManyWithoutSrvNestedInput
+}
+
+export type SrvCreateWithoutItemsInput = {
+  id?: string
+  srvNumber?: string | null
+  entrySource: $Enums.StockReceiptSource
+  status?: $Enums.SrvStatus
+  receiptDate: Date | string
+  receivedFrom?: string | null
+  supplierPhone?: string | null
+  supplierEmail?: string | null
+  supplierTin?: string | null
+  onAccountOf?: string | null
+  receiptVoucherNumber?: string | null
+  deliveryNoteNumber?: string | null
+  returnVoucherRef?: string | null
+  invoiceNumber?: string | null
+  invoiceDate?: Date | string | null
+  invoiceExclusiveTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  vatAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  invoiceTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: string | null
+  verifiedAt?: Date | string | null
+  postedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  cancelReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  station: Prisma.StationCreateNestedOneWithoutSrvsInput
+  recordedBy: Prisma.UserCreateNestedOneWithoutSrvsRecordedInput
+  verifiedBy?: Prisma.UserCreateNestedOneWithoutSrvsVerifiedInput
+  cancelledBy?: Prisma.UserCreateNestedOneWithoutSrvsCancelledInput
+  events?: Prisma.SrvEventCreateNestedManyWithoutSrvInput
+  documents?: Prisma.StoredDocumentCreateNestedManyWithoutSrvInput
+  signatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSrvInput
+  ledgerEntries?: Prisma.StockLedgerEntryCreateNestedManyWithoutSrvInput
+  events?: Prisma.SrvEventCreateNestedManyWithoutSrvInput
+}
+
+export type SrvUncheckedCreateWithoutItemsInput = {
+  id?: string
+  srvNumber?: string | null
+  stationId: string
+  entrySource: $Enums.StockReceiptSource
+  status?: $Enums.SrvStatus
+  receiptDate: Date | string
+  receivedFrom?: string | null
+  supplierPhone?: string | null
+  supplierEmail?: string | null
+  supplierTin?: string | null
+  onAccountOf?: string | null
+  receiptVoucherNumber?: string | null
+  deliveryNoteNumber?: string | null
+  returnVoucherRef?: string | null
+  invoiceNumber?: string | null
+  invoiceDate?: Date | string | null
+  invoiceExclusiveTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  vatAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  invoiceTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: string | null
+  recordedById: string
+  verifiedById?: string | null
+  verifiedAt?: Date | string | null
+  postedAt?: Date | string | null
+  cancelledById?: string | null
+  cancelledAt?: Date | string | null
+  cancelReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
   events?: Prisma.SrvEventUncheckedCreateNestedManyWithoutSrvInput
   documents?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutSrvInput
   signatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSrvInput
@@ -2366,7 +2519,6 @@ export type SrvUncheckedUpdateWithoutItemsInput = {
   documents?: Prisma.StoredDocumentUncheckedUpdateManyWithoutSrvNestedInput
   signatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSrvNestedInput
   ledgerEntries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSrvNestedInput
-  events?: Prisma.SrvEventUncheckedUpdateManyWithoutSrvNestedInput
 }
 
 export type SrvCreateWithoutDocumentsInput = {
@@ -2404,7 +2556,6 @@ export type SrvCreateWithoutDocumentsInput = {
   events?: Prisma.SrvEventCreateNestedManyWithoutSrvInput
   signatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSrvInput
   ledgerEntries?: Prisma.StockLedgerEntryCreateNestedManyWithoutSrvInput
-  events?: Prisma.SrvEventCreateNestedManyWithoutSrvInput
 }
 
 export type SrvUncheckedCreateWithoutDocumentsInput = {
@@ -2442,7 +2593,6 @@ export type SrvUncheckedCreateWithoutDocumentsInput = {
   events?: Prisma.SrvEventUncheckedCreateNestedManyWithoutSrvInput
   signatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSrvInput
   ledgerEntries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutSrvInput
-  events?: Prisma.SrvEventUncheckedCreateNestedManyWithoutSrvInput
 }
 
 export type SrvCreateOrConnectWithoutDocumentsInput = {
@@ -2496,7 +2646,6 @@ export type SrvUpdateWithoutDocumentsInput = {
   events?: Prisma.SrvEventUpdateManyWithoutSrvNestedInput
   signatures?: Prisma.DocumentSignatureUpdateManyWithoutSrvNestedInput
   ledgerEntries?: Prisma.StockLedgerEntryUpdateManyWithoutSrvNestedInput
-  events?: Prisma.SrvEventUpdateManyWithoutSrvNestedInput
 }
 
 export type SrvUncheckedUpdateWithoutDocumentsInput = {
@@ -2532,162 +2681,6 @@ export type SrvUncheckedUpdateWithoutDocumentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SrvItemUncheckedUpdateManyWithoutSrvNestedInput
   events?: Prisma.SrvEventUncheckedUpdateManyWithoutSrvNestedInput
-  signatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSrvNestedInput
-  ledgerEntries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSrvNestedInput
-}
-
-export type SrvCreateWithoutEventsInput = {
-  id?: string
-  srvNumber?: string | null
-  entrySource: $Enums.StockReceiptSource
-  status?: $Enums.SrvStatus
-  receiptDate: Date | string
-  receivedFrom?: string | null
-  onAccountOf?: string | null
-  deliveryNoteNumber?: string | null
-  returnVoucherRef?: string | null
-  invoiceNumber?: string | null
-  invoiceDate?: Date | string | null
-  supplierTin?: string | null
-  invoiceExclusiveTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  vatAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  invoiceTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  remarks?: string | null
-  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  verifiedAt?: Date | string | null
-  postedAt?: Date | string | null
-  cancelledAt?: Date | string | null
-  cancelReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  station: Prisma.StationCreateNestedOneWithoutSrvsInput
-  contract?: Prisma.StoreContractCreateNestedOneWithoutSrvsInput
-  recordedBy: Prisma.UserCreateNestedOneWithoutSrvsRecordedInput
-  verifiedBy?: Prisma.UserCreateNestedOneWithoutSrvsVerifiedInput
-  cancelledBy?: Prisma.UserCreateNestedOneWithoutSrvsCancelledInput
-  items?: Prisma.SrvItemCreateNestedManyWithoutSrvInput
-  documents?: Prisma.StoredDocumentCreateNestedManyWithoutSrvInput
-  signatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSrvInput
-  ledgerEntries?: Prisma.StockLedgerEntryCreateNestedManyWithoutSrvInput
-}
-
-export type SrvUncheckedCreateWithoutEventsInput = {
-  id?: string
-  srvNumber?: string | null
-  stationId: string
-  entrySource: $Enums.StockReceiptSource
-  status?: $Enums.SrvStatus
-  receiptDate: Date | string
-  receivedFrom?: string | null
-  onAccountOf?: string | null
-  contractId?: string | null
-  deliveryNoteNumber?: string | null
-  returnVoucherRef?: string | null
-  invoiceNumber?: string | null
-  invoiceDate?: Date | string | null
-  supplierTin?: string | null
-  invoiceExclusiveTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  vatAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  invoiceTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  remarks?: string | null
-  totalValue?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  recordedById: string
-  verifiedById?: string | null
-  verifiedAt?: Date | string | null
-  postedAt?: Date | string | null
-  cancelledById?: string | null
-  cancelledAt?: Date | string | null
-  cancelReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  items?: Prisma.SrvItemUncheckedCreateNestedManyWithoutSrvInput
-  documents?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutSrvInput
-  signatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSrvInput
-  ledgerEntries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutSrvInput
-}
-
-export type SrvCreateOrConnectWithoutEventsInput = {
-  where: Prisma.SrvWhereUniqueInput
-  create: Prisma.XOR<Prisma.SrvCreateWithoutEventsInput, Prisma.SrvUncheckedCreateWithoutEventsInput>
-}
-
-export type SrvUpsertWithoutEventsInput = {
-  update: Prisma.XOR<Prisma.SrvUpdateWithoutEventsInput, Prisma.SrvUncheckedUpdateWithoutEventsInput>
-  create: Prisma.XOR<Prisma.SrvCreateWithoutEventsInput, Prisma.SrvUncheckedCreateWithoutEventsInput>
-  where?: Prisma.SrvWhereInput
-}
-
-export type SrvUpdateToOneWithWhereWithoutEventsInput = {
-  where?: Prisma.SrvWhereInput
-  data: Prisma.XOR<Prisma.SrvUpdateWithoutEventsInput, Prisma.SrvUncheckedUpdateWithoutEventsInput>
-}
-
-export type SrvUpdateWithoutEventsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  srvNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  entrySource?: Prisma.EnumStockReceiptSourceFieldUpdateOperationsInput | $Enums.StockReceiptSource
-  status?: Prisma.EnumSrvStatusFieldUpdateOperationsInput | $Enums.SrvStatus
-  receiptDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  receivedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  onAccountOf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  deliveryNoteNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  returnVoucherRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invoiceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  supplierTin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invoiceExclusiveTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  vatAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  invoiceTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  station?: Prisma.StationUpdateOneRequiredWithoutSrvsNestedInput
-  contract?: Prisma.StoreContractUpdateOneWithoutSrvsNestedInput
-  recordedBy?: Prisma.UserUpdateOneRequiredWithoutSrvsRecordedNestedInput
-  verifiedBy?: Prisma.UserUpdateOneWithoutSrvsVerifiedNestedInput
-  cancelledBy?: Prisma.UserUpdateOneWithoutSrvsCancelledNestedInput
-  items?: Prisma.SrvItemUpdateManyWithoutSrvNestedInput
-  documents?: Prisma.StoredDocumentUpdateManyWithoutSrvNestedInput
-  signatures?: Prisma.DocumentSignatureUpdateManyWithoutSrvNestedInput
-  ledgerEntries?: Prisma.StockLedgerEntryUpdateManyWithoutSrvNestedInput
-}
-
-export type SrvUncheckedUpdateWithoutEventsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  srvNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stationId?: Prisma.StringFieldUpdateOperationsInput | string
-  entrySource?: Prisma.EnumStockReceiptSourceFieldUpdateOperationsInput | $Enums.StockReceiptSource
-  status?: Prisma.EnumSrvStatusFieldUpdateOperationsInput | $Enums.SrvStatus
-  receiptDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  receivedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  onAccountOf?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contractId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  deliveryNoteNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  returnVoucherRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invoiceDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  supplierTin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  invoiceExclusiveTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  vatAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  invoiceTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  totalValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
-  verifiedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  postedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  items?: Prisma.SrvItemUncheckedUpdateManyWithoutSrvNestedInput
-  documents?: Prisma.StoredDocumentUncheckedUpdateManyWithoutSrvNestedInput
   signatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSrvNestedInput
   ledgerEntries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSrvNestedInput
   events?: Prisma.SrvEventUncheckedUpdateManyWithoutSrvNestedInput

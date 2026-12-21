@@ -1706,20 +1706,6 @@ export type UserUpdateOneWithoutDocumentsRemovedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDocumentsRemovedInput, Prisma.UserUpdateWithoutDocumentsRemovedInput>, Prisma.UserUncheckedUpdateWithoutDocumentsRemovedInput>
 }
 
-export type UserCreateNestedOneWithoutSrvEventsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSrvEventsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutSrvEventsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSrvEventsInput
-  upsert?: Prisma.UserUpsertWithoutSrvEventsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSrvEventsInput, Prisma.UserUpdateWithoutSrvEventsInput>, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
-}
-
 export type UserCreateWithoutStationInput = {
   id?: string
   username: string
@@ -8732,7 +8718,6 @@ export type UserCreateWithoutSrvEventsInput = {
   departmentsCreated?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  srvEvents?: Prisma.SrvEventCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionCreateNestedManyWithoutRequestedByInput
@@ -8794,7 +8779,6 @@ export type UserUncheckedCreateWithoutSrvEventsInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   settingsUpdated?: Prisma.SystemSettingUncheckedCreateNestedManyWithoutUpdatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  srvEvents?: Prisma.SrvEventUncheckedCreateNestedManyWithoutActorInput
   signatureImages?: Prisma.UserSignatureUncheckedCreateNestedManyWithoutUserInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSignerInput
   requisitionsRequested?: Prisma.RequisitionUncheckedCreateNestedManyWithoutRequestedByInput
@@ -8872,7 +8856,6 @@ export type UserUpdateWithoutSrvEventsInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -8934,7 +8917,6 @@ export type UserUncheckedUpdateWithoutSrvEventsInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -11165,18 +11147,23 @@ export type UserUncheckedUpdateWithoutDocumentsUploadedInput = {
   ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
-export type UserUpsertWithoutDocumentsRemovedInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutDocumentsRemovedInput, Prisma.UserUncheckedUpdateWithoutDocumentsRemovedInput>
+export type UserCreateOrConnectWithoutDocumentsRemovedInput = {
+  where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutDocumentsRemovedInput, Prisma.UserUncheckedCreateWithoutDocumentsRemovedInput>
+}
+
+export type UserUpsertWithoutDocumentsUploadedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDocumentsUploadedInput, Prisma.UserUncheckedUpdateWithoutDocumentsUploadedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentsUploadedInput, Prisma.UserUncheckedCreateWithoutDocumentsUploadedInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutDocumentsRemovedInput = {
+export type UserUpdateToOneWithWhereWithoutDocumentsUploadedInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutDocumentsRemovedInput, Prisma.UserUncheckedUpdateWithoutDocumentsRemovedInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDocumentsUploadedInput, Prisma.UserUncheckedUpdateWithoutDocumentsUploadedInput>
 }
 
-export type UserUpdateWithoutDocumentsRemovedInput = {
+export type UserUpdateWithoutDocumentsUploadedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -11237,7 +11224,7 @@ export type UserUpdateWithoutDocumentsRemovedInput = {
   ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
-export type UserUncheckedUpdateWithoutDocumentsRemovedInput = {
+export type UserUncheckedUpdateWithoutDocumentsUploadedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -11421,18 +11408,18 @@ export type UserCreateOrConnectWithoutSrvEventsInput = {
   create: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
 }
 
-export type UserUpsertWithoutSrvEventsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutSrvEventsInput, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutSrvEventsInput, Prisma.UserUncheckedCreateWithoutSrvEventsInput>
+export type UserUpsertWithoutDocumentsRemovedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDocumentsRemovedInput, Prisma.UserUncheckedUpdateWithoutDocumentsRemovedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentsRemovedInput, Prisma.UserUncheckedCreateWithoutDocumentsRemovedInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutSrvEventsInput = {
+export type UserUpdateToOneWithWhereWithoutDocumentsRemovedInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutSrvEventsInput, Prisma.UserUncheckedUpdateWithoutSrvEventsInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDocumentsRemovedInput, Prisma.UserUncheckedUpdateWithoutDocumentsRemovedInput>
 }
 
-export type UserUpdateWithoutSrvEventsInput = {
+export type UserUpdateWithoutDocumentsRemovedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -11470,6 +11457,7 @@ export type UserUpdateWithoutSrvEventsInput = {
   departmentsCreated?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUpdateManyWithoutRequestedByNestedInput
@@ -11483,15 +11471,16 @@ export type UserUpdateWithoutSrvEventsInput = {
   itemsCreated?: Prisma.ItemUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUpdateManyWithoutUploadedByNestedInput
-  documentsRemoved?: Prisma.StoredDocumentUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUpdateManyWithoutClosedByNestedInput
 }
 
-export type UserUncheckedUpdateWithoutSrvEventsInput = {
+export type UserUncheckedUpdateWithoutDocumentsRemovedInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
@@ -11529,6 +11518,7 @@ export type UserUncheckedUpdateWithoutSrvEventsInput = {
   departmentsCreated?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   settingsUpdated?: Prisma.SystemSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  srvEvents?: Prisma.SrvEventUncheckedUpdateManyWithoutActorNestedInput
   signatureImages?: Prisma.UserSignatureUncheckedUpdateManyWithoutUserNestedInput
   documentSignatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSignerNestedInput
   requisitionsRequested?: Prisma.RequisitionUncheckedUpdateManyWithoutRequestedByNestedInput
@@ -11542,12 +11532,13 @@ export type UserUncheckedUpdateWithoutSrvEventsInput = {
   itemsCreated?: Prisma.ItemUncheckedUpdateManyWithoutCreatedByNestedInput
   ledgerEntriesCreated?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  contractsCreated?: Prisma.StoreContractUncheckedUpdateManyWithoutCreatedByNestedInput
   srvsRecorded?: Prisma.SrvUncheckedUpdateManyWithoutRecordedByNestedInput
   srvsVerified?: Prisma.SrvUncheckedUpdateManyWithoutVerifiedByNestedInput
   srvsCancelled?: Prisma.SrvUncheckedUpdateManyWithoutCancelledByNestedInput
   documentsUploaded?: Prisma.StoredDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
-  documentsRemoved?: Prisma.StoredDocumentUncheckedUpdateManyWithoutRemovedByNestedInput
+  ledgerBooksCreated?: Prisma.LedgerBookUncheckedUpdateManyWithoutCreatedByNestedInput
+  ledgerYearsOpened?: Prisma.LedgerYearUncheckedUpdateManyWithoutOpenedByNestedInput
+  ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
 export type UserCreateManyStationInput = {
