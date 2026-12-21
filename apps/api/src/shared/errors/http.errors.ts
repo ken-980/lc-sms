@@ -39,6 +39,15 @@ export const ErrorCode = {
   SERVICE_UNAVAILABLE: "SERVICE_UNAVAILABLE",
   HTTP_ERROR: "HTTP_ERROR",
   CSRF_INVALID: "CSRF_INVALID",
+  LEDGER_NO_OPEN_BOOK: "LEDGER_NO_OPEN_BOOK",
+  LEDGER_CLOSED: "LEDGER_CLOSED",
+  LEDGER_TYPE_REQUIRED: "LEDGER_TYPE_REQUIRED",
+  LEDGER_BOOK_FULL: "LEDGER_BOOK_FULL",
+  SIGNATURE_REQUIRED: "SIGNATURE_REQUIRED",
+  INVOICE_PHOTO_REQUIRED: "INVOICE_PHOTO_REQUIRED",
+  FOLIO_MISSING: "FOLIO_MISSING",
+  DUPLICATE_INVOICE: "DUPLICATE_INVOICE",
+  MISSING_REQUIRED_PHOTO: "MISSING_REQUIRED_PHOTO",
 } as const;
 
 /** Union of all known error code strings. */
@@ -136,10 +145,11 @@ export class HttpError extends Error {
   /** @returns {HttpError} A 422 error for valid syntax that breaks a business rule. */
   static unprocessable(
     message = "The request could not be processed",
+    code: ErrorCodeValue = ErrorCode.UNPROCESSABLE,
     details?: unknown,
   ) {
     return new HttpError(422, message, {
-      code: ErrorCode.UNPROCESSABLE,
+      code,
       details,
     });
   }

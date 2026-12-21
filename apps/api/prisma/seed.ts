@@ -329,8 +329,6 @@ const ROLE_PERMISSIONS: Readonly<Partial<Record<RoleCode, readonly string[]>>> =
       "item-category:manage",
       "unit-of-measure:manage",
       "ledger:read",
-      "ledger:manage-folios",
-      "ledger:record-opening-balance",
       "siv:read",
       "signature:manage-own",
     ],
@@ -460,8 +458,6 @@ function assertGrantsAreValid(): void {
     "requisition:confirm-collection",
     "siv:issue",
     "siv:countersign",
-    "ledger:manage-folios",
-    "ledger:record-opening-balance",
   ];
   for (const adminRole of ["SUPER_ADMIN", "SYSTEM_ADMIN"] as const) {
     const adminKeys = grantsByRole.get(adminRole)!;

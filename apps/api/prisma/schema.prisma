@@ -315,6 +315,9 @@ model Department {
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
 
+    /// Optional short name printed in the ledger's "To whom issued" column (e.g. "Estate").
+  shortName String? @map("short_name") @db.VarChar(40)
+
   requisitions Requisition[]
 
   @@index([status])
@@ -1454,6 +1457,7 @@ model Srv {
   documents     StoredDocument[]
   signatures    DocumentSignature[]
   ledgerEntries StockLedgerEntry[]
+  events        SrvEvent[]
 
 
   @@unique([stationId, srvNumber])

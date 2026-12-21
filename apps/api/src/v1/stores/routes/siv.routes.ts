@@ -28,6 +28,10 @@ import {
   requireFullSession,
   requireRole,
 } from "../../../shared/middleware/guard";
+import { requirePermission } from "../../../shared/middleware/permission.guard";
+import { sendOk } from "../../../shared/http/respond";
+import { resolveStationId } from "../services/ledger.read.service";
+import { previewSivPost } from "../services/siv.ledger.service";
 
 const sivRouter = Router();
 
@@ -56,6 +60,34 @@ sivRouter.post(
 // SIV Management & Issuance
 sivRouter.get("/sivs", listSivsHandler);
 sivRouter.get("/sivs/:id", getSivHandler);
+sivRouter.get(
+  "/sivs/:id/post-preview",
+  requirePermission("siv:issue"),
+  async (req, res, next) => {
+    try {
+      const stationId = await resolveStationId(req);
+      const preview = await previewSivPost(stationId, String(req.params.id));
+      sendOk(res, preview);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// In your SIV router (e.g. src/v1/stores/routes/siv.routes.ts)
+sivRouter.get(
+  "/sivs/:id/post-preview",
+  requirePermission("siv:issue"),
+  async (req, res, next) => {
+    try {
+      const stationId = await resolveStationId(req);
+      const preview = await previewSivPost(stationId, String(req.params.id));
+      sendOk(res, preview);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 sivRouter.put(
   "/siv-items/:id",

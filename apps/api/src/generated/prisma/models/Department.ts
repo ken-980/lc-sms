@@ -36,6 +36,7 @@ export type DepartmentMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
+  shortName: string | null
 }
 
 export type DepartmentMaxAggregateOutputType = {
@@ -50,6 +51,7 @@ export type DepartmentMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
+  shortName: string | null
 }
 
 export type DepartmentCountAggregateOutputType = {
@@ -64,6 +66,7 @@ export type DepartmentCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   deletedAt: number
+  shortName: number
   _all: number
 }
 
@@ -80,6 +83,7 @@ export type DepartmentMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
+  shortName?: true
 }
 
 export type DepartmentMaxAggregateInputType = {
@@ -94,6 +98,7 @@ export type DepartmentMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
+  shortName?: true
 }
 
 export type DepartmentCountAggregateInputType = {
@@ -108,6 +113,7 @@ export type DepartmentCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
+  shortName?: true
   _all?: true
 }
 
@@ -195,6 +201,7 @@ export type DepartmentGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
+  shortName: string | null
   _count: DepartmentCountAggregateOutputType | null
   _min: DepartmentMinAggregateOutputType | null
   _max: DepartmentMaxAggregateOutputType | null
@@ -230,6 +237,7 @@ export type DepartmentWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
+  shortName?: Prisma.StringNullableFilter<"Department"> | string | null
   station?: Prisma.XOR<Prisma.StationNullableScalarRelationFilter, Prisma.StationWhereInput> | null
   parent?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   children?: Prisma.DepartmentListRelationFilter
@@ -251,6 +259,7 @@ export type DepartmentOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  shortName?: Prisma.SortOrderInput | Prisma.SortOrder
   station?: Prisma.StationOrderByWithRelationInput
   parent?: Prisma.DepartmentOrderByWithRelationInput
   children?: Prisma.DepartmentOrderByRelationAggregateInput
@@ -275,6 +284,7 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
+  shortName?: Prisma.StringNullableFilter<"Department"> | string | null
   station?: Prisma.XOR<Prisma.StationNullableScalarRelationFilter, Prisma.StationWhereInput> | null
   parent?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   children?: Prisma.DepartmentListRelationFilter
@@ -296,6 +306,7 @@ export type DepartmentOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  shortName?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.DepartmentCountOrderByAggregateInput
   _max?: Prisma.DepartmentMaxOrderByAggregateInput
   _min?: Prisma.DepartmentMinOrderByAggregateInput
@@ -316,6 +327,7 @@ export type DepartmentScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Department"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Department"> | Date | string | null
+  shortName?: Prisma.StringNullableWithAggregatesFilter<"Department"> | string | null
 }
 
 export type DepartmentCreateInput = {
@@ -326,6 +338,7 @@ export type DepartmentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   station?: Prisma.StationCreateNestedOneWithoutDepartmentsInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
@@ -347,6 +360,7 @@ export type DepartmentUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   members?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutDepartmentInput
@@ -360,6 +374,7 @@ export type DepartmentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   station?: Prisma.StationUpdateOneWithoutDepartmentsNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
@@ -381,6 +396,7 @@ export type DepartmentUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   members?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -398,6 +414,7 @@ export type DepartmentCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
 }
 
 export type DepartmentUpdateManyMutationInput = {
@@ -408,6 +425,7 @@ export type DepartmentUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DepartmentUncheckedUpdateManyInput = {
@@ -422,6 +440,7 @@ export type DepartmentUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DepartmentListRelationFilter = {
@@ -451,6 +470,7 @@ export type DepartmentCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  shortName?: Prisma.SortOrder
 }
 
 export type DepartmentMaxOrderByAggregateInput = {
@@ -465,6 +485,7 @@ export type DepartmentMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  shortName?: Prisma.SortOrder
 }
 
 export type DepartmentMinOrderByAggregateInput = {
@@ -479,6 +500,7 @@ export type DepartmentMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  shortName?: Prisma.SortOrder
 }
 
 export type DepartmentScalarRelationFilter = {
@@ -702,6 +724,7 @@ export type DepartmentCreateWithoutStationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   head?: Prisma.UserCreateNestedOneWithoutHeadOfDepartmentInput
@@ -721,6 +744,7 @@ export type DepartmentUncheckedCreateWithoutStationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   members?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutDepartmentInput
@@ -767,6 +791,7 @@ export type DepartmentScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Department"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Department"> | Date | string | null
+  shortName?: Prisma.StringNullableFilter<"Department"> | string | null
 }
 
 export type DepartmentCreateWithoutMembersInput = {
@@ -777,6 +802,7 @@ export type DepartmentCreateWithoutMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   station?: Prisma.StationCreateNestedOneWithoutDepartmentsInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
@@ -797,6 +823,7 @@ export type DepartmentUncheckedCreateWithoutMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutDepartmentInput
 }
@@ -814,6 +841,7 @@ export type DepartmentCreateWithoutHeadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   station?: Prisma.StationCreateNestedOneWithoutDepartmentsInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
@@ -833,6 +861,7 @@ export type DepartmentUncheckedCreateWithoutHeadInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   members?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutDepartmentInput
@@ -851,6 +880,7 @@ export type DepartmentCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   station?: Prisma.StationCreateNestedOneWithoutDepartmentsInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
@@ -870,6 +900,7 @@ export type DepartmentUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   members?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutDepartmentInput
@@ -904,6 +935,7 @@ export type DepartmentUpdateWithoutMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   station?: Prisma.StationUpdateOneWithoutDepartmentsNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
@@ -924,6 +956,7 @@ export type DepartmentUncheckedUpdateWithoutMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutDepartmentNestedInput
 }
@@ -947,6 +980,7 @@ export type DepartmentUpdateWithoutHeadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   station?: Prisma.StationUpdateOneWithoutDepartmentsNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
@@ -966,6 +1000,7 @@ export type DepartmentUncheckedUpdateWithoutHeadInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   members?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -995,6 +1030,7 @@ export type DepartmentCreateWithoutChildrenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   station?: Prisma.StationCreateNestedOneWithoutDepartmentsInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   head?: Prisma.UserCreateNestedOneWithoutHeadOfDepartmentInput
@@ -1015,6 +1051,7 @@ export type DepartmentUncheckedCreateWithoutChildrenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   members?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutDepartmentInput
 }
@@ -1032,6 +1069,7 @@ export type DepartmentCreateWithoutParentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   station?: Prisma.StationCreateNestedOneWithoutDepartmentsInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
   head?: Prisma.UserCreateNestedOneWithoutHeadOfDepartmentInput
@@ -1051,6 +1089,7 @@ export type DepartmentUncheckedCreateWithoutParentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   members?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutDepartmentInput
@@ -1085,6 +1124,7 @@ export type DepartmentUpdateWithoutChildrenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   station?: Prisma.StationUpdateOneWithoutDepartmentsNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   head?: Prisma.UserUpdateOneWithoutHeadOfDepartmentNestedInput
@@ -1105,6 +1145,7 @@ export type DepartmentUncheckedUpdateWithoutChildrenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   members?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutDepartmentNestedInput
 }
@@ -1133,6 +1174,7 @@ export type DepartmentCreateWithoutRequisitionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   station?: Prisma.StationCreateNestedOneWithoutDepartmentsInput
   parent?: Prisma.DepartmentCreateNestedOneWithoutChildrenInput
   children?: Prisma.DepartmentCreateNestedManyWithoutParentInput
@@ -1153,6 +1195,7 @@ export type DepartmentUncheckedCreateWithoutRequisitionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
   children?: Prisma.DepartmentUncheckedCreateNestedManyWithoutParentInput
   members?: Prisma.UserUncheckedCreateNestedManyWithoutDepartmentInput
 }
@@ -1181,6 +1224,7 @@ export type DepartmentUpdateWithoutRequisitionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   station?: Prisma.StationUpdateOneWithoutDepartmentsNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
@@ -1201,6 +1245,7 @@ export type DepartmentUncheckedUpdateWithoutRequisitionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   members?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
 }
@@ -1216,6 +1261,7 @@ export type DepartmentCreateManyStationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
 }
 
 export type DepartmentUpdateWithoutStationInput = {
@@ -1226,6 +1272,7 @@ export type DepartmentUpdateWithoutStationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   head?: Prisma.UserUpdateOneWithoutHeadOfDepartmentNestedInput
@@ -1245,6 +1292,7 @@ export type DepartmentUncheckedUpdateWithoutStationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   members?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -1261,6 +1309,7 @@ export type DepartmentUncheckedUpdateManyWithoutStationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DepartmentCreateManyCreatedByInput = {
@@ -1274,6 +1323,7 @@ export type DepartmentCreateManyCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
 }
 
 export type DepartmentUpdateWithoutCreatedByInput = {
@@ -1284,6 +1334,7 @@ export type DepartmentUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   station?: Prisma.StationUpdateOneWithoutDepartmentsNestedInput
   parent?: Prisma.DepartmentUpdateOneWithoutChildrenNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
@@ -1303,6 +1354,7 @@ export type DepartmentUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   members?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -1319,6 +1371,7 @@ export type DepartmentUncheckedUpdateManyWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type DepartmentCreateManyParentInput = {
@@ -1332,6 +1385,7 @@ export type DepartmentCreateManyParentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  shortName?: string | null
 }
 
 export type DepartmentUpdateWithoutParentInput = {
@@ -1342,6 +1396,7 @@ export type DepartmentUpdateWithoutParentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   station?: Prisma.StationUpdateOneWithoutDepartmentsNestedInput
   children?: Prisma.DepartmentUpdateManyWithoutParentNestedInput
   head?: Prisma.UserUpdateOneWithoutHeadOfDepartmentNestedInput
@@ -1361,6 +1416,7 @@ export type DepartmentUncheckedUpdateWithoutParentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   children?: Prisma.DepartmentUncheckedUpdateManyWithoutParentNestedInput
   members?: Prisma.UserUncheckedUpdateManyWithoutDepartmentNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -1377,6 +1433,7 @@ export type DepartmentUncheckedUpdateManyWithoutParentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  shortName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1440,6 +1497,7 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  shortName?: boolean
   station?: boolean | Prisma.Department$stationArgs<ExtArgs>
   parent?: boolean | Prisma.Department$parentArgs<ExtArgs>
   children?: boolean | Prisma.Department$childrenArgs<ExtArgs>
@@ -1462,6 +1520,7 @@ export type DepartmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  shortName?: boolean
   station?: boolean | Prisma.Department$stationArgs<ExtArgs>
   parent?: boolean | Prisma.Department$parentArgs<ExtArgs>
   head?: boolean | Prisma.Department$headArgs<ExtArgs>
@@ -1480,6 +1539,7 @@ export type DepartmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  shortName?: boolean
   station?: boolean | Prisma.Department$stationArgs<ExtArgs>
   parent?: boolean | Prisma.Department$parentArgs<ExtArgs>
   head?: boolean | Prisma.Department$headArgs<ExtArgs>
@@ -1498,9 +1558,10 @@ export type DepartmentSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
+  shortName?: boolean
 }
 
-export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "status" | "stationId" | "parentId" | "headId" | "createdById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["department"]>
+export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "status" | "stationId" | "parentId" | "headId" | "createdById" | "createdAt" | "updatedAt" | "deletedAt" | "shortName", ExtArgs["result"]["department"]>
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   station?: boolean | Prisma.Department$stationArgs<ExtArgs>
   parent?: boolean | Prisma.Department$parentArgs<ExtArgs>
@@ -1559,6 +1620,10 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
+    /**
+     * Optional short name printed in the ledger's "To whom issued" column (e.g. "Estate").
+     */
+    shortName: string | null
   }, ExtArgs["result"]["department"]>
   composites: {}
 }
@@ -2000,6 +2065,7 @@ export interface DepartmentFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Department", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Department", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Department", 'DateTime'>
+  readonly shortName: Prisma.FieldRef<"Department", 'String'>
 }
     
 

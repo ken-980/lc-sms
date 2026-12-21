@@ -3,6 +3,7 @@
  * activation/deactivation with transactional audit logging.
  */
 import type { Request } from "express";
+import type { Prisma } from "../../../generated/prisma/client";
 import { prisma } from "../../../lib/prisma";
 import { diffValues } from "../../../shared/audit/audit.sanitize";
 import { getRequestMeta, record } from "../../../shared/audit/audit.service";
@@ -62,6 +63,7 @@ const departmentSelect = {
   id: true,
   code: true,
   name: true,
+  shortName: true,
   status: true,
   stationId: true,
   station: {
@@ -84,9 +86,23 @@ const departmentSelect = {
   updatedAt: true,
 } as const;
 
+type DepartmentRecord = Prisma.DepartmentGetPayload<{
+  select: typeof departmentSelect;
+}>;
+
+export type DepartmentDto = Omit<DepartmentRecord, "shortName"> & {
+  shortName: string | null;
+};
+
+function serializeDepartment<T extends DepartmentRecord>(
+  dept: T,
+): Omit<T, "shortName"> & { shortName: string | null } {
+  return { ...dept, shortName: dept.shortName ?? null };
+}
+
 export const departmentService = {
   async listDepartments(includeInactive = false) {
-    return prisma.department.findMany({
+    const departments = await prisma.department.findMany({
       where: includeInactive
         ? { deletedAt: null }
         : { status: "ACTIVE", deletedAt: null },
@@ -98,6 +114,7 @@ export const departmentService = {
         },
       },
     });
+    return departments.map(serializeDepartment);
   },
 
   async getDepartmentById(departmentId: string) {
@@ -124,7 +141,7 @@ export const departmentService = {
     }
 
     const { deletedAt: _deletedAt, ...result } = dept;
-    return result;
+    return serializeDepartment(result);
   },
 
   async createDepartment(params: {
@@ -164,6 +181,7 @@ export const departmentService = {
         data: {
           code: input.code,
           name: input.name,
+          shortName: input.shortName ?? null,
           stationId: input.stationId ?? null,
           headId: input.headId ?? null,
           status: "ACTIVE",
@@ -171,6 +189,7 @@ export const departmentService = {
         },
         select: departmentSelect,
       });
+      const department = serializeDepartment(created);
 
       await record(
         {
@@ -178,14 +197,14 @@ export const departmentService = {
           action: AuditAction.CREATE,
           module: AuditModule.DEPARTMENT,
           recordType: "Department",
-          recordId: created.id,
-          newValues: created,
+          recordId: department.id,
+          newValues: department,
           result: AuditResult.SUCCESS,
         },
         tx,
       );
 
-      return created;
+      return department;
     });
   },
 
@@ -201,6 +220,7 @@ export const departmentService = {
         id: true,
         code: true,
         name: true,
+        shortName: true,
         stationId: true,
         headId: true,
         status: true,
@@ -234,6 +254,8 @@ export const departmentService = {
     }
 
     const nextName = input.name ?? existing.name;
+    const nextShortName =
+      input.shortName !== undefined ? input.shortName : existing.shortName;
     const nextStationId =
       input.stationId !== undefined ? input.stationId : existing.stationId;
     const nextHeadId =
@@ -248,12 +270,14 @@ export const departmentService = {
     const { oldValues, newValues } = diffValues(
       {
         name: existing.name,
+        shortName: existing.shortName,
         stationId: existing.stationId,
         headId: existing.headId,
         isActive: existing.status === "ACTIVE",
       },
       {
         name: nextName,
+        shortName: nextShortName,
         stationId: nextStationId,
         headId: nextHeadId,
         isActive: nextStatus === "ACTIVE",
@@ -266,12 +290,14 @@ export const departmentService = {
         where: { id: existing.id },
         data: {
           name: nextName,
+          shortName: nextShortName,
           stationId: nextStationId,
           headId: nextHeadId,
           status: nextStatus,
         },
         select: departmentSelect,
       });
+      const department = serializeDepartment(updated);
 
       await record(
         {
@@ -287,7 +313,7 @@ export const departmentService = {
         tx,
       );
 
-      return updated;
+      return department;
     });
   },
 };

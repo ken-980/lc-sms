@@ -18,10 +18,28 @@ describe("Slice 3 admin & department schema checks", () => {
     const parsed = createDepartmentSchema.parse({
       code: "land-mgmt",
       name: "Land Management",
+      shortName: "  Land Mgmt  ",
       description: "Core land records division",
     });
     expect(parsed.code).toBe("LAND-MGMT");
+    expect(parsed.shortName).toBe("Land Mgmt");
     expect(parsed.description).toBe("Core land records division");
+    expect(
+      createDepartmentSchema.parse({
+        code: "land-mgmt",
+        name: "Land Management",
+        shortName: null,
+      }).shortName,
+    ).toBeNull();
+    expect(updateDepartmentSchema.parse({ shortName: "  LM  " }).shortName).toBe(
+      "LM",
+    );
+    expect(updateDepartmentSchema.parse({ shortName: null }).shortName).toBeNull();
+    expect(() => updateDepartmentSchema.parse({ shortName: " ".repeat(1) }))
+      .toThrow();
+    expect(() =>
+      updateDepartmentSchema.parse({ shortName: "x".repeat(41) }),
+    ).toThrow();
     expect(() =>
       updateDepartmentSchema.parse({ isActive: "yes" as unknown as boolean }),
     ).toThrow();

@@ -70,7 +70,13 @@ export async function listStoresRequisitionQueue(userId: string) {
       siv: { select: { id: true, status: true, issuedById: true } },
       items: {
         orderBy: { lineNumber: "asc" },
-        include: {
+        select: {
+          id: true,
+          lineNumber: true,
+          quantityRequested: true,
+          quantityIssued: true,
+          shortfallReason: true,
+          lineOutcome: true,
           item: {
             select: {
               id: true,
@@ -82,7 +88,6 @@ export async function listStoresRequisitionQueue(userId: string) {
                   id: true,
                   folioNumber: true,
                   balance: true,
-                  averageUnitCost: true,
                 },
               },
             },
@@ -127,7 +132,16 @@ export async function listStationSivs(userId: string, statusFilter?: string) {
       countersignedBy: { select: { id: true, fullName: true, rank: true } },
       items: {
         orderBy: { lineNumber: "asc" },
-        include: {
+        select: {
+          id: true,
+          lineNumber: true,
+          quantityRequested: true,
+          quantityIssued: true,
+          shortfallReason: true,
+          lineOutcome: true,
+          notes: true,
+          folioId: true,
+          folioNumberPrint: true,
           item: { select: { id: true, code: true, name: true } },
           unitOfMeasure: true,
         },
@@ -166,7 +180,16 @@ export async function getStationSivById(userId: string, sivId: string) {
       collectedBy: { select: { id: true, fullName: true, rank: true } },
       items: {
         orderBy: { lineNumber: "asc" },
-        include: {
+        select: {
+          id: true,
+          lineNumber: true,
+          quantityRequested: true,
+          quantityIssued: true,
+          shortfallReason: true,
+          lineOutcome: true,
+          notes: true,
+          folioId: true,
+          folioNumberPrint: true,
           item: {
             select: {
               id: true,
@@ -178,7 +201,6 @@ export async function getStationSivById(userId: string, sivId: string) {
                   id: true,
                   folioNumber: true,
                   balance: true,
-                  averageUnitCost: true,
                 },
               },
             },
@@ -189,7 +211,6 @@ export async function getStationSivById(userId: string, sivId: string) {
               id: true,
               folioNumber: true,
               balance: true,
-              averageUnitCost: true,
             },
           },
         },

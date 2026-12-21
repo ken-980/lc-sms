@@ -156,8 +156,6 @@ export async function startRequisitionProcessing(
                 ? line.quantityRequested
                 : new Prisma.Decimal(0),
               lineOutcome: hasFolio ? "ISSUED_IN_FULL" : "NIL",
-              unitCost: new Prisma.Decimal(0),
-              totalValue: new Prisma.Decimal(0),
             };
           }),
         },
@@ -327,10 +325,6 @@ async function executeStockIssueTransaction(
       throw HttpError.unprocessable("Folio missing for issued item line.");
     }
 
-    const unitCost = folio.averageUnitCost;
-    const totalVal = new Prisma.Decimal(qtyOut)
-      .mul(unitCost)
-      .toDecimalPlaces(2);
     const balanceAfter = folio.balance.sub(qtyOut);
 
     if (balanceAfter.isNegative()) {
@@ -342,24 +336,35 @@ async function executeStockIssueTransaction(
       );
     }
 
-    // Snapshot cost on SIV item
-    await tx.sivItem.update({
-      where: { id: line.id },
-      data: { unitCost, totalValue: totalVal },
-    });
-
     // Record ledger entry (trigger validates balance and updates folio.balance)
+    const page = await tx.ledgerPage.findFirst({
+      where: { folioId: folio.id, status: "ACTIVE" },
+      orderBy: { pageNumber: "desc" },
+      select: { id: true },
+    });
+    if (!page) throw HttpError.unprocessable("No active ledger page found for this folio.");
+    const lastRow = await tx.stockLedgerEntry.aggregate({
+      where: { pageId: page.id },
+      _max: { rowNumber: true },
+    });
+    const signer = await tx.user.findUnique({
+      where: { id: actorUserId },
+      select: { fullName: true },
+    });
     await tx.stockLedgerEntry.create({
       data: {
         folioId: folio.id,
+        pageId: page.id,
+        rowNumber: (lastRow._max.rowNumber ?? 0) + 1,
+        entryDate: new Date(),
         entryType: "ISSUE",
         quantityIn: new Prisma.Decimal(0),
         quantityOut: new Prisma.Decimal(qtyOut),
         balanceAfter,
-        unitCost,
-        totalValue: totalVal,
+        partyLabel: "Department issue",
         sivId: siv.id,
         createdById: actorUserId,
+        signerNameSnapshot: signer?.fullName ?? "",
       },
     });
   }

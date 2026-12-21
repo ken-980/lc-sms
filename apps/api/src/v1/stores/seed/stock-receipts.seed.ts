@@ -15,6 +15,7 @@ const PERMISSIONS = [
   "contract:read",
   "document:upload",
   "ledger:manage-folios",
+  "ledger:record-opening-balance",
   "item:create",
   "item:update",
 ] as const;
@@ -24,7 +25,6 @@ const ROLE_GRANTS: Record<string, string[]> = {
     "srv:create",
     "srv:read",
     "srv:print",
-    "contract:read",
     "document:upload",
   ],
   SENIOR_STORE_KEEPER: [
@@ -32,21 +32,16 @@ const ROLE_GRANTS: Record<string, string[]> = {
     "srv:read",
     "srv:verify",
     "srv:print",
-    "contract:create",
-    "contract:update",
-    "contract:read",
     "document:upload",
   ],
   STOCK_CONTROL_OFFICER: [
     "srv:create",
     "srv:read",
-    "contract:read",
     "item:update",
-    "ledger:manage-folios",
   ],
-  ACCOUNTS_OFFICER: ["srv:read", "contract:read"],
-  INTERNAL_AUDITOR: ["srv:read", "contract:read"],
-  SUPER_ADMIN: ["srv:read", "contract:read", "ledger:read"],
+  ACCOUNTS_OFFICER: ["srv:read"],
+  INTERNAL_AUDITOR: ["srv:read"],
+  SUPER_ADMIN: ["srv:read", "ledger:read"],
 };
 
 /**
@@ -94,8 +89,27 @@ export async function seedStockReceiptsSlice1(ctx: {
     }
   }
 
+  const deprecatedCodes = [
+    "contract:create",
+    "contract:update",
+    "contract:read",
+    "ledger:manage-folios",
+    "ledger:record-opening-balance",
+  ];
+  for (const code of deprecatedCodes) {
+    const separatorIndex = code.indexOf(":");
+    const resource = code.slice(0, separatorIndex);
+    const action = code.slice(separatorIndex + 1);
+    const perm = await prisma.permission.findUnique({
+      where: { resource_action: { resource, action } },
+    });
+    if (!perm) continue;
+    await prisma.rolePermission.deleteMany({
+      where: { permissionId: perm.id },
+    });
+  }
+
   const settings: Array<{ key: string; value: Prisma.InputJsonValue }> = [
-    { key: "stock_cost_basis", value: "TAX_INCLUSIVE" },
     { key: "srv_invoice_photo_required", value: true },
     { key: "contract_photo_required", value: true },
   ];
@@ -125,35 +139,4 @@ export async function seedStockReceiptsSlice1(ctx: {
       },
     });
   }
-
-  await prisma.storeContract.upsert({
-    where: {
-      stationId_referenceNumber: {
-        stationId: ctx.stationId,
-        referenceNumber: "SCR/ACS713/V.38/37",
-      },
-    },
-    update: {},
-    create: {
-      stationId: ctx.stationId,
-      referenceNumber: "SCR/ACS713/V.38/37",
-      contractDate: new Date("2026-12-01"),
-      title: "A4 White Papers",
-      supplierName: "Altimate Addolax Limited",
-      amountIncludesTax: true,
-      status: "ACTIVE",
-      createdById: ctx.actorUserId,
-      items: {
-        create: [
-          {
-            lineNumber: 1,
-            description: "A4 White Papers",
-            quantity: new Prisma.Decimal(200),
-            ...(ctx.a4ItemId ? { itemId: ctx.a4ItemId } : {}),
-            ...(ctx.boxUnitId ? { unitOfMeasureId: ctx.boxUnitId } : {}),
-          },
-        ],
-      },
-    },
-  });
 }

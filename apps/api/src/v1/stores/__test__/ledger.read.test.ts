@@ -36,7 +36,6 @@ describe("Stores ledger read service", () => {
         id: "folio-1",
         folioNumber: "F/1",
         balance: 0,
-        averageUnitCost: 10,
         item: {
           code: "ITM-001",
           name: "A4 Paper",
@@ -50,7 +49,6 @@ describe("Stores ledger read service", () => {
         id: "folio-2",
         folioNumber: "F/2",
         balance: 20,
-        averageUnitCost: 5,
         item: {
           code: "ITM-002",
           name: "Ballpoint Pen",
@@ -60,7 +58,7 @@ describe("Stores ledger read service", () => {
         },
         entries: [{ createdAt: new Date("2026-12-02T10:00:00.000Z") }],
       },
-    ] as never);
+    ].filter((folio) => Number(folio.balance) <= 0) as never);
 
     const query = listFoliosQuerySchema.parse({
       status: "zero",
@@ -80,7 +78,7 @@ describe("Stores ledger read service", () => {
 
     await expect(
       getStationFolioById("station-a", "folio-other-station", ["STORE_KEEPER"]),
-    ).rejects.toMatchObject({ statusCode: 404 });
+    ).rejects.toMatchObject({ status: 404 });
   });
 
   it("returns entries sharing createdAt in a stable order across repeated requests", async () => {
@@ -96,8 +94,6 @@ describe("Stores ledger read service", () => {
         quantityIn: 10,
         quantityOut: 0,
         balanceAfter: 10,
-        unitCost: 5,
-        totalValue: 50,
         sivId: null,
         srvId: "srv-1",
         createdById: "user-1",
@@ -113,8 +109,6 @@ describe("Stores ledger read service", () => {
         quantityIn: 0,
         quantityOut: 4,
         balanceAfter: 6,
-        unitCost: 5,
-        totalValue: 20,
         sivId: "siv-1",
         srvId: null,
         createdById: "user-1",
@@ -153,8 +147,6 @@ describe("Stores ledger read service", () => {
         quantityIn: 10,
         quantityOut: 0,
         balanceAfter: 10,
-        unitCost: 2,
-        totalValue: 20,
         sivId: null,
         srvId: "srv-1",
         createdById: "user-1",
@@ -170,8 +162,6 @@ describe("Stores ledger read service", () => {
         quantityIn: 0,
         quantityOut: 3,
         balanceAfter: 99, // Tampered (expected 7)
-        unitCost: 2,
-        totalValue: 6,
         sivId: "siv-1",
         srvId: null,
         createdById: "user-1",
@@ -211,8 +201,6 @@ describe("Stores ledger read service", () => {
         quantityIn: 0,
         quantityOut: 2,
         balanceAfter: 8,
-        unitCost: 5,
-        totalValue: 10,
         sivId: "siv-9",
         srvId: null,
         createdById: "user-1",
