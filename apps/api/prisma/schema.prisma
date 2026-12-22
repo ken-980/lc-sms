@@ -1457,7 +1457,6 @@ model Srv {
   documents     StoredDocument[]
   signatures    DocumentSignature[]
   ledgerEntries StockLedgerEntry[]
-  events        SrvEvent[]
 
 
   @@unique([stationId, srvNumber])

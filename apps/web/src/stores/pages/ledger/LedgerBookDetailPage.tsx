@@ -15,6 +15,18 @@ import type {
   LedgerPageStatus,
 } from "../../types/ledger-book.types";
 
+function normalizeBookDetail(
+  raw: LedgerBookDetail | null,
+): LedgerBookDetail | null {
+  if (!raw) return null;
+  const candidate =
+    (raw as LedgerBookDetail & { book?: LedgerBookDetail }).book ?? raw;
+  return {
+    ...candidate,
+    pages: Array.isArray(candidate.pages) ? candidate.pages : [],
+  };
+}
+
 /**
  * Renders `/storekeeper/stock/books/:bookId`.
  */
@@ -42,8 +54,9 @@ export function LedgerBookDetailPage() {
         q: searchParams.get("q") ?? undefined,
         status: statusFilter || undefined,
       });
-      setBook(detail);
+      setBook(normalizeBookDetail(detail));
     } catch (err: unknown) {
+      setBook(null);
       setError(
         err instanceof Error ? err.message : "Failed to load ledger book.",
       );
@@ -81,11 +94,9 @@ export function LedgerBookDetailPage() {
     );
   };
 
-  const firstPage = book?.pages?.[0]?.pageNumber ?? null;
-  const lastPage =
-    book?.pages && book.pages.length > 0
-      ? book.pages[book.pages.length - 1].pageNumber
-      : null;
+  const pages = Array.isArray(book?.pages) ? book.pages : [];
+  const firstPage = pages[0]?.pageNumber ?? null;
+  const lastPage = pages.length > 0 ? pages[pages.length - 1].pageNumber : null;
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -247,7 +258,7 @@ export function LedgerBookDetailPage() {
                   Loading book contents...
                 </td>
               </tr>
-            ) : !book || book.pages.length === 0 ? (
+            ) : !book || pages.length === 0 ? (
               <tr>
                 <td
                   colSpan={6}
@@ -257,7 +268,7 @@ export function LedgerBookDetailPage() {
                 </td>
               </tr>
             ) : (
-              book.pages.map((row) => (
+              pages.map((row) => (
                 <tr key={row.pageId} className="hover:bg-muted/40">
                   <td className="whitespace-nowrap px-3 py-2.5 font-mono font-semibold text-foreground">
                     Page {row.pageNumber}

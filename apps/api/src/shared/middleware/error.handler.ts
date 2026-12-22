@@ -12,6 +12,7 @@ import {
   HttpError,
   type ErrorCodeValue,
 } from "../errors/http.errors";
+import { mapPrismaDriverError } from "../errors/prisma-error.mapper";
 
 /**
  * Standard error response body. Export and share with the frontend.
@@ -157,6 +158,9 @@ function isClientHttpError(error: unknown): error is { status: number } {
  * @returns {MappedError}
  */
 function mapError(error: unknown): MappedError {
+  const mappedDriverError = mapPrismaDriverError(error);
+  if (mappedDriverError) return mapError(mappedDriverError);
+
   if (error instanceof ZodError) return mapZodError(error);
 
   if (error instanceof HttpError) {

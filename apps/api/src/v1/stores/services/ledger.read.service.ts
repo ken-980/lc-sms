@@ -22,6 +22,12 @@ const RESTRICTED_STOCK_LEVEL_ROLES = new Set<string>([
   "INTERNAL_AUDITOR",
 ]);
 
+const GLOBAL_LEDGER_READ_ROLES = new Set<string>([
+  ...ADMIN_ROLE_CODES,
+  "ACCOUNTS_OFFICER",
+  "INTERNAL_AUDITOR",
+]);
+
 type FolioStatus = "in_stock" | "zero" | "below_reorder";
 type BalanceStatus = "ok" | "reorder" | "zero";
 
@@ -142,6 +148,44 @@ export async function resolveStationId(req: Request): Promise<string> {
   }
 
   return dbUser.stationId;
+}
+
+/**
+ * Resolves a ledger read scope. Global readers may omit stationId to read all
+ * stations or request one existing station; station-bound users cannot override
+ * their own assigned station.
+ */
+export async function resolveLedgerReadStationId(
+  req: Request,
+  requestedStationId?: string,
+): Promise<string | null> {
+  const user = req.user;
+  if (!user) {
+    throw HttpError.unauthorized(
+      "Authentication required.",
+      ErrorCode.UNAUTHORIZED,
+    );
+  }
+
+  if (user.roles.some((role) => GLOBAL_LEDGER_READ_ROLES.has(role))) {
+    if (!requestedStationId) return null;
+
+    const station = await prisma.station.findUnique({
+      where: { id: requestedStationId },
+      select: { id: true },
+    });
+    if (!station) throw HttpError.notFound("Station not found.");
+    return station.id;
+  }
+
+  const stationId = await resolveStationId(req);
+  if (requestedStationId && requestedStationId !== stationId) {
+    throw HttpError.forbidden(
+      "Cannot access ledger data for another station.",
+      ErrorCode.FORBIDDEN,
+    );
+  }
+  return stationId;
 }
 
 function roundTwo(value: number): number {

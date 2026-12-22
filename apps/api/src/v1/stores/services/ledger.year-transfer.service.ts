@@ -76,11 +76,101 @@ export async function getCurrentLedgerYear(stationId: string) {
     }));
 
   return {
+    stationId,
     year: latest?.year ?? accraYear(new Date()),
-    status: latest?.status ?? "CLOSED",
+    status: latest?.status ?? "NONE",
     openedOn: latest?.openedOn?.toISOString().slice(0, 10) ?? null,
     closedOn: latest?.closedAt?.toISOString().slice(0, 10) ?? null,
     movementsLocked: !currentYear,
+  };
+}
+
+function validateOpeningDate(year: number, openedOn: string): Date {
+  const today = accraCalendarDateUtc(new Date());
+  const janFirst = new Date(Date.UTC(year, 0, 1));
+  const parsedOpenedOn = accraCalendarDateUtc(new Date(openedOn));
+
+  if (
+    Number.isNaN(parsedOpenedOn.getTime()) ||
+    parsedOpenedOn < janFirst ||
+    parsedOpenedOn > today
+  ) {
+    throw HttpError.badRequest(
+      `openedOn must be between 01/01/${year} and today (Africa/Accra).`,
+      ErrorCode.VALIDATION_ERROR,
+    );
+  }
+  return parsedOpenedOn;
+}
+
+async function getNextLedgerYear(stationId: string): Promise<number> {
+  const openYear = await prisma.ledgerYear.findFirst({
+    where: { stationId, status: "OPEN" },
+    select: { year: true },
+  });
+  if (openYear) {
+    throw HttpError.conflict(`Ledger year ${openYear.year} is already OPEN.`, {
+      code: ErrorCode.CONFLICT,
+    });
+  }
+
+  const latestYear = await prisma.ledgerYear.findFirst({
+    where: { stationId },
+    orderBy: { year: "desc" },
+    select: { year: true },
+  });
+  return latestYear ? latestYear.year + 1 : accraYear(new Date());
+}
+
+/**
+ * Previews quantities and active pages that will receive opening-year rows.
+ */
+export async function getYearOpenPreview(
+  stationId: string,
+  openedOn: string,
+) {
+  const year = await getNextLedgerYear(stationId);
+  const parsedOpenedOn = validateOpeningDate(year, openedOn);
+  const today = accraCalendarDateUtc(new Date()).toISOString().slice(0, 10);
+  const pages = await prisma.ledgerPage.findMany({
+    where: { status: "ACTIVE", book: { stationId } },
+    select: {
+      folioId: true,
+      pageNumber: true,
+      book: { select: { ledgerType: true, name: true } },
+      folio: {
+        select: {
+          balance: true,
+          item: {
+            select: {
+              code: true,
+              name: true,
+              unitOfMeasure: { select: { code: true } },
+            },
+          },
+        },
+      },
+    },
+    orderBy: { folioId: "asc" },
+  });
+  const lines = pages.map((page) => ({
+    folioId: page.folioId,
+    articleCode: page.folio.item.code,
+    articleName: page.folio.item.name,
+    ledgerType: page.book.ledgerType,
+    bookTitle: page.book.name,
+    pageNumber: page.pageNumber,
+    openingBalance: Number(page.folio.balance),
+    unitSymbol: page.folio.item.unitOfMeasure.code,
+  }));
+
+  return {
+    year,
+    openedOn: parsedOpenedOn.toISOString().slice(0, 10),
+    minDate: `${year}-01-01`,
+    maxDate: today,
+    openingLinesCount: lines.length,
+    lines,
   };
 }
 
@@ -89,10 +179,15 @@ export async function getCurrentLedgerYear(stationId: string) {
  * a YEAR_CLOSING row.
  */
 export async function getYearClosePreview(stationId: string) {
-  const [pendingSrvs, pendingSivs, activePages] = await Promise.all([
+  const [latestYear, pendingSrvs, pendingSivs, activePages] = await Promise.all([
+    prisma.ledgerYear.findFirst({
+      where: { stationId },
+      orderBy: { year: "desc" },
+      select: { year: true },
+    }),
     prisma.srv.findMany({
       where: { stationId, status: "PENDING_VERIFICATION" },
-      select: { id: true, srvNumber: true, entrySource: true },
+      select: { id: true, srvNumber: true },
     }),
     prisma.siv.findMany({
       where: { stationId, status: "PENDING_COUNTERSIGNATURE" },
@@ -106,20 +201,23 @@ export async function getYearClosePreview(stationId: string) {
 
   const blockers = [
     ...pendingSrvs.map((s) => ({
-      type: "SRV" as const,
       id: s.id,
+      kind: "PENDING_SRV_VERIFICATION" as const,
       reference: s.srvNumber ?? s.id,
-      status: "PENDING_VERIFICATION",
+      summary: "Stock receipt voucher is awaiting verification.",
+      href: `/storekeeper/receipts/verification/${encodeURIComponent(s.id)}`,
     })),
     ...pendingSivs.map((s) => ({
-      type: "SIV" as const,
       id: s.id,
+      kind: "PENDING_SIV_COUNTERSIGNATURE" as const,
       reference: s.sivNumber ?? s.id,
-      status: "PENDING_COUNTERSIGNATURE",
+      summary: "Stores issue voucher is awaiting countersignature.",
+      href: `/storekeeper/sivs/${encodeURIComponent(s.id)}`,
     })),
   ];
 
   return {
+    year: latestYear?.year ?? accraYear(new Date()),
     canClose: blockers.length === 0,
     blockers,
     closingPagesCount: activePages.length,
@@ -231,17 +329,7 @@ export async function openLedgerYear(
 ) {
   assertRecentReauth(actor.lastReauthAt);
   const signer = await requireActiveSignature(actor.actorId);
-
-  const today = accraCalendarDateUtc(new Date());
-  const janFirst = new Date(Date.UTC(input.year, 0, 1));
-  const parsedOpenedOn = accraCalendarDateUtc(new Date(input.openedOn));
-
-  if (parsedOpenedOn < janFirst || parsedOpenedOn > today) {
-    throw HttpError.badRequest(
-      `openedOn must be between 01/01/${input.year} and today (Africa/Accra).`,
-      ErrorCode.VALIDATION_ERROR,
-    );
-  }
+  const parsedOpenedOn = validateOpeningDate(input.year, input.openedOn);
 
   return prisma.$transaction(async (tx) => {
     const existingOpen = await tx.ledgerYear.findFirst({

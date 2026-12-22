@@ -224,6 +224,12 @@ const PERMISSIONS: ReadonlyArray<
   ["siv", "read", "View SIVs"],
   ["siv", "print", "Print SIVs"],
 
+  // Stock Receipt Vouchers
+  ["srv", "read", "View Stock Receipt Vouchers"],
+  ["srv", "create", "Create Stock Receipt Vouchers"],
+  ["srv", "verify", "Verify Stock Receipt Vouchers"],
+  ["srv", "print", "Print Stock Receipt Vouchers"],
+
   // Items and Ledger
   ["item", "read", "View items (no quantities)"],
   ["item", "create", "Create items"],
@@ -231,6 +237,9 @@ const PERMISSIONS: ReadonlyArray<
   ["item-category", "manage", "Manage item categories"],
   ["unit-of-measure", "manage", "Manage units of measure"],
   ["ledger", "read", "View the stores ledger"],
+  ["ledger", "manage-books", "Create and manage ledger books"],
+  ["ledger", "manage-years", "Manage ledger years"],
+  ["ledger", "transfer-article", "Transfer an article between ledger books"],
   ["ledger", "manage-folios", "Create and edit ledger folios"],
   ["ledger", "record-opening-balance", "Record opening balances"],
 
@@ -246,6 +255,14 @@ const PERMISSIONS: ReadonlyArray<
  */
 const key = (resource: string, action: string): string =>
   `${resource}:${action}`;
+
+const RETIRED_GRANT_KEYS: ReadonlySet<string> = new Set([
+  "contract:create",
+  "contract:update",
+  "contract:read",
+  "ledger:manage-folios",
+  "ledger:record-opening-balance",
+]);
 
 const ADMIN_USER = [
   "user:read",
@@ -263,6 +280,9 @@ const DEPT_ADMIN = [
   "department:deactivate",
 ];
 const STORE_KEEPER_BASE = [
+  "srv:create",
+  "srv:read",
+  "srv:print",
   "requisition:read-station",
   "requisition:process",
   "siv:issue",
@@ -321,8 +341,19 @@ const ROLE_PERMISSIONS: Readonly<Partial<Record<RoleCode, readonly string[]>>> =
       "signature:manage-own",
     ],
     STORE_KEEPER: STORE_KEEPER_BASE,
-    SENIOR_STORE_KEEPER: [...STORE_KEEPER_BASE, "siv:countersign"],
+    SENIOR_STORE_KEEPER: [
+      ...STORE_KEEPER_BASE,
+      "srv:verify",
+      "siv:countersign",
+      "ledger:manage-books",
+      "ledger:manage-years",
+      "ledger:transfer-article",
+    ],
     STOCK_CONTROL_OFFICER: [
+      "srv:create",
+      "srv:read",
+      "srv:verify",
+      "srv:print",
       "item:read",
       "item:create",
       "item:update",
@@ -644,8 +675,9 @@ export async function syncReferenceData(): Promise<string> {
       );
       const toRevoke = currentGrants.filter(
         (c) =>
-          managedRoleIds.has(c.roleId) &&
-          !desiredManagedPairs.has(`${c.roleId}|${c.permissionId}`),
+          (managedRoleIds.has(c.roleId) &&
+            !desiredManagedPairs.has(`${c.roleId}|${c.permissionId}`)) ||
+          RETIRED_GRANT_KEYS.has(keyByPermId.get(c.permissionId) ?? ""),
       );
 
       if (toGrant.length > 0) {

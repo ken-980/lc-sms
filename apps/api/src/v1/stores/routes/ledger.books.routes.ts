@@ -7,8 +7,10 @@ import { authenticate } from "../../../shared/middleware/authenticate";
 import { requireFullSession } from "../../../shared/middleware/guard";
 import { requirePermission } from "../../../shared/middleware/permission.guard";
 import { sendCreated, sendList, sendOk } from "../../../shared/http/respond";
-import { ADMIN_ROLE_CODES } from "../../../shared/auth/role.constants";
-import { resolveStationId } from "../services/ledger.read.service";
+import {
+  resolveLedgerReadStationId,
+  resolveStationId,
+} from "../services/ledger.read.service";
 import {
   bookContentsQuerySchema,
   createLedgerBookBodySchema,
@@ -26,21 +28,6 @@ import {
 
 const ledgerBooksRouter = Router();
 ledgerBooksRouter.use(authenticate, requireFullSession);
-
-const GLOBAL_LEDGER_READ_ROLES: ReadonlySet<string> = new Set([
-  ...ADMIN_ROLE_CODES,
-  "ACCOUNTS_OFFICER",
-  "INTERNAL_AUDITOR",
-]);
-
-async function resolveLedgerReadStationId(
-  req: Parameters<typeof resolveStationId>[0],
-): Promise<string | null> {
-  if (req.user!.roles.some((role) => GLOBAL_LEDGER_READ_ROLES.has(role))) {
-    return null;
-  }
-  return resolveStationId(req);
-}
 
 ledgerBooksRouter.post(
   "/ledger/books",
@@ -62,8 +49,8 @@ ledgerBooksRouter.get(
   requirePermission("ledger:read"),
   async (req, res, next) => {
     try {
-      const stationId = await resolveLedgerReadStationId(req);
       const query = listLedgerBooksQuerySchema.parse(req.query);
+      const stationId = await resolveLedgerReadStationId(req, query.stationId);
       const result = await listLedgerBooks(
         { userId: req.user!.id, stationId, roles: req.user!.roles },
         query,
