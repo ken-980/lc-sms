@@ -173,7 +173,11 @@ export async function listLedgerBooks(
   const layout = await getBookLayoutSettings();
 
   const where: Prisma.LedgerBookWhereInput = {
-    ...(canReadAllStations(ctx.roles) ? {} : { stationId: ctx.stationId! }),
+    ...(ctx.stationId
+      ? { stationId: ctx.stationId }
+      : canReadAllStations(ctx.roles)
+        ? {}
+        : { stationId: ctx.stationId! }),
     ...(query.ledgerType ? { ledgerType: query.ledgerType } : {}),
     ...(query.status ? { status: query.status } : {}),
   };
@@ -196,6 +200,7 @@ export async function listLedgerBooks(
     stationId: b.stationId,
     ledgerType: b.ledgerType,
     bookNumber: b.bookNumber,
+    title: b.name,
     name: b.name,
     status: b.status,
     pagesUsed: b._count.pages,

@@ -7,6 +7,7 @@ import {
   getStationFolioById,
   listFolioEntries,
   listStationFolios,
+  resolveLedgerReadStationId,
 } from "../services/ledger.read.service";
 import {
   listFolioEntriesQuerySchema,
@@ -21,6 +22,12 @@ vi.mock("../../../lib/prisma", () => ({
     },
     stockLedgerEntry: {
       findMany: vi.fn(),
+    },
+    station: {
+      findUnique: vi.fn(),
+    },
+    user: {
+      findUnique: vi.fn(),
     },
   },
 }));
@@ -79,6 +86,45 @@ describe("Stores ledger read service", () => {
     await expect(
       getStationFolioById("station-a", "folio-other-station", ["STORE_KEEPER"]),
     ).rejects.toMatchObject({ status: 404 });
+  });
+
+  it("allows global ledger readers to select an existing station", async () => {
+    vi.mocked(prisma.station.findUnique).mockResolvedValue({
+      id: "station-1",
+    } as never);
+
+    await expect(
+      resolveLedgerReadStationId(
+        {
+          user: { id: "reader-1", roles: ["ACCOUNTS_OFFICER"] },
+        } as never,
+        "station-1",
+      ),
+    ).resolves.toBe("station-1");
+  });
+
+  it("rejects a missing station for global readers and cross-station overrides", async () => {
+    vi.mocked(prisma.station.findUnique).mockResolvedValue(null);
+    await expect(
+      resolveLedgerReadStationId(
+        {
+          user: { id: "reader-1", roles: ["ACCOUNTS_OFFICER"] },
+        } as never,
+        "missing-station",
+      ),
+    ).rejects.toMatchObject({ status: 404 });
+
+    vi.mocked(prisma.user.findUnique).mockResolvedValue({
+      stationId: "station-1",
+    } as never);
+    await expect(
+      resolveLedgerReadStationId(
+        {
+          user: { id: "storekeeper-1", roles: ["STORE_KEEPER"] },
+        } as never,
+        "station-2",
+      ),
+    ).rejects.toMatchObject({ status: 403 });
   });
 
   it("returns entries sharing createdAt in a stable order across repeated requests", async () => {

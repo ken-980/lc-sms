@@ -4,7 +4,7 @@
  */
 
 export type LedgerBookType = "IT" | "PRINTING" | "STATIONERY" | "GENERAL";
-export type LedgerBookStatus = "OPEN" | "FULL" | "CLOSED";
+export type LedgerBookStatus = "OPEN" | "FULL" | "ARCHIVED";
 export type LedgerPageStatus = "ACTIVE" | "CARRIED";
 export type LedgerInkHint = "blue" | "red" | "neutral";
 
@@ -22,6 +22,7 @@ export type LedgerEntryType =
   | "YEAR_OPENING";
 
 export interface LedgerYearStatus {
+  stationId?: string;
   year: number;
   status: "OPEN" | "CLOSED" | "NONE";
   openedOn: string | null;

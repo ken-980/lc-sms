@@ -6,20 +6,27 @@ import { authenticate } from "../../../shared/middleware/authenticate";
 import { requireFullSession } from "../../../shared/middleware/guard";
 import { requirePermission } from "../../../shared/middleware/permission.guard";
 import { sendOk } from "../../../shared/http/respond";
+import { ErrorCode, HttpError } from "../../../shared/errors/http.errors";
 import {
   SESSION_COOKIE_NAME,
   getSessionReauthTimestamp,
 } from "../../../shared/services/session.store.service";
-import { resolveStationId } from "../services/ledger.read.service";
 import {
+  resolveLedgerReadStationId,
+  resolveStationId,
+} from "../services/ledger.read.service";
+import {
+  currentLedgerYearQuerySchema,
   openLedgerYearBodySchema,
   putSivNumberingBodySchema,
   transferArticleBodySchema,
+  yearOpenPreviewQuerySchema,
 } from "../schemas/ledger.year-transfer.schema";
 import {
   closeLedgerYear,
   getCurrentLedgerYear,
   getYearClosePreview,
+  getYearOpenPreview,
   openLedgerYear,
   previewArticleTransfer,
   transferArticleLedgerType,
@@ -61,8 +68,29 @@ ledgerYearTransferRouter.get(
   requirePermission("ledger:read"),
   async (req, res, next) => {
     try {
-      const stationId = await resolveStationId(req);
+      const query = currentLedgerYearQuerySchema.parse(req.query);
+      const stationId = await resolveLedgerReadStationId(req, query.stationId);
+      if (!stationId) {
+        throw HttpError.badRequest(
+          "stationId is required for a global ledger-year lookup.",
+          ErrorCode.VALIDATION_ERROR,
+        );
+      }
       sendOk(res, await getCurrentLedgerYear(stationId));
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+ledgerYearTransferRouter.get(
+  "/ledger/years/open-preview",
+  requirePermission("ledger:manage-years"),
+  async (req, res, next) => {
+    try {
+      const stationId = await resolveStationId(req);
+      const query = yearOpenPreviewQuerySchema.parse(req.query);
+      sendOk(res, await getYearOpenPreview(stationId, query.openedOn));
     } catch (error) {
       next(error);
     }

@@ -8,6 +8,7 @@ import type {
   ArticleTransferPreview,
   LedgerBookDetail,
   LedgerBookSummary,
+  LedgerBookStatus,
   LedgerBookType,
   LedgerPageView,
   LedgerYearStatus,
@@ -17,10 +18,13 @@ import type { LedgerEntryDetails } from "../types/ledger-entry-details.types";
 /**
  * Fetches the station's current ledger year and lock state.
  */
-export async function fetchLedgerYearStatus(): Promise<LedgerYearStatus> {
+export async function fetchLedgerYearStatus(
+  stationId?: string,
+): Promise<LedgerYearStatus> {
   return unwrapData<LedgerYearStatus>({
     url: `${API_V1_PREFIX}/stores/ledger/year`,
     method: "GET",
+    params: stationId ? { stationId } : undefined,
   });
 }
 
@@ -29,7 +33,8 @@ export async function fetchLedgerYearStatus(): Promise<LedgerYearStatus> {
  */
 export async function fetchLedgerBooks(params?: {
   ledgerType?: LedgerBookType;
-  status?: "OPEN" | "FULL" | "CLOSED";
+  status?: LedgerBookStatus;
+  stationId?: string;
 }): Promise<LedgerBookSummary[]> {
   const res = await unwrapData<
     LedgerBookSummary[] | { items?: LedgerBookSummary[] }

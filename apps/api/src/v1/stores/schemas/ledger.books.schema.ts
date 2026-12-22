@@ -18,6 +18,7 @@ export const createLedgerBookBodySchema = z.object({
 export const listLedgerBooksQuerySchema = z.object({
   ledgerType: ledgerTypeSchema.optional(),
   status: z.enum(["OPEN", "FULL", "ARCHIVED"]).optional(),
+  stationId: z.string().uuid("Invalid station ID.").optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(25),
 });

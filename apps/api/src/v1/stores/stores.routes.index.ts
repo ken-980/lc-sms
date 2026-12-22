@@ -7,6 +7,8 @@ import srvRouter from "./routes/srv.routes";
 import srvWorkflowRouter from "./routes/srv.workflow.routes";
 import storesAuthRoute from "./routes/auth.route";
 import sivRouter from "./routes/siv.routes";
+import ledgerBooksRouter from "./routes/ledger.books.routes";
+import ledgerYearTransferRouter from "./routes/ledger.year-transfer.routes";
 
 const storesRoutesIndex = Router();
 
@@ -14,6 +16,8 @@ storesRoutesIndex.use("/auth", storesAuthRoute);
 
 // Item master, unit conversions, categories/UoMs, and read-only ledger endpoints
 storesRoutesIndex.use(itemLedgerRouter);
+storesRoutesIndex.use(ledgerBooksRouter);
+storesRoutesIndex.use(ledgerYearTransferRouter);
 
 // Store contracts and sharp-backed document photo routes
 
