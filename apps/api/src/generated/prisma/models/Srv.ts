@@ -2230,7 +2230,6 @@ export type SrvUncheckedCreateWithoutItemsInput = {
   cancelReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-<<<<<<< HEAD
   items?: Prisma.SrvItemUncheckedCreateNestedManyWithoutSrvInput
   events?: Prisma.SrvEventUncheckedCreateNestedManyWithoutSrvInput
   documents?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutSrvInput
@@ -2403,8 +2402,7 @@ export type SrvUncheckedCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.SrvEventUncheckedCreateNestedManyWithoutSrvInput
-=======
->>>>>>> 2cab806 (user department assignment work)
+
   documents?: Prisma.StoredDocumentUncheckedCreateNestedManyWithoutSrvInput
   signatures?: Prisma.DocumentSignatureUncheckedCreateNestedManyWithoutSrvInput
   ledgerEntries?: Prisma.StockLedgerEntryUncheckedCreateNestedManyWithoutSrvInput
@@ -2656,10 +2654,7 @@ export type SrvUncheckedUpdateWithoutDocumentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SrvItemUncheckedUpdateManyWithoutSrvNestedInput
-<<<<<<< HEAD
   events?: Prisma.SrvEventUncheckedUpdateManyWithoutSrvNestedInput
-=======
->>>>>>> 2cab806 (user department assignment work)
   signatures?: Prisma.DocumentSignatureUncheckedUpdateManyWithoutSrvNestedInput
   ledgerEntries?: Prisma.StockLedgerEntryUncheckedUpdateManyWithoutSrvNestedInput
   events?: Prisma.SrvEventUncheckedUpdateManyWithoutSrvNestedInput
