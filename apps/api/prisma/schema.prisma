@@ -1464,7 +1464,6 @@ model Srv {
   @@index([stationId, status])
   @@index([receiptDate])
   @@index([recordedById])
-  @@index([supplierTin, invoiceNumber])
   @@index([receiptVoucherNumber])
   @@map("srvs")
 }

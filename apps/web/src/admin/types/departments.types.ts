@@ -15,6 +15,7 @@ export interface DepartmentMember {
 }
 
 export interface DepartmentListItem {
+  shortName: string;
   id: string;
   code: string;
   name: string;

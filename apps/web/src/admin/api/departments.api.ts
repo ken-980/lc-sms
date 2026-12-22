@@ -103,6 +103,7 @@ function normalizeDepartmentItem(
     id: String(raw.id ?? ""),
     code: String(raw.code ?? ""),
     name: readLabel(raw.name) ?? "",
+    shortName: readLabel(raw.shortName) ?? "",
     stationName: formatStationLabel(raw.station, raw.stationName),
     stationId: readId(raw.stationId) ?? readId(raw.station),
     parentId: readId(raw.parentId) ?? readId(raw.parent),
@@ -280,6 +281,7 @@ export async function fetchAdminDepartmentDetail(
 export async function createAdminDepartment(payload: {
   code: string;
   name: string;
+  shortName?: string | null;
   description?: string | null;
   stationId?: string | null;
   parentId?: string | null;
@@ -314,6 +316,7 @@ export async function updateAdminDepartment(
   id: string,
   payload: {
     name?: string;
+    shortName?: string | null;
     description?: string | null;
     stationId?: string | null;
     parentId?: string | null;

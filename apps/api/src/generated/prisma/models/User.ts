@@ -11541,6 +11541,8 @@ export type UserUncheckedUpdateWithoutDocumentsRemovedInput = {
   ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
+
+  
 export type UserCreateManyStationInput = {
   id?: string
   username: string
@@ -12702,7 +12704,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     deletedAt: Date | null
   }, ExtArgs["result"]["user"]>
   composites: {}
-}
 
 export type UserGetPayload<S extends boolean | null | undefined | UserDefaultArgs> = runtime.Types.Result.GetResult<Prisma.$UserPayload, S>
 

@@ -13,8 +13,9 @@ import {
   AuditResult,
 } from "../../../shared/audit/audit.types";
 import { ErrorCode, HttpError } from "../../../shared/errors/http.errors";
+import { destroyUserSessions } from "../../../shared/services/session.store.service";
 import type {
-  CreateDepartmentInput,
+  CreateDepartmentInput as CreateDepartmentBodyInput,
   UpdateDepartmentInput,
 } from "./department.schema";
 
@@ -94,10 +95,86 @@ export type DepartmentDto = Omit<DepartmentRecord, "shortName"> & {
   shortName: string | null;
 };
 
+export interface CreateDepartmentInput {
+  code: string;
+  name: string;
+  shortName?: string | null;
+  isActive?: boolean;
+  headId?: string;
+}
+
 function serializeDepartment<T extends DepartmentRecord>(
   dept: T,
 ): Omit<T, "shortName"> & { shortName: string | null } {
   return { ...dept, shortName: dept.shortName ?? null };
+}
+
+export function toDepartmentDto(
+  dept: Pick<
+    DepartmentRecord,
+    "id" | "code" | "name" | "shortName" | "status" | "headId"
+  >,
+) {
+  return {
+    id: dept.id,
+    code: dept.code,
+    name: dept.name,
+    shortName: dept.shortName ?? null,
+    isActive: dept.status === "ACTIVE",
+    headId: dept.headId,
+  };
+}
+
+export async function createDepartment(
+  actorId: string,
+  input: CreateDepartmentInput,
+) {
+  if (input.headId !== undefined) {
+    throw HttpError.unprocessable(
+      "Create the department first, then assign a head after it has members.",
+      ErrorCode.VALIDATION_ERROR,
+    );
+  }
+
+  return prisma.$transaction(async (tx) => {
+    const department = await tx.department.create({
+      data: {
+        code: input.code,
+        name: input.name,
+        shortName: input.shortName ?? null,
+        status: input.isActive === false ? "INACTIVE" : "ACTIVE",
+        createdById: actorId,
+      },
+      select: {
+        id: true,
+        code: true,
+        name: true,
+        shortName: true,
+        status: true,
+        headId: true,
+      },
+    });
+
+    await record(
+      {
+        actorId,
+        action: "DEPARTMENT_CREATED",
+        module: AuditModule.DEPARTMENT,
+        recordType: "Department",
+        recordId: department.id,
+        newValues: {
+          code: department.code,
+          name: department.name,
+          shortName: department.shortName,
+          isActive: department.status === "ACTIVE",
+        },
+        result: AuditResult.SUCCESS,
+      },
+      tx,
+    );
+
+    return toDepartmentDto(department);
+  });
 }
 
 export const departmentService = {
@@ -146,7 +223,7 @@ export const departmentService = {
 
   async createDepartment(params: {
     req: Request;
-    input: CreateDepartmentInput;
+    input: CreateDepartmentBodyInput;
   }) {
     const { req, input } = params;
 
@@ -166,11 +243,6 @@ export const departmentService = {
       );
     }
 
-    await Promise.all([
-      validateHeadUser(input.headId),
-      validateStation(input.stationId),
-    ]);
-
     const meta = getRequestMeta(req);
     if (!req.user) {
       throw HttpError.unauthorized();
@@ -182,9 +254,7 @@ export const departmentService = {
           code: input.code,
           name: input.name,
           shortName: input.shortName ?? null,
-          stationId: input.stationId ?? null,
-          headId: input.headId ?? null,
-          status: "ACTIVE",
+          status: input.isActive ? "ACTIVE" : "INACTIVE",
           createdById: req.user!.id,
         },
         select: departmentSelect,
@@ -317,3 +387,151 @@ export const departmentService = {
     });
   },
 };
+
+async function revokeActiveUserRole(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  roleId: string,
+  actorId: string,
+  reason: string,
+): Promise<void> {
+  await tx.userRole.updateMany({
+    where: { userId, roleId, status: "ACTIVE" },
+    data: {
+      status: "REVOKED",
+      revokedById: actorId,
+      revokedAt: new Date(),
+      revokeReason: reason,
+    },
+  });
+}
+
+async function grantActiveUserRole(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  roleId: string,
+  actorId: string,
+): Promise<boolean> {
+  const activeRole = await tx.userRole.findFirst({
+    where: { userId, roleId, status: "ACTIVE" },
+    select: { id: true },
+  });
+  if (activeRole) return false;
+
+  await tx.userRole.create({
+    data: {
+      userId,
+      roleId,
+      status: "ACTIVE",
+      assignedById: actorId,
+    },
+  });
+  return true;
+}
+
+export async function assignDepartmentHead(
+  actorId: string,
+  departmentId: string,
+  newHeadId: string,
+  sessionMeta?: { sessionId?: string; ipAddress?: string; userAgent?: string },
+) {
+  const result = await prisma.$transaction(async (tx) => {
+    const department = await tx.department.findUnique({
+      where: { id: departmentId },
+      select: { id: true, headId: true },
+    });
+    if (!department) throw HttpError.notFound("Department not found.");
+
+    const candidate = await tx.user.findUnique({
+      where: { id: newHeadId },
+      select: {
+        id: true,
+        departmentId: true,
+        status: true,
+        deletedAt: true,
+      },
+    });
+    if (
+      !candidate ||
+      candidate.departmentId !== departmentId ||
+      candidate.status !== "ACTIVE" ||
+      candidate.deletedAt !== null
+    ) {
+      throw HttpError.unprocessable(
+        "Department head must be an active member of this department.",
+        ErrorCode.VALIDATION_ERROR,
+      );
+    }
+
+    const [headRole, staffRole] = await Promise.all([
+      tx.role.findUniqueOrThrow({ where: { code: "DEPARTMENT_HEAD" } }),
+      tx.role.findUniqueOrThrow({ where: { code: "DEPARTMENT_STAFF" } }),
+    ]);
+
+    const changedUserIds = new Set<string>();
+    if (department.headId !== newHeadId) {
+      if (department.headId) {
+        await revokeActiveUserRole(
+          tx,
+          department.headId,
+          headRole.id,
+          actorId,
+          "Department head reassigned",
+        );
+        await grantActiveUserRole(
+          tx,
+          department.headId,
+          staffRole.id,
+          actorId,
+        );
+        changedUserIds.add(department.headId);
+      }
+
+      await revokeActiveUserRole(
+        tx,
+        newHeadId,
+        staffRole.id,
+        actorId,
+        "Promoted to department head",
+      );
+      await grantActiveUserRole(tx, newHeadId, headRole.id, actorId);
+      changedUserIds.add(newHeadId);
+    }
+
+    const updated = await tx.department.update({
+      where: { id: departmentId },
+      data: { headId: newHeadId },
+      select: {
+        id: true,
+        code: true,
+        name: true,
+        shortName: true,
+        status: true,
+        headId: true,
+      },
+    });
+
+    await record(
+      {
+        actorId,
+        action: "DEPARTMENT_HEAD_ASSIGNED",
+        module: AuditModule.DEPARTMENT,
+        recordType: "Department",
+        recordId: departmentId,
+        newValues: { previousHeadId: department.headId, headId: newHeadId },
+        result: AuditResult.SUCCESS,
+        sessionId: sessionMeta?.sessionId,
+        ipAddress: sessionMeta?.ipAddress,
+        userAgent: sessionMeta?.userAgent,
+      },
+      tx,
+    );
+
+    return { department: updated, changedUserIds: [...changedUserIds] };
+  });
+
+  await Promise.all(
+    result.changedUserIds.map((userId) => destroyUserSessions(userId)),
+  );
+  return result.department;
+}

@@ -2,6 +2,12 @@
  * @file srv.types.ts
  * @description Types for Stores Receipt Vouchers (SRV), wizard drafts, lines, documents, and signatures.
  */
+import type { LedgerBookType } from "./ledger-book.types";
+import type {
+  IntakePhotoItem,
+  IntakePhotoKind,
+  LedgerActorSignature,
+} from "./ledger-entry-details.types";
 import type { StoredDocument } from "./stock.types";
 
 export type SrvSource =
@@ -28,29 +34,39 @@ export interface SrvAccountingCodes {
 
 export interface SrvLineInput {
   itemId: string;
+  receiptUnitId?: string;
   itemCode?: string;
   itemName?: string;
   baseUnitSymbol?: string;
+  receiptUnitSymbol?: string;
   folioId?: string | null;
   folioNumber?: string | null;
   folioMissing?: boolean;
   unitId?: string;
   unitSymbol?: string;
-  toBaseFactor: number;
+  toBaseFactor?: number;
+  conversionFactor?: number;
   receivedQty: number;
   acceptedQty: number;
   rejectedQty?: number;
-  rejectionReason?: string;
-  unitPrice: number;
-  batchNumber?: string;
-  expiryDate?: string;
+  rejectionReason?: string | null;
+  unitPrice?: number;
+  batchNumber?: string | null;
+  expiryDate?: string | null;
   accounting?: SrvAccountingCodes;
+  creditGroup?: string | null;
+  creditHead?: string | null;
+  creditItem?: string | null;
+  targetLedgerType?: LedgerBookType | null;
 }
 
 export interface SrvLine extends SrvLineInput {
   id?: string;
-  convertedBaseQty: number;
-  lineTotal: number;
+  convertedBaseQty?: number;
+  lineTotal?: number;
+  convertedQty?: number;
+  hasActiveLedgerPage?: boolean;
+  existingLedgerType?: LedgerBookType | null;
 }
 
 export interface SrvInvoiceDetails {
@@ -126,6 +142,18 @@ export interface SrvDetail extends SrvSummary {
   cancelReason?: string | null;
   history: SrvHistoryEvent[];
   signatures: SrvSignatureInfo[];
+  supplierPhone?: string | null;
+  supplierEmail?: string | null;
+  supplierTin?: string | null;
+  receiptVoucherNumber?: string | null;
+  returnVoucherRef?: string | null;
+  invoiceNumber?: string | null;
+  invoiceDate?: string | null;
+  remarks?: string | null;
+  latestReturnNote?: string | null;
+  photos?: IntakePhotoItem[];
+  recorderSignature?: LedgerActorSignature | null;
+  verifierSignature?: LedgerActorSignature | null;
 }
 
 export interface SrvListMeta {
@@ -134,3 +162,57 @@ export interface SrvListMeta {
   total: number;
   totalPages: number;
 }
+
+export interface SrvLineDetail extends SrvLineInput {
+  id: string;
+  itemCode: string;
+  itemName: string;
+  receiptUnitSymbol: string;
+  baseUnitSymbol: string;
+  conversionFactor: number;
+  convertedQty: number;
+  hasActiveLedgerPage: boolean;
+  existingLedgerType?: LedgerBookType | null;
+}
+
+export interface SrvHeaderPayload {
+  source: SrvSource;
+  receivedFrom: string;
+  supplierPhone?: string | null;
+  supplierEmail?: string | null;
+  supplierTin?: string | null;
+  receiptVoucherNumber?: string | null;
+  deliveryNoteNumber?: string | null;
+  onAccountOf?: string | null;
+  returnVoucherRef?: string | null;
+  invoiceNumber?: string | null;
+  invoiceDate?: string | null;
+  remarks?: string | null;
+}
+
+export interface LedgerPostPreviewLine {
+  itemId: string;
+  itemCode: string;
+  itemName: string;
+  unitSymbol: string;
+  bookTitle: string;
+  ledgerType: LedgerBookType;
+  pageNumber: number;
+  startRow: number;
+  endRow: number;
+  quantityDelta: number;
+  resultingBalance: number;
+  firstPageForArticle: boolean;
+  newPageWillBeOpened: boolean;
+  carryFromPageNumber?: number | null;
+  carryToPageNumber?: number | null;
+}
+
+export interface LedgerPostPreview {
+  voucherNumber: string;
+  ledgerClosed: boolean;
+  closedMessage?: string | null;
+  lines: LedgerPostPreviewLine[];
+}
+
+export type { IntakePhotoItem, IntakePhotoKind };

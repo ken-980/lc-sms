@@ -1,29 +1,36 @@
+/**
+ * @file StoresSidebarContent.tsx
+ * @description Role-aware sidebar navigation aligned with paper-style ledger books, simplified SRV intake, and requisitions.
+ */
 import React from "react";
 import { cn } from "@/lib/utils";
 import { NavLink, useLocation, useRouteLoaderData } from "react-router";
 import {
   LayoutDashboard,
-  Boxes,
   ClipboardCheck,
   Trash2,
   BookOpen,
   History,
   ChevronDown,
-  FileText,
   PackagePlus,
   Layers,
 } from "lucide-react";
 import type { StoresSessionLoaderData } from "@/stores/types/auth.types.stores";
 
+interface NavChildItem {
+  label: string;
+  to: string;
+  end?: boolean;
+  allowedRoles?: string[];
+}
+
 interface NavItem {
   label: string;
   to?: string;
+  end?: boolean;
   icon: React.ElementType;
   allowedRoles?: string[];
-  children?: {
-    label: string;
-    to: string;
-  }[];
+  children?: NavChildItem[];
 }
 
 const LEDGER_AND_READ_ROLES = [
@@ -36,6 +43,13 @@ const LEDGER_AND_READ_ROLES = [
 
 const STOCK_CONTROL_ROLES = ["STOCK_CONTROL_OFFICER"];
 
+const YEAR_END_ROLES = [
+  "SENIOR_STORE_KEEPER",
+  "STOCK_CONTROL_OFFICER",
+  "ACCOUNTS_OFFICER",
+  "INTERNAL_AUDITOR",
+];
+
 const ADMIN_ROLES = new Set(["SUPER_ADMIN", "SYSTEM_ADMIN"]);
 
 const STOREKEEPER_NAV: NavItem[] = [
@@ -45,12 +59,51 @@ const STOREKEEPER_NAV: NavItem[] = [
     icon: LayoutDashboard,
   },
   {
-    label: "Inventory",
-    to: "/storekeeper/inventory",
-    icon: Boxes,
+    label: "Stores Ledger",
+    to: "/storekeeper/stock",
+    icon: BookOpen,
+    allowedRoles: LEDGER_AND_READ_ROLES,
+    children: [
+      {
+        label: "Ledger Overview",
+        to: "/storekeeper/stock",
+        end: true,
+      },
+      {
+        label: "Ledger Books",
+        to: "/storekeeper/stock/books",
+      },
+      {
+        label: "Year-End Close",
+        to: "/storekeeper/stock/year-end",
+        allowedRoles: YEAR_END_ROLES,
+      },
+    ],
+  },
+  {
+    label: "Receipts (SRV)",
+    to: "/storekeeper/receipts",
+    icon: PackagePlus,
+    allowedRoles: LEDGER_AND_READ_ROLES,
+    children: [
+      {
+        label: "All Receipts",
+        to: "/storekeeper/receipts",
+        end: true,
+      },
+      {
+        label: "New Receipt",
+        to: "/storekeeper/receipts/new",
+      },
+      {
+        label: "Verification",
+        to: "/storekeeper/receipts/verification",
+      },
+    ],
   },
   {
     label: "Requisitions",
+    to: "/storekeeper/requisitions",
     icon: ClipboardCheck,
     children: [
       {
@@ -58,34 +111,16 @@ const STOREKEEPER_NAV: NavItem[] = [
         to: "/storekeeper/requisitions/verification",
       },
       {
-        label: "Issues",
+        label: "Issues (SIV)",
         to: "/storekeeper/requisitions/issues",
       },
     ],
-  },
-  {
-    label: "Receipts",
-    to: "/storekeeper/receipts",
-    icon: PackagePlus,
-    allowedRoles: LEDGER_AND_READ_ROLES,
-  },
-  {
-    label: "Contracts",
-    to: "/storekeeper/contracts",
-    icon: FileText,
-    allowedRoles: LEDGER_AND_READ_ROLES,
   },
   {
     label: "Items",
     to: "/storekeeper/items",
     icon: Layers,
     allowedRoles: STOCK_CONTROL_ROLES,
-  },
-  {
-    label: "Stores Ledger",
-    to: "/storekeeper/stock",
-    icon: BookOpen,
-    allowedRoles: LEDGER_AND_READ_ROLES,
   },
   {
     label: "Disposal",
@@ -105,44 +140,100 @@ interface SidebarNavContentProps {
   onNavigate?: () => void;
 }
 
+function canView(
+  allowedRoles: string[] | undefined,
+  userRoles: string[],
+  isAdmin: boolean,
+): boolean {
+  if (!allowedRoles) return true;
+  if (isAdmin) return false;
+  return (
+    userRoles.length === 0 ||
+    userRoles.some((role) => allowedRoles.includes(role))
+  );
+}
+
 export const StoresSidebarNavContent = ({
   collapsed = false,
   onExpandRequest,
   onNavigate,
 }: SidebarNavContentProps) => {
   const { pathname } = useLocation();
-  const rootData = useRouteLoaderData("storekeeper-root") as
+  const storekeeperRoot = useRouteLoaderData("storekeeper-root") as
     | StoresSessionLoaderData
     | undefined;
-  const userRoles = rootData?.user?.roles ?? [];
+  const storesEntriesRoot = useRouteLoaderData("stores-ledger-entries-root") as
+    | StoresSessionLoaderData
+    | undefined;
+
+  const userRoles =
+    storekeeperRoot?.user?.roles ?? storesEntriesRoot?.user?.roles ?? [];
   const isAdmin = userRoles.some((r) => ADMIN_ROLES.has(r));
 
-  const visibleNav = STOREKEEPER_NAV.filter((item) => {
-    if (!item.allowedRoles) return true;
-    if (isAdmin) return false;
-    return (
-      userRoles.length === 0 ||
-      userRoles.some((role) => item.allowedRoles!.includes(role))
-    );
-  });
+  const visibleNav = STOREKEEPER_NAV.filter((item) =>
+    canView(item.allowedRoles, userRoles, isAdmin),
+  ).map((item) =>
+    item.children
+      ? {
+          ...item,
+          children: item.children.filter((child) =>
+            canView(child.allowedRoles, userRoles, isAdmin),
+          ),
+        }
+      : item,
+  );
 
-  const isRequisitionsActive = pathname.startsWith("/storekeeper/requisitions");
-  const [requisitionsOpen, setRequisitionsOpen] =
-    React.useState(isRequisitionsActive);
+  const isGroupActive = React.useCallback(
+    (item: NavItem) => {
+      if (
+        item.to === "/storekeeper/stock" &&
+        pathname.startsWith("/stores/ledger/entries/")
+      ) {
+        return true;
+      }
+      if (
+        item.to === "/storekeeper/requisitions" &&
+        pathname.startsWith("/stores/sivs/")
+      ) {
+        return true;
+      }
+      return item.to ? pathname.startsWith(item.to) : false;
+    },
+    [pathname],
+  );
+
+  const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(
+    () => {
+      const initial: Record<string, boolean> = {};
+      for (const item of STOREKEEPER_NAV) {
+        if (item.children && isGroupActive(item)) {
+          initial[item.label] = true;
+        }
+      }
+      return initial;
+    },
+  );
 
   React.useEffect(() => {
-    if (isRequisitionsActive && !collapsed) {
-      setRequisitionsOpen(true);
-    }
-  }, [isRequisitionsActive, collapsed]);
+    if (collapsed) return;
+    setOpenGroups((prev) => {
+      const next = { ...prev };
+      for (const item of STOREKEEPER_NAV) {
+        if (item.children && isGroupActive(item)) {
+          next[item.label] = true;
+        }
+      }
+      return next;
+    });
+  }, [collapsed, isGroupActive]);
 
-  const handleRequisitionsClick = () => {
+  const handleGroupToggle = (label: string) => {
     if (collapsed) {
       onExpandRequest?.();
-      setRequisitionsOpen(true);
+      setOpenGroups((prev) => ({ ...prev, [label]: true }));
       return;
     }
-    setRequisitionsOpen((prev) => !prev);
+    setOpenGroups((prev) => ({ ...prev, [label]: !prev[label] }));
   };
 
   return (
@@ -153,17 +244,21 @@ export const StoresSidebarNavContent = ({
       {visibleNav.map((item) => {
         const Icon = item.icon;
 
-        if (item.children) {
+        if (item.children && item.children.length > 0) {
+          const groupActive = isGroupActive(item);
+          const isOpen = Boolean(openGroups[item.label]);
+
           return (
             <div key={item.label} className="space-y-1">
               <button
                 type="button"
+                aria-expanded={!collapsed ? isOpen : undefined}
                 title={collapsed ? item.label : undefined}
-                onClick={handleRequisitionsClick}
+                onClick={() => handleGroupToggle(item.label)}
                 className={cn(
                   "flex w-full items-center rounded-md py-2 text-sm font-medium transition-colors",
                   collapsed ? "justify-center px-2" : "justify-between px-3",
-                  isRequisitionsActive
+                  groupActive
                     ? "bg-sidebar-accent text-sidebar-accent-foreground"
                     : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
                 )}
@@ -177,18 +272,19 @@ export const StoresSidebarNavContent = ({
                   <ChevronDown
                     className={cn(
                       "h-4 w-4 shrink-0 transition-transform duration-200",
-                      requisitionsOpen && "rotate-180",
+                      isOpen && "rotate-180",
                     )}
                   />
                 )}
               </button>
 
-              {!collapsed && requisitionsOpen && (
+              {!collapsed && isOpen && (
                 <div className="ml-4 space-y-1 border-l border-sidebar-border pl-3">
                   {item.children.map((subItem) => (
                     <NavLink
                       key={subItem.to}
                       to={subItem.to}
+                      end={subItem.end}
                       onClick={onNavigate}
                       className={({ isActive }) =>
                         cn(
@@ -212,6 +308,7 @@ export const StoresSidebarNavContent = ({
           <NavLink
             key={item.to}
             to={item.to!}
+            end={item.end}
             title={collapsed ? item.label : undefined}
             onClick={onNavigate}
             className={({ isActive }) =>

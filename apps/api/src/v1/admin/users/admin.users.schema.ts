@@ -78,6 +78,8 @@ export const assignRolesSchema = z.object({
   roleCodes: z
     .array(z.string().trim().min(1))
     .min(1, "At least one role is required"),
+  departmentId: z.string().uuid("Invalid department ID.").nullable().optional(),
+  stationId: z.string().uuid("Invalid station ID.").nullable().optional(),
 });
 
 export type AssignRolesInput = z.infer<typeof assignRolesSchema>;

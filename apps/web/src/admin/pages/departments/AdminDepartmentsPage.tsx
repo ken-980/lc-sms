@@ -54,6 +54,7 @@ export function AdminDepartmentsPage() {
   );
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
+  const [shortName, setShortName] = useState("");
   const [stationId, setStationId] = useState("");
   const [headId, setHeadId] = useState("");
   const [headSearch, setHeadSearch] = useState("");
@@ -80,58 +81,79 @@ export function AdminDepartmentsPage() {
     }
   }, [includeInactive]);
 
-  const loadModalOptions = useCallback(async () => {
-    try {
-      const [stationList, usersRes] = await Promise.all([
-        fetchAdminDepartmentStations(),
-        fetchAdminUsers({ status: "ACTIVE", limit: 200 }).catch(() => ({
+  const loadModalOptions = useCallback(
+    async (targetDept?: DepartmentListItem | null) => {
+      try {
+        const stationList = await fetchAdminDepartmentStations();
+        setStations(stationList);
+
+        if (!targetDept) {
+          setHeadOptions([]);
+          return;
+        }
+
+        const usersRes = await fetchAdminUsers({
+          status: "ACTIVE",
+          departmentId: targetDept.id,
+          limit: 200,
+        }).catch(() => ({
           items: [],
-        })),
-      ]);
-      setStations(stationList);
+        }));
 
-      const recContainer =
-        usersRes && typeof usersRes === "object"
-          ? (usersRes as Record<string, unknown>)
-          : {};
-      const rawItems = Array.isArray(usersRes)
-        ? usersRes
-        : Array.isArray(recContainer.items)
-          ? recContainer.items
-          : Array.isArray(recContainer.users)
-            ? recContainer.users
-            : Array.isArray(recContainer.data)
-              ? recContainer.data
-              : [];
+        const recContainer =
+          usersRes && typeof usersRes === "object"
+            ? (usersRes as Record<string, unknown>)
+            : {};
+        const rawItems = Array.isArray(usersRes)
+          ? usersRes
+          : Array.isArray(recContainer.items)
+            ? recContainer.items
+            : Array.isArray(recContainer.users)
+              ? recContainer.users
+              : Array.isArray(recContainer.data)
+                ? recContainer.data
+                : [];
 
-      const mappedUsers: HeadOption[] = rawItems
-        .filter((u): u is Record<string, unknown> =>
-          Boolean(u && typeof u === "object"),
-        )
-        .filter((u) => {
-          if (typeof u.isActive === "boolean" && !u.isActive) return false;
-          const statusVal = String(u.status ?? "").toUpperCase();
-          return (
-            statusVal !== "INACTIVE" &&
-            statusVal !== "SUSPENDED" &&
-            statusVal !== "DISABLED" &&
-            statusVal !== "LOCKED"
-          );
-        })
-        .map((u) => ({
-          id: String(u.id ?? ""),
-          fullName: String(
-            u.fullName ?? u.fullname ?? u.name ?? u.username ?? u.id ?? "",
-          ),
-          username: typeof u.username === "string" ? u.username : undefined,
-        }))
-        .filter((u) => Boolean(u.id));
+        const mappedUsers: HeadOption[] = rawItems
+          .filter((u): u is Record<string, unknown> =>
+            Boolean(u && typeof u === "object"),
+          )
+          .filter((u) => {
+            if (typeof u.isActive === "boolean" && !u.isActive) return false;
+            const statusVal = String(u.status ?? "").toUpperCase();
+            if (
+              statusVal === "INACTIVE" ||
+              statusVal === "SUSPENDED" ||
+              statusVal === "DISABLED" ||
+              statusVal === "LOCKED"
+            ) {
+              return false;
+            }
+            const userDeptId =
+              typeof u.departmentId === "string"
+                ? u.departmentId
+                : typeof (u.department as { id?: unknown } | undefined)?.id ===
+                    "string"
+                  ? (u.department as { id: string }).id
+                  : undefined;
+            return !userDeptId || userDeptId === targetDept.id;
+          })
+          .map((u) => ({
+            id: String(u.id ?? ""),
+            fullName: String(
+              u.fullName ?? u.fullname ?? u.name ?? u.username ?? u.id ?? "",
+            ),
+            username: typeof u.username === "string" ? u.username : undefined,
+          }))
+          .filter((u) => Boolean(u.id));
 
-      setHeadOptions(mappedUsers);
-    } catch {
-      // Station errors are handled on load
-    }
-  }, []);
+        setHeadOptions(mappedUsers);
+      } catch {
+        // Station errors are handled on load
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     void loadDepartments();
@@ -141,21 +163,24 @@ export function AdminDepartmentsPage() {
     setEditingDept(null);
     setCode("");
     setName("");
+    setShortName("");
     setStationId("");
     setHeadId("");
     setHeadSearch("");
+    setHeadOptions([]);
     setParentId("");
     setIsActive(true);
     setFieldErrors({});
     setModalError(null);
     setModalOpen(true);
-    void loadModalOptions();
+    void loadModalOptions(null);
   };
 
   const openEditModal = (dept: DepartmentListItem) => {
     setEditingDept(dept);
     setCode(dept.code);
     setName(dept.name);
+    setShortName(dept.shortName ?? "");
     setStationId(dept.stationId ?? "");
     setHeadId(dept.headUserId ?? "");
     setHeadSearch("");
@@ -164,7 +189,7 @@ export function AdminDepartmentsPage() {
     setFieldErrors({});
     setModalError(null);
     setModalOpen(true);
-    void loadModalOptions();
+    void loadModalOptions(dept);
   };
 
   const departmentList = Array.isArray(departments) ? departments : [];
@@ -182,7 +207,7 @@ export function AdminDepartmentsPage() {
     );
   });
 
-  // Include current assigned head if not present in the fetched active users slice
+  // Include current assigned head if not present in the fetched active department members slice
   const combinedHeads: HeadOption[] = (() => {
     const map = new Map<string, HeadOption>();
     for (const h of headOptions) {
@@ -217,6 +242,7 @@ export function AdminDepartmentsPage() {
 
     const trimmedName = name.trim();
     const trimmedCode = code.trim().toUpperCase();
+    const normalizedShortName = shortName.trim() || null;
     const nextFieldErrors: Record<string, string> = {};
 
     if (!isEdit && !trimmedCode) {
@@ -240,11 +266,12 @@ export function AdminDepartmentsPage() {
       if (isEdit && editingDept) {
         await updateAdminDepartment(editingDept.id, {
           name: trimmedName,
+          shortName: normalizedShortName,
           stationId: normalizedStationId,
           headId: normalizedHeadId,
           parentId: parentId || null,
           isActive,
-        });
+        } as Parameters<typeof updateAdminDepartment>[1]);
         notify.success({
           title: "Department updated",
           description: `${trimmedName} has been updated.`,
@@ -253,11 +280,11 @@ export function AdminDepartmentsPage() {
         await createAdminDepartment({
           code: trimmedCode,
           name: trimmedName,
+          shortName: normalizedShortName,
           stationId: normalizedStationId,
-          headId: normalizedHeadId,
           parentId: parentId || null,
           isActive,
-        });
+        } as Parameters<typeof createAdminDepartment>[0]);
         notify.success({
           title: "Department created",
           description: `${trimmedName} (${trimmedCode}) has been created.`,
@@ -270,23 +297,12 @@ export function AdminDepartmentsPage() {
     } catch (err: unknown) {
       if (err instanceof ApiError) {
         setFieldErrors(extractFieldErrors(err));
-        if (err.status === 409 || err.code === "CONFLICT") {
-          setModalError(
-            err.message || "A department with this name already exists.",
-          );
-        } else if (err.status === 400 && err.code === "INVALID_REFERENCE") {
-          setModalError(
-            err.message ||
-              "Selected station or department head is invalid or inactive.",
-          );
-        } else {
-          setModalError(
-            err.message ||
-              (isEdit
-                ? "Could not update department."
-                : "Could not create department."),
-          );
-        }
+        setModalError(
+          err.message ||
+            (isEdit
+              ? "Could not update department."
+              : "Could not create department."),
+        );
       } else {
         setModalError(
           isEdit
@@ -581,6 +597,24 @@ export function AdminDepartmentsPage() {
                 ) : null}
               </div>
 
+              <div className="space-y-1 text-xs">
+                <label
+                  htmlFor="dept-short-name"
+                  className="font-medium text-foreground"
+                >
+                  Short name (shown in the ledger)
+                </label>
+                <Input
+                  id="dept-short-name"
+                  name="shortName"
+                  maxLength={24}
+                  placeholder="e.g. Estate, Dir. Sec."
+                  value={shortName}
+                  onChange={(e) => setShortName(e.target.value)}
+                  className="h-9 text-xs"
+                />
+              </div>
+
               <div className="space-y-1">
                 <Label htmlFor="dept-station">Station</Label>
                 <select
@@ -606,53 +640,58 @@ export function AdminDepartmentsPage() {
                 ) : null}
               </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="dept-head">
-                  Department Head ({filteredHeads.length})
-                </Label>
-                <div className="relative">
-                  <Search
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-2.5 left-3 h-3.5 w-3.5 text-muted-foreground"
-                  />
-                  <Input
-                    id="dept-head-search"
-                    type="search"
-                    aria-label="Filter department head users"
-                    placeholder="Filter users by name or @username..."
-                    value={headSearch}
-                    disabled={submitting}
-                    onChange={(e) => setHeadSearch(e.target.value)}
-                    className="h-8 rounded-md pl-8 text-xs"
-                  />
+              {isEdit ? (
+                <div className="space-y-1.5">
+                  <Label htmlFor="dept-head">
+                    Department Head ({filteredHeads.length})
+                  </Label>
+                  {filteredHeads.length === 0 ? (
+                    <p className="rounded-md border border-border bg-background p-3 text-xs text-muted-foreground">
+                      Add staff to this department first, or create a Department
+                      Head user in it.
+                    </p>
+                  ) : (
+                    <>
+                      <div className="relative">
+                        <Search
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-2.5 left-3 h-3.5 w-3.5 text-muted-foreground"
+                        />
+                        <Input
+                          id="dept-head-search"
+                          type="search"
+                          aria-label="Filter department head users"
+                          placeholder="Filter members by name or @username..."
+                          value={headSearch}
+                          disabled={submitting}
+                          onChange={(e) => setHeadSearch(e.target.value)}
+                          className="h-8 rounded-md pl-8 text-xs"
+                        />
+                      </div>
+                      <select
+                        id="dept-head"
+                        value={headId}
+                        disabled={submitting}
+                        onChange={(e) => setHeadId(e.target.value)}
+                        className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs"
+                      >
+                        <option value="">Unassigned</option>
+                        {filteredHeads.map((u) => (
+                          <option key={u.id} value={u.id}>
+                            {u.fullName}
+                            {u.username ? ` (@${u.username})` : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </>
+                  )}
+                  {fieldErrors.headId ? (
+                    <p role="alert" className="text-xs text-destructive">
+                      {fieldErrors.headId}
+                    </p>
+                  ) : null}
                 </div>
-                <select
-                  id="dept-head"
-                  value={headId}
-                  disabled={submitting}
-                  onChange={(e) => setHeadId(e.target.value)}
-                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs"
-                >
-                  <option value="">Unassigned</option>
-                  {filteredHeads.map((u) => (
-                    <option key={u.id} value={u.id}>
-                      {u.fullName}
-                      {u.username ? ` (@${u.username})` : ""}
-                    </option>
-                  ))}
-                </select>
-                {headSearch.trim() && filteredHeads.length === 0 ? (
-                  <p className="text-[11px] text-muted-foreground">
-                    No matching users found for &ldquo;{headSearch.trim()}
-                    &rdquo;.
-                  </p>
-                ) : null}
-                {fieldErrors.headId ? (
-                  <p role="alert" className="text-xs text-destructive">
-                    {fieldErrors.headId}
-                  </p>
-                ) : null}
-              </div>
+              ) : null}
 
               <div className="space-y-1">
                 <Label htmlFor="dept-parent">Parent department</Label>

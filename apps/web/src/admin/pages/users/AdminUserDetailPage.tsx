@@ -21,7 +21,6 @@ import {
   fetchAdminUserDetail,
   replaceAdminUserRoles,
   resetAdminUserMfa,
-  resetAdminUserPassword,
   revokeAllTargetUserSessions,
   unlockAdminUser,
   updateAdminUser,
@@ -32,6 +31,7 @@ import { fetchAdminDepartments } from "../../api/departments.api";
 import { StatusPill } from "@/admin/shared/StatusPill";
 import { UserAvatar } from "@/admin/shared/UserAvatar";
 import { OneTimeCredentialsDialog } from "../../components/users/OneTimeCredentialsDialog";
+import { ResetPasswordModal } from "../../components/users/ResetPasswordModal";
 import { getAdminDashboardRole } from "../../helpers/getAdminDashboardRole";
 import type { DepartmentListItem } from "../../types/departments.types";
 import type {
@@ -47,7 +47,6 @@ type UserActionModal =
   | "ROLE"
   | "SUSPEND"
   | "REACTIVATE"
-  | "RESET_PASSWORD"
   | "UNLOCK"
   | "RESET_MFA"
   | "REVOKE_SESSIONS";
@@ -75,6 +74,7 @@ export function AdminUserDetailPage() {
   const [banner, setBanner] = useState<string | null>(null);
 
   const [activeModal, setActiveModal] = useState<UserActionModal>(null);
+  const [resetPasswordOpen, setResetPasswordOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [editFullName, setEditFullName] = useState("");
   const [editPhone, setEditPhone] = useState("");
@@ -197,22 +197,6 @@ export function AdminUserDetailPage() {
           reason: reason.trim() || undefined,
         });
         setBanner("User account reactivated.");
-      } else if (activeModal === "RESET_PASSWORD") {
-        const res = await resetAdminUserPassword(user.id, {
-          reason: reason.trim() || undefined,
-        });
-        const pwd =
-          res.credentials?.temporaryPassword ?? res.temporaryPassword ?? "";
-        closeModal();
-        setResetCredentials({
-          fullName: user.fullName,
-          username: user.username,
-          email: user.email,
-          roleCodes: user.roles,
-          temporaryPassword: pwd,
-        });
-        await loadUser();
-        return;
       } else if (activeModal === "UNLOCK") {
         await unlockAdminUser(user.id);
         setBanner("Account unlocked and failed login counters cleared.");
@@ -330,7 +314,7 @@ export function AdminUserDetailPage() {
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => setActiveModal("RESET_PASSWORD")}
+                onClick={() => setResetPasswordOpen(true)}
                 className="rounded-md text-xs"
               >
                 <KeyRound className="mr-1.5 h-3.5 w-3.5" />
@@ -509,7 +493,6 @@ export function AdminUserDetailPage() {
               {activeModal === "ROLE" && "Change User Role"}
               {activeModal === "SUSPEND" && "Suspend User Account"}
               {activeModal === "REACTIVATE" && "Reactivate User Account"}
-              {activeModal === "RESET_PASSWORD" && "Reset User Password"}
               {activeModal === "UNLOCK" && "Unlock User Account"}
               {activeModal === "RESET_MFA" && "Reset User MFA"}
               {activeModal === "REVOKE_SESSIONS" && "Sign Out All Sessions"}
@@ -517,7 +500,6 @@ export function AdminUserDetailPage() {
 
             {activeModal === "SUSPEND" ||
             activeModal === "ROLE" ||
-            activeModal === "RESET_PASSWORD" ||
             activeModal === "RESET_MFA" ? (
               <p className="mt-2 rounded-md border border-warning/40 bg-warning/20 p-2.5 text-xs text-warning-foreground dark:text-warning">
                 Warning: This user will be signed out immediately across all
@@ -657,6 +639,21 @@ export function AdminUserDetailPage() {
           </div>
         </div>
       ) : null}
+
+      <ResetPasswordModal
+        open={resetPasswordOpen}
+        userId={user.id}
+        username={user.username}
+        fullName={user.fullName}
+        email={user.email}
+        roleCodes={user.roles}
+        onClose={() => setResetPasswordOpen(false)}
+        onSuccess={(credentials) => {
+          setResetCredentials(credentials);
+          setBanner("Password reset. Existing user sessions were signed out.");
+          void loadUser();
+        }}
+      />
 
       <OneTimeCredentialsDialog
         credentials={resetCredentials}

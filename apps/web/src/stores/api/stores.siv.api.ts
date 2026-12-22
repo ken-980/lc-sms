@@ -2,7 +2,18 @@
  * @file stores.siv.api.ts
  * @description API calls for Store Issue Vouchers (SIV detail, line updates, submit, and countersign).
  */
-import { apiRequest, unwrapData } from "@/lib/api";
+
+import { API_V1_PREFIX, unwrapData, apiRequest } from "@/lib/api";
+import { requestWithReauth } from "@/lib/reauth/requestWithReauth";
+import type {
+  IntakePhotoItem,
+  IntakePhotoKind,
+  LedgerPostPreview,
+  SrvDetail,
+  SrvHeaderPayload,
+  SrvLineInput,
+  SrvStatus,
+} from "../types/srv.types";
 
 export type SivStatus =
   | "DRAFT"
@@ -35,6 +46,28 @@ export interface StoreSivLineItem {
   shortfallReason: SivShortfallReason | null;
   notes: string | null;
 }
+
+export async function fetchSrvs(params?: {
+  status?: SrvStatus;
+  source?: string;
+  q?: string;
+  scope?: "mine" | "station";
+  page?: number;
+  pageSize?: number;
+}): Promise<{ items: SrvDetail[]; meta: { total: number } }> {
+  return unwrapData<{ items: SrvDetail[]; meta: { total: number } }>({
+    url: `${API_V1_PREFIX}/stores/srvs`,
+    method: "GET",
+    params,
+  });
+}
+
+// export async function fetchSrvDetail(srvId: string): Promise<SrvDetail> {
+//   return unwrapData<SrvDetail>({
+//     url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}`,
+//     method: "GET",
+//   });
+// }
 
 export interface StoreSivDetail {
   id: string;
@@ -324,5 +357,120 @@ export async function reauthenticateStepUp(credentials: {
       password: credentials.password,
       ...(credentials.otp ? { otp: credentials.otp } : {}),
     },
+  });
+}
+
+export async function fetchSrvDetail(srvId: string): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}`,
+    method: "GET",
+  });
+}
+
+export async function createSrvDraft(
+  payload: SrvHeaderPayload,
+): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs`,
+    method: "POST",
+    data: payload,
+  });
+}
+
+export async function updateSrvHeader(
+  srvId: string,
+  payload: Partial<SrvHeaderPayload>,
+): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}`,
+    method: "PATCH",
+    data: payload,
+  });
+}
+
+export async function replaceSrvLines(
+  srvId: string,
+  lines: SrvLineInput[],
+): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/lines`,
+    method: "PUT",
+    data: { lines },
+  });
+}
+
+/**
+ * Uploads a single photo file as the raw request body with its own Content-Type.
+ */
+export async function uploadSrvPhoto(
+  srvId: string,
+  file: Blob,
+  contentType: string,
+  kind: IntakePhotoKind,
+  page: number,
+): Promise<IntakePhotoItem> {
+  return unwrapData<IntakePhotoItem>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/documents`,
+    method: "POST",
+    params: { kind, page },
+    data: file,
+    headers: {
+      "Content-Type": contentType || "image/jpeg",
+    },
+  });
+}
+
+export async function deleteSrvPhoto(
+  srvId: string,
+  docId: string,
+): Promise<void> {
+  await unwrapData<unknown>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/documents/${encodeURIComponent(docId)}`,
+    method: "DELETE",
+  });
+}
+
+export async function submitSrvForVerification(
+  srvId: string,
+): Promise<SrvDetail> {
+  return requestWithReauth<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/submit`,
+    method: "POST",
+  });
+}
+
+export async function returnSrvToStorekeeper(
+  srvId: string,
+  note: string,
+): Promise<SrvDetail> {
+  return unwrapData<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/return`,
+    method: "POST",
+    data: { note },
+  });
+}
+
+export async function fetchSrvPostPreview(
+  srvId: string,
+): Promise<LedgerPostPreview> {
+  return unwrapData<LedgerPostPreview>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/post-preview`,
+    method: "GET",
+  });
+}
+
+export async function postSrvToLedger(srvId: string): Promise<SrvDetail> {
+  return requestWithReauth<SrvDetail>({
+    url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/post`,
+    method: "POST",
+  });
+}
+
+export async function fetchSivPostPreview(
+  sivId: string,
+): Promise<LedgerPostPreview> {
+  return unwrapData<LedgerPostPreview>({
+    url: `${API_V1_PREFIX}/stores/sivs/${encodeURIComponent(sivId)}/post-preview`,
+    method: "GET",
   });
 }

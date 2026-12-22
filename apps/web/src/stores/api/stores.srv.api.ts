@@ -193,3 +193,23 @@ export async function fetchSrvPrintView(
     method: "GET",
   });
 }
+
+/**
+ * Countersigns an SIV using `requestWithReauth` (`POST /api/v1/stores/sivs/:id/countersign`).
+ */
+export async function countersignSiv(sivId: string): Promise<void> {
+  await requestWithReauth<unknown>({
+    url: `${API_V1_PREFIX}/stores/sivs/${encodeURIComponent(sivId)}/countersign`,
+    method: "POST",
+  });
+}
+
+/**
+ * Issues an SIV to the ledger using `requestWithReauth` (`POST /api/v1/stores/sivs/:id/issue`).
+ */
+export async function issueSivToLedger(sivId: string): Promise<void> {
+  await requestWithReauth<unknown>({
+    url: `${API_V1_PREFIX}/stores/sivs/${encodeURIComponent(sivId)}/issue`,
+    method: "POST",
+  });
+}

@@ -15,9 +15,7 @@ export const createDepartmentSchema = z.object({
   code: deptCodeSchema,
   name: z.string().trim().min(2).max(120),
   shortName: z.string().trim().min(1).max(40).nullable().optional(),
-  description: z.string().trim().max(500).nullable().optional(),
-  stationId: z.string().uuid("Invalid station ID format").nullable().optional(),
-  headId: z.string().trim().min(1).nullable().optional(),
+  isActive: z.boolean().optional().default(true),
 });
 
 export type CreateDepartmentInput = z.infer<typeof createDepartmentSchema>;
@@ -29,6 +27,10 @@ export const updateDepartmentSchema = z.object({
   stationId: z.string().uuid("Invalid station ID format").nullable().optional(),
   headId: z.string().trim().min(1).nullable().optional(),
   isActive: z.boolean().optional(),
+});
+
+export const assignDepartmentHeadSchema = z.object({
+  headId: z.string().uuid(),
 });
 
 export type UpdateDepartmentInput = z.infer<typeof updateDepartmentSchema>;
