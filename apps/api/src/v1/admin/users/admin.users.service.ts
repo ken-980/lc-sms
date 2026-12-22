@@ -504,6 +504,8 @@ export const adminUsersService = {
       select: {
         id: true,
         username: true,
+        departmentId: true,
+        stationId: true,
         deletedAt: true,
         userRoles: {
           where: { status: "ACTIVE" },
@@ -520,8 +522,23 @@ export const adminUsersService = {
     const resolvedRoles = await resolveActiveRoles(input.roleCodes);
     const nextRoleCodes = resolvedRoles.map((r) => r.code);
     const meta = getRequestMeta(req);
+    const orgUpdates = {
+      ...(input.departmentId !== undefined
+        ? { departmentId: input.departmentId }
+        : {}),
+      ...(input.stationId !== undefined ? { stationId: input.stationId } : {}),
+    };
+
+    await validateOrgRefs(orgUpdates);
 
     await prisma.$transaction(async (tx) => {
+      if (Object.keys(orgUpdates).length > 0) {
+        await tx.user.update({
+          where: { id: target.id },
+          data: orgUpdates,
+        });
+      }
+
       await tx.userRole.updateMany({
         where: { userId: target.id, status: "ACTIVE" },
         data: { status: "REVOKED", revokedAt: new Date() },
@@ -545,8 +562,20 @@ export const adminUsersService = {
           module: AuditModule.ROLES,
           recordType: "User",
           recordId: target.id,
-          oldValues: { roles: previousRoles },
-          newValues: { roles: nextRoleCodes },
+          oldValues: {
+            roles: previousRoles,
+            departmentId: target.departmentId,
+            stationId: target.stationId,
+          },
+          newValues: {
+            roles: nextRoleCodes,
+            departmentId:
+              input.departmentId !== undefined
+                ? input.departmentId
+                : target.departmentId,
+            stationId:
+              input.stationId !== undefined ? input.stationId : target.stationId,
+          },
           result: AuditResult.SUCCESS,
         },
         tx,

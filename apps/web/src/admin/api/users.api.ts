@@ -419,11 +419,16 @@ export async function replaceAdminUserRoles(
     reason?: string;
   },
 ): Promise<void> {
+  console.log("[roles-submit] calling replaceAdminUserRoles", {
+    userId,
+    payload,
+  });
   await requestWithReauth({
     url: `${API_V1_PREFIX}/admin/users/${encodeURIComponent(userId)}/roles`,
     method: "PUT",
     data: payload,
   });
+  console.log("[roles-submit] resolved", { userId });
 }
 
 export async function updateAdminUserStatus(
@@ -437,13 +442,26 @@ export async function updateAdminUserStatus(
   });
 }
 
+export interface ResetAdminUserPasswordPayload {
+  temporaryPassword: string;
+  reason?: string;
+}
+
 export async function resetAdminUserPassword(
   userId: string,
-  payload?: { reason?: string },
+  payload: ResetAdminUserPasswordPayload,
 ): Promise<{
   temporaryPassword?: string;
   credentials?: ProvisionedCredentials;
 }> {
+  const trimmedPassword = payload.temporaryPassword.trim();
+  const trimmedReason = payload.reason?.trim();
+
+  const requestBody: ResetAdminUserPasswordPayload = {
+    temporaryPassword: trimmedPassword,
+    ...(trimmedReason ? { reason: trimmedReason } : {}),
+  };
+
   const res = await requestWithReauth<
     | {
         data: {
@@ -455,8 +473,9 @@ export async function resetAdminUserPassword(
   >({
     url: `${API_V1_PREFIX}/admin/users/${encodeURIComponent(userId)}/password-reset`,
     method: "POST",
-    data: payload ?? {},
+    data: requestBody,
   });
+
   return res && typeof res === "object" && "data" in res ? res.data : res;
 }
 

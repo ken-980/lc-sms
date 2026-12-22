@@ -19,11 +19,9 @@ describe("Slice 3 admin & department schema checks", () => {
       code: "land-mgmt",
       name: "Land Management",
       shortName: "  Land Mgmt  ",
-      description: "Core land records division",
     });
     expect(parsed.code).toBe("LAND-MGMT");
     expect(parsed.shortName).toBe("Land Mgmt");
-    expect(parsed.description).toBe("Core land records division");
     expect(
       createDepartmentSchema.parse({
         code: "land-mgmt",
@@ -59,5 +57,20 @@ describe("Slice 3 admin & department schema checks", () => {
     expect(setUserStatusSchema.parse({ status: "SUSPENDED" }).status).toBe(
       "SUSPENDED",
     );
+  });
+
+  it("preserves department and station IDs in role-assignment payloads", () => {
+    expect(
+      assignRolesSchema.parse({
+        roleCodes: ["SENIOR_STORE_KEEPER"],
+        roles: ["SENIOR_STORE_KEEPER"],
+        departmentId: "f511d74a-f863-4d34-8d20-67a0df8f7224",
+        stationId: "4054a2ee-b7fa-4da7-b07e-1fbbec82492c",
+      }),
+    ).toMatchObject({
+      roleCodes: ["SENIOR_STORE_KEEPER"],
+      departmentId: "f511d74a-f863-4d34-8d20-67a0df8f7224",
+      stationId: "4054a2ee-b7fa-4da7-b07e-1fbbec82492c",
+    });
   });
 });

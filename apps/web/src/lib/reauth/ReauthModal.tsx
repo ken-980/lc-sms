@@ -1,6 +1,6 @@
 /**
  * @file ReauthModal.tsx
- * @description Modal dialog prompting for password (and optional OTP) to satisfy REAUTH_REQUIRED.
+ * @description Modal dialog prompting for password (and optional or step-up OTP) to satisfy REAUTH_REQUIRED.
  */
 import { useEffect, useRef, useState } from "react";
 import { KeyRound, Lock, ShieldCheck, X } from "lucide-react";
@@ -16,6 +16,13 @@ export interface ReauthModalProps {
   onCancel: () => void;
 }
 
+function isMfaRequiredError(err: unknown): boolean {
+  if (!(err instanceof ApiError)) return false;
+  if (err.code === "MFA_REQUIRED") return true;
+  const details = (err as { details?: { code?: string } }).details;
+  return details?.code === "MFA_REQUIRED";
+}
+
 /**
  * Accessible re-authentication modal that keeps secrets strictly in component state
  * and clears them on close or unmount.
@@ -28,15 +35,23 @@ export function ReauthModal({
 }: ReauthModalProps) {
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
+  const [otpRequired, setOtpRequired] = useState(requireOtp);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
   const passwordInputRef = useRef<HTMLInputElement | null>(null);
+  const otpInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    setOtpRequired(requireOtp);
+  }, [requireOtp, open]);
 
   useEffect(() => {
     if (!open) {
       // Business rule: never keep passwords or OTP codes in state when closed.
       setPassword("");
       setOtp("");
+      setOtpRequired(requireOtp);
       setSubmitting(false);
       setErrorMessage(null);
       return;
@@ -51,7 +66,7 @@ export function ReauthModal({
       setPassword("");
       setOtp("");
     };
-  }, [open]);
+  }, [open, requireOtp]);
 
   if (!open) {
     return null;
@@ -63,8 +78,9 @@ export function ReauthModal({
       setErrorMessage("Please enter your current password.");
       return;
     }
-    if (requireOtp && !otp.trim()) {
+    if (otpRequired && !otp.trim()) {
       setErrorMessage("Please enter your authenticator code.");
+      otpInputRef.current?.focus();
       return;
     }
 
@@ -79,6 +95,15 @@ export function ReauthModal({
       setPassword("");
       setOtp("");
     } catch (err: unknown) {
+      if (isMfaRequiredError(err)) {
+        setOtpRequired(true);
+        setErrorMessage("Enter the 6-digit code from your authenticator app.");
+        window.setTimeout(() => {
+          otpInputRef.current?.focus();
+        }, 0);
+        return;
+      }
+
       if (err instanceof ApiError) {
         setErrorMessage(err.message);
       } else if (err instanceof Error) {
@@ -117,7 +142,9 @@ export function ReauthModal({
                 Confirm your identity
               </h2>
               <p className="text-xs text-muted-foreground">
-                Re-enter your password to authorize this action.
+                {otpRequired
+                  ? "Re-enter your password and authenticator code to authorize this action."
+                  : "Re-enter your password to authorize this action."}
               </p>
             </div>
           </div>
@@ -168,7 +195,7 @@ export function ReauthModal({
             </div>
           </div>
 
-          {requireOtp ? (
+          {otpRequired ? (
             <div className="space-y-1.5">
               <Label htmlFor="reauth-otp">Authenticator code</Label>
               <div className="relative">
@@ -177,6 +204,7 @@ export function ReauthModal({
                   className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-muted-foreground"
                 />
                 <Input
+                  ref={otpInputRef}
                   id="reauth-otp"
                   name="otp"
                   type="text"

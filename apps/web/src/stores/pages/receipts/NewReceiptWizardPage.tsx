@@ -1,449 +1,463 @@
 /**
  * @file NewReceiptWizardPage.tsx
- * @description Multi-step Stores Receipt Voucher wizard with draft autosave, contract prefill, raw photo upload, and re-auth submission.
+ * @description Quantities-only Stock Intake Wizard with draft autosave, new-article ledger selector, and photo checklist.
  */
 import { useEffect, useMemo, useState } from "react";
 import {
-  AlertTriangle,
+  Camera,
   CheckCircle2,
-  Plus,
+  ChevronDown,
   Trash2,
-  Upload,
 } from "lucide-react";
 import { Link, useRouteLoaderData, useSearchParams } from "react-router";
+import { AuthenticatedImage } from "@/admin/components/media/AuthenticatedImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { StatusPill } from "@/stores/components/dashboard/StatusPill";
+import { formatTrimmedQuantity } from "@/stores/components/ledger/ledger.format";
 import {
-  formatGhs,
-  formatTrimmedQuantity,
-} from "@/stores/components/ledger/ledger.format";
-import {
-  fetchContractDetail,
-  fetchContractOutstandingLines,
-  fetchContracts,
-  fetchItemConversions,
-  searchStoreItems,
-} from "../../api/stores.stock.api";
+  fetchSrvDetail,
+  submitSrvForVerification,
+} from "../../api/stores.srv.api";
 import {
   createSrvDraft,
-  fetchSrvDetail,
+  deleteSrvPhoto,
   replaceSrvLines,
-  submitSrvForVerification,
-  uploadSrvDocumentPhoto,
-} from "../../api/stores.srv.api";
+  updateSrvHeader,
+  uploadSrvPhoto,
+} from "../../api/stores.siv.api";
 import type { StoresSessionLoaderData } from "../../types/auth.types.stores";
+import type { LedgerBookType } from "../../types/ledger-book.types";
 import type {
-  ContractSummary,
-  DocumentKind,
-  ItemConversion,
-  StoreItem,
-} from "../../types/stock.types";
-import type { SrvDetail, SrvLineInput, SrvSource } from "../../types/srv.types";
+  IntakePhotoKind,
+  SrvDetail,
+  SrvLineInput,
+  SrvSource,
+} from "../../types/srv.types";
 
-const STEPS = [
-  "Source",
-  "Header",
-  "Invoice",
-  "Lines",
-  "Documents",
-  "Review & sign",
-  "Success",
-] as const;
+type StepId =
+  | "SOURCE"
+  | "HEADER"
+  | "INVOICE"
+  | "LINES"
+  | "PHOTOS"
+  | "REVIEW"
+  | "SUCCESS";
 
-interface StagedDoc {
-  id: string;
-  file: File;
-  previewUrl: string;
-  kind: DocumentKind;
+const ALL_STEPS: { id: StepId; label: string }[] = [
+  { id: "SOURCE", label: "1. Source" },
+  { id: "HEADER", label: "2. Header" },
+  { id: "INVOICE", label: "3. Invoice" },
+  { id: "LINES", label: "4. Lines" },
+  { id: "PHOTOS", label: "5. Photos" },
+  { id: "REVIEW", label: "6. Review & Sign" },
+];
+
+const SOURCE_OPTIONS: { value: SrvSource; label: string; hint: string }[] = [
+  {
+    value: "CONTRACT_DELIVERY",
+    label: "Supplier delivery",
+    hint: "Goods delivered by a supplier (requires R.V. no., contract & tax invoice photos).",
+  },
+  {
+    value: "DONATION",
+    label: "Donation",
+    hint: "Donated stock received into store.",
+  },
+  {
+    value: "RETURN",
+    label: "Return",
+    hint: "Unused items returned against an earlier issue voucher.",
+  },
+  {
+    value: "TRANSFER_IN",
+    label: "Transfer in",
+    hint: "Stock transferred from another station or store.",
+  },
+  {
+    value: "OTHER",
+    label: "Other",
+    hint: "Other authorized stock intake.",
+  },
+  {
+    value: "OPENING_BALANCE",
+    label: "Opening balance",
+    hint: "Initial stock count recorded by Stock Control.",
+  },
+];
+
+const PHOTO_KINDS: { kind: IntakePhotoKind; label: string }[] = [
+  { kind: "CONTRACT", label: "Contract pages" },
+  { kind: "TAX_INVOICE", label: "Tax invoice" },
+  { kind: "DELIVERY_NOTE", label: "Delivery note" },
+  { kind: "DONATION_LETTER", label: "Donation letter" },
+  { kind: "ITEM_PHOTO", label: "Item pictures" },
+  { kind: "OTHER", label: "Other" },
+];
+
+const LEDGER_TYPES: LedgerBookType[] = [
+  "IT",
+  "PRINTING",
+  "STATIONERY",
+  "GENERAL",
+];
+
+interface DraftLineRow extends SrvLineInput {
+  itemCode: string;
+  itemName: string;
+  receiptUnitSymbol: string;
+  baseUnitSymbol: string;
+  conversionFactor: number;
+  hasActiveLedgerPage: boolean;
+  existingLedgerType?: LedgerBookType | null;
+  showAccounting?: boolean;
 }
 
-const DRAFT_STORAGE_PREFIX = "lc_sms_srv_draft_";
-
-/**
- * Renders `/storekeeper/receipts/new`.
- */
 export function NewReceiptWizardPage() {
   const [searchParams] = useSearchParams();
-  const resumeDraftId = searchParams.get("draftId");
+  const draftIdParam = searchParams.get("draft");
+  const initialSourceParam = searchParams.get("source") as SrvSource | null;
 
   const rootData = useRouteLoaderData("storekeeper-root") as
     | StoresSessionLoaderData
     | undefined;
-  const recorderName = rootData?.user?.fullName ?? "Storekeeper";
-  const recorderRank = rootData?.user?.rank ?? "";
+  const user = rootData?.user;
 
-  const [step, setStep] = useState(0);
-  const [draftId, setDraftId] = useState<string | null>(resumeDraftId);
-  const [source, setSource] = useState<SrvSource>("CONTRACT_DELIVERY");
+  const [step, setStep] = useState<StepId>(
+    initialSourceParam ? "HEADER" : "SOURCE",
+  );
+  const [srvId, setSrvId] = useState<string | null>(draftIdParam);
+  const [draft, setDraft] = useState<SrvDetail | null>(null);
 
-  // Header
-  const [contracts, setContracts] = useState<ContractSummary[]>([]);
-  const [contractId, setContractId] = useState("");
-  const [contractHasPhoto, setContractHasPhoto] = useState<boolean>(true);
-  const [receiptDate, setReceiptDate] = useState(
-    new Date().toISOString().slice(0, 10),
+  // Header & Invoice fields (quantities-only, no monetary inputs)
+  const [source, setSource] = useState<SrvSource>(
+    initialSourceParam ?? "CONTRACT_DELIVERY",
   );
   const [receivedFrom, setReceivedFrom] = useState("");
-  const [onAccountOf, setOnAccountOf] = useState("");
+  const [supplierPhone, setSupplierPhone] = useState("");
+  const [supplierEmail, setSupplierEmail] = useState("");
+  const [supplierTin, setSupplierTin] = useState("");
+  const [receiptVoucherNumber, setReceiptVoucherNumber] = useState("");
   const [deliveryNoteNumber, setDeliveryNoteNumber] = useState("");
-  const [returnVoucherNumber, setReturnVoucherNumber] = useState("");
-
-  // Invoice (no NHIL or GETFund fields)
+  const [onAccountOf, setOnAccountOf] = useState("");
+  const [returnVoucherRef, setReturnVoucherRef] = useState("");
   const [invoiceNumber, setInvoiceNumber] = useState("");
   const [invoiceDate, setInvoiceDate] = useState("");
-  const [supplierTin, setSupplierTin] = useState("");
-  const [taxExclusiveTotal, setTaxExclusiveTotal] = useState("0");
-  const [vatAmount, setVatAmount] = useState("0");
-  const [invoiceTotal, setInvoiceTotal] = useState("0");
+  const [remarks, setRemarks] = useState("");
 
   // Lines
-  const [catalog, setCatalog] = useState<StoreItem[]>([]);
-  const [conversionsByItem, setConversionsByItem] = useState<
-    Record<string, ItemConversion[]>
-  >({});
-  const [lines, setLines] = useState<SrvLineInput[]>([
-    {
-      itemId: "",
-      toBaseFactor: 1,
-      receivedQty: 1,
-      acceptedQty: 1,
-      rejectedQty: 0,
-      unitPrice: 0,
-    },
-  ]);
-  const [accountingOpenIndex, setAccountingOpenIndex] = useState<number | null>(
-    null,
+  const [lines, setLines] = useState<DraftLineRow[]>([]);
+
+  // Photos
+  const [selectedPhotoKind, setSelectedPhotoKind] =
+    useState<IntakePhotoKind>("TAX_INVOICE");
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [submittedSrv, setSubmittedSrv] = useState<SrvDetail | null>(null);
+
+  // Resume existing draft when ?draft=<id> is provided
+  useEffect(() => {
+    if (!draftIdParam) return;
+    void fetchSrvDetail(draftIdParam)
+      .then((res) => {
+        setDraft(res);
+        setSrvId(res.id);
+        setSource(res.source);
+        setReceivedFrom(res.receivedFrom ?? "");
+        setSupplierPhone(res.supplierPhone ?? "");
+        setSupplierEmail(res.supplierEmail ?? "");
+        setSupplierTin(res.supplierTin ?? "");
+        setReceiptVoucherNumber(res.receiptVoucherNumber ?? "");
+        setDeliveryNoteNumber(res.deliveryNoteNumber ?? "");
+        setOnAccountOf(res.onAccountOf ?? "");
+        setReturnVoucherRef(res.returnVoucherRef ?? "");
+        setInvoiceNumber(res.invoiceNumber ?? "");
+        setInvoiceDate(res.invoiceDate ? res.invoiceDate.slice(0, 10) : "");
+        setRemarks(res.remarks ?? "");
+        setLines(
+          res.lines.map((l) => ({
+            itemId: l.itemId,
+            itemCode: l.itemCode ?? "",
+            itemName: l.itemName ?? "",
+            receiptUnitId: l.receiptUnitId,
+            receiptUnitSymbol: l.receiptUnitSymbol ?? l.unitSymbol ?? "",
+            baseUnitSymbol: l.baseUnitSymbol ?? "",
+            conversionFactor: l.conversionFactor ?? l.toBaseFactor ?? 1,
+            receivedQty: l.receivedQty,
+            acceptedQty: l.acceptedQty,
+            rejectedQty: l.rejectedQty ?? 0,
+            rejectionReason: l.rejectionReason ?? "",
+            batchNumber: l.batchNumber ?? "",
+            expiryDate: l.expiryDate ?? "",
+            creditGroup: l.creditGroup ?? "",
+            creditHead: l.creditHead ?? "",
+            creditItem: l.creditItem ?? "",
+            hasActiveLedgerPage: l.hasActiveLedgerPage ?? false,
+            existingLedgerType: l.existingLedgerType ?? null,
+            targetLedgerType: l.targetLedgerType ?? null,
+          })),
+        );
+      })
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err.message : "Could not load draft.");
+      });
+  }, [draftIdParam]);
+
+  const visibleSteps = useMemo(() => {
+    if (source === "OPENING_BALANCE") {
+      return ALL_STEPS.filter((s) => s.id !== "INVOICE");
+    }
+    return ALL_STEPS;
+  }, [source]);
+
+  const hasContractPhoto = useMemo(
+    () => (draft?.photos ?? []).some((p) => p.kind === "CONTRACT"),
+    [draft],
+  );
+  const hasTaxInvoicePhoto = useMemo(
+    () => (draft?.photos ?? []).some((p) => p.kind === "TAX_INVOICE"),
+    [draft],
   );
 
-  // Documents
-  const [stagedDocs, setStagedDocs] = useState<StagedDoc[]>([]);
-  const [viewerDoc, setViewerDoc] = useState<StagedDoc | null>(null);
-  const [zoom, setZoom] = useState(1);
-  const [rotation, setRotation] = useState(0);
-
-  // Submission
-  const [submittedSrv, setSubmittedSrv] = useState<SrvDetail | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [autosaveMsg, setAutosaveMsg] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    void fetchContracts({ status: "ACTIVE" })
-      .then((res) => setContracts(res.items))
-      .catch(() => {});
-    void searchStoreItems()
-      .then((items) => setCatalog(items))
-      .catch(() => {});
-  }, []);
-
-  // Resume existing draft from server or localStorage
-  useEffect(() => {
-    if (!resumeDraftId) return;
-    let active = true;
-    void fetchSrvDetail(resumeDraftId)
-      .then((srv) => {
-        if (!active) return;
-        setDraftId(srv.id);
-        setSource(srv.source);
-        setContractId(srv.contractId ?? "");
-        setReceiptDate(srv.receiptDate?.slice(0, 10) ?? receiptDate);
-        setReceivedFrom(srv.receivedFrom ?? "");
-        setOnAccountOf(srv.onAccountOf ?? "");
-        setDeliveryNoteNumber(srv.deliveryNoteNumber ?? "");
-        setReturnVoucherNumber(srv.returnVoucherNumber ?? "");
-        if (srv.invoice) {
-          setInvoiceNumber(srv.invoice.invoiceNumber);
-          setInvoiceDate(srv.invoice.invoiceDate?.slice(0, 10) ?? "");
-          setSupplierTin(srv.invoice.supplierTin);
-          setTaxExclusiveTotal(String(srv.invoice.taxExclusiveTotal));
-          setVatAmount(String(srv.invoice.vatAmount));
-          setInvoiceTotal(String(srv.invoice.invoiceTotal));
-        }
-        if (srv.lines?.length) setLines(srv.lines);
-      })
-      .catch(() => {
-        const cached = localStorage.getItem(
-          DRAFT_STORAGE_PREFIX + resumeDraftId,
-        );
-        if (!cached) return;
-        try {
-          const parsed = JSON.parse(cached) as Record<string, unknown>;
-          if (parsed.receivedFrom) setReceivedFrom(String(parsed.receivedFrom));
-          if (Array.isArray(parsed.lines))
-            setLines(parsed.lines as SrvLineInput[]);
-        } catch {
-          // ignore
-        }
-      });
-    return () => {
-      active = false;
+  const autosaveHeader = async (): Promise<string | null> => {
+    const payload = {
+      source,
+      receivedFrom: receivedFrom.trim(),
+      supplierPhone: supplierPhone.trim() || null,
+      supplierEmail: supplierEmail.trim() || null,
+      supplierTin: supplierTin.trim() || null,
+      receiptVoucherNumber: receiptVoucherNumber.trim() || null,
+      deliveryNoteNumber: deliveryNoteNumber.trim() || null,
+      onAccountOf: onAccountOf.trim() || null,
+      returnVoucherRef:
+        source === "RETURN" ? returnVoucherRef.trim() || null : null,
+      invoiceNumber:
+        source === "OPENING_BALANCE" ? null : invoiceNumber.trim() || null,
+      invoiceDate: source === "OPENING_BALANCE" ? null : invoiceDate || null,
+      remarks: remarks.trim() || null,
     };
-  }, [resumeDraftId]);
 
-  // Autosave local draft snapshot
-  useEffect(() => {
-    const key = DRAFT_STORAGE_PREFIX + (draftId ?? "new");
-    const timer = window.setTimeout(() => {
-      try {
-        localStorage.setItem(
-          key,
-          JSON.stringify({
-            source,
-            contractId,
-            receiptDate,
-            receivedFrom,
-            onAccountOf,
-            deliveryNoteNumber,
-            invoiceNumber,
-            lines,
-          }),
-        );
-        setAutosaveMsg("Draft autosaved");
-      } catch {
-        // ignore
-      }
-    }, 500);
-    return () => window.clearTimeout(timer);
-  }, [
-    draftId,
-    source,
-    contractId,
-    receiptDate,
-    receivedFrom,
-    onAccountOf,
-    deliveryNoteNumber,
-    invoiceNumber,
-    lines,
-  ]);
+    if (!srvId) {
+      const created = await createSrvDraft(payload);
+      setSrvId(created.id);
+      setDraft(created);
+      return created.id;
+    }
 
-  const handleSelectContract = async (id: string) => {
-    setContractId(id);
-    if (!id) {
-      setContractHasPhoto(true);
+    const updated = await updateSrvHeader(srvId, payload);
+    setDraft(updated);
+    return updated.id;
+  };
+
+  const handleHeaderNext = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (!receivedFrom.trim()) {
+      setError("Received from (supplier or donor name) is required.");
       return;
     }
+    if (source === "CONTRACT_DELIVERY" && !receiptVoucherNumber.trim()) {
+      setError("R.V. number is required for supplier deliveries.");
+      return;
+    }
+    setBusy(true);
     try {
-      const detail = await fetchContractDetail(id);
-      setReceivedFrom(detail.supplierName);
-      setContractHasPhoto(
-        detail.hasPhoto === true || (detail.documents?.length ?? 0) > 0,
-      );
-    } catch {
-      // ignore
+      await autosaveHeader();
+      setStep(source === "OPENING_BALANCE" ? "LINES" : "INVOICE");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to save header.");
+    } finally {
+      setBusy(false);
     }
   };
 
-  const handlePrefillFromContract = async () => {
-    if (!contractId) return;
-    setBusy(true);
+  const handleInvoiceNext = async (e: React.FormEvent) => {
+    e.preventDefault();
     setError(null);
+    setBusy(true);
     try {
-      const outstanding = await fetchContractOutstandingLines(contractId);
-      if (outstanding.length > 0) {
-        setLines(
-          outstanding.map((l) => ({
-            itemId: l.itemId,
-            itemCode: l.itemCode,
-            itemName: l.itemName,
-            unitId: l.unitId,
-            unitSymbol: l.unitSymbol,
-            toBaseFactor: 1,
-            receivedQty: l.remainingQuantity ?? l.orderedQuantity,
-            acceptedQty: l.remainingQuantity ?? l.orderedQuantity,
-            rejectedQty: 0,
-            unitPrice: l.unitPrice,
-          })),
-        );
-      }
+      await autosaveHeader();
+      setStep("LINES");
     } catch (err: unknown) {
       setError(
         err instanceof Error
           ? err.message
-          : "Could not prefill contract lines.",
+          : "Failed to save invoice reference.",
       );
     } finally {
       setBusy(false);
     }
   };
 
-  const handleLineItemChange = async (index: number, itemId: string) => {
-    const item = catalog.find((c) => c.id === itemId);
-    setLines((prev) =>
-      prev.map((row, i) =>
-        i === index
-          ? {
-              ...row,
-              itemId,
-              itemCode: item?.code,
-              itemName: item?.name,
-              baseUnitSymbol: item?.baseUnitSymbol,
-              unitId: item?.baseUnitId,
-              unitSymbol: item?.baseUnitSymbol,
-              toBaseFactor: 1,
-            }
-          : row,
-      ),
-    );
-    if (itemId && !conversionsByItem[itemId]) {
-      const convs = await fetchItemConversions(itemId).catch(() => []);
-      setConversionsByItem((prev) => ({ ...prev, [itemId]: convs }));
-    }
-  };
-
-  const estimatedTotal = useMemo(
-    () =>
-      lines.reduce(
-        (sum, l) =>
-          sum + (Number(l.acceptedQty) || 0) * (Number(l.unitPrice) || 0),
-        0,
-      ),
-    [lines],
-  );
-
-  const exclusiveNum = Number(taxExclusiveTotal) || 0;
-  const vatNum = Number(vatAmount) || 0;
-  const totalNum = Number(invoiceTotal) || 0;
-  const invoiceMismatch =
-    invoiceNumber.trim().length > 0 &&
-    Math.abs(exclusiveNum + vatNum - totalNum) > 0.01;
-
-  const ensureDraftOnServer = async (): Promise<string> => {
-    if (draftId) return draftId;
-    const created = await createSrvDraft({
-      source,
-      receiptDate,
-      receivedFrom: receivedFrom.trim() || "Supplier",
-      onAccountOf: onAccountOf.trim() || "Station Stock",
-      ...(contractId ? { contractId } : {}),
-      ...(deliveryNoteNumber.trim()
-        ? { deliveryNoteNumber: deliveryNoteNumber.trim() }
-        : {}),
-      ...(returnVoucherNumber.trim()
-        ? { returnVoucherNumber: returnVoucherNumber.trim() }
-        : {}),
-      ...(invoiceNumber.trim()
-        ? {
-            invoice: {
-              invoiceNumber: invoiceNumber.trim(),
-              invoiceDate: invoiceDate || receiptDate,
-              supplierTin: supplierTin.trim(),
-              taxExclusiveTotal: exclusiveNum,
-              vatAmount: vatNum,
-              invoiceTotal: totalNum,
-            },
-          }
-        : {}),
-    });
-    setDraftId(created.id);
-    return created.id;
-  };
-
-  const goNext = async () => {
+  const handleLinesNext = async () => {
     setError(null);
-
-    // Step guards
-    if (step === 1 && !receivedFrom.trim()) {
-      setError("Received from is required.");
+    if (lines.length === 0) {
+      setError("Add at least one item line before continuing.");
       return;
     }
-    if (step === 2 && source === "CONTRACT_DELIVERY" && !invoiceNumber.trim()) {
-      setError("Tax invoice number is required for contract deliveries.");
-      return;
-    }
-    if (step === 4 && source === "CONTRACT_DELIVERY") {
-      const hasInvoicePhoto = stagedDocs.some((d) => d.kind === "TAX_INVOICE");
-      if (!hasInvoicePhoto) {
-        setError("At least one Tax invoice photo is required.");
+    for (const line of lines) {
+      if ((line.rejectedQty ?? 0) > 0 && !line.rejectionReason?.trim()) {
+        setError(`Enter a rejection reason for ${line.itemName}.`);
+        return;
+      }
+      if (!line.hasActiveLedgerPage && !line.targetLedgerType) {
+        setError(
+          `Select a Ledger (IT, Printing, Stationery, or General) for new article ${line.itemName}.`,
+        );
         return;
       }
     }
 
     setBusy(true);
     try {
-      const id = await ensureDraftOnServer();
-      if (step === 3) {
-        const validLines = lines.filter((l) => l.itemId && l.receivedQty > 0);
-        if (validLines.length === 0) {
-          setError("Add at least one receipt line with an item and quantity.");
-          return;
-        }
-        await replaceSrvLines(id, validLines);
-      }
-      if (step === 4 && stagedDocs.length > 0) {
-        for (let i = 0; i < stagedDocs.length; i += 1) {
-          const doc = stagedDocs[i];
-          await uploadSrvDocumentPhoto(id, doc.file, {
-            kind: doc.kind,
-            page: i + 1,
-          });
-        }
-      }
-      setStep((s) => Math.min(STEPS.length - 1, s + 1));
-    } catch (err: unknown) {
-      setError(
-        err instanceof Error ? err.message : "Could not save draft step.",
+      const id = srvId ?? (await autosaveHeader());
+      if (!id) return;
+      const updated = await replaceSrvLines(
+        id,
+        lines.map((l) => ({
+          itemId: l.itemId,
+          receiptUnitId: l.receiptUnitId,
+          receivedQty: l.receivedQty,
+          acceptedQty: l.acceptedQty,
+          rejectedQty: l.rejectedQty ?? 0,
+          rejectionReason: (l.rejectedQty ?? 0) > 0 ? l.rejectionReason : null,
+          batchNumber: l.batchNumber || null,
+          expiryDate: l.expiryDate || null,
+          creditGroup: l.creditGroup || null,
+          creditHead: l.creditHead || null,
+          creditItem: l.creditItem || null,
+          targetLedgerType: l.hasActiveLedgerPage
+            ? null
+            : (l.targetLedgerType ?? null),
+        })),
       );
+      setDraft(updated);
+      setStep("PHOTOS");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to save lines.");
     } finally {
       setBusy(false);
     }
+  };
+
+  const handlePhotoUpload = async (file: File | undefined) => {
+    if (!file) return;
+    setError(null);
+    setUploadingPhoto(true);
+    try {
+      const id = srvId ?? (await autosaveHeader());
+      if (!id) return;
+      const nextPage =
+        (draft?.photos ?? []).filter((p) => p.kind === selectedPhotoKind)
+          .length + 1;
+      await uploadSrvPhoto(
+        id,
+        file,
+        file.type || "image/jpeg",
+        selectedPhotoKind,
+        nextPage,
+      );
+      const refreshed = await fetchSrvDetail(id);
+      setDraft(refreshed);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Photo upload failed.");
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
+
+  const handleRemovePhoto = async (docId: string) => {
+    if (!srvId) return;
+    try {
+      await deleteSrvPhoto(srvId, docId);
+      setDraft(await fetchSrvDetail(srvId));
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Could not remove photo.");
+    }
+  };
+
+  const handlePhotosNext = () => {
+    setError(null);
+    if (
+      source === "CONTRACT_DELIVERY" &&
+      (!hasContractPhoto || !hasTaxInvoicePhoto)
+    ) {
+      setError(
+        "Supplier deliveries require at least one Contract photo and one Tax invoice photo.",
+      );
+      return;
+    }
+    setStep("REVIEW");
   };
 
   const handleSignAndSubmit = async () => {
-    setError(null);
+    if (!srvId) return;
     setBusy(true);
+    setError(null);
     try {
-      const id = await ensureDraftOnServer();
-      const submitted = await submitSrvForVerification(id);
+      const submitted = await submitSrvForVerification(srvId);
       setSubmittedSrv(submitted);
-      setStep(6);
+      setStep("SUCCESS");
     } catch (err: unknown) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Could not submit receipt for verification.",
+        err instanceof Error ? err.message : "Failed to submit receipt.",
       );
     } finally {
       setBusy(false);
     }
   };
 
-  return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-border bg-card p-5 shadow-xs">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">
-            New Receipt (SRV Wizard)
-          </h1>
-          <p className="text-xs text-muted-foreground">
-            Step {step + 1} of {STEPS.length}: <strong>{STEPS[step]}</strong>
-            {autosaveMsg ? ` • ${autosaveMsg}` : ""}
+  if (step === "SUCCESS") {
+    return (
+      <div className="mx-auto max-w-2xl space-y-4 rounded-md border border-border bg-card p-6 text-center shadow-xs">
+        <CheckCircle2
+          aria-hidden="true"
+          className="mx-auto h-10 w-10 text-primary"
+        />
+        <h1 className="text-lg font-bold text-foreground">
+          Sent to the Senior Storekeeper for verification
+        </h1>
+        {submittedSrv?.srvNumber ? (
+          <p className="font-mono text-sm font-semibold text-foreground">
+            {submittedSrv.srvNumber}
           </p>
+        ) : null}
+        <div className="flex justify-center gap-3 pt-2">
+          <Link
+            to="/storekeeper/receipts"
+            className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground hover:bg-primary/90"
+          >
+            Back to Receipts
+          </Link>
         </div>
-        <Link
-          to="/storekeeper/receipts"
-          className="rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-muted"
-        >
-          Back to Receipts
-        </Link>
       </div>
+    );
+  }
 
+  return (
+    <div className="mx-auto max-w-6xl space-y-5">
       {/* Stepper */}
-      <ol className="flex flex-wrap gap-2">
-        {STEPS.map((label, idx) => (
-          <li
-            key={label}
+      <div className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-card p-3">
+        {visibleSteps.map((s) => (
+          <span
+            key={s.id}
             className={
-              idx === step
+              step === s.id
                 ? "rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
-                : idx < step
-                  ? "rounded-md border border-border bg-muted px-3 py-1.5 text-xs font-medium text-foreground"
-                  : "rounded-md border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground"
+                : "rounded-md px-3 py-1.5 text-xs text-muted-foreground"
             }
           >
-            {idx + 1}. {label}
-          </li>
+            {s.label}
+          </span>
         ))}
-      </ol>
+        {srvId ? (
+          <span className="ml-auto font-mono text-[11px] text-muted-foreground">
+            Draft autosaved
+          </span>
+        ) : null}
+      </div>
 
       {error ? (
         <div
@@ -454,304 +468,266 @@ export function NewReceiptWizardPage() {
         </div>
       ) : null}
 
-      {/* Step 0: Source */}
-      {step === 0 ? (
-        <section className="space-y-4 rounded-md border border-border bg-card p-5">
-          <h2 className="text-sm font-semibold">Select Receipt Source</h2>
+      {/* STEP 1: SOURCE */}
+      {step === "SOURCE" ? (
+        <section className="space-y-4 rounded-md border border-border bg-card p-5 shadow-xs">
+          <h1 className="text-base font-bold text-foreground">
+            Select Stock Intake Source
+          </h1>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {(
-              [
-                ["CONTRACT_DELIVERY", "Contract delivery (recommended)"],
-                ["RETURN", "Return"],
-                ["TRANSFER_IN", "Transfer in"],
-                ["DONATION", "Donation"],
-                ["OTHER", "Other"],
-              ] as [SrvSource, string][]
-            ).map(([val, label]) => (
+            {SOURCE_OPTIONS.map((opt) => (
               <button
-                key={val}
+                key={opt.value}
                 type="button"
-                onClick={() => setSource(val)}
-                className={
-                  source === val
-                    ? "rounded-md border-2 border-primary bg-primary/10 p-4 text-left text-xs font-semibold"
-                    : "rounded-md border border-border bg-background p-4 text-left text-xs hover:bg-muted"
-                }
+                onClick={() => setSource(opt.value)}
+                className={`rounded-md border p-4 text-left transition-colors ${
+                  source === opt.value
+                    ? "border-primary bg-primary/5"
+                    : "border-border bg-background hover:bg-muted/50"
+                }`}
               >
-                {label}
+                <p className="text-xs font-semibold text-foreground">
+                  {opt.label}
+                </p>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  {opt.hint}
+                </p>
               </button>
             ))}
+          </div>
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setStep("HEADER")}
+              className="h-9 rounded-md bg-primary text-xs text-primary-foreground"
+            >
+              Continue
+            </Button>
           </div>
         </section>
       ) : null}
 
-      {/* Step 1: Header */}
-      {step === 1 ? (
-        <section className="space-y-4 rounded-md border border-border bg-card p-5">
-          <h2 className="text-sm font-semibold">Receipt Header</h2>
-
-          {source === "CONTRACT_DELIVERY" ? (
-            <div className="space-y-1">
-              <label className="text-xs font-medium">Contract</label>
-              <select
-                value={contractId}
-                onChange={(e) => void handleSelectContract(e.target.value)}
-                className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs"
-              >
-                <option value="">Select contract...</option>
-                {contracts.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.contractNumber} — {c.supplierName}
-                  </option>
-                ))}
-              </select>
-              {!contractHasPhoto ? (
-                <p className="flex items-center gap-1.5 pt-1 text-xs text-amber-600">
-                  <AlertTriangle className="h-3.5 w-3.5" />
-                  Server requires a contract photo before the first receipt.
-                </p>
-              ) : null}
-            </div>
-          ) : null}
+      {/* STEP 2: HEADER */}
+      {step === "HEADER" ? (
+        <form
+          onSubmit={(e) => void handleHeaderNext(e)}
+          className="space-y-4 rounded-md border border-border bg-card p-5 shadow-xs"
+        >
+          <h1 className="text-base font-bold text-foreground">
+            Receipt Header ({source.replace("_", " ")})
+          </h1>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-1">
-              <label className="text-xs font-medium">Receipt Date</label>
+            <div className="space-y-1 text-xs">
+              <label className="font-medium">
+                Received from (Supplier / Donor name) *
+              </label>
               <Input
-                type="date"
-                value={receiptDate}
-                onChange={(e) => setReceiptDate(e.target.value)}
-                className="h-9 rounded-md text-xs"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-medium">Received From</label>
-              <Input
+                required
                 value={receivedFrom}
                 onChange={(e) => setReceivedFrom(e.target.value)}
-                className="h-9 rounded-md text-xs"
+                className="h-9 text-xs"
               />
             </div>
-            <div className="space-y-1">
-              <label className="text-xs font-medium">On Account Of</label>
-              <Input
-                value={onAccountOf}
-                onChange={(e) => setOnAccountOf(e.target.value)}
-                className="h-9 rounded-md text-xs"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-medium">
-                Delivery Note Number
+
+            <div className="space-y-1 text-xs">
+              <label className="font-medium">
+                R.V. number{" "}
+                {source === "CONTRACT_DELIVERY" ? "*" : "(optional)"}
               </label>
+              <Input
+                required={source === "CONTRACT_DELIVERY"}
+                value={receiptVoucherNumber}
+                onChange={(e) => setReceiptVoucherNumber(e.target.value)}
+                className="h-9 font-mono text-xs"
+              />
+            </div>
+
+            <div className="space-y-1 text-xs">
+              <label className="font-medium">Supplier phone</label>
+              <Input
+                value={supplierPhone}
+                onChange={(e) => setSupplierPhone(e.target.value)}
+                className="h-9 text-xs"
+              />
+            </div>
+
+            <div className="space-y-1 text-xs">
+              <label className="font-medium">Supplier email</label>
+              <Input
+                type="email"
+                value={supplierEmail}
+                onChange={(e) => setSupplierEmail(e.target.value)}
+                className="h-9 text-xs"
+              />
+            </div>
+
+            <div className="space-y-1 text-xs">
+              <label className="font-medium">TIN</label>
+              <Input
+                value={supplierTin}
+                onChange={(e) => setSupplierTin(e.target.value)}
+                className="h-9 font-mono text-xs"
+              />
+            </div>
+
+            <div className="space-y-1 text-xs">
+              <label className="font-medium">Delivery note number</label>
               <Input
                 value={deliveryNoteNumber}
                 onChange={(e) => setDeliveryNoteNumber(e.target.value)}
-                className="h-9 rounded-md text-xs"
+                className="h-9 font-mono text-xs"
               />
             </div>
+
+            <div className="space-y-1 text-xs">
+              <label className="font-medium">On account of</label>
+              <Input
+                value={onAccountOf}
+                onChange={(e) => setOnAccountOf(e.target.value)}
+                className="h-9 text-xs"
+              />
+            </div>
+
             {source === "RETURN" ? (
-              <div className="space-y-1 sm:col-span-2">
-                <label className="text-xs font-medium">
-                  Voucher Number Being Returned Against
+              <div className="space-y-1 text-xs">
+                <label className="font-medium">
+                  Voucher number returned against
                 </label>
                 <Input
-                  value={returnVoucherNumber}
-                  onChange={(e) => setReturnVoucherNumber(e.target.value)}
-                  className="h-9 rounded-md font-mono text-xs"
+                  value={returnVoucherRef}
+                  onChange={(e) => setReturnVoucherRef(e.target.value)}
+                  className="h-9 font-mono text-xs"
                 />
               </div>
             ) : null}
           </div>
-        </section>
+
+          <div className="flex justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setStep("SOURCE")}
+            >
+              Back
+            </Button>
+            <Button
+              type="submit"
+              size="sm"
+              disabled={busy}
+              className="h-9 rounded-md bg-primary text-xs text-primary-foreground"
+            >
+              {busy ? "Saving..." : "Save & Continue"}
+            </Button>
+          </div>
+        </form>
       ) : null}
 
-      {/* Step 2: Invoice (no NHIL or GETFund fields) */}
-      {step === 2 ? (
-        <section className="space-y-4 rounded-md border border-border bg-card p-5">
-          <h2 className="text-sm font-semibold">Tax Invoice Details</h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="space-y-1">
-              <label className="text-xs font-medium">Invoice Number</label>
+      {/* STEP 3: INVOICE (REFERENCE ONLY — NO MONEY FIELDS) */}
+      {step === "INVOICE" ? (
+        <form
+          onSubmit={(e) => void handleInvoiceNext(e)}
+          className="space-y-4 rounded-md border border-border bg-card p-5 shadow-xs"
+        >
+          <div>
+            <h1 className="text-base font-bold text-foreground">
+              Invoice Reference
+            </h1>
+            <p className="text-xs text-muted-foreground">
+              Reference details only — ledger accounting is quantities-only.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1 text-xs">
+              <label className="font-medium">Invoice number</label>
               <Input
                 value={invoiceNumber}
                 onChange={(e) => setInvoiceNumber(e.target.value)}
-                className="h-9 rounded-md font-mono text-xs"
+                className="h-9 font-mono text-xs"
               />
             </div>
-            <div className="space-y-1">
-              <label className="text-xs font-medium">Invoice Date</label>
+
+            <div className="space-y-1 text-xs">
+              <label className="font-medium">Invoice date</label>
               <Input
                 type="date"
                 value={invoiceDate}
                 onChange={(e) => setInvoiceDate(e.target.value)}
-                className="h-9 rounded-md text-xs"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-medium">Supplier TIN</label>
-              <Input
-                value={supplierTin}
-                onChange={(e) => setSupplierTin(e.target.value)}
-                className="h-9 rounded-md font-mono text-xs"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-medium">
-                Tax-Exclusive Total (GHS)
-              </label>
-              <Input
-                type="number"
-                step="0.01"
-                value={taxExclusiveTotal}
-                onChange={(e) => setTaxExclusiveTotal(e.target.value)}
-                className="h-9 rounded-md font-mono text-xs"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-medium">VAT (GHS)</label>
-              <Input
-                type="number"
-                step="0.01"
-                value={vatAmount}
-                onChange={(e) => setVatAmount(e.target.value)}
-                className="h-9 rounded-md font-mono text-xs"
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-xs font-medium">Invoice Total (GHS)</label>
-              <Input
-                type="number"
-                step="0.01"
-                value={invoiceTotal}
-                onChange={(e) => setInvoiceTotal(e.target.value)}
-                className="h-9 rounded-md font-mono text-xs"
+                className="h-9 font-mono text-xs"
               />
             </div>
           </div>
 
-          {invoiceMismatch ? (
-            <p className="rounded-md border border-amber-500/40 bg-amber-500/15 p-2.5 text-xs text-foreground">
-              Hint: Tax-exclusive ({formatGhs(exclusiveNum)}) + VAT (
-              {formatGhs(vatNum)}) = {formatGhs(exclusiveNum + vatNum)}, which
-              differs from the invoice total ({formatGhs(totalNum)}).
-            </p>
-          ) : null}
-        </section>
+          <div className="flex justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setStep("HEADER")}
+            >
+              Back
+            </Button>
+            <Button
+              type="submit"
+              size="sm"
+              disabled={busy}
+              className="h-9 rounded-md bg-primary text-xs text-primary-foreground"
+            >
+              {busy ? "Saving..." : "Save & Continue"}
+            </Button>
+          </div>
+        </form>
       ) : null}
 
-      {/* Step 3: Lines */}
-      {step === 3 ? (
-        <section className="space-y-4 rounded-md border border-border bg-card p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold">Receipt Lines</h2>
-            <div className="flex gap-2">
-              {contractId ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => void handlePrefillFromContract()}
-                  className="h-8 rounded-md text-xs"
-                >
-                  Prefill from contract
-                </Button>
-              ) : null}
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  setLines((prev) => [
-                    ...prev,
-                    {
-                      itemId: "",
-                      toBaseFactor: 1,
-                      receivedQty: 1,
-                      acceptedQty: 1,
-                      rejectedQty: 0,
-                      unitPrice: 0,
-                    },
-                  ])
-                }
-                className="h-8 rounded-md text-xs"
-              >
-                <Plus className="mr-1 h-3.5 w-3.5" />
-                Add line
-              </Button>
+      {/* STEP 4: LINES (QUANTITIES + NEW-ARTICLE LEDGER SELECTOR) */}
+      {step === "LINES" ? (
+        <section className="space-y-4 rounded-md border border-border bg-card p-5 shadow-xs">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-base font-bold text-foreground">
+                Received Quantities
+              </h1>
+              <p className="text-xs text-muted-foreground">
+                Specify receipt quantities and assign a ledger book for any
+                article without an active page.
+              </p>
             </div>
           </div>
 
           <div className="space-y-3">
             {lines.map((line, idx) => {
-              const received = Number(line.receivedQty) || 0;
-              const accepted = Math.min(
-                received,
-                Math.max(0, Number(line.acceptedQty) || 0),
-              );
-              const rejected = Math.max(0, received - accepted);
-              const convertedBase = accepted * (Number(line.toBaseFactor) || 1);
-              const lineAmount = accepted * (Number(line.unitPrice) || 0);
-              const itemConvs = line.itemId
-                ? (conversionsByItem[line.itemId] ?? [])
-                : [];
-
+              const convertedQty =
+                line.acceptedQty * (line.conversionFactor || 1);
               return (
                 <div
-                  key={idx}
-                  className="space-y-2 rounded-md border border-border bg-background p-3 text-xs"
+                  key={`${line.itemId}-${idx}`}
+                  className="space-y-3 rounded-md border border-border bg-background p-4 text-xs"
                 >
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-6">
-                    <div className="lg:col-span-2">
-                      <label className="text-[11px] text-muted-foreground">
-                        Item
-                      </label>
-                      <select
-                        value={line.itemId}
-                        onChange={(e) =>
-                          void handleLineItemChange(idx, e.target.value)
-                        }
-                        className="h-9 w-full rounded-md border border-input bg-card px-2 text-xs"
-                      >
-                        <option value="">Select item...</option>
-                        {catalog.map((item) => (
-                          <option key={item.id} value={item.id}>
-                            {item.code} — {item.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-semibold text-foreground">
+                      <span className="font-mono">{line.itemCode}</span>{" "}
+                      {line.itemName}
+                    </p>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() =>
+                        setLines((prev) => prev.filter((_, i) => i !== idx))
+                      }
+                      className="h-7 text-xs text-destructive"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
 
-                    <div>
-                      <label className="text-[11px] text-muted-foreground">
-                        Receipt Unit
-                      </label>
-                      <select
-                        value={line.toBaseFactor}
-                        onChange={(e) => {
-                          const factor = Number(e.target.value) || 1;
-                          setLines((prev) =>
-                            prev.map((r, i) =>
-                              i === idx ? { ...r, toBaseFactor: factor } : r,
-                            ),
-                          );
-                        }}
-                        className="h-9 w-full rounded-md border border-input bg-card px-2 text-xs"
-                      >
-                        <option value={1}>
-                          Base ({line.baseUnitSymbol ?? "UNIT"})
-                        </option>
-                        {itemConvs.map((c, cIdx) => (
-                          <option key={c.id ?? cIdx} value={c.toBaseFactor}>
-                            {c.fromUnitSymbol ?? "Unit"} (x{c.toBaseFactor})
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="text-[11px] text-muted-foreground">
-                        Received
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+                    <div className="space-y-1">
+                      <label className="text-muted-foreground">
+                        Received ({line.receiptUnitSymbol})
                       </label>
                       <Input
                         type="number"
@@ -759,17 +735,17 @@ export function NewReceiptWizardPage() {
                         step="any"
                         value={line.receivedQty}
                         onChange={(e) => {
-                          const val = Number(e.target.value) || 0;
+                          const receivedQty = Number(e.target.value) || 0;
                           setLines((prev) =>
-                            prev.map((r, i) =>
+                            prev.map((row, i) =>
                               i === idx
                                 ? {
-                                    ...r,
-                                    receivedQty: val,
-                                    acceptedQty: val,
+                                    ...row,
+                                    receivedQty,
+                                    acceptedQty: receivedQty,
                                     rejectedQty: 0,
                                   }
-                                : r,
+                                : row,
                             ),
                           );
                         }}
@@ -777,26 +753,27 @@ export function NewReceiptWizardPage() {
                       />
                     </div>
 
-                    <div>
-                      <label className="text-[11px] text-muted-foreground">
-                        Accepted
+                    <div className="space-y-1">
+                      <label className="text-muted-foreground">
+                        Accepted ({line.receiptUnitSymbol})
                       </label>
                       <Input
                         type="number"
                         min="0"
+                        max={line.receivedQty}
                         step="any"
                         value={line.acceptedQty}
                         onChange={(e) => {
-                          const acc = Number(e.target.value) || 0;
-                          const rej = Math.max(
+                          const acceptedQty = Number(e.target.value) || 0;
+                          const rejectedQty = Math.max(
                             0,
-                            (Number(line.receivedQty) || 0) - acc,
+                            line.receivedQty - acceptedQty,
                           );
                           setLines((prev) =>
-                            prev.map((r, i) =>
+                            prev.map((row, i) =>
                               i === idx
-                                ? { ...r, acceptedQty: acc, rejectedQty: rej }
-                                : r,
+                                ? { ...row, acceptedQty, rejectedQty }
+                                : row,
                             ),
                           );
                         }}
@@ -804,409 +781,341 @@ export function NewReceiptWizardPage() {
                       />
                     </div>
 
-                    <div>
-                      <label className="text-[11px] text-muted-foreground">
-                        Unit Price (GHS)
+                    <div className="space-y-1">
+                      <label className="text-muted-foreground">Rejected</label>
+                      <Input
+                        readOnly
+                        value={line.rejectedQty}
+                        className="h-9 bg-muted/50 font-mono text-xs"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="text-muted-foreground">
+                        Ledger quantity
+                      </label>
+                      <div className="flex h-9 items-center rounded-md border border-border bg-muted/50 px-3 font-mono font-semibold text-foreground">
+                        ={" "}
+                        {formatTrimmedQuantity(convertedQty, {
+                          allowZero: true,
+                        })}{" "}
+                        {line.baseUnitSymbol}
+                      </div>
+                    </div>
+                  </div>
+
+                  {(line.rejectedQty ?? 0) > 0 ? (
+                    <div className="space-y-1">
+                      <label className="font-medium text-destructive">
+                        Rejection reason *
                       </label>
                       <Input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={line.unitPrice}
+                        required
+                        placeholder="Why were items rejected?"
+                        value={line.rejectionReason ?? ""}
                         onChange={(e) =>
                           setLines((prev) =>
-                            prev.map((r, i) =>
+                            prev.map((row, i) =>
                               i === idx
-                                ? {
-                                    ...r,
-                                    unitPrice: Number(e.target.value) || 0,
-                                  }
-                                : r,
+                                ? { ...row, rejectionReason: e.target.value }
+                                : row,
                             ),
                           )
                         }
-                        className="h-9 font-mono text-xs"
+                        className="h-9 text-xs"
                       />
                     </div>
-                  </div>
+                  ) : null}
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-mono">
-                        Rejected:{" "}
-                        <strong>
-                          {formatTrimmedQuantity(rejected, { allowZero: true })}
-                        </strong>
-                      </span>
-                      <span className="font-mono text-muted-foreground">
-                        ={" "}
-                        {formatTrimmedQuantity(convertedBase, {
-                          allowZero: true,
-                        })}{" "}
-                        {line.baseUnitSymbol ?? "base units"}
-                      </span>
-                      <span className="font-mono font-semibold">
-                        Line: {formatGhs(lineAmount) || "GHS 0.00"}
-                      </span>
-                      {line.folioMissing ? (
-                        <span className="rounded bg-destructive/15 px-1.5 py-0.5 font-mono text-destructive">
-                          FOLIO_MISSING
-                        </span>
-                      ) : null}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setAccountingOpenIndex(
-                            accountingOpenIndex === idx ? null : idx,
+                  {/* Required Ledger selector when article has no page yet */}
+                  {!line.hasActiveLedgerPage ? (
+                    <div className="space-y-1.5 rounded-md border border-border bg-muted/50 p-3">
+                      <label className="font-semibold text-foreground">
+                        Ledger (required for new article) *
+                      </label>
+                      <select
+                        required
+                        value={line.targetLedgerType ?? ""}
+                        onChange={(e) =>
+                          setLines((prev) =>
+                            prev.map((row, i) =>
+                              i === idx
+                                ? {
+                                    ...row,
+                                    targetLedgerType:
+                                      (e.target.value as LedgerBookType) ||
+                                      null,
+                                  }
+                                : row,
+                            ),
                           )
                         }
-                        className="text-primary hover:underline"
+                        className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs sm:w-64"
                       >
-                        Accounting codes
-                      </button>
-                      {lines.length > 1 ? (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          onClick={() =>
-                            setLines((prev) => prev.filter((_, i) => i !== idx))
-                          }
-                          className="h-7 w-7 text-destructive"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </Button>
-                      ) : null}
+                        <option value="">Select ledger book...</option>
+                        {LEDGER_TYPES.map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                      <p className="text-[11px] text-muted-foreground">
+                        This is where the article&apos;s first ledger page will
+                        be opened when posted.
+                      </p>
                     </div>
-                  </div>
+                  ) : null}
 
-                  {rejected > 0 ? (
-                    <Input
-                      required
-                      placeholder="Rejection reason (required when rejected > 0)"
-                      value={line.rejectionReason ?? ""}
-                      onChange={(e) =>
+                  {/* Collapsed Credit-to accounting codes */}
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() =>
                         setLines((prev) =>
-                          prev.map((r, i) =>
+                          prev.map((row, i) =>
                             i === idx
-                              ? { ...r, rejectionReason: e.target.value }
-                              : r,
+                              ? { ...row, showAccounting: !row.showAccounting }
+                              : row,
                           ),
                         )
                       }
-                      className="h-8 text-xs"
-                    />
-                  ) : null}
-
-                  {accountingOpenIndex === idx ? (
-                    <div className="grid grid-cols-3 gap-2 border-t border-border pt-2">
-                      <Input
-                        placeholder="Credit Group"
-                        value={line.accounting?.creditGroup ?? ""}
-                        onChange={(e) =>
-                          setLines((prev) =>
-                            prev.map((r, i) =>
-                              i === idx
-                                ? {
-                                    ...r,
-                                    accounting: {
-                                      ...r.accounting,
-                                      creditGroup: e.target.value,
-                                    },
-                                  }
-                                : r,
-                            ),
-                          )
-                        }
-                        className="h-8 font-mono text-xs"
-                      />
-                      <Input
-                        placeholder="Credit Head"
-                        value={line.accounting?.creditHead ?? ""}
-                        onChange={(e) =>
-                          setLines((prev) =>
-                            prev.map((r, i) =>
-                              i === idx
-                                ? {
-                                    ...r,
-                                    accounting: {
-                                      ...r.accounting,
-                                      creditHead: e.target.value,
-                                    },
-                                  }
-                                : r,
-                            ),
-                          )
-                        }
-                        className="h-8 font-mono text-xs"
-                      />
-                      <Input
-                        placeholder="Credit Item"
-                        value={line.accounting?.creditItem ?? ""}
-                        onChange={(e) =>
-                          setLines((prev) =>
-                            prev.map((r, i) =>
-                              i === idx
-                                ? {
-                                    ...r,
-                                    accounting: {
-                                      ...r.accounting,
-                                      creditItem: e.target.value,
-                                    },
-                                  }
-                                : r,
-                            ),
-                          )
-                        }
-                        className="h-8 font-mono text-xs"
-                      />
-                    </div>
-                  ) : null}
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+                    >
+                      <ChevronDown className="h-3.5 w-3.5" />
+                      Credit-to codes (optional)
+                    </button>
+                    {line.showAccounting ? (
+                      <div className="mt-2 grid grid-cols-3 gap-2">
+                        <Input
+                          placeholder="Group"
+                          value={line.creditGroup ?? ""}
+                          onChange={(e) =>
+                            setLines((prev) =>
+                              prev.map((row, i) =>
+                                i === idx
+                                  ? { ...row, creditGroup: e.target.value }
+                                  : row,
+                              ),
+                            )
+                          }
+                          className="h-8 font-mono text-xs"
+                        />
+                        <Input
+                          placeholder="Head"
+                          value={line.creditHead ?? ""}
+                          onChange={(e) =>
+                            setLines((prev) =>
+                              prev.map((row, i) =>
+                                i === idx
+                                  ? { ...row, creditHead: e.target.value }
+                                  : row,
+                              ),
+                            )
+                          }
+                          className="h-8 font-mono text-xs"
+                        />
+                        <Input
+                          placeholder="Item"
+                          value={line.creditItem ?? ""}
+                          onChange={(e) =>
+                            setLines((prev) =>
+                              prev.map((row, i) =>
+                                i === idx
+                                  ? { ...row, creditItem: e.target.value }
+                                  : row,
+                              ),
+                            )
+                          }
+                          className="h-8 font-mono text-xs"
+                        />
+                      </div>
+                    ) : null}
+                  </div>
                 </div>
               );
             })}
           </div>
+
+          <div className="flex justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() =>
+                setStep(source === "OPENING_BALANCE" ? "HEADER" : "INVOICE")
+              }
+            >
+              Back
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              disabled={busy}
+              onClick={() => void handleLinesNext()}
+              className="h-9 rounded-md bg-primary text-xs text-primary-foreground"
+            >
+              {busy ? "Saving..." : "Save & Continue"}
+            </Button>
+          </div>
         </section>
       ) : null}
 
-      {/* Step 4: Documents */}
-      {step === 4 ? (
-        <section className="space-y-4 rounded-md border border-border bg-card p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-sm font-semibold">Documents &amp; Photos</h2>
-              <p className="text-xs text-muted-foreground">
-                Tax invoice photo is required. Photos are resized to ~2400 px
-                and sent as raw binary.
+      {/* STEP 5: PHOTOS + CHECKLIST */}
+      {step === "PHOTOS" ? (
+        <section className="space-y-4 rounded-md border border-border bg-card p-5 shadow-xs">
+          <h1 className="text-base font-bold text-foreground">
+            Supporting Photographs
+          </h1>
+
+          {source === "CONTRACT_DELIVERY" ? (
+            <div className="space-y-1.5 rounded-md border border-border bg-muted/50 p-3 text-xs">
+              <p className="font-semibold text-foreground">
+                Supplier delivery photo checklist
               </p>
+              <div className="flex flex-wrap gap-3">
+                <StatusPill
+                  label={
+                    hasContractPhoto
+                      ? "Contract page attached"
+                      : "Contract page required"
+                  }
+                  tone={hasContractPhoto ? "success" : "destructive"}
+                />
+                <StatusPill
+                  label={
+                    hasTaxInvoicePhoto
+                      ? "Tax invoice attached"
+                      : "Tax invoice required"
+                  }
+                  tone={hasTaxInvoicePhoto ? "success" : "destructive"}
+                />
+              </div>
             </div>
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-muted">
-              <Upload className="h-3.5 w-3.5" />
-              <span>Capture / Add photos</span>
+          ) : null}
+
+          <div className="flex flex-wrap items-center gap-3">
+            <select
+              aria-label="Document photo kind"
+              value={selectedPhotoKind}
+              onChange={(e) =>
+                setSelectedPhotoKind(e.target.value as IntakePhotoKind)
+              }
+              className="h-9 rounded-md border border-input bg-background px-3 text-xs"
+            >
+              {PHOTO_KINDS.map((pk) => (
+                <option key={pk.kind} value={pk.kind}>
+                  {pk.label}
+                </option>
+              ))}
+            </select>
+
+            <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90">
+              <Camera aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>
+                {uploadingPhoto ? "Uploading..." : "Take or upload photo"}
+              </span>
               <input
                 type="file"
                 accept="image/*"
                 capture="environment"
-                multiple
-                onChange={(e) => {
-                  const files = Array.from(e.target.files ?? []);
-                  e.target.value = "";
-                  setStagedDocs((prev) => [
-                    ...prev,
-                    ...files.map((file, i) => ({
-                      id: `${Date.now()}-${i}-${file.name}`,
-                      file,
-                      previewUrl: URL.createObjectURL(file),
-                      kind: (prev.length === 0
-                        ? "TAX_INVOICE"
-                        : "DELIVERY_NOTE") as DocumentKind,
-                    })),
-                  ]);
-                }}
+                disabled={uploadingPhoto}
+                onChange={(e) => void handlePhotoUpload(e.target.files?.[0])}
                 className="sr-only"
               />
             </label>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {stagedDocs.map((doc, idx) => (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {(draft?.photos ?? []).map((photo) => (
               <div
-                key={doc.id}
-                className="space-y-2 rounded-md border border-border bg-background p-3 text-xs"
+                key={photo.id}
+                className="overflow-hidden rounded-md border border-border bg-background"
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setViewerDoc(doc);
-                    setZoom(1);
-                    setRotation(0);
-                  }}
-                  className="flex h-36 w-full items-center justify-center overflow-hidden rounded-md bg-muted/30"
-                >
-                  <img
-                    src={doc.previewUrl}
-                    alt={`Page ${idx + 1}`}
-                    className="h-full w-full object-contain"
-                  />
-                </button>
-                <div className="flex items-center justify-between gap-2">
-                  <select
-                    value={doc.kind}
-                    onChange={(e) =>
-                      setStagedDocs((prev) =>
-                        prev.map((d, i) =>
-                          i === idx ? { ...d, kind: e.target.value } : d,
-                        ),
-                      )
-                    }
-                    className="h-7 rounded border border-input bg-card px-1.5 text-[11px]"
-                  >
-                    <option value="TAX_INVOICE">Tax invoice</option>
-                    <option value="DELIVERY_NOTE">Delivery note</option>
-                    <option value="OTHER">Other</option>
-                  </select>
-                  <Button
+                <AuthenticatedImage
+                  src={photo.url}
+                  alt={photo.kind}
+                  className="h-32 w-full object-cover"
+                />
+                <div className="flex items-center justify-between px-2 py-1.5 text-[11px]">
+                  <span className="truncate font-mono">{photo.kind}</span>
+                  <button
                     type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() =>
-                      setStagedDocs((prev) =>
-                        prev.filter((d) => d.id !== doc.id),
-                      )
-                    }
-                    className="h-7 px-2 text-destructive"
+                    onClick={() => void handleRemovePhoto(photo.id)}
+                    className="text-destructive hover:underline"
                   >
                     Remove
-                  </Button>
+                  </button>
                 </div>
               </div>
             ))}
           </div>
+
+          <div className="flex justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setStep("LINES")}
+            >
+              Back
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              onClick={handlePhotosNext}
+              className="h-9 rounded-md bg-primary text-xs text-primary-foreground"
+            >
+              Continue to Review
+            </Button>
+          </div>
         </section>
       ) : null}
 
-      {/* Step 5: Review & sign */}
-      {step === 5 ? (
-        <section className="space-y-4 rounded-md border border-border bg-card p-5 text-xs">
-          <h2 className="text-sm font-semibold">Review &amp; Sign</h2>
-          <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {/* STEP 6: REVIEW & SIGN */}
+      {step === "REVIEW" ? (
+        <section className="space-y-4 rounded-md border border-border bg-card p-5 shadow-xs">
+          <h1 className="text-base font-bold text-foreground">
+            Review &amp; Sign
+          </h1>
+
+          <dl className="grid grid-cols-1 gap-3 rounded-md border border-border bg-background p-4 text-xs sm:grid-cols-3">
             <div>
               <dt className="text-muted-foreground">Source</dt>
-              <dd className="font-mono font-semibold">{source}</dd>
+              <dd className="font-semibold">{source}</dd>
             </div>
             <div>
               <dt className="text-muted-foreground">Received From</dt>
               <dd className="font-semibold">{receivedFrom}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">Invoice</dt>
-              <dd className="font-mono">
-                {invoiceNumber || "—"} ({formatGhs(totalNum) || "GHS 0.00"})
-              </dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">
-                Estimated Cost Total (Estimate)
-              </dt>
-              <dd className="font-mono font-semibold">
-                {formatGhs(estimatedTotal) || "GHS 0.00"}
+              <dt className="text-muted-foreground">Recorder</dt>
+              <dd className="font-semibold">
+                {user?.fullName ?? "Storekeeper"}
+                {user?.rank ? ` (${user.rank})` : ""}
               </dd>
             </div>
           </dl>
 
-          <div className="rounded-md border border-border bg-background p-3">
-            <p className="text-muted-foreground">Recorder</p>
-            <p className="font-semibold text-foreground">
-              {recorderName}
-              {recorderRank ? ` (${recorderRank})` : ""}
-            </p>
+          <div className="flex justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setStep("PHOTOS")}
+            >
+              Back
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              disabled={busy}
+              onClick={() => void handleSignAndSubmit()}
+              className="h-9 rounded-md bg-primary text-xs text-primary-foreground"
+            >
+              {busy ? "Signing..." : "Sign and submit for verification"}
+            </Button>
           </div>
-
-          <Button
-            type="button"
-            disabled={busy}
-            onClick={() => void handleSignAndSubmit()}
-            className="rounded-md bg-primary text-xs text-primary-foreground"
-          >
-            {busy ? "Submitting..." : "Sign and submit for verification"}
-          </Button>
         </section>
-      ) : null}
-
-      {/* Step 6: Success */}
-      {step === 6 ? (
-        <section className="space-y-3 rounded-md border border-border bg-card p-6 text-center">
-          <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-600" />
-          <h2 className="text-base font-bold">
-            Sent to the Senior Storekeeper for verification
-          </h2>
-          {submittedSrv?.srvNumber ? (
-            <p className="font-mono text-xs text-muted-foreground">
-              SRV Number: <strong>{submittedSrv.srvNumber}</strong>
-            </p>
-          ) : null}
-          <Link
-            to="/storekeeper/receipts"
-            className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-xs font-medium text-primary-foreground"
-          >
-            View Receipts
-          </Link>
-        </section>
-      ) : null}
-
-      {/* Footer Nav */}
-      {step < 5 ? (
-        <div className="flex justify-between">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={step === 0 || busy}
-            onClick={() => setStep((s) => Math.max(0, s - 1))}
-          >
-            Previous
-          </Button>
-          <Button type="button" disabled={busy} onClick={() => void goNext()}>
-            {busy ? "Saving..." : "Continue"}
-          </Button>
-        </div>
-      ) : null}
-
-      {/* Document Viewer Modal (zoom + rotate) */}
-      {viewerDoc ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/85 p-4"
-        >
-          <div className="mb-3 flex gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setZoom((z) => Math.min(3, z + 0.25))}
-            >
-              Zoom +
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))}
-            >
-              Zoom -
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setRotation((r) => (r + 90) % 360)}
-            >
-              Rotate
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="secondary"
-              onClick={() => setViewerDoc(null)}
-            >
-              Close
-            </Button>
-          </div>
-          <div className="max-h-[75vh] max-w-4xl overflow-auto rounded bg-white p-3">
-            <img
-              src={viewerDoc.previewUrl}
-              alt="Document preview"
-              style={{
-                transform: `scale(${zoom}) rotate(${rotation}deg)`,
-                transformOrigin: "center center",
-              }}
-              className="max-h-[65vh] transition-transform"
-            />
-          </div>
-        </div>
       ) : null}
     </div>
   );

@@ -1457,14 +1457,12 @@ model Srv {
   documents     StoredDocument[]
   signatures    DocumentSignature[]
   ledgerEntries StockLedgerEntry[]
-  events        SrvEvent[]
 
 
   @@unique([stationId, srvNumber])
   @@index([stationId, status])
   @@index([receiptDate])
   @@index([recordedById])
-  @@index([supplierTin, invoiceNumber])
   @@index([receiptVoucherNumber])
   @@map("srvs")
 }

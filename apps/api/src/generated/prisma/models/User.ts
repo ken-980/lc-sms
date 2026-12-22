@@ -11285,6 +11285,7 @@ export type UserUncheckedUpdateWithoutDocumentsUploadedInput = {
   ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
+<<<<<<< HEAD
 export type UserCreateWithoutSrvEventsInput = {
   id?: string
   username: string
@@ -11541,6 +11542,8 @@ export type UserUncheckedUpdateWithoutDocumentsRemovedInput = {
   ledgerYearsClosed?: Prisma.LedgerYearUncheckedUpdateManyWithoutClosedByNestedInput
 }
 
+=======
+>>>>>>> 2cab806 (user department assignment work)
 export type UserCreateManyStationInput = {
   id?: string
   username: string
