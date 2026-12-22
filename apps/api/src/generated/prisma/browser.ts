@@ -23,6 +23,11 @@ export * from './enums';
  */
 export type Station = Prisma.StationModel
 /**
+ * Model Region
+ * 
+ */
+export type Region = Prisma.RegionModel
+/**
  * Model User
  * 
  */

@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Station: 'Station',
+  Region: 'Region',
   User: 'User',
   Department: 'Department',
   Role: 'Role',
@@ -109,11 +110,27 @@ export const StationScalarFieldEnum = {
   code: 'code',
   name: 'name',
   isActive: 'isActive',
+  regionId: 'regionId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  town: 'town'
+} as const
+
+export type StationScalarFieldEnum = (typeof StationScalarFieldEnum)[keyof typeof StationScalarFieldEnum]
+
+
+export const RegionScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  capital: 'capital',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type StationScalarFieldEnum = (typeof StationScalarFieldEnum)[keyof typeof StationScalarFieldEnum]
+export type RegionScalarFieldEnum = (typeof RegionScalarFieldEnum)[keyof typeof RegionScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

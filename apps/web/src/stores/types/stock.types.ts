@@ -13,6 +13,9 @@ export interface UnitOfMeasure {
   id: string;
   name: string;
   symbol: string;
+  code?: string;
+  allowsDecimals?: boolean;
+  isActive?: boolean;
 }
 
 export interface ItemConversion {

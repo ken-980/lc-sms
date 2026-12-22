@@ -228,12 +228,13 @@ ledgerRouter.post(
   },
 );
 
-ledgerRouter.get(
+ledgerRouter.post(
   "/units-of-measure",
-  requirePermission("item:read"),
-  async (_req, res, next) => {
+  requirePermission("item:manage-units"),
+  async (req, res, next) => {
     try {
-      sendOk(res, await listUnitsOfMeasure());
+      const body = upsertUnitBodySchema.parse(req.body);
+      sendCreated(res, await createUnitOfMeasure(req.user!.id, body));
     } catch (error) {
       next(error);
     }

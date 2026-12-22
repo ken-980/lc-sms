@@ -8,6 +8,9 @@ import type {
   IntakePhotoKind,
   LedgerActorSignature,
 } from "./ledger-entry-details.types";
+
+import { z } from "zod";
+
 import type { StoredDocument } from "./stock.types";
 
 export type SrvSource =
@@ -216,3 +219,86 @@ export interface LedgerPostPreview {
 }
 
 export type { IntakePhotoItem, IntakePhotoKind };
+
+export const ENTRY_SOURCES = [
+  "CONTRACT_DELIVERY",
+  "RETURN",
+  "TRANSFER_IN",
+  "DONATION",
+  "OTHER",
+  "OPENING_BALANCE",
+] as const satisfies readonly SrvSource[];
+
+const nullableTrimmedString = z
+  .union([z.string(), z.null(), z.undefined()])
+  .transform((v) => {
+    if (typeof v !== "string") return undefined;
+    const trimmed = v.trim();
+    return trimmed.length > 0 ? trimmed : undefined;
+  });
+
+export const createSrvPayloadSchema = z.object({
+  entrySource: z.enum(ENTRY_SOURCES),
+  receiptDate: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "receiptDate must be YYYY-MM-DD"),
+  receiptVoucherNumber: nullableTrimmedString,
+  deliveryNoteNumber: nullableTrimmedString,
+  onAccountOf: nullableTrimmedString,
+  receivedFrom: nullableTrimmedString,
+  supplierPhone: nullableTrimmedString,
+  supplierEmail: nullableTrimmedString,
+  supplierTin: nullableTrimmedString,
+  returnVoucherRef: nullableTrimmedString,
+  invoiceNumber: nullableTrimmedString,
+  invoiceDate: nullableTrimmedString,
+  remarks: nullableTrimmedString,
+  lines: z.array(z.custom<SrvLineInput>()).optional(),
+});
+
+export type CreateSrvPayload = z.infer<typeof createSrvPayloadSchema>;
+
+function getTodayIsoDate(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function buildCreateSrvPayload(input: {
+  entrySource?: SrvSource;
+  source?: SrvSource;
+  receiptDate?: string;
+  receiptVoucherNumber?: string | null;
+  deliveryNoteNumber?: string | null;
+  onAccountOf?: string | null;
+  receivedFrom?: string | null;
+  supplierPhone?: string | null;
+  supplierEmail?: string | null;
+  supplierTin?: string | null;
+  returnVoucherRef?: string | null;
+  invoiceNumber?: string | null;
+  invoiceDate?: string | null;
+  remarks?: string | null;
+  lines?: SrvLineInput[];
+}): CreateSrvPayload {
+  const parsed = createSrvPayloadSchema.parse({
+    entrySource: input.entrySource ?? input.source ?? "CONTRACT_DELIVERY",
+    receiptDate: input.receiptDate?.trim() || getTodayIsoDate(),
+    receiptVoucherNumber: input.receiptVoucherNumber,
+    deliveryNoteNumber: input.deliveryNoteNumber,
+    onAccountOf: input.onAccountOf,
+    receivedFrom: input.receivedFrom,
+    supplierPhone: input.supplierPhone,
+    supplierEmail: input.supplierEmail,
+    supplierTin: input.supplierTin,
+    returnVoucherRef: input.returnVoucherRef,
+    invoiceNumber: input.invoiceNumber,
+    invoiceDate: input.invoiceDate,
+    remarks: input.remarks,
+    lines: input.lines,
+  });
+
+  // Omit undefined keys so POST /api/v1/stores/srvs never sends null/empty duplicates.
+  return Object.fromEntries(
+    Object.entries(parsed).filter(([, value]) => value !== undefined),
+  ) as CreateSrvPayload;
+}

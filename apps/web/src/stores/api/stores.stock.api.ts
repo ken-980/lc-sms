@@ -183,16 +183,7 @@ export async function fetchUnitsOfMeasure(): Promise<UnitOfMeasure[]> {
   return Array.isArray(data) ? data : [];
 }
 
-export async function createUnitOfMeasure(payload: {
-  name: string;
-  symbol: string;
-}): Promise<UnitOfMeasure> {
-  return unwrapData<UnitOfMeasure>({
-    url: `${API_V1_PREFIX}/stores/units-of-measure`,
-    method: "POST",
-    data: payload,
-  });
-}
+//
 
 export async function createLedgerFolio(payload: {
   itemId: string;
@@ -285,6 +276,33 @@ export async function closeContract(
   return unwrapData<ContractDetail>({
     url: `${API_V1_PREFIX}/stores/contracts/${encodeURIComponent(contractId)}/close`,
     method: "POST",
+  });
+}
+
+export type CreateUnitOfMeasurePayload = {
+  name: string;
+  allowsDecimals?: boolean;
+} & ({ code: string; symbol?: string } | { code?: string; symbol: string });
+
+export async function createUnitOfMeasure(
+  payload: CreateUnitOfMeasurePayload,
+): Promise<UnitOfMeasure> {
+  const code = payload.code ?? payload.symbol;
+  if (!code?.trim()) {
+    throw new Error("A unit code or symbol is required.");
+  }
+  const normalizedCode = code.trim().toUpperCase().slice(0, 16);
+  const normalizedName = payload.name.trim().slice(0, 50);
+
+  return unwrapData<UnitOfMeasure>({
+    url: `${API_V1_PREFIX}/stores/units-of-measure`,
+    method: "POST",
+    data: {
+      code: normalizedCode,
+      symbol: normalizedCode,
+      name: normalizedName,
+      allowsDecimals: Boolean(payload.allowsDecimals),
+    },
   });
 }
 

@@ -11,6 +11,7 @@ import type {
   CreateSrvBody,
   ListSrvsQuery,
   PutSrvLinesBody,
+  UpdateSrvDraftBody,
 } from "../schemas/srv.schema";
 import type { SrvWarning } from "./srv.costing";
 
@@ -108,6 +109,146 @@ export async function createSrvDraft(
     );
 
     return srv;
+  });
+}
+
+/**
+ * Updates header fields on a DRAFT SRV scoped to the caller's station and recorder.
+ */
+export async function updateSrvDraft(
+  actor: { actorId: string; stationId: string; roles: string[] },
+  srvId: string,
+  body: UpdateSrvDraftBody,
+) {
+  const existing = await prisma.srv.findFirst({
+    where: { id: srvId, stationId: actor.stationId },
+    select: {
+      id: true,
+      status: true,
+      recordedById: true,
+      entrySource: true,
+      receiptDate: true,
+      receivedFrom: true,
+      onAccountOf: true,
+      deliveryNoteNumber: true,
+      returnVoucherRef: true,
+      invoiceNumber: true,
+      invoiceDate: true,
+      supplierTin: true,
+      remarks: true,
+    },
+  });
+
+  if (!existing) throw HttpError.notFound("SRV not found at this station.");
+
+  if (existing.status !== "DRAFT") {
+    throw HttpError.conflict("Only DRAFT SRVs can be updated.", {
+      code: ErrorCode.INVALID_STATUS_TRANSITION,
+    });
+  }
+
+  if (existing.recordedById !== actor.actorId) {
+    throw HttpError.forbidden("Only the SRV recorder can edit this draft.");
+  }
+
+  const nextEntrySource = body.entrySource ?? existing.entrySource;
+  const nextReturnVoucherRef =
+    body.returnVoucherRef !== undefined
+      ? body.returnVoucherRef
+      : existing.returnVoucherRef;
+
+  if (
+    nextEntrySource === "OPENING_BALANCE" &&
+    !actor.roles.includes("STOCK_CONTROL_OFFICER")
+  ) {
+    throw HttpError.forbidden(
+      "Only Stock Control Officers can set OPENING_BALANCE on SRVs.",
+      ErrorCode.FORBIDDEN,
+    );
+  }
+
+  if (nextEntrySource === "RETURN" && !nextReturnVoucherRef) {
+    throw HttpError.badRequest(
+      "returnVoucherRef is required for RETURN receipts.",
+      ErrorCode.VALIDATION_ERROR,
+    );
+  }
+
+  const data: Prisma.SrvUpdateInput = {
+    ...(body.entrySource !== undefined
+      ? { entrySource: body.entrySource }
+      : {}),
+    ...(body.receiptDate !== undefined
+      ? { receiptDate: new Date(body.receiptDate) }
+      : {}),
+    ...(body.receivedFrom !== undefined
+      ? { receivedFrom: body.receivedFrom }
+      : {}),
+    ...(body.onAccountOf !== undefined
+      ? { onAccountOf: body.onAccountOf }
+      : {}),
+    ...(body.deliveryNoteNumber !== undefined
+      ? { deliveryNoteNumber: body.deliveryNoteNumber }
+      : {}),
+    ...(body.returnVoucherRef !== undefined
+      ? { returnVoucherRef: body.returnVoucherRef }
+      : {}),
+    ...(body.invoiceNumber !== undefined
+      ? { invoiceNumber: body.invoiceNumber }
+      : {}),
+    ...(body.invoiceDate !== undefined
+      ? { invoiceDate: body.invoiceDate ? new Date(body.invoiceDate) : null }
+      : {}),
+    ...(body.supplierTin !== undefined
+      ? { supplierTin: body.supplierTin }
+      : {}),
+    ...(body.remarks !== undefined ? { remarks: body.remarks } : {}),
+  };
+
+  return prisma.$transaction(async (tx) => {
+    const updated = await tx.srv.update({
+      where: { id: srvId },
+      data,
+      include: { items: { orderBy: { lineNumber: "asc" } } },
+    });
+
+    await record(
+      {
+        actorId: actor.actorId,
+        action: "SRV_UPDATED",
+        module: AuditModule.STOCK_CONTROL,
+        recordType: "Srv",
+        recordId: srvId,
+        oldValues: {
+          entrySource: existing.entrySource,
+          receiptDate: existing.receiptDate,
+          receivedFrom: existing.receivedFrom,
+          onAccountOf: existing.onAccountOf,
+          deliveryNoteNumber: existing.deliveryNoteNumber,
+          returnVoucherRef: existing.returnVoucherRef,
+          invoiceNumber: existing.invoiceNumber,
+          invoiceDate: existing.invoiceDate,
+          supplierTin: existing.supplierTin,
+          remarks: existing.remarks,
+        },
+        newValues: {
+          entrySource: updated.entrySource,
+          receiptDate: updated.receiptDate,
+          receivedFrom: updated.receivedFrom,
+          onAccountOf: updated.onAccountOf,
+          deliveryNoteNumber: updated.deliveryNoteNumber,
+          returnVoucherRef: updated.returnVoucherRef,
+          invoiceNumber: updated.invoiceNumber,
+          invoiceDate: updated.invoiceDate,
+          supplierTin: updated.supplierTin,
+          remarks: updated.remarks,
+        },
+        result: AuditResult.SUCCESS,
+      },
+      tx,
+    );
+
+    return updated;
   });
 }
 

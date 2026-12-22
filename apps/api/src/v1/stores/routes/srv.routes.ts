@@ -12,12 +12,14 @@ import {
   createSrvBodySchema,
   listSrvsQuerySchema,
   putSrvLinesBodySchema,
+  updateSrvDraftBodySchema,
 } from "../schemas/srv.schema";
 import {
   createSrvDraft,
   getSrvDetail,
   listSrvs,
   replaceSrvLines,
+  updateSrvDraft,
 } from "../services/srv.service";
 
 const srvRouter = Router();
@@ -35,6 +37,25 @@ srvRouter.post(
         body,
       );
       sendCreated(res, srv);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+srvRouter.patch(
+  "/srvs/:id",
+  requirePermission("srv:create"),
+  async (req, res, next) => {
+    try {
+      const stationId = await resolveStationId(req);
+      const body = updateSrvDraftBodySchema.parse(req.body);
+      const updated = await updateSrvDraft(
+        { actorId: req.user!.id, stationId, roles: req.user!.roles },
+        String(req.params.id),
+        body,
+      );
+      sendOk(res, updated);
     } catch (error) {
       next(error);
     }
@@ -104,6 +125,44 @@ srvRouter.get(
       const stationId = await resolveStationId(req);
       const detail = await getSrvDetail(stationId, String(req.params.id));
       sendOk(res, { printView: detail, generatedAt: new Date().toISOString() });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+import {
+  itemIdParamSchema,
+  putItemConversionsBodySchema,
+} from "../schemas/srv.schema";
+import {
+  listItemConversions,
+  replaceItemConversions,
+} from "../services/item-conversions.service";
+
+srvRouter.get(
+  "/items/:itemId/conversions",
+  requirePermission("srv:read"),
+  async (req, res, next) => {
+    try {
+      const { itemId } = itemIdParamSchema.parse(req.params);
+      const data = await listItemConversions(itemId);
+      sendOk(res, { data });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+srvRouter.put(
+  "/items/:itemId/conversions",
+  requirePermission("srv:create"),
+  async (req, res, next) => {
+    try {
+      const { itemId } = itemIdParamSchema.parse(req.params);
+      const body = putItemConversionsBodySchema.parse(req.body);
+      const data = await replaceItemConversions(itemId, body);
+      sendOk(res, { data });
     } catch (error) {
       next(error);
     }

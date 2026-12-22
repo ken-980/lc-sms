@@ -97,6 +97,50 @@ export const putSrvLinesBodySchema = z.object({
   lines: z.array(srvLineInputSchema).min(1),
 });
 
+const srvEntrySourceSchema = z.enum([
+  "CONTRACT_DELIVERY",
+  "RETURN",
+  "TRANSFER_IN",
+  "DONATION",
+  "OTHER",
+  "OPENING_BALANCE",
+]);
+
+export const updateSrvDraftBodySchema = z.object({
+  entrySource: srvEntrySourceSchema.optional(),
+  receiptDate: isoDateSchema.optional(),
+  receivedFrom: z.string().trim().max(200).nullable().optional(),
+  onAccountOf: z.string().trim().max(300).nullable().optional(),
+  deliveryNoteNumber: z.string().trim().max(60).nullable().optional(),
+  returnVoucherRef: z.string().trim().max(60).nullable().optional(),
+  invoiceNumber: z.string().trim().max(60).nullable().optional(),
+  invoiceDate: isoDateSchema.nullable().optional(),
+  supplierTin: z.string().trim().max(40).nullable().optional(),
+  remarks: z.string().trim().max(1000).nullable().optional(),
+});
+
+export const itemIdParamSchema = z.object({
+  itemId: z.string().uuid("itemId must be a valid UUID."),
+});
+
+export const conversionEntrySchema = z.object({
+  fromUnitId: z.string().uuid("fromUnitId must be a valid UUID."),
+  toBaseFactor: z.coerce
+    .number()
+    .positive("toBaseFactor must be greater than 0."),
+});
+
+export const putItemConversionsBodySchema = z.object({
+  conversions: z.array(conversionEntrySchema),
+});
+
+export type ItemIdParam = z.infer<typeof itemIdParamSchema>;
+export type PutItemConversionsBody = z.infer<
+  typeof putItemConversionsBodySchema
+>;
+
+export type UpdateSrvDraftBody = z.infer<typeof updateSrvDraftBodySchema>;
+
 export type CreateSrvBody = z.infer<typeof createSrvBodySchema>;
 export type PutSrvLinesBody = z.infer<typeof putSrvLinesBodySchema>;
 export type ListSrvsQuery = z.infer<typeof listSrvsQuerySchema>;

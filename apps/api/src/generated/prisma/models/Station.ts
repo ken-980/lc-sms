@@ -29,8 +29,10 @@ export type StationMinAggregateOutputType = {
   code: string | null
   name: string | null
   isActive: boolean | null
+  regionId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  town: string | null
 }
 
 export type StationMaxAggregateOutputType = {
@@ -38,8 +40,10 @@ export type StationMaxAggregateOutputType = {
   code: string | null
   name: string | null
   isActive: boolean | null
+  regionId: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  town: string | null
 }
 
 export type StationCountAggregateOutputType = {
@@ -47,8 +51,10 @@ export type StationCountAggregateOutputType = {
   code: number
   name: number
   isActive: number
+  regionId: number
   createdAt: number
   updatedAt: number
+  town: number
   _all: number
 }
 
@@ -58,8 +64,10 @@ export type StationMinAggregateInputType = {
   code?: true
   name?: true
   isActive?: true
+  regionId?: true
   createdAt?: true
   updatedAt?: true
+  town?: true
 }
 
 export type StationMaxAggregateInputType = {
@@ -67,8 +75,10 @@ export type StationMaxAggregateInputType = {
   code?: true
   name?: true
   isActive?: true
+  regionId?: true
   createdAt?: true
   updatedAt?: true
+  town?: true
 }
 
 export type StationCountAggregateInputType = {
@@ -76,8 +86,10 @@ export type StationCountAggregateInputType = {
   code?: true
   name?: true
   isActive?: true
+  regionId?: true
   createdAt?: true
   updatedAt?: true
+  town?: true
   _all?: true
 }
 
@@ -158,8 +170,10 @@ export type StationGroupByOutputType = {
   code: string
   name: string
   isActive: boolean
+  regionId: string | null
   createdAt: Date
   updatedAt: Date
+  town: string | null
   _count: StationCountAggregateOutputType | null
   _min: StationMinAggregateOutputType | null
   _max: StationMaxAggregateOutputType | null
@@ -188,8 +202,11 @@ export type StationWhereInput = {
   code?: Prisma.StringFilter<"Station"> | string
   name?: Prisma.StringFilter<"Station"> | string
   isActive?: Prisma.BoolFilter<"Station"> | boolean
+  regionId?: Prisma.UuidNullableFilter<"Station"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Station"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Station"> | Date | string
+  town?: Prisma.StringNullableFilter<"Station"> | string | null
+  region?: Prisma.XOR<Prisma.RegionNullableScalarRelationFilter, Prisma.RegionWhereInput> | null
   users?: Prisma.UserListRelationFilter
   departments?: Prisma.DepartmentListRelationFilter
   requisitions?: Prisma.RequisitionListRelationFilter
@@ -205,8 +222,11 @@ export type StationOrderByWithRelationInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  regionId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  town?: Prisma.SortOrderInput | Prisma.SortOrder
+  region?: Prisma.RegionOrderByWithRelationInput
   users?: Prisma.UserOrderByRelationAggregateInput
   departments?: Prisma.DepartmentOrderByRelationAggregateInput
   requisitions?: Prisma.RequisitionOrderByRelationAggregateInput
@@ -225,8 +245,11 @@ export type StationWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.StationWhereInput | Prisma.StationWhereInput[]
   name?: Prisma.StringFilter<"Station"> | string
   isActive?: Prisma.BoolFilter<"Station"> | boolean
+  regionId?: Prisma.UuidNullableFilter<"Station"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Station"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Station"> | Date | string
+  town?: Prisma.StringNullableFilter<"Station"> | string | null
+  region?: Prisma.XOR<Prisma.RegionNullableScalarRelationFilter, Prisma.RegionWhereInput> | null
   users?: Prisma.UserListRelationFilter
   departments?: Prisma.DepartmentListRelationFilter
   requisitions?: Prisma.RequisitionListRelationFilter
@@ -242,8 +265,10 @@ export type StationOrderByWithAggregationInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  regionId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  town?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.StationCountOrderByAggregateInput
   _max?: Prisma.StationMaxOrderByAggregateInput
   _min?: Prisma.StationMinOrderByAggregateInput
@@ -257,8 +282,10 @@ export type StationScalarWhereWithAggregatesInput = {
   code?: Prisma.StringWithAggregatesFilter<"Station"> | string
   name?: Prisma.StringWithAggregatesFilter<"Station"> | string
   isActive?: Prisma.BoolWithAggregatesFilter<"Station"> | boolean
+  regionId?: Prisma.UuidNullableWithAggregatesFilter<"Station"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Station"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Station"> | Date | string
+  town?: Prisma.StringNullableWithAggregatesFilter<"Station"> | string | null
 }
 
 export type StationCreateInput = {
@@ -268,6 +295,8 @@ export type StationCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
+  region?: Prisma.RegionCreateNestedOneWithoutStationsInput
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
@@ -283,8 +312,10 @@ export type StationUncheckedCreateInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
@@ -302,6 +333,8 @@ export type StationUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.RegionUpdateOneWithoutStationsNestedInput
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
@@ -317,8 +350,10 @@ export type StationUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
@@ -334,8 +369,10 @@ export type StationCreateManyInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
 }
 
 export type StationUpdateManyMutationInput = {
@@ -345,6 +382,7 @@ export type StationUpdateManyMutationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StationUncheckedUpdateManyInput = {
@@ -352,8 +390,10 @@ export type StationUncheckedUpdateManyInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type StationCountOrderByAggregateInput = {
@@ -361,8 +401,10 @@ export type StationCountOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  regionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  town?: Prisma.SortOrder
 }
 
 export type StationMaxOrderByAggregateInput = {
@@ -370,8 +412,10 @@ export type StationMaxOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  regionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  town?: Prisma.SortOrder
 }
 
 export type StationMinOrderByAggregateInput = {
@@ -379,8 +423,20 @@ export type StationMinOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  regionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  town?: Prisma.SortOrder
+}
+
+export type StationListRelationFilter = {
+  every?: Prisma.StationWhereInput
+  some?: Prisma.StationWhereInput
+  none?: Prisma.StationWhereInput
+}
+
+export type StationOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type StationNullableScalarRelationFilter = {
@@ -403,6 +459,52 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type StationCreateNestedManyWithoutRegionInput = {
+  create?: Prisma.XOR<Prisma.StationCreateWithoutRegionInput, Prisma.StationUncheckedCreateWithoutRegionInput> | Prisma.StationCreateWithoutRegionInput[] | Prisma.StationUncheckedCreateWithoutRegionInput[]
+  connectOrCreate?: Prisma.StationCreateOrConnectWithoutRegionInput | Prisma.StationCreateOrConnectWithoutRegionInput[]
+  createMany?: Prisma.StationCreateManyRegionInputEnvelope
+  connect?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+}
+
+export type StationUncheckedCreateNestedManyWithoutRegionInput = {
+  create?: Prisma.XOR<Prisma.StationCreateWithoutRegionInput, Prisma.StationUncheckedCreateWithoutRegionInput> | Prisma.StationCreateWithoutRegionInput[] | Prisma.StationUncheckedCreateWithoutRegionInput[]
+  connectOrCreate?: Prisma.StationCreateOrConnectWithoutRegionInput | Prisma.StationCreateOrConnectWithoutRegionInput[]
+  createMany?: Prisma.StationCreateManyRegionInputEnvelope
+  connect?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+}
+
+export type StationUpdateManyWithoutRegionNestedInput = {
+  create?: Prisma.XOR<Prisma.StationCreateWithoutRegionInput, Prisma.StationUncheckedCreateWithoutRegionInput> | Prisma.StationCreateWithoutRegionInput[] | Prisma.StationUncheckedCreateWithoutRegionInput[]
+  connectOrCreate?: Prisma.StationCreateOrConnectWithoutRegionInput | Prisma.StationCreateOrConnectWithoutRegionInput[]
+  upsert?: Prisma.StationUpsertWithWhereUniqueWithoutRegionInput | Prisma.StationUpsertWithWhereUniqueWithoutRegionInput[]
+  createMany?: Prisma.StationCreateManyRegionInputEnvelope
+  set?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+  disconnect?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+  delete?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+  connect?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+  update?: Prisma.StationUpdateWithWhereUniqueWithoutRegionInput | Prisma.StationUpdateWithWhereUniqueWithoutRegionInput[]
+  updateMany?: Prisma.StationUpdateManyWithWhereWithoutRegionInput | Prisma.StationUpdateManyWithWhereWithoutRegionInput[]
+  deleteMany?: Prisma.StationScalarWhereInput | Prisma.StationScalarWhereInput[]
+}
+
+export type StationUncheckedUpdateManyWithoutRegionNestedInput = {
+  create?: Prisma.XOR<Prisma.StationCreateWithoutRegionInput, Prisma.StationUncheckedCreateWithoutRegionInput> | Prisma.StationCreateWithoutRegionInput[] | Prisma.StationUncheckedCreateWithoutRegionInput[]
+  connectOrCreate?: Prisma.StationCreateOrConnectWithoutRegionInput | Prisma.StationCreateOrConnectWithoutRegionInput[]
+  upsert?: Prisma.StationUpsertWithWhereUniqueWithoutRegionInput | Prisma.StationUpsertWithWhereUniqueWithoutRegionInput[]
+  createMany?: Prisma.StationCreateManyRegionInputEnvelope
+  set?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+  disconnect?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+  delete?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+  connect?: Prisma.StationWhereUniqueInput | Prisma.StationWhereUniqueInput[]
+  update?: Prisma.StationUpdateWithWhereUniqueWithoutRegionInput | Prisma.StationUpdateWithWhereUniqueWithoutRegionInput[]
+  updateMany?: Prisma.StationUpdateManyWithWhereWithoutRegionInput | Prisma.StationUpdateManyWithWhereWithoutRegionInput[]
+  deleteMany?: Prisma.StationScalarWhereInput | Prisma.StationScalarWhereInput[]
 }
 
 export type StationCreateNestedOneWithoutUsersInput = {
@@ -521,6 +623,82 @@ export type StationUpdateOneRequiredWithoutSrvsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StationUpdateToOneWithWhereWithoutSrvsInput, Prisma.StationUpdateWithoutSrvsInput>, Prisma.StationUncheckedUpdateWithoutSrvsInput>
 }
 
+export type StationCreateWithoutRegionInput = {
+  id?: string
+  code: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  town?: string | null
+  users?: Prisma.UserCreateNestedManyWithoutStationInput
+  departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
+  requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
+  sivs?: Prisma.SivCreateNestedManyWithoutStationInput
+  sequences?: Prisma.DocumentSequenceCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearCreateNestedManyWithoutStationInput
+  srvs?: Prisma.SrvCreateNestedManyWithoutStationInput
+}
+
+export type StationUncheckedCreateWithoutRegionInput = {
+  id?: string
+  code: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  town?: string | null
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
+  departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
+  requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
+  sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
+  sequences?: Prisma.DocumentSequenceUncheckedCreateNestedManyWithoutStationInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedCreateNestedManyWithoutStationInput
+  ledgerYears?: Prisma.LedgerYearUncheckedCreateNestedManyWithoutStationInput
+  srvs?: Prisma.SrvUncheckedCreateNestedManyWithoutStationInput
+}
+
+export type StationCreateOrConnectWithoutRegionInput = {
+  where: Prisma.StationWhereUniqueInput
+  create: Prisma.XOR<Prisma.StationCreateWithoutRegionInput, Prisma.StationUncheckedCreateWithoutRegionInput>
+}
+
+export type StationCreateManyRegionInputEnvelope = {
+  data: Prisma.StationCreateManyRegionInput | Prisma.StationCreateManyRegionInput[]
+  skipDuplicates?: boolean
+}
+
+export type StationUpsertWithWhereUniqueWithoutRegionInput = {
+  where: Prisma.StationWhereUniqueInput
+  update: Prisma.XOR<Prisma.StationUpdateWithoutRegionInput, Prisma.StationUncheckedUpdateWithoutRegionInput>
+  create: Prisma.XOR<Prisma.StationCreateWithoutRegionInput, Prisma.StationUncheckedCreateWithoutRegionInput>
+}
+
+export type StationUpdateWithWhereUniqueWithoutRegionInput = {
+  where: Prisma.StationWhereUniqueInput
+  data: Prisma.XOR<Prisma.StationUpdateWithoutRegionInput, Prisma.StationUncheckedUpdateWithoutRegionInput>
+}
+
+export type StationUpdateManyWithWhereWithoutRegionInput = {
+  where: Prisma.StationScalarWhereInput
+  data: Prisma.XOR<Prisma.StationUpdateManyMutationInput, Prisma.StationUncheckedUpdateManyWithoutRegionInput>
+}
+
+export type StationScalarWhereInput = {
+  AND?: Prisma.StationScalarWhereInput | Prisma.StationScalarWhereInput[]
+  OR?: Prisma.StationScalarWhereInput[]
+  NOT?: Prisma.StationScalarWhereInput | Prisma.StationScalarWhereInput[]
+  id?: Prisma.UuidFilter<"Station"> | string
+  code?: Prisma.StringFilter<"Station"> | string
+  name?: Prisma.StringFilter<"Station"> | string
+  isActive?: Prisma.BoolFilter<"Station"> | boolean
+  regionId?: Prisma.UuidNullableFilter<"Station"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"Station"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Station"> | Date | string
+  town?: Prisma.StringNullableFilter<"Station"> | string | null
+}
+
 export type StationCreateWithoutUsersInput = {
   id?: string
   code: string
@@ -528,6 +706,8 @@ export type StationCreateWithoutUsersInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
+  region?: Prisma.RegionCreateNestedOneWithoutStationsInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
@@ -542,8 +722,10 @@ export type StationUncheckedCreateWithoutUsersInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
@@ -576,6 +758,8 @@ export type StationUpdateWithoutUsersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.RegionUpdateOneWithoutStationsNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
@@ -590,8 +774,10 @@ export type StationUncheckedUpdateWithoutUsersInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
@@ -608,6 +794,8 @@ export type StationCreateWithoutDepartmentsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
+  region?: Prisma.RegionCreateNestedOneWithoutStationsInput
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
@@ -622,8 +810,10 @@ export type StationUncheckedCreateWithoutDepartmentsInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
@@ -656,6 +846,8 @@ export type StationUpdateWithoutDepartmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.RegionUpdateOneWithoutStationsNestedInput
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
@@ -670,8 +862,10 @@ export type StationUncheckedUpdateWithoutDepartmentsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
@@ -688,6 +882,8 @@ export type StationCreateWithoutSequencesInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
+  region?: Prisma.RegionCreateNestedOneWithoutStationsInput
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
@@ -702,8 +898,10 @@ export type StationUncheckedCreateWithoutSequencesInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
@@ -736,6 +934,8 @@ export type StationUpdateWithoutSequencesInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.RegionUpdateOneWithoutStationsNestedInput
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
@@ -750,8 +950,10 @@ export type StationUncheckedUpdateWithoutSequencesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
@@ -768,6 +970,8 @@ export type StationCreateWithoutRequisitionsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
+  region?: Prisma.RegionCreateNestedOneWithoutStationsInput
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivCreateNestedManyWithoutStationInput
@@ -782,8 +986,10 @@ export type StationUncheckedCreateWithoutRequisitionsInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   sivs?: Prisma.SivUncheckedCreateNestedManyWithoutStationInput
@@ -816,6 +1022,8 @@ export type StationUpdateWithoutRequisitionsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.RegionUpdateOneWithoutStationsNestedInput
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
@@ -830,8 +1038,10 @@ export type StationUncheckedUpdateWithoutRequisitionsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
@@ -848,6 +1058,8 @@ export type StationCreateWithoutSivsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
+  region?: Prisma.RegionCreateNestedOneWithoutStationsInput
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
@@ -862,8 +1074,10 @@ export type StationUncheckedCreateWithoutSivsInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
@@ -896,6 +1110,8 @@ export type StationUpdateWithoutSivsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.RegionUpdateOneWithoutStationsNestedInput
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
@@ -910,8 +1126,10 @@ export type StationUncheckedUpdateWithoutSivsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
@@ -928,6 +1146,8 @@ export type StationCreateWithoutLedgerBooksInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
+  region?: Prisma.RegionCreateNestedOneWithoutStationsInput
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
@@ -942,8 +1162,10 @@ export type StationUncheckedCreateWithoutLedgerBooksInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
@@ -976,6 +1198,8 @@ export type StationUpdateWithoutLedgerBooksInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.RegionUpdateOneWithoutStationsNestedInput
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
@@ -990,8 +1214,10 @@ export type StationUncheckedUpdateWithoutLedgerBooksInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
@@ -1008,6 +1234,8 @@ export type StationCreateWithoutLedgerYearsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
+  region?: Prisma.RegionCreateNestedOneWithoutStationsInput
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
@@ -1022,8 +1250,10 @@ export type StationUncheckedCreateWithoutLedgerYearsInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
@@ -1056,6 +1286,8 @@ export type StationUpdateWithoutLedgerYearsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.RegionUpdateOneWithoutStationsNestedInput
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
@@ -1070,8 +1302,10 @@ export type StationUncheckedUpdateWithoutLedgerYearsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
@@ -1088,6 +1322,8 @@ export type StationCreateWithoutSrvsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
+  region?: Prisma.RegionCreateNestedOneWithoutStationsInput
   users?: Prisma.UserCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionCreateNestedManyWithoutStationInput
@@ -1102,8 +1338,10 @@ export type StationUncheckedCreateWithoutSrvsInput = {
   code: string
   name: string
   isActive?: boolean
+  regionId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  town?: string | null
   users?: Prisma.UserUncheckedCreateNestedManyWithoutStationInput
   departments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutStationInput
   requisitions?: Prisma.RequisitionUncheckedCreateNestedManyWithoutStationInput
@@ -1136,6 +1374,8 @@ export type StationUpdateWithoutSrvsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  region?: Prisma.RegionUpdateOneWithoutStationsNestedInput
   users?: Prisma.UserUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
@@ -1150,8 +1390,10 @@ export type StationUncheckedUpdateWithoutSrvsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  regionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
   departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
   requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
@@ -1159,6 +1401,62 @@ export type StationUncheckedUpdateWithoutSrvsInput = {
   sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
   ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
   ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
+}
+
+export type StationCreateManyRegionInput = {
+  id?: string
+  code: string
+  name: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  town?: string | null
+}
+
+export type StationUpdateWithoutRegionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  users?: Prisma.UserUpdateManyWithoutStationNestedInput
+  departments?: Prisma.DepartmentUpdateManyWithoutStationNestedInput
+  requisitions?: Prisma.RequisitionUpdateManyWithoutStationNestedInput
+  sivs?: Prisma.SivUpdateManyWithoutStationNestedInput
+  sequences?: Prisma.DocumentSequenceUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUpdateManyWithoutStationNestedInput
+  srvs?: Prisma.SrvUpdateManyWithoutStationNestedInput
+}
+
+export type StationUncheckedUpdateWithoutRegionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  users?: Prisma.UserUncheckedUpdateManyWithoutStationNestedInput
+  departments?: Prisma.DepartmentUncheckedUpdateManyWithoutStationNestedInput
+  requisitions?: Prisma.RequisitionUncheckedUpdateManyWithoutStationNestedInput
+  sivs?: Prisma.SivUncheckedUpdateManyWithoutStationNestedInput
+  sequences?: Prisma.DocumentSequenceUncheckedUpdateManyWithoutStationNestedInput
+  ledgerBooks?: Prisma.LedgerBookUncheckedUpdateManyWithoutStationNestedInput
+  ledgerYears?: Prisma.LedgerYearUncheckedUpdateManyWithoutStationNestedInput
+  srvs?: Prisma.SrvUncheckedUpdateManyWithoutStationNestedInput
+}
+
+export type StationUncheckedUpdateManyWithoutRegionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  town?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1260,8 +1558,11 @@ export type StationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   code?: boolean
   name?: boolean
   isActive?: boolean
+  regionId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  town?: boolean
+  region?: boolean | Prisma.Station$regionArgs<ExtArgs>
   users?: boolean | Prisma.Station$usersArgs<ExtArgs>
   departments?: boolean | Prisma.Station$departmentsArgs<ExtArgs>
   requisitions?: boolean | Prisma.Station$requisitionsArgs<ExtArgs>
@@ -1278,8 +1579,11 @@ export type StationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   code?: boolean
   name?: boolean
   isActive?: boolean
+  regionId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  town?: boolean
+  region?: boolean | Prisma.Station$regionArgs<ExtArgs>
 }, ExtArgs["result"]["station"]>
 
 export type StationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1287,8 +1591,11 @@ export type StationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   code?: boolean
   name?: boolean
   isActive?: boolean
+  regionId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  town?: boolean
+  region?: boolean | Prisma.Station$regionArgs<ExtArgs>
 }, ExtArgs["result"]["station"]>
 
 export type StationSelectScalar = {
@@ -1296,12 +1603,15 @@ export type StationSelectScalar = {
   code?: boolean
   name?: boolean
   isActive?: boolean
+  regionId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  town?: boolean
 }
 
-export type StationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["station"]>
+export type StationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "isActive" | "regionId" | "createdAt" | "updatedAt" | "town", ExtArgs["result"]["station"]>
 export type StationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  region?: boolean | Prisma.Station$regionArgs<ExtArgs>
   users?: boolean | Prisma.Station$usersArgs<ExtArgs>
   departments?: boolean | Prisma.Station$departmentsArgs<ExtArgs>
   requisitions?: boolean | Prisma.Station$requisitionsArgs<ExtArgs>
@@ -1312,12 +1622,17 @@ export type StationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   srvs?: boolean | Prisma.Station$srvsArgs<ExtArgs>
   _count?: boolean | Prisma.StationCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type StationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type StationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type StationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  region?: boolean | Prisma.Station$regionArgs<ExtArgs>
+}
+export type StationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  region?: boolean | Prisma.Station$regionArgs<ExtArgs>
+}
 
 export type $StationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Station"
   objects: {
+    region: Prisma.$RegionPayload<ExtArgs> | null
     users: Prisma.$UserPayload<ExtArgs>[]
     departments: Prisma.$DepartmentPayload<ExtArgs>[]
     requisitions: Prisma.$RequisitionPayload<ExtArgs>[]
@@ -1332,8 +1647,10 @@ export type $StationPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     code: string
     name: string
     isActive: boolean
+    regionId: string | null
     createdAt: Date
     updatedAt: Date
+    town: string | null
   }, ExtArgs["result"]["station"]>
   composites: {}
 }
@@ -1728,6 +2045,7 @@ readonly fields: StationFieldRefs;
  */
 export interface Prisma__StationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  region<T extends Prisma.Station$regionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$regionArgs<ExtArgs>>): Prisma.Prisma__RegionClient<runtime.Types.Result.GetResult<Prisma.$RegionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   users<T extends Prisma.Station$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   departments<T extends Prisma.Station$departmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$departmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requisitions<T extends Prisma.Station$requisitionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Station$requisitionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequisitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1769,8 +2087,10 @@ export interface StationFieldRefs {
   readonly code: Prisma.FieldRef<"Station", 'String'>
   readonly name: Prisma.FieldRef<"Station", 'String'>
   readonly isActive: Prisma.FieldRef<"Station", 'Boolean'>
+  readonly regionId: Prisma.FieldRef<"Station", 'String'>
   readonly createdAt: Prisma.FieldRef<"Station", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Station", 'DateTime'>
+  readonly town: Prisma.FieldRef<"Station", 'String'>
 }
     
 
@@ -2025,6 +2345,10 @@ export type StationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.StationCreateManyInput | Prisma.StationCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StationIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -2095,6 +2419,10 @@ export type StationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many Stations to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -2161,6 +2489,25 @@ export type StationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Stations to delete.
    */
   limit?: number
+}
+
+/**
+ * Station.region
+ */
+export type Station$regionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Region
+   */
+  select?: Prisma.RegionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Region
+   */
+  omit?: Prisma.RegionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RegionInclude<ExtArgs> | null
+  where?: Prisma.RegionWhereInput
 }
 
 /**
