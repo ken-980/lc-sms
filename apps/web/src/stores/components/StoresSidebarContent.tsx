@@ -14,6 +14,7 @@ import {
   ChevronDown,
   PackagePlus,
   Layers,
+  Ruler,
 } from "lucide-react";
 import type { StoresSessionLoaderData } from "@/stores/types/auth.types.stores";
 
@@ -121,6 +122,12 @@ const STOREKEEPER_NAV: NavItem[] = [
     to: "/storekeeper/items",
     icon: Layers,
     allowedRoles: STOCK_CONTROL_ROLES,
+  },
+  {
+    label: "Units & Conversions",
+    to: "/storekeeper/units",
+    icon: Ruler,
+    allowedRoles: LEDGER_AND_READ_ROLES,
   },
   {
     label: "Disposal",

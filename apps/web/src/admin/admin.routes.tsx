@@ -20,6 +20,7 @@ import { AdminDepartmentsPage } from "./pages/departments/AdminDepartmentsPage";
 import { AdminDepartmentDetailPage } from "./pages/departments/AdminDepartmentDetailPage";
 import { AdminLayout } from "./layouts/AdminLayout";
 import { AdminRouteErrorBoundary } from "./components/AdminRouteErrorBoundary";
+import ServicesPage from "@/components/maintainance/ServicePage";
 
 export const adminRoutes: RouteObject[] = [
   {
@@ -65,7 +66,7 @@ export const adminRoutes: RouteObject[] = [
 
               {
                 path: "audit-logs",
-                element: <div>Audit Trail Placeholder</div>,
+                element: <ServicesPage />,
               },
             ],
           },

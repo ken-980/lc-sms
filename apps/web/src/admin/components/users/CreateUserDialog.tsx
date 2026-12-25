@@ -25,14 +25,11 @@ import type {
 
 import { normalizeRoleCode, normalizeRoleCodes } from "../../api/users.api";
 
-const DEPARTMENT_ROLES = new Set([
-  "DEPARTMENT_STAFF",
-  "DEPARTMENT_HEAD",
-]);
+const DEPARTMENT_ROLES = new Set(["DEPARTMENT_STAFF", "DEPARTMENT_HEAD"]);
 const STATION_ROLES = new Set([
   "STORE_KEEPER",
   "SENIOR_STORE_KEEPER",
-  "STOCK_CONTROL",
+  "STOCK_CONTROL_OFFICER",
 ]);
 
 export interface CreateUserDialogProps {

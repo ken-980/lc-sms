@@ -230,7 +230,7 @@ ledgerRouter.post(
 
 ledgerRouter.post(
   "/units-of-measure",
-  requirePermission("item:manage-units"),
+  requirePermission("unit-of-measure:manage"),
   async (req, res, next) => {
     try {
       const body = upsertUnitBodySchema.parse(req.body);

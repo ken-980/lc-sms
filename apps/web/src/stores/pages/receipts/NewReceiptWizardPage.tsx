@@ -10,6 +10,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { StatusPill } from "@/stores/components/dashboard/StatusPill";
 import { formatTrimmedQuantity } from "@/stores/components/ledger/ledger.format";
+import { useStoresPermissions } from "../../hooks/useStoresPermissions";
+import { fetchUnitsOfMeasure } from "../../api/stores.stock.api";
+import type { UnitOfMeasure } from "../../types/stock.types";
 
 import {
   fetchItemConversions,
@@ -124,6 +127,16 @@ interface DraftLineRow extends SrvLineInput {
   showAccounting?: boolean;
 }
 
+interface PreviewPhotoItem {
+  id: string;
+  kind: IntakePhotoKind;
+  page?: number;
+  url?: string;
+  previewUrl?: string;
+  uploading?: boolean;
+  fileName?: string;
+}
+
 export function NewReceiptWizardPage() {
   const [searchParams] = useSearchParams();
   const draftIdParam = searchParams.get("draft");
@@ -143,6 +156,9 @@ export function NewReceiptWizardPage() {
     | StoresSessionLoaderData
     | undefined;
   const user = rootData?.user;
+
+  const { hasPermission } = useStoresPermissions();
+  const canManageUnits = hasPermission("item:manage-units");
 
   const [step, setStep] = useState<StepId>(
     initialSourceParam ? "HEADER" : "SOURCE",
@@ -182,6 +198,29 @@ export function NewReceiptWizardPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedSrv, setSubmittedSrv] = useState<SrvDetail | null>(null);
+
+  function normalizePhotoKind(raw: unknown): IntakePhotoKind {
+    const value = String(raw ?? "").toUpperCase();
+    if (
+      value === "CONTRACT" ||
+      value === "TAX_INVOICE" ||
+      value === "DELIVERY_NOTE" ||
+      value === "DONATION_LETTER" ||
+      value === "ITEM_PHOTO" ||
+      value === "OTHER"
+    ) {
+      return value;
+    }
+    return "OTHER";
+  }
+
+  const [localPreviews, setLocalPreviews] = useState<PreviewPhotoItem[]>([]);
+  const [photoFilterKind, setPhotoFilterKind] = useState<
+    IntakePhotoKind | "ALL"
+  >("ALL");
+  const [lightboxPhoto, setLightboxPhoto] = useState<PreviewPhotoItem | null>(
+    null,
+  );
 
   const loadItemConversions = useCallback(
     async (itemId: string, baseUnit: UnitOption): Promise<UnitOption[]> => {
@@ -316,15 +355,6 @@ export function NewReceiptWizardPage() {
     return ALL_STEPS;
   }, [source]);
 
-  const hasContractPhoto = useMemo(
-    () => (draft?.photos ?? []).some((p) => p.kind === "CONTRACT"),
-    [draft],
-  );
-  const hasTaxInvoicePhoto = useMemo(
-    () => (draft?.photos ?? []).some((p) => p.kind === "TAX_INVOICE"),
-    [draft],
-  );
-
   const autosaveHeader = async (): Promise<string | null> => {
     const trimmedReceivedFrom = receivedFrom.trim() || undefined;
     const deliveryNote = deliveryNoteNumber.trim() || undefined;
@@ -405,6 +435,7 @@ export function NewReceiptWizardPage() {
         : undefined;
     const baseUnitId =
       (typeof raw.baseUnitId === "string" && raw.baseUnitId) ||
+      (typeof raw.unitOfMeasureId === "string" && raw.unitOfMeasureId) ||
       (typeof baseUnitObj?.id === "string" && baseUnitObj.id) ||
       "";
     const baseUnitSymbol =
@@ -509,18 +540,36 @@ export function NewReceiptWizardPage() {
     }
   };
 
+  const toFiniteNumber = (val: unknown, fallback = 0): number => {
+    const num = typeof val === "number" ? val : Number(val);
+    return Number.isFinite(num) ? num : fallback;
+  };
+
   const handleLinesNext = async () => {
     setError(null);
     if (lines.length === 0) {
       setError("Add at least one item line before continuing.");
       return;
     }
+
     for (const line of lines) {
+      const received = toFiniteNumber(line.receivedQty, NaN);
+      const accepted = toFiniteNumber(line.acceptedQty, NaN);
+      const rejected = toFiniteNumber(line.rejectedQty, 0);
+
       if (!line.receiptUnitId?.trim()) {
         setError(`Select a valid receipt unit for ${line.itemName}.`);
         return;
       }
-      if ((line.rejectedQty ?? 0) > 0 && !line.rejectionReason?.trim()) {
+      if (!Number.isFinite(received) || received <= 0) {
+        setError(`Enter a valid received quantity for ${line.itemName}.`);
+        return;
+      }
+      if (!Number.isFinite(accepted) || accepted < 0 || accepted > received) {
+        setError(`Enter a valid accepted quantity for ${line.itemName}.`);
+        return;
+      }
+      if (rejected > 0 && !line.rejectionReason?.trim()) {
         setError(`Enter a rejection reason for ${line.itemName}.`);
         return;
       }
@@ -536,25 +585,50 @@ export function NewReceiptWizardPage() {
     try {
       const id = srvId ?? (await autosaveHeader());
       if (!id) return;
-      const updated = await replaceSrvLines(
-        id,
-        lines.map((l) => ({
+
+      const payloadLines = lines.map((l) => {
+        const quantityReceived = toFiniteNumber(l.receivedQty, 0);
+        const quantityAccepted = toFiniteNumber(
+          l.acceptedQty,
+          quantityReceived,
+        );
+        const quantityRejected = Math.max(0, toFiniteNumber(l.rejectedQty, 0));
+
+        const rejectionReason =
+          quantityRejected > 0 ? l.rejectionReason?.trim() : undefined;
+        const batchNumber = l.batchNumber?.trim() || undefined;
+        const expiryDate = l.expiryDate?.trim() || undefined;
+        const creditGroup = l.creditGroup?.trim() || undefined;
+        const creditHead = l.creditHead?.trim() || undefined;
+        const creditItem = l.creditItem?.trim() || undefined;
+        const targetLedgerType = l.hasActiveLedgerPage
+          ? undefined
+          : (l.targetLedgerType ?? undefined);
+
+        const row: Record<string, unknown> = {
           itemId: l.itemId,
-          receiptUnitId: l.receiptUnitId,
-          receivedQty: l.receivedQty,
-          acceptedQty: l.acceptedQty,
-          rejectedQty: l.rejectedQty ?? 0,
-          rejectionReason: (l.rejectedQty ?? 0) > 0 ? l.rejectionReason : null,
-          batchNumber: l.batchNumber || null,
-          expiryDate: l.expiryDate || null,
-          creditGroup: l.creditGroup || null,
-          creditHead: l.creditHead || null,
-          creditItem: l.creditItem || null,
-          targetLedgerType: l.hasActiveLedgerPage
-            ? null
-            : (l.targetLedgerType ?? null),
-        })),
-      );
+          receiptUnitId: l.receiptUnitId!.trim(),
+          quantityReceived,
+          quantityAccepted,
+          quantityRejected,
+          // Keep legacy keys only if your backend mapper reads them
+          receivedQty: quantityReceived,
+          acceptedQty: quantityAccepted,
+          rejectedQty: quantityRejected,
+        };
+
+        if (rejectionReason) row.rejectionReason = rejectionReason;
+        if (batchNumber) row.batchNumber = batchNumber;
+        if (expiryDate) row.expiryDate = expiryDate;
+        if (creditGroup) row.creditGroup = creditGroup;
+        if (creditHead) row.creditHead = creditHead;
+        if (creditItem) row.creditItem = creditItem;
+        if (targetLedgerType) row.targetLedgerType = targetLedgerType;
+
+        return row as unknown as SrvLineInput;
+      });
+
+      const updated = await replaceSrvLines(id, payloadLines);
       setDraft(updated);
       setStep("PHOTOS");
     } catch (err: unknown) {
@@ -564,36 +638,120 @@ export function NewReceiptWizardPage() {
     }
   };
 
+  const serverPhotos = useMemo<PreviewPhotoItem[]>(() => {
+    const rawList = [
+      ...(Array.isArray(draft?.photos) ? draft.photos : []),
+      ...(Array.isArray(draft?.documents) ? draft.documents : []),
+    ];
+    const seen = new Set<string>();
+    const normalized: PreviewPhotoItem[] = [];
+
+    for (const entry of rawList) {
+      const rec = entry as unknown as Record<string, unknown>;
+      const id = String(rec.id ?? rec.documentId ?? "");
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+
+      const kind = normalizePhotoKind(rec.kind ?? rec.documentKind ?? rec.type);
+      const rawUrl =
+        typeof rec.url === "string" && rec.url
+          ? rec.url
+          : `/stores/documents/${encodeURIComponent(id)}/file`;
+      const url = rawUrl.replace(/^\/api\/v1(?=\/)/, "");
+      normalized.push({
+        id,
+        kind,
+        page: typeof rec.page === "number" ? rec.page : undefined,
+        url,
+        fileName:
+          typeof rec.fileName === "string"
+            ? rec.fileName
+            : typeof rec.originalName === "string"
+              ? rec.originalName
+              : undefined,
+      });
+    }
+
+    return normalized;
+  }, [draft]);
+
+  const allPhotos = useMemo(
+    () => [...localPreviews, ...serverPhotos],
+    [localPreviews, serverPhotos],
+  );
+
+  const hasContractPhoto = useMemo(
+    () => allPhotos.some((p) => p.kind === "CONTRACT"),
+    [allPhotos],
+  );
+  const hasTaxInvoicePhoto = useMemo(
+    () => allPhotos.some((p) => p.kind === "TAX_INVOICE"),
+    [allPhotos],
+  );
+
+  const visiblePhotos = useMemo(() => {
+    if (photoFilterKind === "ALL") return allPhotos;
+    return allPhotos.filter((p) => p.kind === photoFilterKind);
+  }, [allPhotos, photoFilterKind]);
+
   const handlePhotoUpload = async (file: File | undefined) => {
     if (!file) return;
     setError(null);
+
+    const tempId = `local-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const objectUrl = URL.createObjectURL(file);
+    const kindAtUpload = selectedPhotoKind;
+    const nextPage =
+      allPhotos.filter((p) => p.kind === kindAtUpload).length + 1;
+
+    setLocalPreviews((prev) => [
+      {
+        id: tempId,
+        kind: kindAtUpload,
+        page: nextPage,
+        previewUrl: objectUrl,
+        fileName: file.name,
+        uploading: true,
+      },
+      ...prev,
+    ]);
     setUploadingPhoto(true);
+
     try {
       const id = srvId ?? (await autosaveHeader());
       if (!id) return;
-      const nextPage =
-        (draft?.photos ?? []).filter((p) => p.kind === selectedPhotoKind)
-          .length + 1;
       await uploadSrvPhoto(
         id,
         file,
         file.type || "image/jpeg",
-        selectedPhotoKind,
+        kindAtUpload,
         nextPage,
       );
       const refreshed = await fetchSrvDetail(id);
       setDraft(refreshed);
+      setLocalPreviews((prev) => prev.filter((p) => p.id !== tempId));
+      URL.revokeObjectURL(objectUrl);
     } catch (err: unknown) {
+      setLocalPreviews((prev) =>
+        prev.map((p) => (p.id === tempId ? { ...p, uploading: false } : p)),
+      );
       setError(err instanceof Error ? err.message : "Photo upload failed.");
     } finally {
       setUploadingPhoto(false);
     }
   };
 
-  const handleRemovePhoto = async (docId: string) => {
+  const handleRemovePhoto = async (photo: PreviewPhotoItem) => {
+    if (photo.previewUrl) {
+      URL.revokeObjectURL(photo.previewUrl);
+    }
+    if (photo.id.startsWith("local-")) {
+      setLocalPreviews((prev) => prev.filter((p) => p.id !== photo.id));
+      return;
+    }
     if (!srvId) return;
     try {
-      await deleteSrvPhoto(srvId, docId);
+      await deleteSrvPhoto(srvId, photo.id);
       setDraft(await fetchSrvDetail(srvId));
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Could not remove photo.");
@@ -619,6 +777,16 @@ export function NewReceiptWizardPage() {
     setBusy(true);
     setError(null);
     try {
+      const trimmedRv = receiptVoucherNumber.trim();
+      if (source === "CONTRACT_DELIVERY" && !trimmedRv) {
+        setError("R.V. number is required for supplier deliveries.");
+        setStep("HEADER");
+        return;
+      }
+
+      // Ensure the latest header fields (including receiptVoucherNumber) are persisted before submit
+      await autosaveHeader();
+
       const submitted = await submitSrvForVerification(srvId);
       setSubmittedSrv(submitted);
       setStep("SUCCESS");
@@ -912,6 +1080,14 @@ export function NewReceiptWizardPage() {
               <h1 className="text-base font-bold text-foreground">
                 Received Quantities
               </h1>
+              <a
+                href="/storekeeper/units"
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs font-medium text-primary underline-offset-4 hover:underline"
+              >
+                {canManageUnits ? "Manage units" : "View item conversions"}
+              </a>
               <p className="text-xs text-muted-foreground">
                 Specify receipt quantities and assign a ledger book for any
                 article without an active page.
@@ -1320,9 +1496,11 @@ export function NewReceiptWizardPage() {
             <select
               aria-label="Document photo kind"
               value={selectedPhotoKind}
-              onChange={(e) =>
-                setSelectedPhotoKind(e.target.value as IntakePhotoKind)
-              }
+              onChange={(e) => {
+                const nextKind = e.target.value as IntakePhotoKind;
+                setSelectedPhotoKind(nextKind);
+                setPhotoFilterKind(nextKind);
+              }}
               className="h-9 rounded-md border border-input bg-background px-3 text-xs"
             >
               {PHOTO_KINDS.map((pk) => (
@@ -1348,30 +1526,136 @@ export function NewReceiptWizardPage() {
             </label>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {(draft?.photos ?? []).map((photo) => (
-              <div
-                key={photo.id}
-                className="overflow-hidden rounded-md border border-border bg-background"
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setPhotoFilterKind("ALL")}
+                className={`rounded-md border px-2.5 py-1 ${
+                  photoFilterKind === "ALL"
+                    ? "border-primary bg-primary/10 font-semibold text-primary"
+                    : "border-border text-muted-foreground"
+                }`}
               >
-                <AuthenticatedImage
-                  src={photo.url}
-                  alt={photo.kind}
-                  className="h-32 w-full object-cover"
-                />
-                <div className="flex items-center justify-between px-2 py-1.5 text-[11px]">
-                  <span className="truncate font-mono">{photo.kind}</span>
+                All ({allPhotos.length})
+              </button>
+              {PHOTO_KINDS.map((pk) => {
+                const count = allPhotos.filter(
+                  (p) => p.kind === pk.kind,
+                ).length;
+                return (
+                  <button
+                    key={pk.kind}
+                    type="button"
+                    onClick={() => setPhotoFilterKind(pk.kind)}
+                    className={`rounded-md border px-2.5 py-1 ${
+                      photoFilterKind === pk.kind
+                        ? "border-primary bg-primary/10 font-semibold text-primary"
+                        : "border-border text-muted-foreground"
+                    }`}
+                  >
+                    {pk.label} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {visiblePhotos.length === 0 ? (
+            <p className="rounded-md border border-dashed border-border bg-background px-4 py-6 text-center text-xs text-muted-foreground">
+              {photoFilterKind === "ALL"
+                ? "No supporting photographs attached yet."
+                : `No ${photoFilterKind.replace("_", " ").toLowerCase()} photographs attached yet.`}
+            </p>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {visiblePhotos.map((photo) => (
+                <div
+                  key={photo.id}
+                  className="overflow-hidden rounded-md border border-border bg-background"
+                >
                   <button
                     type="button"
-                    onClick={() => void handleRemovePhoto(photo.id)}
-                    className="text-destructive hover:underline"
+                    onClick={() => setLightboxPhoto(photo)}
+                    className="block w-full text-left"
                   >
-                    Remove
+                    {photo.previewUrl ? (
+                      <img
+                        src={photo.previewUrl}
+                        alt={photo.fileName ?? photo.kind}
+                        className="h-36 w-full object-cover"
+                      />
+                    ) : (
+                      <AuthenticatedImage
+                        src={photo.url ?? ""}
+                        alt={photo.fileName ?? photo.kind}
+                        className="h-36 w-full object-cover"
+                      />
+                    )}
                   </button>
+                  <div className="flex items-center justify-between gap-2 px-2 py-1.5 text-[11px]">
+                    <span className="truncate font-mono">
+                      {photo.kind}
+                      {photo.page ? ` #${photo.page}` : ""}
+                      {photo.uploading ? " (saving...)" : ""}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void handleRemovePhoto(photo)}
+                      className="shrink-0 text-destructive hover:underline"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
+              ))}
+            </div>
+          )}
+
+          {lightboxPhoto ? (
+            <div
+              role="dialog"
+              aria-modal="true"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-background/85 p-4 backdrop-blur-xs"
+              onClick={() => setLightboxPhoto(null)}
+            >
+              <div
+                className="max-h-[90dvh] w-full max-w-3xl space-y-3 rounded-md border border-border bg-card p-4 shadow-lg"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-mono font-semibold">
+                    {lightboxPhoto.kind}
+                    {lightboxPhoto.page ? ` · Page ${lightboxPhoto.page}` : ""}
+                    {lightboxPhoto.fileName
+                      ? ` · ${lightboxPhoto.fileName}`
+                      : ""}
+                  </span>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setLightboxPhoto(null)}
+                  >
+                    Close
+                  </Button>
+                </div>
+                {lightboxPhoto.previewUrl ? (
+                  <img
+                    src={lightboxPhoto.previewUrl}
+                    alt={lightboxPhoto.fileName ?? lightboxPhoto.kind}
+                    className="max-h-[72dvh] w-full rounded bg-muted/30 object-contain"
+                  />
+                ) : (
+                  <AuthenticatedImage
+                    src={lightboxPhoto.url ?? ""}
+                    alt={lightboxPhoto.fileName ?? lightboxPhoto.kind}
+                    className="max-h-[72dvh] w-full rounded bg-muted/30 object-contain"
+                  />
+                )}
               </div>
-            ))}
-          </div>
+            </div>
+          ) : null}
 
           <div className="flex justify-between">
             <Button

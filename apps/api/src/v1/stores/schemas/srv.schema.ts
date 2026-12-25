@@ -112,6 +112,7 @@ export const updateSrvDraftBodySchema = z.object({
   receivedFrom: z.string().trim().max(200).nullable().optional(),
   onAccountOf: z.string().trim().max(300).nullable().optional(),
   deliveryNoteNumber: z.string().trim().max(60).nullable().optional(),
+  receiptVoucherNumber: z.string().trim().max(100).nullable().optional(),
   returnVoucherRef: z.string().trim().max(60).nullable().optional(),
   invoiceNumber: z.string().trim().max(60).nullable().optional(),
   invoiceDate: isoDateSchema.nullable().optional(),
@@ -129,6 +130,36 @@ export const conversionEntrySchema = z.object({
     .number()
     .positive("toBaseFactor must be greater than 0."),
 });
+
+export const STORED_DOCUMENT_KINDS = [
+  "CONTRACT",
+  "TAX_INVOICE",
+  "DELIVERY_NOTE",
+  "DONATION_LETTER",
+  "ITEM_PHOTO",
+  "OTHER",
+] as const;
+
+export const srvDocParamSchema = z.object({
+  id: z.string().uuid(),
+  docId: z.string().uuid(),
+});
+
+export type UploadSrvDocumentQuery = z.infer<
+  typeof uploadSrvDocumentQuerySchema
+>;
+
+export const uploadSrvDocumentQuerySchema = z.object({
+  kind: z.enum(STORED_DOCUMENT_KINDS),
+  page: z.coerce.number().int().min(1).max(500).default(1),
+  description: z.string().trim().max(200).optional(),
+});
+
+export const deleteSrvDocumentBodySchema = z
+  .object({
+    reason: z.string().trim().min(1).max(255).optional(),
+  })
+  .optional();
 
 export const putItemConversionsBodySchema = z.object({
   conversions: z.array(conversionEntrySchema),

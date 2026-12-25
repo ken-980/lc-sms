@@ -8,8 +8,7 @@ export type StoresSetupStep = "CHANGE_PASSWORD" | "ENROL_MFA" | "VERIFY_MFA";
 export type StoresRoleCode =
   | "SENIOR_STORE_KEEPER"
   | "STORE_KEEPER"
-  | "STOCK_CONTROL_OFFICER"
-  | "STOCK_CONTROL";
+  | "STOCK_CONTROL_OFFICER";
 
 export interface StoresSessionUser {
   id: string;

@@ -388,14 +388,94 @@ export async function updateSrvHeader(
   });
 }
 
+export interface ReplaceSrvLinePayload {
+  itemId: string;
+  receiptUnitId: string;
+  quantityReceived: number;
+  quantityAccepted: number;
+  quantityRejected: number;
+  rejectionReason?: string;
+  batchNumber?: string;
+  expiryDate?: string;
+  creditGroup?: string;
+  creditHead?: string;
+  creditItem?: string;
+  targetLedgerType?: SrvLineInput["targetLedgerType"];
+}
+
+function toFiniteQty(value: unknown, fallback = 0): number {
+  const num = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(num) ? num : fallback;
+}
+
 export async function replaceSrvLines(
   srvId: string,
-  lines: SrvLineInput[],
+  lines: Array<SrvLineInput | ReplaceSrvLinePayload>,
 ): Promise<SrvDetail> {
+  const normalizedLines: ReplaceSrvLinePayload[] = lines.map((line) => {
+    const rec = line as unknown as Record<string, unknown>;
+    const quantityReceived = toFiniteQty(
+      rec.quantityReceived ?? rec.receivedQty,
+      0,
+    );
+    const quantityAccepted = toFiniteQty(
+      rec.quantityAccepted ?? rec.acceptedQty,
+      quantityReceived,
+    );
+    const quantityRejected = Math.max(
+      0,
+      toFiniteQty(rec.quantityRejected ?? rec.rejectedQty, 0),
+    );
+
+    const payload: ReplaceSrvLinePayload = {
+      itemId: line.itemId,
+      receiptUnitId: (
+        rec.receiptUnitId ??
+        rec.unitId ??
+        ""
+      ).toString().trim(),
+      quantityReceived,
+      quantityAccepted,
+      quantityRejected,
+    };
+
+    const rejectionReason =
+      quantityRejected > 0 ? line.rejectionReason?.trim() : undefined;
+    const batchNumber = line.batchNumber?.trim() || undefined;
+    const expiryDate = line.expiryDate?.trim() || undefined;
+    const accounting =
+      rec.accounting && typeof rec.accounting === "object"
+        ? (rec.accounting as Record<string, unknown>)
+        : {};
+    const creditGroup =
+      readString(rec, "creditGroup") ??
+      readString(accounting, "creditGroup") ??
+      undefined;
+    const creditHead =
+      readString(rec, "creditHead") ??
+      readString(accounting, "creditHead") ??
+      undefined;
+    const creditItem =
+      readString(rec, "creditItem") ??
+      readString(accounting, "creditItem") ??
+      undefined;
+    const targetLedgerType = line.targetLedgerType ?? undefined;
+
+    if (rejectionReason) payload.rejectionReason = rejectionReason;
+    if (batchNumber) payload.batchNumber = batchNumber;
+    if (expiryDate) payload.expiryDate = expiryDate;
+    if (creditGroup) payload.creditGroup = creditGroup;
+    if (creditHead) payload.creditHead = creditHead;
+    if (creditItem) payload.creditItem = creditItem;
+    if (targetLedgerType) payload.targetLedgerType = targetLedgerType;
+
+    return payload;
+  });
+
   return unwrapData<SrvDetail>({
     url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}/lines`,
     method: "PUT",
-    data: { lines },
+    data: { lines: normalizedLines },
   });
 }
 

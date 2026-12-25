@@ -20,6 +20,12 @@ import { getSrvSettings } from "./srv.service";
 const REAUTH_MAX_AGE_MS = 5 * 60 * 1000;
 const SEQUENCE_RETRY_MAX = 5;
 
+export interface WorkflowActor {
+  actorId: string;
+  stationId: string;
+  roles: string[];
+}
+
 export interface SrvActorContext {
   actorId: string;
   sessionId: string;
@@ -28,6 +34,79 @@ export interface SrvActorContext {
   roles: string[];
   ipAddress?: string;
   userAgent?: string;
+}
+
+function assertStationAccess(actor: WorkflowActor, srvStationId: string) {
+  if (actor.roles.includes("SUPER_ADMIN")) return;
+  if (actor.stationId !== srvStationId) {
+    throw HttpError.forbidden("SRV belongs to another station.");
+  }
+}
+
+export async function returnSrvForRework(
+  actor: WorkflowActor,
+  srvId: string,
+  reason?: string,
+) {
+  return prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT id FROM srvs WHERE id = ${srvId}::uuid FOR UPDATE`;
+
+    const srv = await tx.srv.findFirst({
+      where: { id: srvId, stationId: actor.stationId },
+      select: { id: true, status: true, srvNumber: true, recordedById: true },
+    });
+    if (!srv) throw HttpError.notFound("SRV not found at this station.");
+    assertStationAccess(actor, actor.stationId);
+
+    if (srv.status !== "PENDING_VERIFICATION") {
+      throw HttpError.conflict(
+        "Only PENDING_VERIFICATION SRVs can be returned.",
+        { code: ErrorCode.INVALID_STATUS_TRANSITION },
+      );
+    }
+
+    const note = reason?.trim() || "Returned for rework";
+    await tx.documentSignature.updateMany({
+      where: { srvId: srv.id, capacity: "STORE_KEEPER", voidedAt: null },
+      data: { voidedAt: new Date(), voidedReason: note },
+    });
+    const updated = await tx.srv.update({
+      where: { id: srv.id },
+      data: { status: "DRAFT", verifiedById: null, verifiedAt: null },
+    });
+    await tx.srvEvent.create({
+      data: {
+        srvId: srv.id,
+        action: "RETURNED",
+        fromStatus: "PENDING_VERIFICATION",
+        toStatus: "DRAFT",
+        actorId: actor.actorId,
+        note,
+      },
+    });
+    await record(
+      {
+        actorId: actor.actorId,
+        action: "SRV_RETURNED",
+        module: AuditModule.STOCK_CONTROL,
+        recordType: "Srv",
+        recordId: srv.id,
+        newValues: { reason: note },
+        result: AuditResult.SUCCESS,
+      },
+      tx,
+    );
+    await tx.notification.create({
+      data: {
+        userId: srv.recordedById,
+        type: "SRV_RETURNED",
+        title: "SRV Returned to Draft",
+        body: `SRV ${srv.srvNumber ?? srv.id} was returned: ${note}`,
+      },
+    });
+
+    return updated;
+  });
 }
 
 export function mapSrvSourceToEntryType(
@@ -261,6 +340,14 @@ export async function submitSrv(actor: SrvActorContext, srvId: string) {
       select: { fullName: true },
     });
 
+    await tx.documentSignature.updateMany({
+      where: { srvId: srv.id, capacity: "STORE_KEEPER", voidedAt: null },
+      data: {
+        voidedAt: new Date(),
+        voidedReason: "Superseded by resubmission",
+      },
+    });
+
     await tx.documentSignature.create({
       data: {
         capacity: "STORE_KEEPER",
@@ -299,7 +386,12 @@ export async function submitSrv(actor: SrvActorContext, srvId: string) {
         module: AuditModule.STOCK_CONTROL,
         recordType: "Srv",
         recordId: srv.id,
-        newValues: { srvNumber },
+        newValues: {
+          srvNumber,
+          signatureCapacity: "STORE_KEEPER",
+          signatureImageId: signatureImage.id,
+          contentHash,
+        },
         result: AuditResult.SUCCESS,
         sessionId: actor.sessionId,
         ipAddress: actor.ipAddress,
@@ -446,6 +538,13 @@ export async function postSrv(actor: SrvActorContext, srvId: string) {
       );
     }
 
+    if (actor.actorId === srv.recordedById) {
+      throw HttpError.forbidden(
+        "You cannot verify or post an SRV that you recorded.",
+        ErrorCode.FORBIDDEN,
+      );
+    }
+
     const recorderRoles = await tx.userRole.findMany({
       where: { userId: srv.recordedById },
       include: { role: { select: { code: true } } },
@@ -461,12 +560,9 @@ export async function postSrv(actor: SrvActorContext, srvId: string) {
           ErrorCode.FORBIDDEN,
         );
       }
-    } else if (
-      !actor.roles.includes("SENIOR_STORE_KEEPER") ||
-      actor.actorId === srv.recordedById
-    ) {
+    } else if (!actor.roles.includes("SENIOR_STORE_KEEPER")) {
       throw HttpError.forbidden(
-        "A Senior Storekeeper other than the recorder must verify and post this SRV.",
+        "A Senior Storekeeper must verify and post this SRV.",
         ErrorCode.FORBIDDEN,
       );
     }

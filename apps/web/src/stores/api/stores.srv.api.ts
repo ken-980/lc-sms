@@ -63,11 +63,49 @@ export async function fetchSrvs(params?: {
 /**
  * Fetches full SRV detail (`GET /api/v1/stores/srvs/:id`).
  */
+type RawSrvDetail = SrvDetail & {
+  entrySource?: SrvDetail["source"];
+  items?: SrvDetail["lines"];
+  documents?: SrvDetail["photos"];
+  signatures?: Array<Record<string, unknown>>;
+  timeline?: Array<Record<string, unknown>>;
+  history?: Array<Record<string, unknown>>;
+  auditTrail?: Array<Record<string, unknown>>;
+};
+
 export async function fetchSrvDetail(srvId: string): Promise<SrvDetail> {
-  return unwrapData<SrvDetail>({
+  const raw = await unwrapData<RawSrvDetail>({
     url: `${API_V1_PREFIX}/stores/srvs/${encodeURIComponent(srvId)}`,
     method: "GET",
   });
+
+  const source = raw.source ?? raw.entrySource;
+  const lines = Array.isArray(raw.lines)
+    ? raw.lines
+    : Array.isArray(raw.items)
+      ? raw.items
+      : [];
+  const photos = Array.isArray(raw.photos)
+    ? raw.photos
+    : Array.isArray(raw.documents)
+      ? raw.documents
+      : [];
+  const timeline = Array.isArray(raw.timeline)
+    ? raw.timeline
+    : Array.isArray(raw.history)
+      ? raw.history
+      : Array.isArray(raw.auditTrail)
+        ? raw.auditTrail
+        : [];
+
+  return {
+    ...raw,
+    ...(source !== undefined ? { source } : {}),
+    lines,
+    photos,
+    ...(Array.isArray(raw.signatures) ? { signatures: raw.signatures } : {}),
+    ...(timeline.length > 0 ? { timeline } : {}),
+  } as SrvDetail;
 }
 
 /**

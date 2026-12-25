@@ -348,9 +348,9 @@ const ROLE_PERMISSIONS: Readonly<Partial<Record<RoleCode, readonly string[]>>> =
       "ledger:manage-books",
       "ledger:manage-years",
       "ledger:transfer-article",
+      "unit-of-measure:manage",
     ],
     STOCK_CONTROL_OFFICER: [
-      "srv:create",
       "srv:read",
       "srv:verify",
       "srv:print",
@@ -363,9 +363,10 @@ const ROLE_PERMISSIONS: Readonly<Partial<Record<RoleCode, readonly string[]>>> =
       "siv:read",
       "signature:manage-own",
     ],
-    ACCOUNTS_OFFICER: ["siv:read", "ledger:read", "item:read"],
+    ACCOUNTS_OFFICER: ["srv:read", "siv:read", "ledger:read", "item:read"],
     INTERNAL_AUDITOR: [
       "requisition:read-all",
+      "srv:read",
       "siv:read",
       "ledger:read",
       "item:read",
