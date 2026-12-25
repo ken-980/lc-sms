@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { StatusPill } from "@/stores/components/dashboard/StatusPill";
 import { LedgerPostPreviewDialog } from "@/stores/components/ledger/LedgerPostPreviewDialog";
+import type { IntakePhotoItem } from "../../types/srv.types";
+import { notify } from "@/components/toast/Notify";
 import {
   formatLedgerDate,
   formatTrimmedQuantity,
@@ -36,6 +38,68 @@ const PHOTO_TABS: { kind: IntakePhotoKind; label: string }[] = [
   { kind: "OTHER", label: "Other" },
 ];
 
+type RawSrvLine = {
+  id?: string;
+  quantityReceived?: string | number | null;
+  quantityAccepted?: string | number | null;
+  baseQuantityAccepted?: string | number | null;
+  receivedQty?: string | number | null;
+  acceptedQty?: string | number | null;
+  convertedQty?: string | number | null;
+  itemCode?: string;
+  itemName?: string;
+  receiptUnitSymbol?: string;
+  baseUnitSymbol?: string;
+  item?: { code?: string; name?: string };
+  receiptUnit?: { code?: string; name?: string };
+  baseUnit?: { code?: string; name?: string };
+};
+
+type RawSrvDetail = SrvDetail & {
+  entrySource?: SrvDetail["source"];
+  items?: RawSrvLine[];
+  documents?: Array<{
+    id: string;
+    kind: IntakePhotoKind;
+    url?: string;
+  }>;
+};
+
+type RawPreviewLine = {
+  folioId?: string;
+  itemId?: string;
+  ledgerType?: string;
+  bookId?: string;
+  bookName?: string;
+  bookLabel?: string;
+  pageId?: string | null;
+  pageNumber?: number;
+  rowNumber?: number;
+  row?: number;
+  entryType?: string;
+  quantityIn?: number;
+  quantityOut?: number;
+  resultingBalance?: number;
+  voucherLabel?: string;
+  partyLabel?: string;
+  purpose?: string;
+};
+type RawDocument = {
+  id: string;
+  kind: IntakePhotoKind;
+  url?: string;
+};
+
+function toFiniteNumber(value: unknown, fallback = 0): number {
+  if (typeof value === "number")
+    return Number.isFinite(value) ? value : fallback;
+  if (typeof value === "string" && value.trim() !== "") {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+  return fallback;
+}
+
 export function SrvVerificationReviewPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -57,18 +121,96 @@ export function SrvVerificationReviewPage() {
   const [postPreview, setPostPreview] = useState<LedgerPostPreview | null>(
     null,
   );
+  const [hasAccountSignature, setHasAccountSignature] = useState<
+    boolean | null
+  >(null);
+
   const [busy, setBusy] = useState(false);
+
+  const rawUser = user as
+    | (typeof user & {
+        signatureUrl?: string | null;
+        hasSignature?: boolean;
+        capabilities?: {
+          canSign?: boolean;
+          hasSignatureImage?: boolean;
+        };
+      })
+    | undefined;
+
+  const hasSignatureOnFile = Boolean(
+    rawUser?.capabilities?.hasSignatureImage ?? rawUser?.hasSignature,
+  );
+  const resolvedSignatureUrl =
+    rawUser?.signatureImageUrl ||
+    rawUser?.signatureUrl ||
+    (hasSignatureOnFile ? "/api/v1/account/signature/image" : undefined);
 
   const load = useCallback(async () => {
     if (!id) return;
     setLoading(true);
     setError(null);
     try {
-      const detail = await fetchSrvDetail(id);
-      setSrv(detail);
-      const photos = detail.photos ?? [];
-      if (photos.length > 0) {
-        setActiveTab(photos[0].kind);
+      const detail = (await fetchSrvDetail(id)) as RawSrvDetail;
+      const rawItems = Array.isArray(detail.items)
+        ? detail.items
+        : Array.isArray(detail.lines)
+          ? (detail.lines as unknown as RawSrvLine[])
+          : [];
+
+      const normalizedLines = rawItems.map((line, idx) => {
+        const received = toFiniteNumber(
+          line.receivedQty ?? line.quantityReceived,
+          0,
+        );
+        const accepted = toFiniteNumber(
+          line.acceptedQty ?? line.quantityAccepted,
+          0,
+        );
+        const converted = toFiniteNumber(
+          line.convertedQty ?? line.baseQuantityAccepted,
+          accepted,
+        );
+        const receiptUnitSymbol =
+          line.receiptUnit?.code ?? line.receiptUnitSymbol ?? "";
+        const baseUnitSymbol =
+          line.baseUnit?.code ?? line.baseUnitSymbol ?? receiptUnitSymbol;
+
+        return {
+          id: line.id ?? `line-${idx}`,
+          itemCode: line.item?.code ?? line.itemCode ?? "—",
+          itemName: line.item?.name ?? line.itemName ?? "",
+          receivedQty: received,
+          acceptedQty: accepted,
+          convertedQty: converted,
+          receiptUnitSymbol,
+          baseUnitSymbol,
+        };
+      });
+
+      const detailPhotos: IntakePhotoItem[] = Array.isArray(detail.photos)
+        ? detail.photos
+        : Array.isArray(detail.documents)
+          ? (detail.documents as unknown as RawDocument[]).map((doc) => ({
+              id: doc.id,
+              kind: doc.kind,
+              url:
+                doc.url ??
+                `/api/v1/stores/documents/${encodeURIComponent(doc.id)}/file`,
+            }))
+          : [];
+
+      const normalizedDetail: SrvDetail = {
+        ...detail,
+        source: detail.source ?? detail.entrySource ?? "CONTRACT_DELIVERY",
+        lines: normalizedLines as unknown as SrvDetail["lines"],
+        photos: detailPhotos,
+        warnings: Array.isArray(detail.warnings) ? detail.warnings : [],
+      };
+
+      setSrv(normalizedDetail);
+      if (detailPhotos.length > 0) {
+        setActiveTab(detailPhotos[0].kind);
       }
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to load receipt.");
@@ -93,7 +235,58 @@ export function SrvVerificationReviewPage() {
     setError(null);
     try {
       const preview = await fetchSrvPostPreview(srv.id);
-      setPostPreview(preview);
+      const rawPreview = preview as unknown as {
+        lines?: RawPreviewLine[];
+        [key: string]: unknown;
+      };
+
+      const normalizedLines = Array.isArray(rawPreview.lines)
+        ? rawPreview.lines.map((line) => {
+            const bookLabel = line.bookName ?? line.bookLabel ?? "Ledger Book";
+            const rowNumber = line.rowNumber ?? line.row ?? 0;
+            const movementLabel =
+              line.entryType === "RECEIPT"
+                ? `+${line.quantityIn ?? 0} in`
+                : line.entryType === "ISSUE"
+                  ? `-${line.quantityOut ?? 0} out`
+                  : undefined;
+
+            return {
+              ...line,
+              bookName: bookLabel,
+              bookLabel,
+              rowNumber,
+              row: rowNumber,
+              movementLabel,
+            };
+          })
+        : [];
+
+      const normalizedPreview = {
+        ...preview,
+        lines: normalizedLines as unknown as LedgerPostPreview["lines"],
+      };
+
+      setPostPreview(normalizedPreview);
+
+      const res = await fetch("/api/v1/account/signature", {
+        credentials: "include",
+      });
+      if (res.ok) {
+        const data = (await res.json().catch(() => null)) as {
+          data?: { hasSignature?: boolean; url?: string; imageUrl?: string };
+          hasSignature?: boolean;
+          url?: string;
+          imageUrl?: string;
+        } | null;
+        const payload = data?.data ?? data;
+        const exists = Boolean(
+          payload?.hasSignature ?? payload?.url ?? payload?.imageUrl,
+        );
+        setHasAccountSignature(exists);
+      } else if (res.status === 404) {
+        setHasAccountSignature(false);
+      }
     } catch (err: unknown) {
       setError(
         err instanceof Error ? err.message : "Could not load post preview.",
@@ -110,6 +303,11 @@ export function SrvVerificationReviewPage() {
     setError(null);
     try {
       await returnSrvToStorekeeper(srv.id, returnNote.trim());
+      setReturnOpen(false);
+      notify.info({
+        title: "SRV returned to storekeeper",
+        description: `${srv.srvNumber || "Receipt"} was sent back with your note.`,
+      });
       navigate("/storekeeper/receipts/verification", { replace: true });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Could not return SRV.");
@@ -124,11 +322,22 @@ export function SrvVerificationReviewPage() {
     setError(null);
     try {
       await postSrvToLedger(srv.id);
+      setPreviewOpen(false);
+      notify.success({
+        title: "SRV posted to ledger",
+        description: `${srv.srvNumber || "Receipt"} has been recorded and cannot be reversed.`,
+      });
       navigate(`/storekeeper/receipts/${encodeURIComponent(srv.id)}`, {
         replace: true,
       });
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Could not post SRV.");
+      const message =
+        err instanceof Error ? err.message : "Could not post SRV.";
+      setError(message);
+      notify.error({
+        title: "Failed to post SRV",
+        description: message,
+      });
     } finally {
       setBusy(false);
     }
@@ -150,8 +359,9 @@ export function SrvVerificationReviewPage() {
     );
   }
 
-  const warnings = srv.warnings ?? [];
-  const photos = srv.photos ?? [];
+  const lines = Array.isArray(srv.lines) ? srv.lines : [];
+  const warnings = Array.isArray(srv.warnings) ? srv.warnings : [];
+  const photos = Array.isArray(srv.photos) ? srv.photos : [];
 
   return (
     <div className="mx-auto max-w-7xl space-y-5">
@@ -222,34 +432,48 @@ export function SrvVerificationReviewPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {srv.lines.map((line) => (
-                  <tr key={line.id}>
-                    <td className="px-2.5 py-2 text-foreground">
-                      <span className="font-mono font-semibold">
-                        {line.itemCode}
-                      </span>{" "}
-                      {line.itemName}
-                    </td>
-                    <td className="px-2.5 py-2 text-right font-mono tabular-nums">
-                      {formatTrimmedQuantity(line.receivedQty, {
-                        allowZero: true,
-                      })}{" "}
-                      {line.receiptUnitSymbol}
-                    </td>
-                    <td className="px-2.5 py-2 text-right font-mono tabular-nums">
-                      {formatTrimmedQuantity(line.acceptedQty, {
-                        allowZero: true,
-                      })}{" "}
-                      {line.receiptUnitSymbol}
-                    </td>
-                    <td className="px-2.5 py-2 text-right font-mono font-semibold tabular-nums">
-                      {formatTrimmedQuantity(line.convertedQty, {
-                        allowZero: true,
-                      })}{" "}
-                      {line.baseUnitSymbol}
+                {lines.length === 0 ? (
+                  <tr>
+                    <td
+                      colSpan={4}
+                      className="px-2.5 py-6 text-center text-muted-foreground"
+                    >
+                      No line items attached to this receipt.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  lines.map((line, idx) => (
+                    <tr key={line.id ?? `line-${idx}`}>
+                      <td className="px-2.5 py-2 text-foreground">
+                        <span className="font-mono font-semibold">
+                          {line.itemCode ?? "—"}
+                        </span>{" "}
+                        {line.itemName ?? ""}
+                      </td>
+                      <td className="px-2.5 py-2 text-right font-mono tabular-nums">
+                        {formatTrimmedQuantity(
+                          toFiniteNumber(line.receivedQty, 0),
+                          { allowZero: true },
+                        )}{" "}
+                        {line.receiptUnitSymbol ?? ""}
+                      </td>
+                      <td className="px-2.5 py-2 text-right font-mono tabular-nums">
+                        {formatTrimmedQuantity(
+                          toFiniteNumber(line.acceptedQty, 0),
+                          { allowZero: true },
+                        )}{" "}
+                        {line.receiptUnitSymbol ?? ""}
+                      </td>
+                      <td className="px-2.5 py-2 text-right font-mono font-semibold tabular-nums">
+                        {formatTrimmedQuantity(
+                          toFiniteNumber(line.convertedQty, 0),
+                          { allowZero: true },
+                        )}{" "}
+                        {line.baseUnitSymbol ?? ""}
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>
@@ -372,7 +596,8 @@ export function SrvVerificationReviewPage() {
         busy={busy}
         signerName={user?.fullName}
         signerRank={user?.rank}
-        signatureImageUrl={user?.signatureImageUrl}
+        signatureImageUrl={resolvedSignatureUrl}
+        hasSignature={hasAccountSignature ?? Boolean(resolvedSignatureUrl)}
         onConfirm={() => void handlePost()}
         onClose={() => setPreviewOpen(false)}
       />

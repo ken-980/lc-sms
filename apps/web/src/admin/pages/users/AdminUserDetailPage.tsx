@@ -566,7 +566,9 @@ export function AdminUserDetailPage() {
                       <option value="DEPARTMENT_HEAD">DEPARTMENT_HEAD</option>
                       <option value="STOREKEEPER">STOREKEEPER</option>
                       <option value="STORE_SENIOR">STORE_SENIOR</option>
-                      <option value="STOCK_CONTROL">STOCK_CONTROL</option>
+                      <option value="STOCK_CONTROL_OFFICER">
+                        STOCK_CONTROL_OFFICER
+                      </option>
                       {isSuperAdmin ? (
                         <option value="SYSTEM_ADMIN">SYSTEM_ADMIN</option>
                       ) : null}

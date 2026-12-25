@@ -19,6 +19,21 @@ function isWholeNumber(value: number): boolean {
   return Math.abs(value - Math.round(value)) < 1e-9;
 }
 
+export interface SrvSignatureDto {
+  id: string;
+  capacity: string;
+  role: string;
+  signerId: string;
+  signerName: string;
+  signerRank: string | null;
+  signatureImageId: string | null;
+  contentHash: string | null;
+  signedAt: string | null;
+  isSnapshot: boolean;
+  imageUrl: string | null;
+  signatureImageUrl: string | null;
+}
+
 /**
  * Reads `stock_cost_basis` and photo requirement settings with safe defaults.
  *
@@ -115,6 +130,9 @@ export async function createSrvDraft(
 /**
  * Updates header fields on a DRAFT SRV scoped to the caller's station and recorder.
  */
+/**
+ * Updates header fields on a DRAFT SRV scoped to the caller's station and recorder.
+ */
 export async function updateSrvDraft(
   actor: { actorId: string; stationId: string; roles: string[] },
   srvId: string,
@@ -130,6 +148,7 @@ export async function updateSrvDraft(
       receiptDate: true,
       receivedFrom: true,
       onAccountOf: true,
+      receiptVoucherNumber: true,
       deliveryNoteNumber: true,
       returnVoucherRef: true,
       invoiceNumber: true,
@@ -174,6 +193,13 @@ export async function updateSrvDraft(
     );
   }
 
+  const normalizedReceiptVoucherNumber =
+    body.receiptVoucherNumber === undefined
+      ? undefined
+      : body.receiptVoucherNumber === null
+        ? null
+        : body.receiptVoucherNumber.trim() || null;
+
   const data: Prisma.SrvUpdateInput = {
     ...(body.entrySource !== undefined
       ? { entrySource: body.entrySource }
@@ -186,6 +212,9 @@ export async function updateSrvDraft(
       : {}),
     ...(body.onAccountOf !== undefined
       ? { onAccountOf: body.onAccountOf }
+      : {}),
+    ...(normalizedReceiptVoucherNumber !== undefined
+      ? { receiptVoucherNumber: normalizedReceiptVoucherNumber }
       : {}),
     ...(body.deliveryNoteNumber !== undefined
       ? { deliveryNoteNumber: body.deliveryNoteNumber }
@@ -224,6 +253,7 @@ export async function updateSrvDraft(
           receiptDate: existing.receiptDate,
           receivedFrom: existing.receivedFrom,
           onAccountOf: existing.onAccountOf,
+          receiptVoucherNumber: existing.receiptVoucherNumber,
           deliveryNoteNumber: existing.deliveryNoteNumber,
           returnVoucherRef: existing.returnVoucherRef,
           invoiceNumber: existing.invoiceNumber,
@@ -236,6 +266,7 @@ export async function updateSrvDraft(
           receiptDate: updated.receiptDate,
           receivedFrom: updated.receivedFrom,
           onAccountOf: updated.onAccountOf,
+          receiptVoucherNumber: updated.receiptVoucherNumber,
           deliveryNoteNumber: updated.deliveryNoteNumber,
           returnVoucherRef: updated.returnVoucherRef,
           invoiceNumber: updated.invoiceNumber,
@@ -531,6 +562,11 @@ export async function computeSrvWarnings(srvId: string): Promise<SrvWarning[]> {
  * @param {ListSrvsQuery} query
  * @returns {Promise<{ rows: unknown[]; total: number; page: number; pageSize: number }>}
  */
+const READ_ONLY_SRV_REVIEW_STATUSES = [
+  "PENDING_VERIFICATION",
+  "POSTED",
+] as const;
+
 export async function listSrvs(
   actor: { actorId: string; stationId: string; roles: string[] },
   query: ListSrvsQuery,
@@ -543,10 +579,28 @@ export async function listSrvs(
     !actor.roles.includes("INTERNAL_AUDITOR") &&
     !actor.roles.includes("SUPER_ADMIN");
 
+  const isReadOnlyReviewer =
+    !actor.roles.includes("STORE_KEEPER") &&
+    !actor.roles.includes("SENIOR_STORE_KEEPER") &&
+    !actor.roles.includes("STOCK_CONTROL_OFFICER") &&
+    !actor.roles.includes("SUPER_ADMIN") &&
+    (actor.roles.includes("ACCOUNTS_OFFICER") ||
+      actor.roles.includes("INTERNAL_AUDITOR"));
+
+  const statusFilter: Prisma.SrvWhereInput["status"] = isReadOnlyReviewer
+    ? query.status
+      ? READ_ONLY_SRV_REVIEW_STATUSES.includes(
+          query.status as (typeof READ_ONLY_SRV_REVIEW_STATUSES)[number],
+        )
+        ? query.status
+        : { in: [] }
+      : { in: [...READ_ONLY_SRV_REVIEW_STATUSES] }
+    : query.status;
+
   const where: Prisma.SrvWhereInput = {
     stationId: actor.stationId,
     ...(isJuniorOnly ? { recordedById: actor.actorId } : {}),
-    ...(query.status ? { status: query.status } : {}),
+    ...(statusFilter ? { status: statusFilter } : {}),
     ...(query.entrySource ? { entrySource: query.entrySource } : {}),
     ...(query.q
       ? {
@@ -585,7 +639,39 @@ export async function listSrvs(
  * @param {string} srvId SRV UUID.
  * @returns {Promise<unknown>}
  */
-export async function getSrvDetail(stationId: string, srvId: string) {
+
+export interface SrvSignatureDto {
+  id: string;
+  capacity: string;
+  role: string;
+  signerId: string;
+  signerName: string;
+  signerRank: string | null;
+  signatureImageId: string | null;
+  contentHash: string | null;
+  signedAt: string | null;
+  isSnapshot: boolean;
+  imageUrl: string | null;
+  signatureImageUrl: string | null;
+}
+
+export interface SrvReadActor {
+  actorId: string;
+  roles: string[];
+}
+
+const READ_ONLY_REVIEWER_ALLOWED_STATUSES = new Set([
+  "PENDING_VERIFICATION",
+  "POSTED",
+]);
+
+const FALLBACK_SIGNATURE_STATUSES = new Set(["PENDING_VERIFICATION", "POSTED"]);
+
+export async function getSrvDetail(
+  stationId: string,
+  srvId: string,
+  actor?: SrvReadActor,
+) {
   const srv = await prisma.srv.findFirst({
     where: { id: srvId, stationId },
     include: {
@@ -606,20 +692,169 @@ export async function getSrvDetail(stationId: string, srvId: string) {
         include: { actor: { select: { id: true, fullName: true } } },
       },
       signatures: {
+        where: { voidedAt: null },
         orderBy: { signedAt: "asc" },
+        select: {
+          id: true,
+          capacity: true,
+          signerId: true,
+          signerNameSnapshot: true,
+          signerRankSnapshot: true,
+          signatureImageId: true,
+          contentHash: true,
+          signedAt: true,
+        },
       },
-      recordedBy: { select: { id: true, fullName: true } },
-      verifiedBy: { select: { id: true, fullName: true } },
+      recordedBy: { select: { id: true, fullName: true, rank: true } },
+      verifiedBy: { select: { id: true, fullName: true, rank: true } },
     },
   });
 
   if (!srv) throw HttpError.notFound("SRV not found at this station.");
 
+  if (actor) {
+    const isReadOnlyReviewer =
+      !actor.roles.includes("STORE_KEEPER") &&
+      !actor.roles.includes("SENIOR_STORE_KEEPER") &&
+      !actor.roles.includes("STOCK_CONTROL_OFFICER") &&
+      !actor.roles.includes("SUPER_ADMIN") &&
+      (actor.roles.includes("ACCOUNTS_OFFICER") ||
+        actor.roles.includes("INTERNAL_AUDITOR"));
+
+    if (
+      isReadOnlyReviewer &&
+      !READ_ONLY_REVIEWER_ALLOWED_STATUSES.has(srv.status)
+    ) {
+      throw HttpError.forbidden(
+        "Accounts Officers and Internal Auditors can only view PENDING_VERIFICATION or POSTED SRVs.",
+        ErrorCode.FORBIDDEN,
+      );
+    }
+
+    const isJuniorOnly =
+      actor.roles.includes("STORE_KEEPER") &&
+      !actor.roles.includes("SENIOR_STORE_KEEPER") &&
+      !actor.roles.includes("STOCK_CONTROL_OFFICER") &&
+      !actor.roles.includes("ACCOUNTS_OFFICER") &&
+      !actor.roles.includes("INTERNAL_AUDITOR") &&
+      !actor.roles.includes("SUPER_ADMIN");
+
+    if (isJuniorOnly && srv.recordedById !== actor.actorId) {
+      throw HttpError.forbidden(
+        "You can only view SRVs you recorded.",
+        ErrorCode.FORBIDDEN,
+      );
+    }
+  }
+
   const latestReturnEvent = srv.events.find((e) => e.action === "RETURNED");
   const warnings = await computeSrvWarnings(srv.id);
 
+  const signatures: SrvSignatureDto[] = srv.signatures.map((sig) => {
+    const imageUrl = sig.signatureImageId
+      ? `/api/v1/stores/srvs/${srv.id}/signatures/${sig.id}/image`
+      : null;
+
+    return {
+      id: sig.id,
+      capacity: sig.capacity,
+      role: sig.capacity,
+      signerId: sig.signerId,
+      signerName: sig.signerNameSnapshot,
+      signerRank: sig.signerRankSnapshot,
+      signatureImageId: sig.signatureImageId,
+      contentHash: sig.contentHash,
+      signedAt: sig.signedAt.toISOString(),
+      isSnapshot: true,
+      imageUrl,
+      signatureImageUrl: imageUrl,
+    };
+  });
+
+  if (signatures.length === 0 && FALLBACK_SIGNATURE_STATUSES.has(srv.status)) {
+    const candidateSigners: Array<{
+      capacity: "STORE_KEEPER" | "SUPERVISING_OFFICER";
+      userId: string | null;
+      signerName: string;
+      signerRank: string | null;
+      signedAt: Date | null;
+    }> = [
+      {
+        capacity: "STORE_KEEPER",
+        userId: srv.recordedById,
+        signerName: srv.recordedBy?.fullName ?? srv.recordedById,
+        signerRank: srv.recordedBy?.rank ?? null,
+        signedAt:
+          srv.events.find((e) => e.action === "SUBMITTED")?.createdAt ?? null,
+      },
+    ];
+
+    if (srv.verifiedById) {
+      candidateSigners.push({
+        capacity: "SUPERVISING_OFFICER",
+        userId: srv.verifiedById,
+        signerName: srv.verifiedBy?.fullName ?? srv.verifiedById,
+        signerRank: srv.verifiedBy?.rank ?? null,
+        signedAt: srv.verifiedAt ?? srv.postedAt ?? null,
+      });
+    }
+
+    const userIds = Array.from(
+      new Set(
+        candidateSigners
+          .map((c) => c.userId)
+          .filter((id): id is string => Boolean(id)),
+      ),
+    );
+
+    const activeSignatures =
+      userIds.length > 0
+        ? await prisma.userSignature.findMany({
+            where: { userId: { in: userIds }, isActive: true },
+            select: { id: true, userId: true },
+          })
+        : [];
+
+    const activeByUser = new Map<string, string>();
+    for (const row of activeSignatures) {
+      if (!activeByUser.has(row.userId)) {
+        activeByUser.set(row.userId, row.id);
+      }
+    }
+
+    for (const candidate of candidateSigners) {
+      if (!candidate.userId) continue;
+      const sigImageId = activeByUser.get(candidate.userId) ?? null;
+      const imageUrl = sigImageId
+        ? `/api/v1/account/signatures/${sigImageId}/image`
+        : null;
+
+      signatures.push({
+        id: `fallback-${candidate.capacity.toLowerCase()}-${candidate.userId}`,
+        capacity: candidate.capacity,
+        role: candidate.capacity,
+        signerId: candidate.userId,
+        signerName: candidate.signerName,
+        signerRank: candidate.signerRank,
+        signatureImageId: sigImageId,
+        contentHash: null,
+        signedAt: candidate.signedAt ? candidate.signedAt.toISOString() : null,
+        isSnapshot: false,
+        imageUrl,
+        signatureImageUrl: imageUrl,
+      });
+    }
+  }
+
+  const documents = srv.documents.map((doc) => ({
+    ...doc,
+    url: `/api/v1/stores/documents/${doc.id}/file`,
+  }));
+
   return {
     ...srv,
+    documents,
+    signatures,
     latestReturnNote: latestReturnEvent?.note ?? null,
     warnings,
   };

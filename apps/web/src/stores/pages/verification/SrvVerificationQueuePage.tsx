@@ -33,6 +33,12 @@ export function SrvVerificationQueuePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  function toTimestamp(isoDate: string | null | undefined): number {
+    if (!isoDate) return 0;
+    const parsed = new Date(isoDate).getTime();
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -42,10 +48,9 @@ export function SrvVerificationQueuePage() {
         scope: "station",
         pageSize: 100,
       });
-      // Oldest first for FIFO verification
+      // Oldest first for FIFO verification; missing/invalid dates sort to the front.
       const sorted = [...res.items].sort(
-        (a, b) =>
-          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+        (a, b) => toTimestamp(a.createdAt) - toTimestamp(b.createdAt),
       );
       setRows(sorted);
     } catch (err: unknown) {
@@ -58,10 +63,21 @@ export function SrvVerificationQueuePage() {
       setLoading(false);
     }
   }, []);
-
   useEffect(() => {
     void load();
   }, [load]);
+
+  function formatSrvSource(
+    source: SrvSummary["source"] | string | null | undefined,
+  ): string {
+    const normalized = (source ?? "").trim();
+    if (!normalized) return "Unknown";
+    if (normalized === "OPENING_BALANCE") return "Opening balance";
+    return normalized
+      .toLowerCase()
+      .replace(/_/g, " ")
+      .replace(/\b\w/g, (char) => char.toUpperCase());
+  }
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
@@ -100,25 +116,45 @@ export function SrvVerificationQueuePage() {
         <table className="w-full border-collapse text-left text-xs">
           <thead>
             <tr className="border-b border-border bg-muted/60 font-semibold text-foreground">
-              <th scope="col" className="px-3 py-2.5">SRV No.</th>
-              <th scope="col" className="px-3 py-2.5">Source</th>
-              <th scope="col" className="px-3 py-2.5">Recorder</th>
-              <th scope="col" className="px-3 py-2.5">Receipt Date</th>
-              <th scope="col" className="px-3 py-2.5">Waiting</th>
-              <th scope="col" className="px-3 py-2.5 text-right">Value</th>
-              <th scope="col" className="px-3 py-2.5 text-right">Review</th>
+              <th scope="col" className="px-3 py-2.5">
+                SRV No.
+              </th>
+              <th scope="col" className="px-3 py-2.5">
+                Source
+              </th>
+              <th scope="col" className="px-3 py-2.5">
+                Recorder
+              </th>
+              <th scope="col" className="px-3 py-2.5">
+                Receipt Date
+              </th>
+              <th scope="col" className="px-3 py-2.5">
+                Waiting
+              </th>
+              <th scope="col" className="px-3 py-2.5 text-right">
+                Value
+              </th>
+              <th scope="col" className="px-3 py-2.5 text-right">
+                Review
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
             {loading ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
+                <td
+                  colSpan={7}
+                  className="px-4 py-8 text-center text-muted-foreground"
+                >
                   Loading queue...
                 </td>
               </tr>
             ) : rows.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
+                <td
+                  colSpan={7}
+                  className="px-4 py-8 text-center text-muted-foreground"
+                >
                   No receipts waiting for verification.
                 </td>
               </tr>
@@ -130,14 +166,11 @@ export function SrvVerificationQueuePage() {
                   </td>
                   <td className="whitespace-nowrap px-3 py-2.5">
                     <StatusPill
-                      label={
-                        srv.source === "OPENING_BALANCE"
-                          ? "Opening balance"
-                          : srv.source
-                              .toLowerCase()
-                              .replace(/_/g, " ")
-                              .replace(/\b\w/g, (char) => char.toUpperCase())
-                      }
+                      label={formatSrvSource(
+                        srv.source ??
+                          (srv as SrvSummary & { entrySource?: string })
+                            .entrySource,
+                      )}
                       tone="info"
                     />
                   </td>
@@ -147,12 +180,14 @@ export function SrvVerificationQueuePage() {
                   </td>
                   <td className="whitespace-nowrap px-3 py-2.5 text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
-                      <Clock aria-hidden="true" className="h-3.5 w-3.5"/>
+                      <Clock aria-hidden="true" className="h-3.5 w-3.5" />
                       {formatWaitingTime(srv.createdAt)}
                     </span>
                   </td>
                   <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono tabular-nums">
-                    {srv.totalValue !== undefined ? formatGhs(srv.totalValue) : "—"}
+                    {srv.totalValue !== undefined
+                      ? formatGhs(srv.totalValue)
+                      : "—"}
                   </td>
                   <td className="whitespace-nowrap px-3 py-2.5 text-right">
                     <Link

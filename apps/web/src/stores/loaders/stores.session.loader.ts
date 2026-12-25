@@ -14,7 +14,6 @@ const ALLOWED_STORES_ROLES = new Set([
   "SENIOR_STORE_KEEPER",
   "STORE_KEEPER",
   "STOCK_CONTROL_OFFICER",
-  "STOCK_CONTROL",
 ]);
 
 function hasStoresPortalRole(roles: string[]): boolean {

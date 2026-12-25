@@ -33,7 +33,7 @@ const FALLBACK_ROLE_OPTIONS: RoleOption[] = [
   { code: "DEPARTMENT_HEAD", label: "Department Head" },
   { code: "STOREKEEPER", label: "Storekeeper" },
   { code: "STORE_SENIOR", label: "Senior Storekeeper" },
-  { code: "STOCK_CONTROL", label: "Stock Control Officer" },
+  { code: "STOCK_CONTROL_OFFICER", label: "Stock Control Officer" },
   { code: "SYSTEM_ADMIN", label: "System Administrator" },
 ];
 

@@ -5,7 +5,16 @@
 import { AlertTriangle, BookOpen } from "lucide-react";
 import { Link } from "react-router";
 import { AuthenticatedImage } from "@/admin/components/media/AuthenticatedImage";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { formatTrimmedQuantity } from "./ledger.format";
 import type { LedgerPostPreview } from "../../types/srv.types";
 
@@ -18,9 +27,41 @@ interface LedgerPostPreviewDialogProps {
   signerName?: string;
   signerRank?: string | null;
   signatureImageUrl?: string | null;
+  hasSignature?: boolean;
   confirmLabel?: string;
   onConfirm: () => void;
   onClose: () => void;
+}
+
+type RawPreviewLine = {
+  itemId?: string;
+  itemCode?: string;
+  itemName?: string;
+  bookTitle?: string;
+  bookName?: string;
+  pageNumber?: number;
+  startRow?: number;
+  endRow?: number;
+  rowNumber?: number;
+  entryType?: string;
+  quantityIn?: number | string;
+  quantityOut?: number | string;
+  quantityDelta?: number | string;
+  resultingBalance?: number | string;
+  unitSymbol?: string;
+  newPageWillBeOpened?: boolean;
+  carryFromPageNumber?: number;
+  firstPageForArticle?: boolean;
+};
+
+function toFiniteNumber(value: unknown, fallback = 0): number {
+  if (typeof value === "number")
+    return Number.isFinite(value) ? value : fallback;
+  if (typeof value === "string" && value.trim() !== "") {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+  return fallback;
 }
 
 export function LedgerPostPreviewDialog({
@@ -32,30 +73,40 @@ export function LedgerPostPreviewDialog({
   signerName,
   signerRank,
   signatureImageUrl,
+  hasSignature: hasSignatureProp,
   confirmLabel = "Post to ledger",
   onConfirm,
   onClose,
 }: LedgerPostPreviewDialogProps) {
-  if (!open) return null;
-
-  const hasSignature = Boolean(signatureImageUrl);
+  const hasSignature = Boolean(hasSignatureProp || signatureImageUrl);
   const ledgerClosed = Boolean(preview?.ledgerClosed);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4 backdrop-blur-xs"
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen && !busy) {
+          onClose();
+        }
+      }}
     >
-      <div className="max-h-[90vh] w-full max-w-xl space-y-4 overflow-y-auto rounded-md border border-border bg-card p-5 shadow-sm">
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <h2 className="text-sm font-semibold text-foreground">{title}</h2>
-          {preview?.voucherNumber ? (
-            <span className="font-mono text-xs font-semibold text-muted-foreground">
-              {preview.voucherNumber}
-            </span>
-          ) : null}
-        </div>
+      <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto border-border bg-card">
+        <DialogHeader className="border-b border-border pb-3 text-left">
+          <div className="flex items-center justify-between gap-3 pr-6">
+            <DialogTitle className="text-sm font-semibold text-foreground">
+              {title}
+            </DialogTitle>
+            {preview?.voucherNumber ? (
+              <span className="font-mono text-xs font-semibold text-muted-foreground">
+                {preview.voucherNumber}
+              </span>
+            ) : null}
+          </div>
+          <DialogDescription className="sr-only">
+            Review ledger page and row placement, signer signature, and posting
+            confirmation.
+          </DialogDescription>
+        </DialogHeader>
 
         {loading ? (
           <p className="py-6 text-center text-xs text-muted-foreground">
@@ -64,35 +115,59 @@ export function LedgerPostPreviewDialog({
         ) : preview ? (
           <div className="space-y-3">
             {ledgerClosed ? (
-              <div
-                role="alert"
-                className="rounded-md border border-destructive/40 bg-destructive/15 p-3 text-xs text-destructive"
+              <Alert
+                variant="destructive"
+                className="border-destructive/40 bg-destructive/15 text-xs text-destructive"
               >
-                {preview.closedMessage ||
-                  "Ledger closed: stock movement is locked until the new year is opened (LEDGER_CLOSED)."}
-              </div>
+                <AlertTriangle className="h-4 w-4" />
+                <AlertDescription>
+                  {preview.closedMessage ||
+                    "Ledger closed: stock movement is locked until the new year is opened (LEDGER_CLOSED)."}
+                </AlertDescription>
+              </Alert>
             ) : null}
 
             {/* Per-line ledger placement */}
             <div className="space-y-2">
-              {preview.lines.map((line) => {
+              {(preview.lines ?? []).map((rawLine, idx) => {
+                const line = rawLine as unknown as RawPreviewLine;
+
+                const startRow = line.startRow ?? line.rowNumber;
+                const endRow = line.endRow ?? line.rowNumber;
                 const rowRange =
-                  line.startRow === line.endRow
-                    ? `row ${line.startRow}`
-                    : `rows ${line.startRow} to ${line.endRow}`;
+                  startRow === undefined && endRow === undefined
+                    ? "row —"
+                    : startRow === endRow
+                      ? `row ${startRow}`
+                      : `rows ${startRow} to ${endRow}`;
+
+                const bookLabel = line.bookTitle ?? line.bookName ?? "Ledger";
+                const delta =
+                  line.quantityDelta !== undefined
+                    ? toFiniteNumber(line.quantityDelta, 0)
+                    : line.entryType === "ISSUE"
+                      ? -toFiniteNumber(line.quantityOut, 0)
+                      : toFiniteNumber(line.quantityIn, 0);
+                const resultingBalance = toFiniteNumber(
+                  line.resultingBalance,
+                  0,
+                );
+                const unit = line.unitSymbol ?? "";
 
                 return (
                   <div
-                    key={line.itemId}
+                    key={line.itemId ?? `preview-line-${idx}`}
                     className="space-y-1.5 rounded-md border border-border bg-background p-3 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-semibold text-foreground">
-                        <span className="font-mono">{line.itemCode}</span>{" "}
-                        {line.itemName}
+                        {line.itemCode ? (
+                          <span className="font-mono">{line.itemCode}</span>
+                        ) : null}{" "}
+                        {line.itemName ?? ""}
                       </span>
                       <span className="font-mono text-muted-foreground">
-                        {line.bookTitle}, page {line.pageNumber}, {rowRange}
+                        {bookLabel}, page {line.pageNumber ?? "—"}, {rowRange}
                       </span>
                     </div>
 
@@ -112,7 +187,7 @@ export function LedgerPostPreviewDialog({
 
                     {line.firstPageForArticle ? (
                       <p className="text-[11px] text-muted-foreground">
-                        Opens first ledger page in {line.bookTitle} (page{" "}
+                        Opens first ledger page in {bookLabel} (page{" "}
                         {line.pageNumber}).
                       </p>
                     ) : null}
@@ -120,19 +195,19 @@ export function LedgerPostPreviewDialog({
                     <div className="flex justify-between pt-1 font-mono text-[11px] tabular-nums">
                       <span className="text-muted-foreground">
                         Movement:{" "}
-                        {line.quantityDelta >= 0
-                          ? `+${formatTrimmedQuantity(line.quantityDelta, { allowZero: true })}`
-                          : formatTrimmedQuantity(line.quantityDelta, {
+                        {delta >= 0
+                          ? `+${formatTrimmedQuantity(delta, { allowZero: true })}`
+                          : formatTrimmedQuantity(delta, {
                               allowZero: true,
                             })}{" "}
-                        {line.unitSymbol}
+                        {unit}
                       </span>
                       <span className="font-semibold text-foreground">
                         Resulting balance:{" "}
-                        {formatTrimmedQuantity(line.resultingBalance, {
+                        {formatTrimmedQuantity(resultingBalance, {
                           allowZero: true,
                         })}{" "}
-                        {line.unitSymbol}
+                        {unit}
                       </span>
                     </div>
                   </div>
@@ -152,50 +227,58 @@ export function LedgerPostPreviewDialog({
               {signerName ?? "Authorizing Officer"}
               {signerRank ? ` (${signerRank})` : ""}
             </p>
-            <AuthenticatedImage
-              src={signatureImageUrl!}
-              alt="Signature preview"
-              className="h-12 object-contain"
-            />
+            {signatureImageUrl ? (
+              <div className="inline-flex h-14 min-w-32 items-center justify-center rounded border border-border/80 bg-white px-3 py-1.5 dark:border-zinc-300 dark:bg-zinc-100">
+                <AuthenticatedImage
+                  src={signatureImageUrl}
+                  alt="Signature preview"
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+            ) : null}
           </div>
         ) : (
-          <div
-            role="alert"
-            className="space-y-1.5 rounded-md border border-destructive/40 bg-destructive/15 p-3 text-xs"
+          <Alert
+            variant="destructive"
+            className="border-destructive/40 bg-destructive/15 text-xs"
           >
-            <p className="font-semibold text-destructive">Signature required</p>
-            <p className="text-muted-foreground">
-              You do not have a saved signature yet. Upload your signature
-              before writing to the ledger.
-            </p>
-            <Link
-              to="/storekeeper/account"
-              className="inline-block font-semibold text-primary underline"
-            >
-              Go to My account, Signature
-            </Link>
-          </div>
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle className="font-semibold text-destructive">
+              Signature required
+            </AlertTitle>
+            <AlertDescription className="space-y-1.5">
+              <p className="text-muted-foreground">
+                You do not have a saved signature yet. Upload your signature
+                before writing to the ledger.
+              </p>
+              <Link
+                to="/storekeeper/account"
+                onClick={onClose}
+                className="inline-block font-semibold text-primary underline"
+              >
+                Go to My account, Signature
+              </Link>
+            </AlertDescription>
+          </Alert>
         )}
 
         {/* Red irreversible warning */}
-        <div
-          role="alert"
-          className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/15 p-3 text-xs font-medium text-destructive"
+        <Alert
+          variant="destructive"
+          className="border-destructive/40 bg-destructive/15 text-xs font-medium text-destructive"
         >
-          <AlertTriangle
-            aria-hidden="true"
-            className="mt-0.5 h-4 w-4 shrink-0"
-          />
-          <span>
+          <AlertTriangle className="h-4 w-4" />
+          <AlertDescription>
             This will be written into the ledger and cannot be reversed.
-          </span>
-        </div>
+          </AlertDescription>
+        </Alert>
 
-        <div className="flex justify-end gap-2 pt-1">
+        <DialogFooter className="gap-2 pt-1 sm:justify-end">
           <Button
             type="button"
             variant="outline"
             size="sm"
+            disabled={busy}
             onClick={onClose}
             className="h-9 rounded-md text-xs"
           >
@@ -210,8 +293,8 @@ export function LedgerPostPreviewDialog({
           >
             {busy ? "Posting..." : confirmLabel}
           </Button>
-        </div>
-      </div>
-    </div>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

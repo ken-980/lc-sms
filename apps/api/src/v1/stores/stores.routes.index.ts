@@ -9,6 +9,7 @@ import storesAuthRoute from "./routes/auth.route";
 import sivRouter from "./routes/siv.routes";
 import ledgerBooksRouter from "./routes/ledger.books.routes";
 import ledgerYearTransferRouter from "./routes/ledger.year-transfer.routes";
+import storesDocumentsRouter from "./routes/stores.documents.routes";
 
 const storesRoutesIndex = Router();
 
@@ -25,6 +26,8 @@ storesRoutesIndex.use(sivRouter);
 
 // SRV drafts, lines, queries, and print routes
 storesRoutesIndex.use(srvRouter);
+
+storesRoutesIndex.use(storesDocumentsRouter);
 
 // SRV submit, return, post, and cancel workflow transitions
 storesRoutesIndex.use(srvWorkflowRouter);

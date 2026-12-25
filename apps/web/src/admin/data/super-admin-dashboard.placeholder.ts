@@ -189,7 +189,7 @@ export const SUPER_ADMIN_DASHBOARD_PLACEHOLDER: SuperAdminDashboardData = {
     {
       id: "ses-4",
       userName: "Abigail Darko",
-      userRole: "STOCK_CONTROL",
+      userRole: "STOCK_CONTROL_OFFICER",
       portal: "Storekeeper Portal",
       ipAddress: "10.20.8.33",
       lastActive: "29m ago",

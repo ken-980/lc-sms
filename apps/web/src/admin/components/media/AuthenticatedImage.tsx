@@ -5,11 +5,22 @@
 import { useEffect, useState, type ReactNode } from "react";
 import axios from "axios";
 
+const rawBaseUrl = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+
 const imageClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? "",
+  baseURL: rawBaseUrl,
   withCredentials: true,
   timeout: 15_000,
 });
+
+function resolveImageRequestUrl(baseUrl: string, src: string): string {
+  if (/^https?:\/\//i.test(src)) return src;
+  const normalizedSrc = src.startsWith("/") ? src : `/${src}`;
+  if (baseUrl.endsWith("/api/v1") && normalizedSrc.startsWith("/api/v1/")) {
+    return normalizedSrc.replace(/^\/api\/v1/, "");
+  }
+  return normalizedSrc;
+}
 
 export interface AuthenticatedImageProps {
   /** API path (e.g. `/api/v1/account/avatar/:userId` or `/api/v1/account/signatures/:id/image`). */
@@ -31,38 +42,41 @@ export function AuthenticatedImage({
   revisionKey,
   fallback = null,
 }: AuthenticatedImageProps) {
-  const [objectUrl, setObjectUrl] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
+  const requestKey = `${src ?? ""}:${String(revisionKey ?? "")}`;
+  const [resolvedImage, setResolvedImage] = useState<{
+    key: string;
+    url: string;
+  } | null>(null);
+  const [failedKey, setFailedKey] = useState<string | null>(null);
 
   useEffect(() => {
     if (!src) {
-      setObjectUrl(null);
-      setFailed(false);
       return;
     }
 
     // If the backend already provided a data URI or blob URL, render directly.
     if (src.startsWith("data:") || src.startsWith("blob:")) {
-      setObjectUrl(src);
-      setFailed(false);
+      queueMicrotask(() => {
+        setResolvedImage({ key: requestKey, url: src });
+      });
       return;
     }
 
     let active = true;
     let createdUrl: string | null = null;
-    setFailed(false);
 
     imageClient
-      .get<Blob>(src, { responseType: "blob" })
+      .get<Blob>(resolveImageRequestUrl(rawBaseUrl, src), {
+        responseType: "blob",
+      })
       .then((res) => {
         if (!active) return;
         createdUrl = URL.createObjectURL(res.data);
-        setObjectUrl(createdUrl);
+        setResolvedImage({ key: requestKey, url: createdUrl });
       })
       .catch(() => {
         if (!active) return;
-        setObjectUrl(null);
-        setFailed(true);
+        setFailedKey(requestKey);
       });
 
     return () => {
@@ -71,11 +85,15 @@ export function AuthenticatedImage({
         URL.revokeObjectURL(createdUrl);
       }
     };
-  }, [src, revisionKey]);
+  }, [src, revisionKey, requestKey]);
 
-  if (!src || failed || !objectUrl) {
+  if (
+    !src ||
+    failedKey === requestKey ||
+    resolvedImage?.key !== requestKey
+  ) {
     return <>{fallback}</>;
   }
 
-  return <img src={objectUrl} alt={alt} className={className} />;
+  return <img src={resolvedImage.url} alt={alt} className={className} />;
 }
